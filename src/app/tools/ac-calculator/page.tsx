@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AcCalculator } from "@/components/tools/AcCalculator";
 import { JsonLd } from "@/components/JsonLd";
+import { ToolFooterNav } from "@/components/ToolFooterNav";
 import { buildMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -66,6 +67,7 @@ export default function AcCalculatorPage() {
             變頻冷氣 vs 定頻冷氣：省電差多少？ →
           </Link>
         </div>
+        <ToolFooterNav currentSlug="ac-calculator" />
       </div>
     </>
   );

@@ -157,6 +157,9 @@ export function Footer() {
           <Link href="/topics/washing-machine" className="hover:text-[#111111] transition-colors">
             洗衣機
           </Link>
+          <Link href="/topics/tv" className="hover:text-[#111111] transition-colors">
+            智慧電視
+          </Link>
           <a
             href={lineUrl}
             target="_blank"

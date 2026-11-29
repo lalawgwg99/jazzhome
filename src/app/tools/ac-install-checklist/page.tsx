@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AcInstallChecklist } from "@/components/tools/AcInstallChecklist";
 import { JsonLd } from "@/components/JsonLd";
+import { ToolFooterNav } from "@/components/ToolFooterNav";
 import { buildMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -60,6 +61,7 @@ export default function AcInstallChecklistPage() {
             冷氣安裝 10 大避坑指南：室外機、排水、管線與驗收清單 →
           </Link>
         </div>
+        <ToolFooterNav currentSlug="ac-install-checklist" />
       </div>
     </>
   );

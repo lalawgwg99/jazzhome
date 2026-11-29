@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { RefrigeratorCalculator } from "@/components/tools/RefrigeratorCalculator";
 import { JsonLd } from "@/components/JsonLd";
+import { ToolFooterNav } from "@/components/ToolFooterNav";
 import { buildMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -66,6 +67,7 @@ export default function RefrigeratorCalculatorPage() {
             對開、多門、雙門優缺點全解析 →
           </Link>
         </div>
+        <ToolFooterNav currentSlug="refrigerator-calculator" />
       </div>
     </>
   );

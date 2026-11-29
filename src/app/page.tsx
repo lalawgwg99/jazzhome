@@ -4,6 +4,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { MonetizationFunnel } from "@/components/MonetizationFunnel";
 import { HeroMiniCalculator } from "@/components/tools/HeroMiniCalculator";
+import { SubsidyCountdown } from "@/components/tools/SubsidyCountdown";
 import {
   AcIcon,
   RefrigeratorIcon,
@@ -53,16 +54,20 @@ export default function HomePage() {
               </div>
 
               <h1 className="text-2xl font-extrabold tracking-tight text-[#111111] sm:text-4xl sm:leading-[1.25]">
-                選對頂級家電規格，
-                <br />
-                避開現場施工加價爭議。
-                <br className="hidden sm:inline" />
-                把台灣複雜的工程規則化為精準答案。
+                買家電，先算清楚。
               </h1>
 
               <p className="text-xs sm:text-sm leading-relaxed text-[#555555]">
-                整合 2026 經濟部汰舊換新補助 NT$ 3,000 + 貨物稅退稅最高 NT$ 2,000 元，以及台灣第一線標準安裝加價收費透明行情。汰舊補助購買期限至 2026/12/31、申請至 2027/01/31，經費用罄可能提前截止。
+                選對頂級家電規格，避開現場施工加價爭議。JazzHome
+                把台灣複雜的工程規則化為精準答案——每個數字都有官方來源，算式公開，核實日寫清楚。
               </p>
+
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs">
+                <SubsidyCountdown />
+                <span className="font-mono text-[11px] text-[#777777]">
+                  全站數字核實於 2026-11-29 · 來源：經濟部能源署、財政部
+                </span>
+              </div>
 
               {/* Quick Jump Links */}
               <div className="flex flex-wrap gap-2 pt-2">
@@ -189,6 +194,39 @@ export default function HomePage() {
                 </div>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why trust JazzHome */}
+      <section className="border-b border-black/[0.08] bg-white py-12 sm:py-16">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <div className="flex items-center gap-2">
+            <span className="text-[#A67C52] text-sm">✦</span>
+            <h2 className="text-lg font-bold text-[#111111] tracking-wide">
+              為什麼信 JazzHome
+            </h2>
+          </div>
+          <div className="mt-6 grid gap-3.5 sm:grid-cols-3">
+            <div className="skm-card p-5 bg-white">
+              <p className="text-sm font-bold text-[#111111]">數字有來源</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#555555]">
+                經濟部能源署、財政部賦稅署、標準檢驗局，全部對照官方公告，不寫沒出處的數字。
+              </p>
+            </div>
+            <div className="skm-card p-5 bg-white">
+              <p className="text-sm font-bold text-[#111111]">算式公開</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#555555]">
+                每支工具的公式都寫在頁面上，照著算會得到同一個答案；算式錯了，整站一起改。
+              </p>
+            </div>
+            <div className="skm-card p-5 bg-white">
+              <p className="text-sm font-bold text-[#111111]">錯了就認、每天更新</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#555555]">
+                2026-11-29 全站大核實，電視距離公式一次修掉 2.5
+                倍誤差；數字一有變動就改，核實日寫在每一頁。
+              </p>
+            </div>
           </div>
         </div>
       </section>

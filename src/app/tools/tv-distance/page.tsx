@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { TvDistanceCalculator } from "@/components/tools/TvDistanceCalculator";
 import { JsonLd } from "@/components/JsonLd";
+import { ToolFooterNav } from "@/components/ToolFooterNav";
 import { buildMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -66,6 +67,7 @@ export default function TvDistancePage() {
             OLED vs QLED vs Mini-LED 面板選購全指南 →
           </Link>
         </div>
+        <ToolFooterNav currentSlug="tv-distance" />
       </div>
     </>
   );

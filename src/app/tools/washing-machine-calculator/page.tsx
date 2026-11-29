@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { WashingMachineCalculator } from "@/components/tools/WashingMachineCalculator";
 import { JsonLd } from "@/components/JsonLd";
+import { ToolFooterNav } from "@/components/ToolFooterNav";
 import { buildMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -66,6 +67,7 @@ export default function WashingMachineCalculatorPage() {
             洗衣機要買幾公斤？被單床包清洗容量對照表 →
           </Link>
         </div>
+        <ToolFooterNav currentSlug="washing-machine-calculator" />
       </div>
     </>
   );

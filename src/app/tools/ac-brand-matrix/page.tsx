@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AcBrandSelector } from "@/components/tools/AcBrandSelector";
 import { JsonLd } from "@/components/JsonLd";
+import { ToolFooterNav } from "@/components/ToolFooterNav";
 import { buildMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -90,6 +91,7 @@ export default function AcBrandMatrixPage() {
             五大旗艦品牌深度專欄評比 →
           </Link>
         </div>
+        <ToolFooterNav currentSlug="ac-brand-matrix" />
       </div>
     </>
   );
