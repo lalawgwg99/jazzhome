@@ -43,8 +43,8 @@ export default function HomePage() {
       <JsonLd data={buildFaqJsonLd(faqs)} />
 
       {/* Hero Section */}
-      <section className="border-b border-black/[0.08] bg-[#FAF9F8] py-12 sm:py-16">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+      <section className="border-b border-black/[0.08] bg-[#FAF9F8] py-10 sm:py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             {/* Left Column */}
             <div className="lg:col-span-7 space-y-4">
@@ -57,14 +57,14 @@ export default function HomePage() {
                 買家電，先算清楚。
               </h1>
 
-              <p className="text-xs sm:text-sm leading-relaxed text-[#555555]">
+              <p className="text-sm sm:text-base leading-relaxed text-[#555555]">
                 選對頂級家電規格，避開現場施工加價爭議。JazzHome
                 把台灣複雜的工程規則化為精準答案——每個數字都有官方來源，算式公開，核實日寫清楚。
               </p>
 
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-sm">
                 <SubsidyCountdown />
-                <span className="font-mono text-[11px] text-[#777777]">
+                <span className="font-mono text-xs text-[#777777]">
                   全站數字核實於 2026-11-29 · 來源：經濟部能源署、財政部
                 </span>
               </div>
@@ -80,7 +80,7 @@ export default function HomePage() {
                   <Link
                     key={tag.name}
                     href={tag.link}
-                    className="skm-btn rounded-md bg-white px-3 py-1.5 text-xs font-medium text-[#111111] border border-black/[0.08] hover:border-[#A67C52]/60 hover:text-[#A67C52] shadow-2xs"
+                    className="skm-btn rounded-md bg-white px-3.5 py-2 text-sm font-medium text-[#111111] border border-black/[0.08] hover:border-[#A67C52]/60 hover:text-[#A67C52] shadow-2xs"
                   >
                     {tag.name} ↗
                   </Link>
@@ -97,12 +97,12 @@ export default function HomePage() {
       </section>
 
       {/* Decision Cards ("你現在卡在哪一題？") */}
-      <section className="border-b border-black/[0.08] bg-white py-12 sm:py-16">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+      <section className="border-b border-black/[0.08] bg-white py-10 sm:py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
             <div className="flex items-center gap-2">
               <span className="text-[#A67C52] text-sm">✦</span>
-              <h2 className="text-lg font-bold text-[#111111] tracking-wide">
+              <h2 className="text-xl font-bold text-[#111111] tracking-wide">
                 你現在卡在哪一題？
               </h2>
             </div>
@@ -168,7 +168,7 @@ export default function HomePage() {
                 className="skm-card group p-5 bg-white flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between text-xs font-mono text-[#777777]">
+                  <div className="flex items-center justify-between text-sm font-mono text-[#777777]">
                     <div className="flex items-center gap-2">
                       <span className="rounded bg-[#FAF9F8] px-2 py-0.5 font-bold text-[#A67C52] border border-[#A67C52]/20 font-sans">
                         {item.category}
@@ -180,16 +180,16 @@ export default function HomePage() {
                     </span>
                   </div>
 
-                  <h3 className="mt-3 text-sm font-bold text-[#111111] group-hover:text-[#A67C52] transition-colors tracking-wide">
+                  <h3 className="mt-3 text-base font-bold text-[#111111] group-hover:text-[#A67C52] transition-colors tracking-wide">
                     {item.title}
                   </h3>
 
-                  <p className="mt-1 text-xs text-[#555555] leading-relaxed font-sans">
+                  <p className="mt-1 text-sm text-[#555555] leading-relaxed font-sans">
                     {item.problem}
                   </p>
                 </div>
 
-                <div className="mt-4 pt-2.5 border-t border-black/[0.05] flex items-center justify-between text-[11px] font-mono text-[#777777]">
+                <div className="mt-4 pt-2.5 border-t border-black/[0.05] flex items-center justify-between text-xs font-mono text-[#777777]">
                   <span>{item.tag}</span>
                 </div>
               </Link>
@@ -199,30 +199,30 @@ export default function HomePage() {
       </section>
 
       {/* Why trust JazzHome */}
-      <section className="border-b border-black/[0.08] bg-white py-12 sm:py-16">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+      <section className="border-b border-black/[0.08] bg-white py-10 sm:py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex items-center gap-2">
             <span className="text-[#A67C52] text-sm">✦</span>
-            <h2 className="text-lg font-bold text-[#111111] tracking-wide">
+            <h2 className="text-xl font-bold text-[#111111] tracking-wide">
               為什麼信 JazzHome
             </h2>
           </div>
           <div className="mt-6 grid gap-3.5 sm:grid-cols-3">
             <div className="skm-card p-5 bg-white">
-              <p className="text-sm font-bold text-[#111111]">數字有來源</p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#555555]">
+              <p className="text-base font-bold text-[#111111]">數字有來源</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#555555]">
                 經濟部能源署、財政部賦稅署、標準檢驗局，全部對照官方公告，不寫沒出處的數字。
               </p>
             </div>
             <div className="skm-card p-5 bg-white">
-              <p className="text-sm font-bold text-[#111111]">算式公開</p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#555555]">
+              <p className="text-base font-bold text-[#111111]">算式公開</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#555555]">
                 每支工具的公式都寫在頁面上，照著算會得到同一個答案；算式錯了，整站一起改。
               </p>
             </div>
             <div className="skm-card p-5 bg-white">
-              <p className="text-sm font-bold text-[#111111]">錯了就認、每天更新</p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#555555]">
+              <p className="text-base font-bold text-[#111111]">錯了就認、每天更新</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#555555]">
                 2026-11-29 全站大核實，電視距離公式一次修掉 2.5
                 倍誤差；數字一有變動就改，核實日寫在每一頁。
               </p>
@@ -232,8 +232,8 @@ export default function HomePage() {
       </section>
 
       {/* 2026 Taiwan 10-Brand Benchmark */}
-      <section className="border-b border-black/[0.08] bg-[#FAF9F8] py-12 sm:py-16">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+      <section className="border-b border-black/[0.08] bg-[#FAF9F8] py-10 sm:py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
             <div>
               <div className="flex items-center gap-2">
@@ -242,13 +242,13 @@ export default function HomePage() {
                   BRAND BENCHMARK · 2026
                 </p>
               </div>
-              <h2 className="mt-1 text-xl font-extrabold tracking-tight text-[#111111] sm:text-2xl">
+              <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#111111] sm:text-3xl">
                 台灣 10 大冷氣品牌最新世代規格速查
               </h2>
             </div>
             <Link
               href="/tools/ac-brand-matrix"
-              className="text-xs font-semibold text-[#111111] hover:text-[#A67C52] hover:underline"
+              className="text-sm font-semibold text-[#111111] hover:text-[#A67C52] hover:underline"
             >
               開啟 10 大品牌規格庫 ↗
             </Link>
@@ -256,8 +256,8 @@ export default function HomePage() {
 
           <div className="mt-6 overflow-hidden rounded-xl border border-black/[0.08] bg-white shadow-2xs">
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="border-b border-black/[0.08] bg-[#FAF9F8] font-mono text-[11px] text-[#777777]">
+              <table className="w-full text-left text-sm">
+                <thead className="border-b border-black/[0.08] bg-[#FAF9F8] font-mono text-xs text-[#777777]">
                   <tr>
                     <th className="px-4 py-3.5">品牌</th>
                     <th className="px-4 py-3.5">2025/2026 現行主力旗艦</th>
@@ -272,13 +272,13 @@ export default function HomePage() {
                       <td className="px-4 py-3.5 font-bold text-[#111111] whitespace-nowrap">
                         {b.chineseName}
                       </td>
-                      <td className="px-4 py-3.5 font-mono text-[11px] text-[#111111]">
+                      <td className="px-4 py-3.5 font-mono text-xs text-[#111111]">
                         {b.splitSeries[0]?.name || b.currentGenTag}
                       </td>
                       <td className="px-4 py-3.5 whitespace-nowrap font-mono text-[10px]">
                         {b.typesSupported === "both" ? "分離式 + 窗型" : "僅分離式"}
                       </td>
-                      <td className="px-4 py-3.5 text-[#555555] max-w-xs truncate">
+                      <td className="px-4 py-3.5 text-[#555555] max-w-sm leading-relaxed">
                         {b.pros[0]}
                       </td>
                       <td className="px-4 py-3.5 text-[#111111] font-medium">
@@ -294,12 +294,12 @@ export default function HomePage() {
       </section>
 
       {/* Category Handbooks */}
-      <section className="border-b border-black/[0.08] bg-white py-12 sm:py-16">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+      <section className="border-b border-black/[0.08] bg-white py-10 sm:py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex items-baseline justify-between">
             <div className="flex items-center gap-2">
               <span className="text-[#A67C52] text-sm">✦</span>
-              <h2 className="text-xl font-extrabold tracking-tight text-[#111111] sm:text-2xl">
+              <h2 className="text-2xl font-extrabold tracking-tight text-[#111111] sm:text-3xl">
                 四大品類家電選購研究
               </h2>
             </div>
@@ -332,7 +332,7 @@ export default function HomePage() {
                   className="skm-card group p-6 bg-white flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between text-xs font-mono text-[#777777]">
+                    <div className="flex items-center justify-between text-sm font-mono text-[#777777]">
                       <span className="rounded bg-[#FAF9F8] px-2 py-0.5 font-bold text-[#A67C52] border border-[#A67C52]/20 font-sans">
                         {spaceTag}
                       </span>
@@ -345,17 +345,17 @@ export default function HomePage() {
                       <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#FAF9F8] border border-black/[0.06] shadow-2xs group-hover:border-[#A67C52]/40 transition-colors">
                         <IconComp size={22} className="text-[#A67C52]" />
                       </div>
-                      <h3 className="text-base font-bold text-[#111111] group-hover:text-[#A67C52] transition-colors tracking-wide">
+                      <h3 className="text-lg font-bold text-[#111111] group-hover:text-[#A67C52] transition-colors tracking-wide">
                         {cat.name}選購指南
                       </h3>
                     </div>
 
-                    <p className="mt-2.5 text-xs leading-relaxed text-[#555555]">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#555555]">
                       {cat.description}
                     </p>
                   </div>
 
-                  <div className="mt-4 flex flex-wrap gap-1.5 pt-3 border-t border-black/[0.05] font-mono text-[11px]">
+                  <div className="mt-4 flex flex-wrap gap-1.5 pt-3 border-t border-black/[0.05] font-mono text-xs">
                     {cat.highlights.map((h) => (
                       <span
                         key={h}
@@ -373,12 +373,12 @@ export default function HomePage() {
       </section>
 
       {/* Latest Editorial Articles */}
-      <section className="border-b border-black/[0.08] bg-[#FAF9F8] py-12 sm:py-16">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+      <section className="border-b border-black/[0.08] bg-[#FAF9F8] py-10 sm:py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex items-baseline justify-between">
             <div className="flex items-center gap-2">
               <span className="text-[#A67C52] text-sm">✦</span>
-              <h2 className="text-xl font-extrabold tracking-tight text-[#111111] sm:text-2xl">
+              <h2 className="text-2xl font-extrabold tracking-tight text-[#111111] sm:text-3xl">
                 專欄研究與避坑指南
               </h2>
             </div>

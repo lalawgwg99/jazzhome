@@ -18,7 +18,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-black/[0.08] bg-[#FAF9F8]/95 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
         {/* Brand - Luxury Monogram & Typography */}
         <Link
           href="/"
@@ -29,7 +29,7 @@ export function Header() {
             <span className="font-extrabold text-base tracking-[0.14em] text-[#111111] uppercase font-sans leading-none">
               JAZZHOME
             </span>
-            <span className="text-[10px] font-medium tracking-wider text-[#A67C52] uppercase mt-0.5">
+            <span className="text-xs font-medium tracking-wider text-[#A67C52] uppercase mt-0.5">
               台灣家電生活決策手帳
             </span>
           </div>
@@ -41,7 +41,7 @@ export function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className="skm-btn rounded-md px-3.5 py-1.5 text-xs font-medium text-[#444444] hover:bg-black/[0.04] hover:text-[#111111] transition-colors"
+              className="skm-btn rounded-md px-3.5 py-2 text-sm font-medium text-[#444444] hover:bg-black/[0.04] hover:text-[#111111] transition-colors"
             >
               {item.label}
             </Link>
@@ -54,7 +54,7 @@ export function Header() {
             href={lineUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="skm-btn inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-1.5 text-xs font-medium text-[#D4AF37] border border-[#A67C52]/40 shadow-xs hover:bg-black"
+            className="skm-btn inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-5 py-2 text-sm font-medium text-[#D4AF37] border border-[#A67C52]/40 shadow-xs hover:bg-black"
           >
             <span>LINE 免費審圖諮詢</span>
             <span className="font-mono text-xs text-[#D4AF37]">↗</span>
@@ -95,21 +95,21 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-black/[0.08] bg-[#FAF9F8] text-[#555555] text-xs">
+    <footer className="border-t border-black/[0.08] bg-[#FAF9F8] text-[#555555] text-sm">
       {/* Official Data Transparency Sources */}
       <div className="border-b border-black/[0.06] py-12">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex items-center gap-2">
             <span className="text-[#A67C52] text-sm">✦</span>
-            <p className="font-mono text-[11px] font-bold text-[#111111] uppercase tracking-wider">
+            <p className="font-mono text-xs font-bold text-[#111111] uppercase tracking-wider">
               AUTHORITY & TRANSPARENCY · 官方主管機關法規依據
             </p>
           </div>
-          <p className="mt-1 text-xs text-[#777777]">
+          <p className="mt-1 text-sm text-[#777777]">
             全站冷房算式、CSPF 能效等級與補助金額，均對照中華民國主管機關當年度最新法規與官方公告：
           </p>
 
-          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 font-mono text-[11px]">
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 font-mono text-xs">
             <div className="rounded-lg bg-white p-3.5 border border-black/[0.06] shadow-2xs">
               <p className="font-bold text-[#111111]">經濟部能源署</p>
               <p className="text-[#777777] mt-1 font-sans">住宅家電汰舊換新節能補助 $3,000 元</p>
@@ -131,20 +131,20 @@ export function Footer() {
       </div>
 
       {/* Copyright & Links */}
-      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="flex items-center gap-3">
           <BrandLogo size={28} />
           <div>
-            <p className="font-extrabold text-[#111111] text-sm tracking-wider uppercase font-sans">
+            <p className="font-extrabold text-[#111111] text-base tracking-wider uppercase font-sans">
               JAZZHOME 台灣家電生活決策手帳
             </p>
-            <p className="mt-0.5 text-[11px] text-[#777777]">
+            <p className="mt-0.5 text-xs text-[#777777]">
               © {new Date().getFullYear()} JazzHome. 台灣家電選購與施工避坑決策手帳。
             </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-4 text-xs">
+        <div className="flex flex-wrap gap-4 text-sm">
           <Link href="/tools" className="hover:text-[#111111] transition-colors">
             選購計算器
           </Link>

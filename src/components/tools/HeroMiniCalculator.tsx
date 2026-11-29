@@ -35,7 +35,7 @@ export function HeroMiniCalculator() {
         <button
           type="button"
           onClick={() => setTab("ac")}
-          className={`skm-btn flex-1 rounded-md py-1.5 text-xs font-semibold tracking-wide transition-all ${
+          className={`skm-btn flex-1 rounded-md py-2 text-sm font-semibold tracking-wide transition-all ${
             tab === "ac"
               ? "bg-[#111111] text-white shadow-xs"
               : "text-[#666666] hover:text-[#111111]"
@@ -46,7 +46,7 @@ export function HeroMiniCalculator() {
         <button
           type="button"
           onClick={() => setTab("fridge")}
-          className={`skm-btn flex-1 rounded-md py-1.5 text-xs font-semibold tracking-wide transition-all ${
+          className={`skm-btn flex-1 rounded-md py-2 text-sm font-semibold tracking-wide transition-all ${
             tab === "fridge"
               ? "bg-[#111111] text-white shadow-xs"
               : "text-[#666666] hover:text-[#111111]"
@@ -60,7 +60,7 @@ export function HeroMiniCalculator() {
         <div className="mt-5 space-y-4">
           {/* Ping selection */}
           <div>
-            <div className="flex items-center justify-between text-xs">
+            <div className="flex items-center justify-between text-sm">
               <span className="font-semibold text-[#111111] tracking-wide">空間實坪數：</span>
               <span className="font-mono text-sm font-bold text-[#A67C52] bg-[#FAF9F8] px-2 py-0.5 rounded border border-[#A67C52]/20">
                 {pings} 坪
@@ -73,7 +73,7 @@ export function HeroMiniCalculator() {
                   key={p}
                   type="button"
                   onClick={() => setPings(p)}
-                  className={`skm-btn flex-1 rounded py-1.5 text-xs font-mono transition-all ${
+                  className={`skm-btn flex-1 rounded py-2 text-sm font-mono transition-all ${
                     pings === p
                       ? "bg-[#111111] text-white font-bold"
                       : "bg-[#FAF9F8] text-[#666666] hover:bg-black/[0.05] border border-black/[0.04]"
@@ -87,7 +87,7 @@ export function HeroMiniCalculator() {
 
           {/* Environment toggles */}
           <div className="grid grid-cols-2 gap-2 pt-1">
-            <label className="flex items-center gap-2 rounded-lg bg-[#FAF9F8] p-2 text-xs text-[#444444] cursor-pointer border border-black/[0.04]">
+            <label className="flex items-center gap-2 rounded-lg bg-[#FAF9F8] p-2.5 text-sm text-[#444444] cursor-pointer border border-black/[0.04]">
               <input
                 type="checkbox"
                 checked={isWestSun}
@@ -96,7 +96,7 @@ export function HeroMiniCalculator() {
               />
               <span>西曬 / 落地窗</span>
             </label>
-            <label className="flex items-center gap-2 rounded-lg bg-[#FAF9F8] p-2 text-xs text-[#444444] cursor-pointer border border-black/[0.04]">
+            <label className="flex items-center gap-2 rounded-lg bg-[#FAF9F8] p-2.5 text-sm text-[#444444] cursor-pointer border border-black/[0.04]">
               <input
                 type="checkbox"
                 checked={isTopFloor}
@@ -111,22 +111,22 @@ export function HeroMiniCalculator() {
           <div className="rounded-xl bg-[#111111] p-4.5 text-white border border-[#A67C52]/30 shadow-sm">
             <div className="flex items-baseline justify-between">
               <div>
-                <p className="text-[11px] text-[#A67C52] font-mono uppercase tracking-wider">
+                <p className="text-xs text-[#A67C52] font-mono uppercase tracking-wider">
                   RECOMMENDED COOLING CAPACITY
                 </p>
-                <p className="text-2xl font-bold font-mono tracking-tight text-white mt-0.5">
+                <p className="text-3xl font-bold font-mono tracking-tight text-white mt-0.5">
                   {acKw} <span className="text-sm font-sans font-normal text-stone-300">kW</span>
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-[11px] text-stone-400 font-mono">台灣標準噸數</p>
-                <p className="text-sm font-bold font-mono text-[#D4AF37]">
+                <p className="text-xs text-stone-400 font-mono">台灣標準噸數</p>
+                <p className="text-base font-bold font-mono text-[#D4AF37]">
                   約 {acTons} 噸
                 </p>
               </div>
             </div>
 
-            <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5 text-xs">
+            <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5 text-sm">
               <span className="text-[#D4AF37] font-medium flex items-center gap-1">
                 <span>✦</span> 2026 節能補助特企
               </span>
@@ -138,17 +138,17 @@ export function HeroMiniCalculator() {
 
           <Link
             href="/tools/ac-calculator"
-            className="skm-btn flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#FAF9F8] py-2.5 text-xs font-semibold text-[#111111] border border-black/[0.08] hover:border-[#A67C52]/60 hover:bg-[#F7F3EE]"
+            className="skm-btn flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#FAF9F8] py-3 text-sm font-semibold text-[#111111] border border-black/[0.08] hover:border-[#A67C52]/60 hover:bg-[#F7F3EE]"
           >
             <span>展開長寬精準換算與電費分析</span>
-            <span className="font-mono text-xs">→</span>
+            <span className="font-mono text-sm">→</span>
           </Link>
         </div>
       ) : (
         <div className="mt-5 space-y-4">
           {/* Fridge people selection */}
           <div>
-            <div className="flex items-center justify-between text-xs">
+            <div className="flex items-center justify-between text-sm">
               <span className="font-semibold text-[#111111] tracking-wide">家庭同住人數：</span>
               <span className="font-mono text-sm font-bold text-[#A67C52] bg-[#FAF9F8] px-2 py-0.5 rounded border border-[#A67C52]/20">
                 {persons} 人
@@ -161,7 +161,7 @@ export function HeroMiniCalculator() {
                   key={p}
                   type="button"
                   onClick={() => setPersons(p)}
-                  className={`skm-btn flex-1 rounded py-1.5 text-xs font-mono transition-all ${
+                  className={`skm-btn flex-1 rounded py-2 text-sm font-mono transition-all ${
                     persons === p
                       ? "bg-[#111111] text-white font-bold"
                       : "bg-[#FAF9F8] text-[#666666] hover:bg-black/[0.05] border border-black/[0.04]"
@@ -175,7 +175,7 @@ export function HeroMiniCalculator() {
 
           {/* Costco toggle */}
           <div className="pt-1">
-            <label className="flex items-center justify-between rounded-lg bg-[#FAF9F8] p-2.5 text-xs text-[#444444] cursor-pointer border border-black/[0.04]">
+            <label className="flex items-center justify-between rounded-lg bg-[#FAF9F8] p-2.5 text-sm text-[#444444] cursor-pointer border border-black/[0.04]">
               <div className="flex items-center gap-2">
                 <input
                   type="checkbox"
@@ -185,7 +185,7 @@ export function HeroMiniCalculator() {
                 />
                 <span>好市多 Costco 採購習慣（大冷凍室）</span>
               </div>
-              <span className="text-[11px] font-mono text-[#A67C52]">+140L</span>
+              <span className="text-xs font-mono text-[#A67C52]">+140L</span>
             </label>
           </div>
 
@@ -193,22 +193,22 @@ export function HeroMiniCalculator() {
           <div className="rounded-xl bg-[#111111] p-4.5 text-white border border-[#A67C52]/30 shadow-sm">
             <div className="flex items-baseline justify-between">
               <div>
-                <p className="text-[11px] text-[#A67C52] font-mono uppercase tracking-wider">
+                <p className="text-xs text-[#A67C52] font-mono uppercase tracking-wider">
                   RECOMMENDED REFRIGERATOR VOLUME
                 </p>
-                <p className="text-2xl font-bold font-mono tracking-tight text-white mt-0.5">
+                <p className="text-3xl font-bold font-mono tracking-tight text-white mt-0.5">
                   {fridgeLiters} <span className="text-sm font-sans font-normal text-stone-300">L (公升)</span>
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-[11px] text-stone-400 font-mono">推薦格局</p>
-                <p className="text-xs font-bold text-[#D4AF37]">
+                <p className="text-xs text-stone-400 font-mono">推薦格局</p>
+                <p className="text-sm font-bold text-[#D4AF37]">
                   {isCostco || fridgeLiters >= 500 ? "日系多門 / 法式四門" : "雙門 / 三門窄身"}
                 </p>
               </div>
             </div>
 
-            <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5 text-xs">
+            <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5 text-sm">
               <span className="text-[#D4AF37] font-medium flex items-center gap-1">
                 <span>✦</span> 2026 貨物稅減徵退稅
               </span>
@@ -220,10 +220,10 @@ export function HeroMiniCalculator() {
 
           <Link
             href="/tools/refrigerator-calculator"
-            className="skm-btn flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#FAF9F8] py-2.5 text-xs font-semibold text-[#111111] border border-black/[0.08] hover:border-[#A67C52]/60 hover:bg-[#F7F3EE]"
+            className="skm-btn flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#FAF9F8] py-3 text-sm font-semibold text-[#111111] border border-black/[0.08] hover:border-[#A67C52]/60 hover:bg-[#F7F3EE]"
           >
             <span>展開廚房門寬與搬運動線避坑報告</span>
-            <span className="font-mono text-xs">→</span>
+            <span className="font-mono text-sm">→</span>
           </Link>
         </div>
       )}

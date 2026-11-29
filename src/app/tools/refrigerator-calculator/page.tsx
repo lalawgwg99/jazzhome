@@ -22,8 +22,8 @@ export default function RefrigeratorCalculatorPage() {
   return (
     <>
       <JsonLd data={breadcrumb} />
-      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
-        <nav className="flex items-center gap-1.5 text-xs text-[#8E8E93]">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+        <nav className="flex items-center gap-1.5 text-sm text-[#8E8E93]">
           <Link href="/" className="hover:text-[#0071E3] transition-colors">
             首頁
           </Link>
@@ -36,14 +36,14 @@ export default function RefrigeratorCalculatorPage() {
         </nav>
 
         <div className="mt-4 max-w-2xl">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0071E3]/10 px-3 py-1 text-xs font-semibold text-[#0071E3]">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0071E3]/10 px-3 py-1 text-sm font-semibold text-[#0071E3]">
             <span>🧊</span>
             <span>科學容量公式 · 門寬動線避坑</span>
           </div>
           <h1 className="mt-3 text-2xl font-bold tracking-tight text-[#1C1C1E] sm:text-3xl">
             冰箱容量與格局試算器
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-[#636366]">
+          <p className="mt-2 text-base leading-relaxed text-[#636366]">
             依同住人口數、開伙採買頻率與廚房預留寬度，科學計算建議公升數（L），並提供最佳門型與進門搬運避坑指引。
           </p>
         </div>
@@ -52,7 +52,7 @@ export default function RefrigeratorCalculatorPage() {
           <RefrigeratorCalculator />
         </div>
 
-        <div className="mt-10 border-t border-black/[0.06] pt-6 flex flex-wrap gap-4 text-xs text-[#636366]">
+        <div className="mt-10 border-t border-black/[0.06] pt-6 flex flex-wrap gap-4 text-sm text-[#636366]">
           <span>延伸閱讀指南：</span>
           <Link
             href="/blog/refrigerator-capacity-guide"

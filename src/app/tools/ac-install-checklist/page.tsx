@@ -22,8 +22,8 @@ export default function AcInstallChecklistPage() {
   return (
     <>
       <JsonLd data={breadcrumb} />
-      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
-        <nav className="flex items-center gap-1.5 text-xs text-[#8E8E93]">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+        <nav className="flex items-center gap-1.5 text-sm text-[#8E8E93]">
           <Link href="/" className="hover:text-[#0071E3] transition-colors">
             首頁
           </Link>
@@ -36,14 +36,14 @@ export default function AcInstallChecklistPage() {
         </nav>
 
         <div className="mt-4 max-w-2xl">
-          <div className="inline-flex items-center gap-2 font-mono text-[11px] text-[#8C6438] bg-[#F7F3EE] px-3 py-1 rounded-full border border-[#A67C52]/30 shadow-2xs">
+          <div className="inline-flex items-center gap-2 font-mono text-xs text-[#8C6438] bg-[#F7F3EE] px-3 py-1 rounded-full border border-[#A67C52]/30 shadow-2xs">
             <span>✦</span>
             <span className="font-semibold">INSTALLATION CHECKLIST · 2026</span>
           </div>
           <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-[#111111] sm:text-3xl">
             冷氣安裝施工避坑與加價檢核表
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-[#555555]">
+          <p className="mt-2 text-base leading-relaxed text-[#555555]">
             冷氣「七分靠安裝」。涵蓋銅管超長、洗洞、室外機鐵架加價行情，以及現場施工 10 大爭議查核清單。
           </p>
         </div>
@@ -52,7 +52,7 @@ export default function AcInstallChecklistPage() {
           <AcInstallChecklist />
         </div>
 
-        <div className="mt-10 border-t border-black/[0.06] pt-6 flex flex-wrap gap-4 text-xs text-[#636366]">
+        <div className="mt-10 border-t border-black/[0.06] pt-6 flex flex-wrap gap-4 text-sm text-[#636366]">
           <span>延伸閱讀指南：</span>
           <Link
             href="/blog/ac-install-pitfalls"

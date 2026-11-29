@@ -22,8 +22,8 @@ export default function TvDistancePage() {
   return (
     <>
       <JsonLd data={breadcrumb} />
-      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
-        <nav className="flex items-center gap-1.5 text-xs text-[#8E8E93]">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+        <nav className="flex items-center gap-1.5 text-sm text-[#8E8E93]">
           <Link href="/" className="hover:text-[#0071E3] transition-colors">
             首頁
           </Link>
@@ -36,14 +36,14 @@ export default function TvDistancePage() {
         </nav>
 
         <div className="mt-4 max-w-2xl">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0071E3]/10 px-3 py-1 text-xs font-semibold text-[#0071E3]">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0071E3]/10 px-3 py-1 text-sm font-semibold text-[#0071E3]">
             <span>📺</span>
             <span>THX & SMPTE 國際視野標準算式</span>
           </div>
           <h1 className="mt-3 text-2xl font-bold tracking-tight text-[#1C1C1E] sm:text-3xl">
             電視觀看距離與尺寸計算器
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-[#636366]">
+          <p className="mt-2 text-base leading-relaxed text-[#636366]">
             依客廳沙發淨距離科學試算黃金吋數，提供 4K 劇院沉浸感（40° 視角）與日常通用（30° 視角）精確對照。
           </p>
         </div>
@@ -52,7 +52,7 @@ export default function TvDistancePage() {
           <TvDistanceCalculator />
         </div>
 
-        <div className="mt-10 border-t border-black/[0.06] pt-6 flex flex-wrap gap-4 text-xs text-[#636366]">
+        <div className="mt-10 border-t border-black/[0.06] pt-6 flex flex-wrap gap-4 text-sm text-[#636366]">
           <span>延伸閱讀指南：</span>
           <Link
             href="/blog/tv-size-distance-guide"
