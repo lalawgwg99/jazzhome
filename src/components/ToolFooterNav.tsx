@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { tools } from "@/lib/tools";
+import { SITE_VERIFICATION } from "@/lib/site-data";
 
 // 每支工具的資料來源（與核實日一起寫在頁底，數字有出處才可信）
 const SOURCES: Record<string, string> = {
   "ac-calculator":
-    "來源：經濟部能源署汰舊換新補助、財政部貨物稅退稅、經濟部每坪 450 kcal/h 冷房基準。",
+    "來源：經濟部能源署汰舊換新補助、財政部貨物稅退稅、經濟部每坪 450 kcal/h 冷房基準（與站內 500 kcal/h 換算基準差異待核實）。",
   "ac-install-checklist":
-    "來源：2026-11-29 對台灣安裝市場行情核實（銅管、洗洞、鐵架、排水等加價區間）。",
+    `來源：${SITE_VERIFICATION.lastVerifiedDate} 對台灣安裝市場行情核實（銅管、洗洞、鐵架、排水等加價區間；對齊全國電子最新官方價目表待核實）。`,
   "ac-brand-matrix":
     "來源：各品牌 2026 原廠型錄與官方保固公告；價格為未含安裝之市售區間。",
   "refrigerator-calculator":
@@ -50,7 +51,7 @@ export function ToolFooterNav({ currentSlug }: { currentSlug: string }) {
         ))}
       </div>
       <p className="mt-4 text-xs leading-relaxed text-[#777777]">
-        ✓ 本頁數字核實於 2026-11-29。{SOURCES[currentSlug] ?? ""}
+        ✓ 本頁數字核實於 {SITE_VERIFICATION.lastVerifiedDate}。{SOURCES[currentSlug] ?? ""}
       </p>
     </div>
   );

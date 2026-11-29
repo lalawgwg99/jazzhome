@@ -19,6 +19,11 @@ import { faqs } from "@/lib/faq";
 import { buildFaqJsonLd, buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 import { AC_BRANDS } from "@/lib/brands";
+import {
+  COMBINED_SUBSIDY_MAX,
+  SITE_VERIFICATION,
+  formatTwd,
+} from "@/lib/site-data";
 
 export const metadata = buildMetadata({
   title: "冷氣坪數噸數、安裝加價避坑、冰箱容量生活決策",
@@ -48,24 +53,26 @@ export default function HomePage() {
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             {/* Left Column */}
             <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 font-mono text-[11px] text-[#8C6438] bg-[#F7F3EE] px-3 py-1 rounded-full border border-[#A67C52]/30 shadow-2xs">
+              <div className="inline-flex items-center gap-2 font-mono text-xs text-[#8C6438] bg-[#F7F3EE] px-3 py-1 rounded-full border border-[#A67C52]/30 shadow-2xs">
                 <span>✦</span>
-                <span className="font-semibold">2026 節能家電特企 · 汰舊換新+退稅最高可申請 NT$ 5,000（須舊機回收）</span>
+                <span className="font-semibold">
+                  2026 節能家電特企 · 汰舊換新+退稅最高可申請 NT$ {formatTwd(COMBINED_SUBSIDY_MAX)}（須舊機回收）
+                </span>
               </div>
 
-              <h1 className="text-2xl font-extrabold tracking-tight text-[#111111] sm:text-4xl sm:leading-[1.25]">
+              <h1 className="text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl sm:leading-[1.25]">
                 買家電，先算清楚。
               </h1>
 
-              <p className="text-sm sm:text-base leading-relaxed text-[#555555]">
+              <p className="text-base leading-relaxed text-[#555555]">
                 選對頂級家電規格，避開現場施工加價爭議。JazzHome
                 把台灣複雜的工程規則化為精準答案——每個數字都有官方來源，算式公開，核實日寫清楚。
               </p>
 
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-sm">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-base">
                 <SubsidyCountdown />
                 <span className="font-mono text-xs text-[#777777]">
-                  全站數字核實於 2026-11-29 · 來源：經濟部能源署、財政部
+                  全站數字核實於 {SITE_VERIFICATION.lastVerifiedDate} · 來源：{SITE_VERIFICATION.sourcesSummary}
                 </span>
               </div>
 
@@ -107,7 +114,7 @@ export default function HomePage() {
               </h2>
             </div>
             <p className="text-xs font-mono text-[#777777]">
-              DECISION TOOLKIT · 依核心痛點快速切入
+              決策工具 · 依核心痛點快速切入
             </p>
           </div>
 
@@ -118,7 +125,7 @@ export default function HomePage() {
                 icon: <AcIcon size={20} className="text-[#A67C52]" />,
                 title: "冷氣坪數與噸數試算",
                 problem: "客廳 9 坪有西曬，到底要買 5.0kW 還是 6.3kW？",
-                tag: "長寬公尺換算 · 2026補助試算",
+                cta: "開始試算",
                 link: "/tools/ac-calculator",
               },
               {
@@ -126,7 +133,7 @@ export default function HomePage() {
                 icon: <ChecklistIcon size={20} className="text-[#A67C52]" />,
                 title: "冷氣安裝現場加價檢核",
                 problem: "師傅到場說銅管超長、要洗洞，收費多少才合理？",
-                tag: "銅管/洗洞/鐵架加價行情",
+                cta: "查看行情與檢核表",
                 link: "/tools/ac-install-checklist",
               },
               {
@@ -134,7 +141,7 @@ export default function HomePage() {
                 icon: <BoutiqueIcon size={20} className="text-[#A67C52]" />,
                 title: "10 大冷氣品牌選型庫",
                 problem: "大金、國際、日立、三菱、禾聯，哪台符合預算？",
-                tag: "分離式 vs 窗型 · 2026最新世代",
+                cta: "比較 10 大品牌",
                 link: "/tools/ac-brand-matrix",
               },
               {
@@ -142,7 +149,7 @@ export default function HomePage() {
                 icon: <RefrigeratorIcon size={20} className="text-[#A67C52]" />,
                 title: "冰箱容量與好市多囤貨",
                 problem: "好市多大採購肉品冷凍放不下？廚房門會卡住嗎？",
-                tag: "大冷凍公升數 · 搬運動線檢核",
+                cta: "試算公升數與門寬",
                 link: "/tools/refrigerator-calculator",
               },
               {
@@ -150,7 +157,7 @@ export default function HomePage() {
                 icon: <WasherIcon size={20} className="text-[#A67C52]" />,
                 title: "洗衣機公斤數與洗脫烘",
                 problem: "洗床單被套要買幾公斤？買洗脫烘還是熱泵乾衣？",
-                tag: "洗量評估 · 陽台通風決策",
+                cta: "評估公斤數與機型",
                 link: "/tools/washing-machine-calculator",
               },
               {
@@ -158,7 +165,7 @@ export default function HomePage() {
                 icon: <TvIcon size={20} className="text-[#A67C52]" />,
                 title: "電視觀看距離與尺寸",
                 problem: "沙發到電視牆 2.8 公尺，買 65 吋還是 75 吋？",
-                tag: "4K UHD 最佳視角換算",
+                cta: "換算最佳吋數",
                 link: "/tools/tv-distance",
               },
             ].map((item, idx) => (
@@ -175,22 +182,22 @@ export default function HomePage() {
                       </span>
                       <span>{item.icon}</span>
                     </div>
-                    <span className="font-bold text-[#111111] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
-                      ↗
-                    </span>
                   </div>
 
-                  <h3 className="mt-3 text-base font-bold text-[#111111] group-hover:text-[#A67C52] transition-colors tracking-wide">
+                  <h3 className="mt-3 text-lg font-bold text-[#111111] group-hover:text-[#A67C52] transition-colors tracking-wide">
                     {item.title}
                   </h3>
 
-                  <p className="mt-1 text-sm text-[#555555] leading-relaxed font-sans">
+                  <p className="mt-1.5 text-base text-[#555555] leading-relaxed font-sans">
                     {item.problem}
                   </p>
                 </div>
 
-                <div className="mt-4 pt-2.5 border-t border-black/[0.05] flex items-center justify-between text-xs font-mono text-[#777777]">
-                  <span>{item.tag}</span>
+                <div className="mt-5 pt-3 border-t border-black/[0.05] flex items-center justify-end">
+                  <span className="inline-flex items-center gap-1.5 rounded-md bg-[#FAF9F8] px-3.5 py-2 text-sm font-bold text-[#111111] border border-black/[0.08] group-hover:border-[#A67C52]/60 group-hover:text-[#A67C52] transition-colors">
+                    <span>{item.cta}</span>
+                    <span>→</span>
+                  </span>
                 </div>
               </Link>
             ))}
@@ -209,20 +216,20 @@ export default function HomePage() {
           </div>
           <div className="mt-6 grid gap-3.5 sm:grid-cols-3">
             <div className="skm-card p-5 bg-white">
-              <p className="text-base font-bold text-[#111111]">數字有來源</p>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#555555]">
+              <p className="text-lg font-bold text-[#111111]">數字有來源</p>
+              <p className="mt-1.5 text-base leading-relaxed text-[#555555]">
                 經濟部能源署、財政部賦稅署、標準檢驗局，全部對照官方公告，不寫沒出處的數字。
               </p>
             </div>
             <div className="skm-card p-5 bg-white">
-              <p className="text-base font-bold text-[#111111]">算式公開</p>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#555555]">
+              <p className="text-lg font-bold text-[#111111]">算式公開</p>
+              <p className="mt-1.5 text-base leading-relaxed text-[#555555]">
                 每支工具的公式都寫在頁面上，照著算會得到同一個答案；算式錯了，整站一起改。
               </p>
             </div>
             <div className="skm-card p-5 bg-white">
-              <p className="text-base font-bold text-[#111111]">錯了就認、每天更新</p>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#555555]">
+              <p className="text-lg font-bold text-[#111111]">錯了就認、每天更新</p>
+              <p className="mt-1.5 text-base leading-relaxed text-[#555555]">
                 2026-11-29 全站大核實，電視距離公式一次修掉 2.5
                 倍誤差；數字一有變動就改，核實日寫在每一頁。
               </p>
@@ -238,8 +245,8 @@ export default function HomePage() {
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-[#A67C52] text-sm">✦</span>
-                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#A67C52]">
-                  BRAND BENCHMARK · 2026
+                <p className="font-mono text-xs font-semibold tracking-wider text-[#A67C52]">
+                  2026 品牌規格對照
                 </p>
               </div>
               <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#111111] sm:text-3xl">
@@ -248,7 +255,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/tools/ac-brand-matrix"
-              className="text-sm font-semibold text-[#111111] hover:text-[#A67C52] hover:underline"
+              className="text-base font-semibold text-[#111111] hover:text-[#A67C52] hover:underline"
             >
               開啟 10 大品牌規格庫 ↗
             </Link>
@@ -256,12 +263,12 @@ export default function HomePage() {
 
           <div className="mt-6 overflow-hidden rounded-xl border border-black/[0.08] bg-white shadow-2xs">
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead className="border-b border-black/[0.08] bg-[#FAF9F8] font-mono text-xs text-[#777777]">
+              <table className="w-full min-w-[760px] text-left text-base">
+                <thead className="border-b border-black/[0.08] bg-[#FAF9F8] text-base font-bold text-[#555555]">
                   <tr>
-                    <th className="px-4 py-3.5">品牌</th>
-                    <th className="px-4 py-3.5">2025/2026 現行主力旗艦</th>
-                    <th className="px-4 py-3.5">型態支援</th>
+                    <th className="px-4 py-3.5 whitespace-nowrap">品牌</th>
+                    <th className="px-4 py-3.5 whitespace-nowrap">2025/2026 現行主力旗艦</th>
+                    <th className="px-4 py-3.5 whitespace-nowrap">型態支援</th>
                     <th className="px-4 py-3.5">核心技術特色</th>
                     <th className="px-4 py-3.5">最推薦使用場景</th>
                   </tr>
@@ -272,10 +279,10 @@ export default function HomePage() {
                       <td className="px-4 py-3.5 font-bold text-[#111111] whitespace-nowrap">
                         {b.chineseName}
                       </td>
-                      <td className="px-4 py-3.5 font-mono text-xs text-[#111111]">
+                      <td className="px-4 py-3.5 font-mono text-base text-[#111111] whitespace-nowrap">
                         {b.splitSeries[0]?.name || b.currentGenTag}
                       </td>
-                      <td className="px-4 py-3.5 whitespace-nowrap font-mono text-[10px]">
+                      <td className="px-4 py-3.5 whitespace-nowrap text-base">
                         {b.typesSupported === "both" ? "分離式 + 窗型" : "僅分離式"}
                       </td>
                       <td className="px-4 py-3.5 text-[#555555] max-w-sm leading-relaxed">
@@ -350,7 +357,7 @@ export default function HomePage() {
                       </h3>
                     </div>
 
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#555555]">
+                    <p className="mt-2.5 text-base leading-relaxed text-[#555555]">
                       {cat.description}
                     </p>
                   </div>

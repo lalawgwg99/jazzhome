@@ -1,6 +1,14 @@
 import type { CategorySlug } from "./categories";
 import type { AffiliateProduct } from "./monetization";
 import type { ArticleVerification } from "./trust";
+import {
+  AC_FORMULA,
+  AC_INSTALL_FEES,
+  COMBINED_SUBSIDY_MAX,
+  SCRAP_SUBSIDY,
+  TAX_REFUND,
+  formatTwd,
+} from "./site-data";
 
 export interface ArticleSection {
   heading: string;
@@ -36,9 +44,9 @@ export interface Article {
 export const articles: Article[] = [
   {
     slug: "ac-2026-subsidies-and-tax-refund",
-    title: "2026 台灣冷氣節能補助與退稅全攻略：最高現省 5,000 元申請流程與避坑",
+    title: `2026 台灣冷氣節能補助與退稅全攻略：最高現省 ${formatTwd(COMBINED_SUBSIDY_MAX)} 元申請流程與避坑`,
     description:
-      "經濟部住宅家電汰舊換新節能補助（3,000元）與財政部貨物稅退稅（最高2,000元）合併申請教學。發票品名、廢四機回收聯單與退稅帳戶注意事項一次搞懂。",
+      `經濟部住宅家電汰舊換新節能補助（${formatTwd(SCRAP_SUBSIDY.amount)}元）與財政部貨物稅退稅（最高${formatTwd(TAX_REFUND.maxAmount)}元）合併申請教學。發票品名、廢四機回收聯單與退稅帳戶注意事項一次搞懂。`,
     category: "air-conditioner",
     keywords: ["冷氣補助", "冷氣退稅", "貨物稅退稅", "汰舊換新補助", "節能家電補助2026", "廢四機回收聯單"],
     publishedAt: "2026-08-18",
@@ -47,10 +55,10 @@ export const articles: Article[] = [
     featured: true,
     relatedToolSlug: "ac-calculator",
     takeaways: [
-      "一級能效冷氣最高可領 5,000 元（汰舊換新 3,000 元 + 貨物稅退稅最高 2,000 元）。",
+      `一級能效冷氣最高可領 ${formatTwd(COMBINED_SUBSIDY_MAX)} 元（汰舊換新 ${formatTwd(SCRAP_SUBSIDY.amount)} 元 + 貨物稅退稅最高 ${formatTwd(TAX_REFUND.maxAmount)} 元）。`,
       "「汰舊換新補助」必須有一台舊冷氣報廢，並向安裝師傅索取「廢四機回收聯單第三聯（消費者留存聯）」。",
       "發票上必須載明「完整品牌與室內外機型號」，不可僅開立模糊的「家電一批」。",
-      "貨物稅退稅為線上即時申辦，購買日起 6 個月內皆可向國稅局申請，直撥退稅至銀行帳戶。",
+      `貨物稅退稅為線上即時申辦，購買日起 ${TAX_REFUND.applyWindowMonths} 個月內皆可向國稅局申請，直撥退稅至銀行帳戶。`,
     ],
     verification: {
       levels: ["spec-verified", "field-tested"],
@@ -63,16 +71,16 @@ export const articles: Article[] = [
         heading: "一、2026 兩大補助金額與適用條件對照",
         body: [
           "台灣目前購買一級能效冷氣，主要享有兩筆互不衝突的政府補助與減稅，兩者可以「同時申請」：",
-          "1. 經濟部【住宅家電汰舊換新節能補助】：每台補助新台幣 3,000 元。條件是必須『汰舊換新』（買新冷氣同時報廢一台舊冷氣），且新機必須為能源效率 1 級產品。",
-          "2. 財政部【購買節能電器退還減徵貨物稅】：依冷房能力退稅 1,600 元至 2,000 元。不論有無舊機報廢，只要購買符合一二級能效之新冷氣皆可退稅。",
+          `1. 經濟部【住宅家電汰舊換新節能補助】：每台補助新台幣 ${formatTwd(SCRAP_SUBSIDY.amount)} 元。條件是必須『汰舊換新』（買新冷氣同時報廢一台舊冷氣），且新機必須為能源效率 1 級產品。`,
+          `2. 財政部【購買節能電器退還減徵貨物稅】：依冷房能力退稅 ${formatTwd(TAX_REFUND.ac.lowAmount)} 元至 ${formatTwd(TAX_REFUND.ac.highAmount)} 元。不論有無舊機報廢，只要購買符合一二級能效之新冷氣皆可退稅。`,
         ],
         table: {
           headers: ["補助項目", "主管機關", "補助/退稅金額", "必備條件", "申請期限"],
           rows: [
-            ["住宅家電汰舊換新", "經濟部能源署", "固定 NT$ 3,000 / 台", "需有舊機報廢回收單 + 1級能效", "年度經費用罄即止"],
-            ["減徵貨物稅 (額定冷房 < 3.6kW)", "財政部國稅局", "NT$ 1,600 / 台", "一級或二級能效新機", "購買日起 6 個月內"],
-            ["減徵貨物稅 (額定冷房 ≥ 3.6kW)", "財政部國稅局", "NT$ 2,000 / 台", "一級或二級能效新機", "購買日起 6 個月內"],
-            ["合計最高現省", "中央雙重補助", "最高 NT$ 5,000 / 台", "符合上述兩項條件", "依個別規定"],
+            ["住宅家電汰舊換新", SCRAP_SUBSIDY.officialName, `固定 NT$ ${formatTwd(SCRAP_SUBSIDY.amount)} / 台`, "需有舊機報廢回收單 + 1級能效", `購買至 ${SCRAP_SUBSIDY.purchaseDeadline}、申請至 ${SCRAP_SUBSIDY.applyDeadline}`],
+            [`減徵貨物稅 (額定冷房 < ${TAX_REFUND.ac.thresholdKw}kW)`, "財政部國稅局", `NT$ ${formatTwd(TAX_REFUND.ac.lowAmount)} / 台`, "一級或二級能效新機", `購買日起 ${TAX_REFUND.applyWindowMonths} 個月內（政策至 ${TAX_REFUND.policyDeadline}）`],
+            [`減徵貨物稅 (額定冷房 ≥ ${TAX_REFUND.ac.thresholdKw}kW)`, "財政部國稅局", `NT$ ${formatTwd(TAX_REFUND.ac.highAmount)} / 台`, "一級或二級能效新機", `購買日起 ${TAX_REFUND.applyWindowMonths} 個月內（政策至 ${TAX_REFUND.policyDeadline}）`],
+            ["合計最高現省", "中央雙重補助", `最高 NT$ ${formatTwd(COMBINED_SUBSIDY_MAX)} / 台`, "符合上述兩項條件", "依個別規定"],
           ],
         },
       },
@@ -257,18 +265,11 @@ export const articles: Article[] = [
       {
         heading: "一、台灣冷氣標準安裝「額外收費行情速查表」",
         body: [
-          "大賣場或電商隨機附贈的「標準安裝」通常僅含 5 米銅管、明管施工與一般電源插座。超出部分為現場額外收費，以下為台灣公會常態行情：",
+          `大賣場或電商隨機附贈的「標準安裝」通常僅含 ${AC_INSTALL_FEES.standardCopperPipeMeters} 米銅管、明管施工與一般電源插座。超出部分為現場額外收費，以下為站內核實之台灣常態行情（${AC_INSTALL_FEES.pendingRetailNote}）：`,
         ],
         table: {
           headers: ["常見現場施工加價項目", "規格說明", "台灣常態收費行情 (新台幣)"],
-          rows: [
-            ["超出標準銅管 (2分3分管)", "適用 2.2kW ~ 3.6kW 機種", "約 $400 ～ $500 / 公尺"],
-            ["超出標準銅管 (2分4分/2分5分)", "適用 4.1kW ~ 7.1kW 大機種", "約 $550 ～ $700 / 公尺"],
-            ["室外機鍍鋅/不鏽鋼安裝架", "標準 A 架 / 豪華懸臂架", "約 $1,200 ～ $2,500 / 組"],
-            ["RC 鋼筋水泥洗洞", "厚度 15~20cm 內，洗 1 洞", "約 $1,000 ～ $1,500 / 洞"],
-            ["加裝微電腦排水泵浦", "適用排水管無法自然下斜處", "約 $1,800 ～ $2,500 / 台"],
-            ["室外機危險施工費", "外牆懸掛無立足點 / 吊掛作業", "約 $1,500 ～ $4,000 (視危險度)"],
-          ],
+          rows: AC_INSTALL_FEES.items.map((fee) => [fee.item, fee.spec, fee.price]),
         },
       },
       {
@@ -875,7 +876,7 @@ export const articles: Article[] = [
       {
         heading: "判斷四、買之前先算噸數，不要先問價格",
         body: [
-          "噸數算錯，補助省的錢會用電費還回去。基準是每坪 0.58 kW，頂樓或西曬各加 20%、開放空間或挑高各加 15%，多項熱源合計最多加 40%，換算噸數用市售慣用的 2.8 kW 約等於 1 噸。",
+          `噸數算錯，補助省的錢會用電費還回去。基準是每坪 ${AC_FORMULA.baseKwPerPing} kW，頂樓或西曬各加 ${AC_FORMULA.heatFactors.topFloor * 100}%、開放空間或挑高各加 ${AC_FORMULA.heatFactors.openSpace * 100}%，多項熱源合計最多加 ${AC_FORMULA.maxHeatPercent}%，換算噸數用市售慣用的 ${AC_FORMULA.kwPerTaiwanTon} kW 約等於 1 噸。`,
           "舉例：5 坪客廳有西曬，需求約 5 × 0.58 × 1.2 = 3.48 kW，建議直上 3.6kW 機種。先算出這個數字再去問價，才不會被「買大一點比較涼」帶走。",
         ],
       },
@@ -889,7 +890,7 @@ export const articles: Article[] = [
       {
         heading: "收尾、五步行動清單",
         body: [
-          "第一步：用冷氣坪數計算器算出需求 kW 與噸數。第二步：確認家裡有沒有一台舊冷氣可以報廢，拿汰舊換新 $3,000 的資格。第三步：問兩家以上報價，逐項對銅管米數、鐵架材質、洗洞與拆舊機費用。第四步：確認發票品名有完整型號、索取廢四機回收聯單第三聯。第五步：安裝完 2026/12/31 前完成購買與回收，2027/01/31 前送出補助申請，退稅 6 個月內辦。",
+          `第一步：用冷氣坪數計算器算出需求 kW 與噸數。第二步：確認家裡有沒有一台舊冷氣可以報廢，拿汰舊換新 $${formatTwd(SCRAP_SUBSIDY.amount)} 的資格。第三步：問兩家以上報價，逐項對銅管米數、鐵架材質、洗洞與拆舊機費用。第四步：確認發票品名有完整型號、索取廢四機回收聯單第三聯。第五步：安裝完 ${SCRAP_SUBSIDY.purchaseDeadline} 前完成購買與回收，${SCRAP_SUBSIDY.applyDeadline} 前送出補助申請，退稅 ${TAX_REFUND.applyWindowMonths} 個月內辦。`,
         ],
       },
     ],

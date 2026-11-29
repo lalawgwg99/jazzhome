@@ -10,6 +10,7 @@ import {
   BoutiqueIcon,
 } from "@/components/Icons";
 import { buildMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { SCRAP_SUBSIDY, SITE_VERIFICATION } from "@/lib/site-data";
 
 export const metadata = buildMetadata({
   title: "家電選購與施工評估計算器手帳",
@@ -52,7 +53,7 @@ export default function ToolsPage() {
           <div className="mt-4 max-w-3xl">
             <div className="inline-flex items-center gap-2 font-mono text-xs text-[#8C6438] bg-[#F7F3EE] px-3 py-1 rounded-full border border-[#A67C52]/30 shadow-2xs">
               <span>✦</span>
-              <span className="font-semibold">ALL DECISION TOOLKITS · 2026</span>
+              <span className="font-semibold">2026 全站選購計算器</span>
             </div>
 
             <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
@@ -62,9 +63,9 @@ export default function ToolsPage() {
             <p className="mt-3 text-base leading-relaxed text-[#555555]">
               買家電，先算清楚。先用計算器精準試算規格與 2026 政府節能補助，再用檢核表核對安裝加價行情，把預算精準花在刀口上。
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-[#777777]">
-              資料更新 2026-11-29。汰舊換新補助購買期限至 2026/12/31、申請至 2027/01/31，經費用罄可能提前截止，詳見{" "}
-              <a href="https://save3000.moeaea.gov.tw" target="_blank" rel="noreferrer" className="font-semibold text-[#8C6438] underline">經濟部能源署補助官網</a>。
+            <p className="mt-2 text-base leading-relaxed text-[#777777]">
+              資料更新 {SITE_VERIFICATION.lastVerifiedDate}。汰舊換新補助購買期限至 {SCRAP_SUBSIDY.purchaseDeadline}、申請至 {SCRAP_SUBSIDY.applyDeadline}，{SCRAP_SUBSIDY.quotaNote}，詳見{" "}
+              <a href={SCRAP_SUBSIDY.officialUrl} target="_blank" rel="noreferrer" className="font-semibold text-[#8C6438] underline">{SCRAP_SUBSIDY.officialName}補助官網</a>。
             </p>
           </div>
         </div>
@@ -85,7 +86,7 @@ export default function ToolsPage() {
                     {toolIcons[tool.slug] || <AcIcon size={28} className="text-[#A67C52]" />}
                   </div>
                   <span className="font-mono text-xs text-[#777777]">
-                    0{idx + 1} ↗
+                    0{idx + 1}
                   </span>
                 </div>
 
@@ -93,15 +94,15 @@ export default function ToolsPage() {
                   {tool.name}
                 </h2>
 
-                <p className="mt-2 text-sm leading-relaxed text-[#555555]">
+                <p className="mt-2 text-base leading-relaxed text-[#555555]">
                   {tool.description}
                 </p>
               </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-black/[0.05] pt-3.5 text-sm font-mono">
-                <span className="text-xs text-[#777777]">{tool.summary}</span>
-                <span className="font-sans font-bold text-[#111111] group-hover:text-[#A67C52] group-hover:translate-x-0.5 transition-all text-sm">
-                  開啟試算 →
+              <div className="mt-6 flex items-center justify-end border-t border-black/[0.05] pt-3.5">
+                <span className="inline-flex items-center gap-1.5 rounded-md bg-[#FAF9F8] px-3.5 py-2 text-sm font-bold text-[#111111] border border-black/[0.08] group-hover:border-[#A67C52]/60 group-hover:text-[#A67C52] transition-colors">
+                  <span>開啟試算</span>
+                  <span>→</span>
                 </span>
               </div>
             </Link>

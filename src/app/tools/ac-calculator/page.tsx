@@ -3,6 +3,7 @@ import { AcCalculator } from "@/components/tools/AcCalculator";
 import { JsonLd } from "@/components/JsonLd";
 import { ToolFooterNav } from "@/components/ToolFooterNav";
 import { buildMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { AC_FORMULA } from "@/lib/site-data";
 
 export const metadata = buildMetadata({
   title: "冷氣坪數與噸數計算器",
@@ -38,13 +39,13 @@ export default function AcCalculatorPage() {
         <div className="mt-4 max-w-2xl">
           <div className="inline-flex items-center gap-2 font-mono text-xs text-[#8C6438] bg-[#F7F3EE] px-3 py-1 rounded-full border border-[#A67C52]/30 shadow-2xs">
             <span>✦</span>
-            <span className="font-semibold">PRECISION ESTIMATOR · 2026</span>
+            <span className="font-semibold">2026 冷氣坪數試算</span>
           </div>
           <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-[#111111] sm:text-3xl">
             冷氣坪數與噸數計算器
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
-            依台灣建築實務（1 坪 ≈ 0.58 kW 冷房能力）精確估算，並依頂樓、西曬、挑高開放格局自動加成安全餘裕。
+            依台灣建築實務（1 坪 ≈ {AC_FORMULA.baseKwPerPing} kW 冷房能力）精確估算，並依頂樓、西曬、挑高開放格局自動加成安全餘裕。
           </p>
         </div>
 

@@ -2,6 +2,13 @@
 
 import { useState } from "react";
 import { LineCta } from "@/components/LineCta";
+import {
+  FRIDGE_FORMULA,
+  SCRAP_SUBSIDY,
+  TAX_REFUND,
+  formatTwd,
+  getFridgeTaxRefund,
+} from "@/lib/site-data";
 
 type CookingHabit = "eating_out" | "supermarket" | "costco_heavy";
 type KitchenWidth = "narrow_60" | "standard_68" | "mid_75" | "wide_80";
@@ -15,12 +22,20 @@ export function RefrigeratorCalculator() {
   const [copied, setCopied] = useState(false);
 
   // Base calculation: (persons * 70L) + reserve (100L)
-  let baseLiters = persons * 70 + 100;
-  if (cookingHabit === "eating_out") baseLiters -= 60;
-  if (cookingHabit === "costco_heavy") baseLiters += 140;
+  let baseLiters =
+    persons * FRIDGE_FORMULA.litersPerPerson + FRIDGE_FORMULA.baseReserveLiters;
+  if (cookingHabit === "eating_out") {
+    baseLiters += FRIDGE_FORMULA.eatingOutDeltaLiters;
+  }
+  if (cookingHabit === "costco_heavy") {
+    baseLiters += FRIDGE_FORMULA.costcoDeltaLiters;
+  }
 
   // Round up to nearest 10L
-  const recommendedLiters = Math.max(160, Math.round(baseLiters / 10) * 10);
+  const recommendedLiters = Math.max(
+    FRIDGE_FORMULA.minRecommendedLiters,
+    Math.round(baseLiters / 10) * 10
+  );
 
   // Freezer calculation (Costco needs 35%+ freezer)
   const freezerRatio = cookingHabit === "costco_heavy" ? 0.36 : 0.28;
@@ -48,8 +63,7 @@ export function RefrigeratorCalculator() {
   }
 
   // 2026 Taiwan Tax refund for Refrigerator (1st/2nd energy efficiency tier)
-  // <200L 退 500、200~399L 退 1,200、>=400L 退 2,000（財政部級距）
-  const taxRefund = recommendedLiters < 200 ? 500 : recommendedLiters >= 400 ? 2000 : 1200;
+  const taxRefund = getFridgeTaxRefund(recommendedLiters);
 
   const handleCopy = () => {
     const habitMap = {
@@ -281,26 +295,26 @@ export function RefrigeratorCalculator() {
             <p className="mt-1 text-3xl font-bold tracking-tight text-[#8C6438] font-mono">
               NT$ {taxRefund.toLocaleString()}
             </p>
-            <p className="mt-2 text-xs text-[#555555]">
-              {recommendedLiters < 200
-                ? "< 200L 退稅 500 元"
-                : recommendedLiters >= 400
-                ? "≥ 400L 退稅 2,000 元"
-                : "200~399L 退稅 1,200 元"}
+            <p className="mt-2 text-sm text-[#555555]">
+              {recommendedLiters < TAX_REFUND.fridge.smallMaxLiters
+                ? `< ${TAX_REFUND.fridge.smallMaxLiters}L 退稅 ${formatTwd(TAX_REFUND.fridge.smallAmount)} 元`
+                : recommendedLiters >= TAX_REFUND.fridge.largeMinLiters
+                ? `≥ ${TAX_REFUND.fridge.largeMinLiters}L 退稅 ${formatTwd(TAX_REFUND.fridge.largeAmount)} 元`
+                : `${TAX_REFUND.fridge.smallMaxLiters}~${TAX_REFUND.fridge.largeMinLiters - 1}L 退稅 ${formatTwd(TAX_REFUND.fridge.midAmount)} 元`}
             </p>
-            <p className="mt-1 text-[11px] text-[#777777]">
-              1 級能效＋舊機回收可再申請汰舊換新 $3,000，購買至 2026/12/31、申請至 2027/01/31。
+            <p className="mt-1 text-sm text-[#777777]">
+              1 級能效＋舊機回收可再申請汰舊換新 ${formatTwd(SCRAP_SUBSIDY.amount)}，購買至 {SCRAP_SUBSIDY.purchaseDeadline}、申請至 {SCRAP_SUBSIDY.applyDeadline}。
             </p>
           </div>
         </div>
 
-        <div className="mt-4 rounded-lg bg-[#FAF9F8] p-4 border border-black/[0.06] text-xs text-[#444444]">
+        <div className="mt-4 rounded-lg bg-[#FAF9F8] p-4 border border-black/[0.06] text-base text-[#444444]">
           <p className="font-bold text-[#111111]">🏆 推薦台灣主流品牌系列：</p>
           <p className="mt-1 text-[#555555]">{brandRecommendations}</p>
         </div>
 
         {/* Clearance Warning */}
-        <div className="mt-4 rounded-lg bg-[#FFFBEB] p-4 text-xs leading-relaxed text-[#92400E] border border-[#B45309]/30">
+        <div className="mt-4 rounded-lg bg-[#FFFBEB] p-4 text-base leading-relaxed text-[#92400E] border border-[#B45309]/30">
           ⚠️ <strong>台灣搬運退貨第一名避坑提醒：</strong>
           購買前請務必丈量「電梯大門淨寬」、「住家大門淨寬」與「廚房門淨寬」。通道淨寬需比冰箱機身寬度<strong>多出 5~8 公分以上</strong>（老舊公寓樓梯轉角需多 10 公分），避免師傅到場進不去退貨！
         </div>

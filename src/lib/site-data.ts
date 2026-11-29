@@ -1,0 +1,221 @@
+/**
+ * JazzHome 全站單一資料源（Single Source of Truth）
+ * 所有補助日期／金額、貨物稅退稅級距、冷氣熱源公式、安裝行情統一由此匯出。
+ * 數值以 src/lib/faq.ts 與官方公告為準；改動數字前必須對照官方來源並同步更新核實日。
+ */
+
+export const SITE_VERIFICATION = {
+  lastVerifiedDate: "2026-11-29",
+  sourcesSummary: "經濟部能源署、財政部",
+} as const;
+
+export const SCRAP_SUBSIDY = {
+  amount: 3000,
+  purchaseDeadline: "2026/12/31",
+  purchaseDeadlineParts: {
+    year: 2026,
+    monthIndex: 11, // 0-indexed (11 = December)
+    day: 31,
+  },
+  applyDeadline: "2027/01/31",
+  officialUrl: "https://save3000.moeaea.gov.tw",
+  officialName: "經濟部能源署",
+  conditionShort: "需回收舊機並取得廢四機聯單第三聯",
+  quotaNote: "經費用罄可能提前截止",
+  cnaNote: "中央社 2026-10-10 報導額度剩不到 2 成",
+} as const;
+
+export const TAX_REFUND = {
+  policyDeadline: "2029/12/31",
+  applyWindowMonths: 6,
+  officialName: "財政部賦稅署",
+  minAmount: 500,
+  maxAmount: 2000,
+  ac: {
+    thresholdKw: 3.6,
+    highAmount: 2000,
+    lowAmount: 1600,
+  },
+  fridge: {
+    smallMaxLiters: 200,
+    largeMinLiters: 400,
+    smallAmount: 500,
+    midAmount: 1200,
+    largeAmount: 2000,
+  },
+} as const;
+
+export const COMBINED_SUBSIDY_MAX =
+  SCRAP_SUBSIDY.amount + TAX_REFUND.maxAmount; // 5000
+
+export function formatTwd(amount: number): string {
+  return amount.toLocaleString("en-US");
+}
+
+export function getAcTaxRefund(kw: number): number {
+  return kw >= TAX_REFUND.ac.thresholdKw
+    ? TAX_REFUND.ac.highAmount
+    : TAX_REFUND.ac.lowAmount;
+}
+
+export function getFridgeTaxRefund(liters: number): number {
+  if (liters < TAX_REFUND.fridge.smallMaxLiters) {
+    return TAX_REFUND.fridge.smallAmount;
+  }
+  if (liters >= TAX_REFUND.fridge.largeMinLiters) {
+    return TAX_REFUND.fridge.largeAmount;
+  }
+  return TAX_REFUND.fridge.midAmount;
+}
+
+export const AC_FORMULA = {
+  baseKwPerPing: 0.58,
+  baseKcalPerPing: 500,
+  kwPerTaiwanTon: 2.8,
+  sqMetersPerPing: 3.3058,
+  maxHeatMultiplier: 1.4, // 多項熱源合計最多加 40%
+  maxHeatPercent: 40,
+  heatFactors: {
+    topFloor: 0.2,
+    westFacing: 0.2,
+    openSpace: 0.15,
+    highCeiling: 0.15,
+    heavyHeat: 0.1,
+  },
+  standardKwOptions: [2.2, 2.8, 3.6, 4.1, 5.0, 6.3, 7.1, 8.0, 9.0, 10.0] as const,
+} as const;
+
+export interface AcCoolingInput {
+  pings: number;
+  isTopFloor?: boolean;
+  isWestFacing?: boolean;
+  isOpenSpace?: boolean;
+  hasHighCeiling?: boolean;
+  hasHeavyHeat?: boolean;
+}
+
+export interface AcCoolingResult {
+  multiplier: number;
+  calculatedKw: number;
+  calculatedTons: number;
+  suggestedKw: number;
+}
+
+export function calculateAcCooling(input: AcCoolingInput): AcCoolingResult {
+  let multiplier = 1.0;
+  if (input.isTopFloor) multiplier += AC_FORMULA.heatFactors.topFloor;
+  if (input.isWestFacing) multiplier += AC_FORMULA.heatFactors.westFacing;
+  if (input.isOpenSpace) multiplier += AC_FORMULA.heatFactors.openSpace;
+  if (input.hasHighCeiling) multiplier += AC_FORMULA.heatFactors.highCeiling;
+  if (input.hasHeavyHeat) multiplier += AC_FORMULA.heatFactors.heavyHeat;
+
+  multiplier = Math.min(multiplier, AC_FORMULA.maxHeatMultiplier);
+
+  const rawKw = input.pings * AC_FORMULA.baseKwPerPing * multiplier;
+  const calculatedKw = Math.round(rawKw * 10) / 10;
+  const calculatedTons =
+    Math.round((calculatedKw / AC_FORMULA.kwPerTaiwanTon) * 10) / 10;
+
+  const options = AC_FORMULA.standardKwOptions;
+  const suggestedKw =
+    options.find((s) => s >= calculatedKw) ?? options[options.length - 1];
+
+  return {
+    multiplier,
+    calculatedKw,
+    calculatedTons,
+    suggestedKw,
+  };
+}
+
+export const FRIDGE_FORMULA = {
+  litersPerPerson: 70,
+  baseReserveLiters: 100,
+  eatingOutDeltaLiters: -60,
+  costcoDeltaLiters: 140,
+  minRecommendedLiters: 160,
+} as const;
+
+export interface AcInstallFeeItem {
+  id: string;
+  item: string;
+  spec: string;
+  price: string;
+}
+
+/**
+ * 台灣冷氣標準安裝常見額外加價行情（以 src/lib/faq.ts 2026-11-29 核實為準）
+ * 待核實全國電子最新官方價目表，待取得官方原文後統一更新此處即可全站同步。
+ */
+export const AC_INSTALL_FEES = {
+  standardCopperPipeMeters: 5,
+  pendingRetailNote: "對齊全國電子最新官方價目表：待核實",
+  items: [
+    {
+      id: "copper-23",
+      item: "超出標準銅管 (2分3分)",
+      spec: "適用 2.2kW ~ 3.6kW，標準安裝含 5 米",
+      price: "約 $300 ～ $450 / 米",
+    },
+    {
+      id: "copper-245",
+      item: "超出標準銅管 (2分4分/5分)",
+      spec: "適用 4.1kW ~ 7.1kW+",
+      price: "約 $450 ～ $600 / 米",
+    },
+    {
+      id: "bracket-galvanized",
+      item: "室外機安裝架 (鍍鋅 A 架)",
+      spec: "標準 A 架",
+      price: "約 $1,000 ～ $1,500 / 組",
+    },
+    {
+      id: "bracket-stainless",
+      item: "室外機安裝架 (不鏽鋼)",
+      spec: "豪華懸臂架，耐用不易鏽",
+      price: "約 $2,500 ～ $3,500 / 組",
+    },
+    {
+      id: "rc-drilling",
+      item: "RC 鋼筋水泥洗洞",
+      spec: "厚度 15~20cm 內",
+      price: "約 $800 ～ $1,500 / 洞",
+    },
+    {
+      id: "drain-pump",
+      item: "加裝微電腦排水泵浦",
+      spec: "含電源線與排水軟管",
+      price: "約 $1,500 ～ $2,500 / 台",
+    },
+    {
+      id: "power-cable",
+      item: "電源線延長",
+      spec: "視線徑粗細而定",
+      price: "約 $80 ～ $150 / 米",
+    },
+    {
+      id: "drain-pipe",
+      item: "排水管延長",
+      spec: "軟管",
+      price: "約 $50 ～ $100 / 米",
+    },
+    {
+      id: "pipe-trunking",
+      item: "化妝管槽 (管路飾蓋)",
+      spec: "保護管線、美觀防風化",
+      price: "約 $500 ～ $1,500 / 米",
+    },
+    {
+      id: "remove-old-ac",
+      item: "拆舊機",
+      spec: "舊分離式拆除工資，非回收費",
+      price: "約 $1,500 ～ $3,500 / 次",
+    },
+    {
+      id: "hazard-install",
+      item: "外牆危險施工費",
+      spec: "外牆無站立點/需吊掛",
+      price: "約 $1,000 ～ $4,000 / 次",
+    },
+  ] satisfies AcInstallFeeItem[],
+} as const;

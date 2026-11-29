@@ -2,6 +2,16 @@
 
 import { useState } from "react";
 import { LineCta } from "@/components/LineCta";
+import {
+  AC_FORMULA,
+  COMBINED_SUBSIDY_MAX,
+  SCRAP_SUBSIDY,
+  SITE_VERIFICATION,
+  TAX_REFUND,
+  calculateAcCooling,
+  formatTwd,
+  getAcTaxRefund,
+} from "@/lib/site-data";
 
 const TAIWAN_ROOM_PRESETS = [
   { label: "小臥室/書房", ping: 3.5 },
@@ -31,35 +41,22 @@ export function AcCalculator() {
   // Effective Ping
   const currentPing =
     inputMode === "meters"
-      ? Math.round(((lengthM * widthM) / 3.3058) * 10) / 10
+      ? Math.round(((lengthM * widthM) / AC_FORMULA.sqMetersPerPing) * 10) / 10
       : ping;
 
-  // Base cooling: 0.58 kW / ping (approx 500 kcal/h)
-  let kwRequirement = currentPing * 0.58;
-
-  let multiplier = 1.0;
-  if (isTopFloor) multiplier += 0.20;
-  if (isWestFacing) multiplier += 0.20;
-  if (isOpenSpace) multiplier += 0.15;
-  if (hasHighCeiling) multiplier += 0.15;
-  if (hasHeavyHeat) multiplier += 0.10;
-
-  // 多重熱源合計最多加 40%，避免五項全勾直接放大 80% 造成過度買大
-  multiplier = Math.min(multiplier, 1.4);
-  kwRequirement *= multiplier;
-
-  const calculatedKw = Math.round(kwRequirement * 10) / 10;
-  // 市售慣用：1 台灣噸約 2.8 kW（2,500 kcal/h）；各家說法 2.3~3.5 kW 不一，選購以 kW 為準
-  const calculatedTons = Math.round((calculatedKw / 2.8) * 10) / 10;
-
-  // Standard market kW sizes
-  const standardKwOptions = [2.2, 2.8, 3.6, 4.1, 5.0, 6.3, 7.1, 8.0, 9.0, 10.0];
-  const suggestedKw =
-    standardKwOptions.find((s) => s >= calculatedKw) ?? standardKwOptions[standardKwOptions.length - 1];
+  // 共用 site-data.ts 冷房能力與熱源加成公式
+  const { calculatedKw, calculatedTons, suggestedKw } = calculateAcCooling({
+    pings: currentPing,
+    isTopFloor,
+    isWestFacing,
+    isOpenSpace,
+    hasHighCeiling,
+    hasHeavyHeat,
+  });
 
   // 2026 Taiwan Subsidies Calculation
-  const scrapSubsidy = hasOldAcToScrap ? 3000 : 0;
-  const taxRefund = suggestedKw >= 3.6 ? 2000 : 1600;
+  const scrapSubsidy = hasOldAcToScrap ? SCRAP_SUBSIDY.amount : 0;
+  const taxRefund = getAcTaxRefund(suggestedKw);
   const totalGovSavings = scrapSubsidy + taxRefund;
 
   // Yearly Summer Electricity savings estimate (vs old fixed-speed tier 4/5)
@@ -68,14 +65,14 @@ export function AcCalculator() {
 
   const handleCopy = () => {
     const text = `【JazzHome 台灣冷氣選購與補助試算報告】\n房間實坪：${currentPing} 坪\n環境熱源條件：${[
-      isTopFloor && "頂樓/鐵皮(+20%)",
-      isWestFacing && "西曬/落地大窗(+20%)",
-      isOpenSpace && "客餐廳開放格局(+15%)",
-      hasHighCeiling && "挑高空間(+15%)",
-      hasHeavyHeat && "多人/電器熱源(+10%)",
+      isTopFloor && `頂樓/鐵皮(+${AC_FORMULA.heatFactors.topFloor * 100}%)`,
+      isWestFacing && `西曬/落地大窗(+${AC_FORMULA.heatFactors.westFacing * 100}%)`,
+      isOpenSpace && `客餐廳開放格局(+${AC_FORMULA.heatFactors.openSpace * 100}%)`,
+      hasHighCeiling && `挑高空間(+${AC_FORMULA.heatFactors.highCeiling * 100}%)`,
+      hasHeavyHeat && `多人/電器熱源(+${AC_FORMULA.heatFactors.heavyHeat * 100}%)`,
     ]
       .filter(Boolean)
-      .join("、") || "一般標準室內"}\n建議冷房能力：${calculatedKw} kW（約 ${calculatedTons} 台灣噸）\n推薦市售規格：${suggestedKw} kW 機種\n2026 預估政府補助退稅：NT$ ${totalGovSavings.toLocaleString()} 元（${hasOldAcToScrap ? "汰舊換新 $3,000 + " : "無舊機回收，僅"}貨物稅退稅 $${taxRefund}；汰舊補助購買期限至 2026/12/31）\n預估年省電費：約 NT$ ${yearlyPowerSavings.toLocaleString()} 元 / 夏季（夏季 120 天 x 每天 8 小時 x 電價 4.5 元估算）`;
+      .join("、") || "一般標準室內"}\n建議冷房能力：${calculatedKw} kW（約 ${calculatedTons} 台灣噸）\n推薦市售規格：${suggestedKw} kW 機種\n2026 預估政府補助退稅：NT$ ${totalGovSavings.toLocaleString()} 元（${hasOldAcToScrap ? `汰舊換新 $${formatTwd(SCRAP_SUBSIDY.amount)} + ` : "無舊機回收，僅"}貨物稅退稅 $${taxRefund}；汰舊補助購買期限至 ${SCRAP_SUBSIDY.purchaseDeadline}）\n預估年省電費：約 NT$ ${yearlyPowerSavings.toLocaleString()} 元 / 夏季（夏季 120 天 x 每天 8 小時 x 電價 4.5 元估算）`;
 
     navigator.clipboard.writeText(text).then(() => {
       setCopied(true);
@@ -309,8 +306,10 @@ export function AcCalculator() {
             <p className="mt-1 text-2xl font-bold tracking-tight text-[#8C6438] font-mono">
               NT$ {totalGovSavings.toLocaleString()}
             </p>
-            <p className="mt-1 text-[11px] text-[#555555]">
-              {hasOldAcToScrap ? `汰舊換新 $3,000 + 退稅 $${taxRefund}` : `僅貨物稅退稅 $${taxRefund}（無舊機回收）`}
+            <p className="mt-1 text-sm text-[#555555]">
+              {hasOldAcToScrap
+                ? `汰舊換新 $${formatTwd(SCRAP_SUBSIDY.amount)} + 退稅 $${formatTwd(taxRefund)}`
+                : `僅貨物稅退稅 $${formatTwd(taxRefund)}（無舊機回收）`}
             </p>
           </div>
 
@@ -319,7 +318,7 @@ export function AcCalculator() {
             <p className="mt-1 text-2xl font-bold tracking-tight text-[#111111] font-mono">
               約 NT$ {yearlyPowerSavings.toLocaleString()}
             </p>
-            <p className="mt-1 text-[11px] text-[#777777]">
+            <p className="mt-1 text-sm text-[#777777]">
               比老舊 4 級定頻每年省（夏季 120 天 x 每天 8 小時 x 電價 4.5 元估算）
             </p>
           </div>
@@ -333,24 +332,24 @@ export function AcCalculator() {
               type="checkbox"
               checked={hasOldAcToScrap}
               onChange={(e) => setHasOldAcToScrap(e.target.checked)}
-              className="h-4 w-4 rounded accent-[#A67C52]"
+              className="h-4 w-4 shrink-0 rounded accent-[#A67C52]"
             />
-            <label htmlFor="scrap-check" className="text-xs font-medium text-[#111111] cursor-pointer">
-              我有舊冷氣需請師傅回收報廢（享有 3,000 元汰舊換新補助 + 廢四機回收單）
+            <label htmlFor="scrap-check" className="text-base font-medium text-[#111111] cursor-pointer">
+              我有舊冷氣需請師傅回收報廢（享有 {formatTwd(SCRAP_SUBSIDY.amount)} 元汰舊換新補助 + 廢四機回收單）
             </label>
           </div>
-          <span className="text-xs font-semibold text-[#A67C52] hidden sm:inline font-mono">
-            {hasOldAcToScrap ? "最高可領 $5,000" : `可領退稅 $${taxRefund}`}
+          <span className="text-sm font-semibold text-[#A67C52] hidden sm:inline font-mono shrink-0 ml-2">
+            {hasOldAcToScrap ? `最高可領 $${formatTwd(COMBINED_SUBSIDY_MAX)}` : `可領退稅 $${formatTwd(taxRefund)}`}
           </span>
         </div>
 
-        <div className="mt-4 rounded-lg bg-[#FFF7ED] p-4 text-xs leading-relaxed text-[#7C2D12] border border-[#EA580C]/30">
-          ⚠️ <strong>補助期限提醒（2026-11-29 核實）：</strong>
-          汰舊換新 $3,000 購買與舊機回收須在 <strong>2026/12/31</strong> 前完成，申請至 <strong>2027/01/31</strong>；經費用罄可能提前截止（中央社 2026-10-10 報導額度剩不到 2 成）。貨物稅退稅延長至 2029/12/31，購買後 6 個月內申請。申請請至經濟部能源署官網{" "}
-          <a href="https://save3000.moeaea.gov.tw" target="_blank" rel="noreferrer" className="font-bold underline">save3000.moeaea.gov.tw</a>。
+        <div className="mt-4 rounded-lg bg-[#FFF7ED] p-4 text-base leading-relaxed text-[#7C2D12] border border-[#EA580C]/30">
+          ⚠️ <strong>補助期限提醒（{SITE_VERIFICATION.lastVerifiedDate} 核實）：</strong>
+          汰舊換新 ${formatTwd(SCRAP_SUBSIDY.amount)} 購買與舊機回收須在 <strong>{SCRAP_SUBSIDY.purchaseDeadline}</strong> 前完成，申請至 <strong>{SCRAP_SUBSIDY.applyDeadline}</strong>；{SCRAP_SUBSIDY.quotaNote}（{SCRAP_SUBSIDY.cnaNote}）。貨物稅退稅延長至 {TAX_REFUND.policyDeadline}，購買後 {TAX_REFUND.applyWindowMonths} 個月內申請。申請請至{SCRAP_SUBSIDY.officialName}官網{" "}
+          <a href={SCRAP_SUBSIDY.officialUrl} target="_blank" rel="noreferrer" className="font-bold underline break-all">save3000.moeaea.gov.tw</a>。
         </div>
 
-        <div className="mt-4 rounded-lg bg-[#FAF9F8] p-4 text-xs leading-relaxed text-[#555555] border border-black/[0.04]">
+        <div className="mt-4 rounded-lg bg-[#FAF9F8] p-4 text-base leading-relaxed text-[#555555] border border-black/[0.04]">
           ✦ <strong>台灣選購建議：</strong>
           市售主力機型為 2.2kW (約3-4坪)、2.8kW (約4-5坪)、3.6kW (約6-7坪)、4.1kW (約7-8坪)、5.0kW (約8-10坪)、6.3kW (約10-12坪)、7.1kW (約12-14坪)。
           若房間有頂樓或西曬，請務必按照加成後的 <strong>{suggestedKw} kW</strong> 選購，避免壓縮機在夏日午後長時間超頻運轉損耗。

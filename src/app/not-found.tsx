@@ -17,7 +17,7 @@ export default function NotFound() {
         此頁面已搬遷或不存在
       </h1>
 
-      <p className="mt-4 text-sm text-[#555555] max-w-md mx-auto leading-relaxed">
+      <p className="mt-4 text-base text-[#555555] max-w-md mx-auto leading-relaxed">
         您欲瀏覽的手帳頁面可能已被移動、重新編排或路徑輸入有誤。歡迎使用下方快速導引返回核心選購計算器。
       </p>
 
@@ -37,8 +37,8 @@ export default function NotFound() {
       </div>
 
       <div className="mt-14 pt-10 border-t border-black/[0.06] max-w-2xl mx-auto">
-        <p className="text-xs font-mono text-[#777777] uppercase tracking-wider mb-4">
-          POPULAR DECISION TOOLKITS
+        <p className="text-xs font-mono text-[#777777] tracking-wider mb-4">
+          常用選購計算器
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <Link

@@ -2,6 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import {
+  FRIDGE_FORMULA,
+  SCRAP_SUBSIDY,
+  calculateAcCooling,
+  getAcTaxRefund,
+  getFridgeTaxRefund,
+} from "@/lib/site-data";
 
 export function HeroMiniCalculator() {
   const [tab, setTab] = useState<"ac" | "fridge">("ac");
@@ -15,20 +22,21 @@ export function HeroMiniCalculator() {
   const [persons, setPersons] = useState(3);
   const [isCostco, setIsCostco] = useState(true);
 
-  // AC Calculation：與工具頁、FAQ 同一模型：基準 0.58 kW/坪，頂樓／西曬各 +20%，合計上限 +40%；
-  // 噸數以市售慣用 2.8 kW ≈ 1 噸換算
-  let multiplier = 1.0;
-  if (isWestSun) multiplier += 0.2;
-  if (isTopFloor) multiplier += 0.2;
-  multiplier = Math.min(multiplier, 1.4);
-  const acKw = Math.round(pings * 0.58 * multiplier * 10) / 10;
-  const acTons = (acKw / 2.8).toFixed(1);
-  const acSubsidy = 3000 + (acKw >= 3.6 ? 2000 : 1600);
+  // AC Calculation（共用 site-data.ts 算式）
+  const { calculatedKw: acKw, calculatedTons } = calculateAcCooling({
+    pings,
+    isWestFacing: isWestSun,
+    isTopFloor,
+  });
+  const acTons = calculatedTons.toFixed(1);
+  const acSubsidy = SCRAP_SUBSIDY.amount + getAcTaxRefund(acKw);
 
   // Fridge Calculation
-  const fridgeLiters = persons * 70 + 100 + (isCostco ? 140 : 0);
-  // 貨物稅退稅級距：<200L 退 500、200~399L 退 1,200、>=400L 退 2,000
-  const fridgeTaxRefund = fridgeLiters < 200 ? 500 : fridgeLiters >= 400 ? 2000 : 1200;
+  const fridgeLiters =
+    persons * FRIDGE_FORMULA.litersPerPerson +
+    FRIDGE_FORMULA.baseReserveLiters +
+    (isCostco ? FRIDGE_FORMULA.costcoDeltaLiters : 0);
+  const fridgeTaxRefund = getFridgeTaxRefund(fridgeLiters);
 
   return (
     <div className="skm-card overflow-hidden bg-white p-5 sm:p-6 shadow-sm border border-[#A67C52]/25">
@@ -113,8 +121,8 @@ export function HeroMiniCalculator() {
           <div className="rounded-xl bg-[#111111] p-4.5 text-white border border-[#A67C52]/30 shadow-sm">
             <div className="flex items-baseline justify-between">
               <div>
-                <p className="text-xs text-[#A67C52] font-mono uppercase tracking-wider">
-                  RECOMMENDED COOLING CAPACITY
+                <p className="text-xs text-[#A67C52] font-mono tracking-wider">
+                  建議冷房能力
                 </p>
                 <p className="text-3xl font-bold font-mono tracking-tight text-white mt-0.5">
                   {acKw} <span className="text-sm font-sans font-normal text-stone-300">kW</span>
@@ -128,7 +136,7 @@ export function HeroMiniCalculator() {
               </div>
             </div>
 
-            <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5 text-sm">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-1 border-t border-white/10 pt-2.5 text-sm">
               <span className="text-[#D4AF37] font-medium flex items-center gap-1">
                 <span>✦</span> 2026 節能補助特企
               </span>
@@ -195,8 +203,8 @@ export function HeroMiniCalculator() {
           <div className="rounded-xl bg-[#111111] p-4.5 text-white border border-[#A67C52]/30 shadow-sm">
             <div className="flex items-baseline justify-between">
               <div>
-                <p className="text-xs text-[#A67C52] font-mono uppercase tracking-wider">
-                  RECOMMENDED REFRIGERATOR VOLUME
+                <p className="text-xs text-[#A67C52] font-mono tracking-wider">
+                  建議冰箱容量
                 </p>
                 <p className="text-3xl font-bold font-mono tracking-tight text-white mt-0.5">
                   {fridgeLiters} <span className="text-sm font-sans font-normal text-stone-300">L (公升)</span>
@@ -210,7 +218,7 @@ export function HeroMiniCalculator() {
               </div>
             </div>
 
-            <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5 text-sm">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-1 border-t border-white/10 pt-2.5 text-sm">
               <span className="text-[#D4AF37] font-medium flex items-center gap-1">
                 <span>✦</span> 2026 貨物稅減徵退稅
               </span>

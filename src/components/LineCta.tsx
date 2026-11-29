@@ -48,14 +48,14 @@ export function LineCta({
               </span>
               <p className="text-base font-bold text-[#111111]">{title}</p>
             </div>
-            <p className="max-w-xl text-xs sm:text-sm leading-relaxed text-[#555555]">{description}</p>
+            <p className="max-w-xl text-base leading-relaxed text-[#555555]">{description}</p>
           </div>
           <a
             href={lineUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleClick}
-            className="skm-btn inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-[#111111] px-6 py-3 text-xs sm:text-sm font-semibold text-[#D4AF37] border border-[#A67C52]/40 shadow-xs hover:bg-black"
+            className="skm-btn inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-[#111111] px-6 py-3 text-sm font-semibold text-[#D4AF37] border border-[#A67C52]/40 shadow-xs hover:bg-black"
           >
             <LineLogo className="h-4 w-4 text-[#06C755]" />
             <span>傳照片免費評估 ↗</span>

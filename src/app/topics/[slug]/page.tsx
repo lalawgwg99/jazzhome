@@ -82,8 +82,8 @@ export default async function TopicPage({ params }: TopicPageProps) {
               <CategoryIconComp size={28} className="text-[#A67C52]" />
             </div>
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#A67C52]">
-                CURATED GALLERY · 2026
+              <p className="font-mono text-xs font-semibold tracking-wider text-[#A67C52]">
+                2026 品類選購總覽
               </p>
               <h1 className="mt-0.5 text-2xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
                 {category.name}選購、規格與施工避坑手帳
@@ -91,7 +91,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
             </div>
           </div>
 
-          <p className="mt-4 text-sm leading-relaxed text-[#52525B] max-w-3xl">
+          <p className="mt-4 text-base leading-relaxed text-[#52525B] max-w-3xl">
             {category.hubIntro}
           </p>
 
@@ -113,8 +113,8 @@ export default async function TopicPage({ params }: TopicPageProps) {
         <section>
           <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-6">
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#A67C52]">
-                INTERACTIVE CALCULATOR
+              <p className="font-mono text-xs font-semibold tracking-wider text-[#A67C52]">
+                互動試算工具
               </p>
               <h2 className="mt-1 text-xl font-extrabold tracking-tight text-[#111111] sm:text-2xl">
                 {category.slug === "air-conditioner" && "冷氣坪數與噸數試算"}
@@ -135,13 +135,13 @@ export default async function TopicPage({ params }: TopicPageProps) {
         {category.slug === "air-conditioner" && (
           <section className="border-t border-black/[0.08] pt-12">
             <div className="mb-6">
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#71717A]">
-                BRAND BENCHMARK · 2026
+              <p className="font-mono text-xs font-semibold tracking-wider text-[#71717A]">
+                2026 品牌規格對照
               </p>
               <h2 className="mt-1 text-xl font-extrabold tracking-tight text-[#18181B] sm:text-2xl">
                 台灣 10 大冷氣品牌最新規格庫（分離式 vs 窗型）
               </h2>
-              <p className="mt-1 text-xs text-[#71717A]">
+              <p className="mt-1 text-base text-[#555555]">
                 大金、國際、日立、富士通、LG、禾聯、東元、聲寶、三菱重工、奇美 2025/2026 最新世代型錄核實
               </p>
             </div>
@@ -154,8 +154,8 @@ export default async function TopicPage({ params }: TopicPageProps) {
         <section className="border-t border-black/[0.08] pt-12">
           <div className="flex items-baseline justify-between mb-6">
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#71717A]">
-                TOOLKIT
+              <p className="font-mono text-xs font-semibold tracking-wider text-[#71717A]">
+                專屬工具庫
               </p>
               <h2 className="mt-1 text-xl font-extrabold tracking-tight text-[#18181B] sm:text-2xl">
                 {category.name}專屬工具庫
@@ -168,31 +168,29 @@ export default async function TopicPage({ params }: TopicPageProps) {
               <Link
                 key={tool.slug}
                 href={`/tools/${tool.slug}`}
-                className="taicalc-card group p-5 bg-white flex flex-col justify-between"
+                className="skm-card group p-5 bg-white flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between text-xs font-mono text-[#71717A]">
                     <span>0{idx + 1}</span>
-                    <span className="font-bold group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform text-[#18181B]">
-                      ↗
-                    </span>
                   </div>
 
                   <div className="mt-3 flex items-center gap-2">
                     <span className="text-xl">{tool.icon}</span>
-                    <h3 className="text-sm font-bold text-[#18181B] group-hover:text-[#1D4ED8] transition-colors">
+                    <h3 className="text-base font-bold text-[#111111] group-hover:text-[#A67C52] transition-colors">
                       {tool.name}
                     </h3>
                   </div>
 
-                  <p className="mt-2 text-xs leading-relaxed text-[#52525B]">
+                  <p className="mt-2 text-base leading-relaxed text-[#555555]">
                     {tool.description}
                   </p>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-black/[0.06] pt-2.5 text-[11px] font-mono text-[#71717A]">
-                  <span>{tool.summary}</span>
-                  <span className="font-sans font-bold text-[#18181B]">開啟</span>
+                <div className="mt-4 flex items-center justify-end border-t border-black/[0.06] pt-3">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-[#FAF9F8] px-3 py-1.5 text-sm font-bold text-[#111111] border border-black/[0.08] group-hover:border-[#A67C52]/60 group-hover:text-[#A67C52] transition-colors">
+                    開啟試算 →
+                  </span>
                 </div>
               </Link>
             ))}
@@ -202,8 +200,8 @@ export default async function TopicPage({ params }: TopicPageProps) {
         {/* Section 4: Category Research Articles */}
         <section className="border-t border-black/[0.08] pt-12">
           <div className="mb-6">
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#71717A]">
-              DEEP DIVES
+            <p className="font-mono text-xs font-semibold tracking-wider text-[#71717A]">
+              深度專欄
             </p>
             <h2 className="mt-1 text-xl font-extrabold tracking-tight text-[#18181B] sm:text-2xl">
               {category.name}深度專欄與避坑指南

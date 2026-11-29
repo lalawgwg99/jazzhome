@@ -1,48 +1,51 @@
+import {
+  AC_FORMULA,
+  AC_INSTALL_FEES,
+  COMBINED_SUBSIDY_MAX,
+  SCRAP_SUBSIDY,
+  TAX_REFUND,
+  formatTwd,
+} from "./site-data";
+
 export interface FaqItem {
   question: string;
   answer: string;
+  toolHref: string;
+  toolLabel: string;
 }
 
-/** 畫面與 FAQPage JSON-LD 必須使用同一份文字。 */
+/** 畫面與 FAQPage JSON-LD 必須使用同一份文字；首頁精簡為 5 題短答，細節導向對應工具頁。 */
 export const faqs: FaqItem[] = [
   {
-    question: "2026 年買節能冷氣與冰箱，最高可以拿到多少政府補助與退稅？",
-    answer:
-      "一級能效冷氣與冰箱最高可領 NT$ 5,000 元。包含「經濟部住宅家電汰舊換新節能補助 $3,000 元（需回收舊機並取得廢四機聯單第三聯）」+「財政部減徵貨物稅退稅最高 $2,000 元（冷氣 ≥3.6kW 退 $2,000、<3.6kW 退 $1,600；冰箱 <200L 退 $500、200~399L 退 $1,200、≥400L 退 $2,000）」。汰舊補助購買與舊機回收須在 2026/12/31 前完成，申請至 2027/01/31，經費用罄可能提前截止；貨物稅退稅須在購買後 6 個月內申請，政策延長至 2029/12/31。",
+    question: "2026 年買節能冷氣與冰箱，最高可以領多少政府補助與退稅？",
+    answer: `一級能效冷氣與冰箱最高可領 NT$ ${formatTwd(COMBINED_SUBSIDY_MAX)} 元（汰舊換新補助 $${formatTwd(SCRAP_SUBSIDY.amount)}，${SCRAP_SUBSIDY.conditionShort}＋貨物稅退稅最高 $${formatTwd(TAX_REFUND.maxAmount)}；冷氣 ≥${TAX_REFUND.ac.thresholdKw}kW 退 $${formatTwd(TAX_REFUND.ac.highAmount)}、<${TAX_REFUND.ac.thresholdKw}kW 退 $${formatTwd(TAX_REFUND.ac.lowAmount)}；冰箱 <${TAX_REFUND.fridge.smallMaxLiters}L 退 $${formatTwd(TAX_REFUND.fridge.smallAmount)}、${TAX_REFUND.fridge.smallMaxLiters}~${TAX_REFUND.fridge.largeMinLiters - 1}L 退 $${formatTwd(TAX_REFUND.fridge.midAmount)}、≥${TAX_REFUND.fridge.largeMinLiters}L 退 $${formatTwd(TAX_REFUND.fridge.largeAmount)}）。汰舊補助購買與回收須於 ${SCRAP_SUBSIDY.purchaseDeadline} 前完成、申請至 ${SCRAP_SUBSIDY.applyDeadline}（${SCRAP_SUBSIDY.quotaNote}）；貨物稅退稅須於購後 ${TAX_REFUND.applyWindowMonths} 個月內申請，政策延長至 ${TAX_REFUND.policyDeadline}。`,
+    toolHref: "/tools/ac-calculator",
+    toolLabel: "試算冷氣與補助金額 →",
   },
   {
     question: "冷氣冷房能力（kW）與坪數怎麼算？西曬或頂樓要加成多少？",
-    answer:
-      "台灣無熱源標準室內每 1 坪基準需約 0.58 kW（約 500 kcal/h）。若有特殊熱源條件需累計加成：頂樓無遮蔽或鐵皮屋 +20%、午後嚴重西曬或大落地窗 +20%、客餐廳開放式空間 +15%、室內挑高超過 3.2 米 +15%，多項熱源合計最多加 40%，避免過度買大。例如 5 坪主臥有西曬，建議冷房能力為 5 × 0.58 × 1.2 = 3.48 kW，建議直上 3.6kW 或 4.1kW 機種，避免夏日午後壓縮機超頻耗電吹不涼。選購以 kW 為準，市售慣用噸數約 2.8 kW ≈ 1 噸，各家說法不一。",
+    answer: `無熱源標準室內每坪基準約 ${AC_FORMULA.baseKwPerPing} kW（約 ${AC_FORMULA.baseKcalPerPing} kcal/h），市售慣用約 ${AC_FORMULA.kwPerTaiwanTon} kW ≈ 1 噸。頂樓或西曬各 +${AC_FORMULA.heatFactors.topFloor * 100}%、開放格局或挑高超過 3.2 米各 +${AC_FORMULA.heatFactors.openSpace * 100}%，多項熱源合計上限 +${AC_FORMULA.maxHeatPercent}%；選購一律以額定 kW 為準。`,
+    toolHref: "/tools/ac-calculator",
+    toolLabel: "開啟冷氣坪數計算器 →",
   },
   {
-    question: "冷氣安裝當天，有哪些最常見的現場額外加價收費項目？",
-    answer:
-      "原廠標準安裝通常僅附 5 米銅管與簡易電源線。現場常見額外加價包括：(1) 超出 5 米銅管每米約 $300~$600 元（2分3分 $300~$450、2分4分/5分 $450~$600）；(2) 室外機安裝鐵架：鍍鋅約 $1,000~$1,500 元、不鏽鋼約 $2,500~$3,500 元；(3) 鋼筋水泥 RC 牆洗洞每孔約 $800~$1,500 元；(4) 無自然洩水坡度需加裝微電腦排水泵浦約 $1,500~$2,500 元；(5) 外牆無立足點之危險施工費約 $1,000~$4,000 元；另有電源線延長 $80~$150/米、排水管延長 $50~$100/米、拆舊機 $1,500~$3,500/次。建議施工前先要求工班出具報價明細。",
+    question: "冷氣安裝當天，最常見的現場額外加價項目有哪些？",
+    answer: `標準安裝通常僅含 ${AC_INSTALL_FEES.standardCopperPipeMeters} 米銅管。常見加價行情：超長銅管 2分3分 $300~$450/米、2分4分/5分 $450~$600/米；鐵架鍍鋅 $1,000~$1,500、不鏽鋼 $2,500~$3,500；RC 洗洞 $800~$1,500/洞；排水泵浦 $1,500~$2,500；拆舊機 $1,500~$3,500/次；外牆危險施工 $1,000~$4,000/次（施工前請索取明細並確認抽真空滿 15 分鐘）。`,
+    toolHref: "/tools/ac-install-checklist",
+    toolLabel: "查看完整安裝加價與檢核表 →",
   },
   {
-    question: "為什麼冷氣安裝時「抽真空」一定要滿 15 分鐘？",
+    question: "購買多門或對開冰箱前，進門通道淨寬要預留多少才不會退貨？",
     answer:
-      "現行主流 R32 與 R410A 環保冷媒對水分與空氣極度敏感。若安裝工班只抽 2~3 分鐘甚至未抽真空，殘留的水氣會與冷凍油產生化學反應酸化腐蝕毛細管，導致壓縮機線圈絕緣破壞並提早燒毀。甲級規範要求必須使用電子數位真空計抽滿至少 15 分鐘（達 750 microns 以下），並關泵靜置 5 分鐘確認指針無回升方可放冷媒。",
+      "下單前必量三大關卡：電梯門與內部對角線、住家大門框（扣把手）、廚房門與走道轉角。所有通道淨寬至少須大於冰箱最小寬／深 5~8 公分（老舊公寓樓梯轉角預留 10~15 公分）。",
+    toolHref: "/tools/refrigerator-calculator",
+    toolLabel: "開啟冰箱容量與門寬試算 →",
   },
   {
-    question: "購買多門或對開冰箱前，一定要量測哪些空間淨寬避免退貨？",
+    question: "客廳沙發到電視牆 2.5~3 公尺，買 65 吋還是 75 吋電視？",
     answer:
-      "全台冰箱退貨原因第一名為「師傅搬到現場進不去」。購買前請以捲尺丈量 3 大關卡：(1) 大樓電梯門淨寬與電梯內對角線深度；(2) 住家大門玄關門框淨寬（需扣除防盜鐵門與把手厚度）；(3) 廚房門寬與一字型走道迴旋半徑。所有通道淨寬必須大於冰箱機身最小寬度或深度至少 5~8 公分以上（老舊公寓樓梯轉角需預留 10~15 公分以上）。",
-  },
-  {
-    question: "滾筒洗脫烘一體 vs 獨立熱泵乾衣機，台灣潮濕氣候該怎麼選？",
-    answer:
-      "若陽台空間有限或無日照潮濕，首選「洗脫烘一體（日系溫風或熱泵機種）」，一鍵完成洗加烘免搬移衣物；若家庭人口多（4人以上）且天天洗衣，推薦「滾筒洗衣機 + 獨立熱泵乾衣機（上下堆疊）」，洗衣服與烘衣服可分開同時進行，大幅提升家事效率。注意歐美熱泵乾衣機多需 220V 專用迴路電源。",
-  },
-  {
-    question: "客廳沙發到電視牆 2.5~3 公尺，買 65 吋還是 75 吋電視比較合適？",
-    answer:
-      "依據 THX 40° 劇院沉浸視野（距離約為對角線 × 1.2）與 SMPTE 30° 日常視角（× 1.6），2.4 公尺時沉浸尺寸約 79 吋、日常約 59 吋，65 吋落在兩者之間，是兼顧電影與日常的安全選擇；若沙發淨距離達 2.8~3.2 公尺，強烈推薦直上 75 吋或 85 吋。4K 面板像素極致細膩，即使近距離觀看也不會有顆粒感，大尺寸視野沉浸感遠勝小螢幕，避免買小後悔。",
-  },
-  {
-    question: "JazzHome 提供之 LINE 免費空間照片審圖諮詢包含哪些內容？",
-    answer:
-      "消費者常在買家電與裝修施工時面臨資訊不對稱。您可以將家中冷氣預計安裝位置、室外機陽台照片、廚房冰箱預留尺寸、陽台洗衣機水電排水孔或冷氣廠商施工報價單拍照傳至官方 LINE，由第一線專業技師為您免費核對冷房噸數、散熱動線與報價行情，保障您的消費權益。",
+      "依 THX 40° 沉浸視角（對角線 × 1.2）與 SMPTE 30° 日常視角（× 1.6），2.4 公尺約適合 65 吋；若淨距離達 2.8~3.2 公尺，建議直上 75 吋或 85 吋，4K 細膩度近看無顆粒感。",
+    toolHref: "/tools/tv-distance",
+    toolLabel: "開啟電視距離計算器 →",
   },
 ];

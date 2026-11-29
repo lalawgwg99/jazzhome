@@ -2,6 +2,14 @@
 
 import { useState } from "react";
 import { LineCta } from "@/components/LineCta";
+import {
+  AC_INSTALL_FEES,
+  COMBINED_SUBSIDY_MAX,
+  SCRAP_SUBSIDY,
+  SITE_VERIFICATION,
+  TAX_REFUND,
+  formatTwd,
+} from "@/lib/site-data";
 
 interface CheckItem {
   id: string;
@@ -73,25 +81,13 @@ const CHECKLIST_ITEMS: CheckItem[] = [
   {
     id: "subsidy_docs",
     label: "10. 發票打上詳細型號 + 廢四機回收單第三聯",
-    detail: "發票打齊室內外機型號以利申請補助，舊機回收索取『廢四機聯單第三聯』，符合條件最高可省 5,000 元（汰舊 $3,000＋退稅 $2,000）。",
+    detail: `發票打齊室內外機型號以利申請補助，舊機回收索取『廢四機聯單第三聯』，符合條件最高可省 ${formatTwd(COMBINED_SUBSIDY_MAX)} 元（汰舊 $${formatTwd(SCRAP_SUBSIDY.amount)}＋退稅 $${formatTwd(TAX_REFUND.maxAmount)}）。`,
     stage: "after",
   },
 ];
 
-// 2026-11-29 核實之台灣市場區間；標準安裝含銅管 5 米，實際以現場報價為準
-const TAIWAN_EXTRA_FEES = [
-  { item: "超出標準銅管 (2分3分)", spec: "適用 2.2kW ~ 3.6kW，標準安裝含 5 米", price: "約 $300 ～ $450 / 米" },
-  { item: "超出標準銅管 (2分4分/5分)", spec: "適用 4.1kW ~ 7.1kW+", price: "約 $450 ～ $600 / 米" },
-  { item: "室外機安裝架 (鍍鋅 A 架)", spec: "標準 A 架", price: "約 $1,000 ～ $1,500 / 組" },
-  { item: "室外機安裝架 (不鏽鋼)", spec: "豪華懸臂架，耐用不易鏽", price: "約 $2,500 ～ $3,500 / 組" },
-  { item: "RC 鋼筋水泥洗洞", spec: "厚度 15~20cm 內", price: "約 $800 ～ $1,500 / 洞" },
-  { item: "加裝微電腦排水泵浦", spec: "含電源線與排水軟管", price: "約 $1,500 ～ $2,500 / 台" },
-  { item: "電源線延長", spec: "視線徑粗細而定", price: "約 $80 ～ $150 / 米" },
-  { item: "排水管延長", spec: "軟管", price: "約 $50 ～ $100 / 米" },
-  { item: "化妝管槽 (管路飾蓋)", spec: "保護管線、美觀防風化", price: "約 $500 ～ $1,500 / 米" },
-  { item: "拆舊機", spec: "舊分離式拆除工資，非回收費", price: "約 $1,500 ～ $3,500 / 次" },
-  { item: "外牆危險施工費", spec: "外牆無站立點/需吊掛", price: "約 $1,000 ～ $4,000 / 次" },
-];
+// 共用 site-data.ts 安裝行情
+const TAIWAN_EXTRA_FEES = AC_INSTALL_FEES.items;
 
 const STAGE_CONFIG = {
   before: { name: "第一階段：簽約購機前確認", badge: "購機前" },
@@ -202,15 +198,15 @@ export function AcInstallChecklist() {
           <div className="flex items-center gap-2.5">
             <span className="text-lg">💰</span>
             <div>
-              <p className="text-sm font-bold text-[#111111]">
+              <p className="text-base font-bold text-[#111111]">
                 台灣冷氣標準安裝「常見現場加價收費行情表」
               </p>
-              <p className="text-xs text-[#777777]">
-                銅管超長、洗洞、室外機鐵架公會行情，避免現場被漫天開價（標準安裝含銅管 5 米；行情為 2026-11-29 台灣市場區間）
+              <p className="text-sm text-[#777777] mt-0.5">
+                銅管超長、洗洞、室外機鐵架公會行情，避免現場被漫天開價（標準安裝含銅管 {AC_INSTALL_FEES.standardCopperPipeMeters} 米；行情核實日 {SITE_VERIFICATION.lastVerifiedDate}，{AC_INSTALL_FEES.pendingRetailNote}）
               </p>
             </div>
           </div>
-          <span className="text-xs font-semibold text-[#A67C52]">
+          <span className="text-sm font-semibold text-[#A67C52] shrink-0 ml-2">
             {showFeeTable ? "收起行情" : "查看行情 ›"}
           </span>
         </button>
@@ -218,27 +214,27 @@ export function AcInstallChecklist() {
         {showFeeTable && (
           <div className="border-t border-black/[0.05] p-4 sm:p-6">
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs sm:text-sm">
-                <thead className="border-b border-black/[0.08] bg-[#FAF9F8] text-xs font-bold text-[#111111] font-mono">
+              <table className="w-full min-w-[540px] text-left text-base">
+                <thead className="border-b border-black/[0.08] bg-[#FAF9F8] text-base font-bold text-[#111111]">
                   <tr>
-                    <th className="px-4 py-3">加價項目</th>
+                    <th className="px-4 py-3 whitespace-nowrap">加價項目</th>
                     <th className="px-4 py-3">規格說明</th>
                     <th className="px-4 py-3 whitespace-nowrap">台灣常態行情 (新台幣)</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-black/[0.04] text-[#444444]">
-                  {TAIWAN_EXTRA_FEES.map((fee, idx) => (
-                    <tr key={idx} className="hover:bg-[#FAF9F8]">
-                      <td className="px-4 py-3 font-semibold text-[#111111]">{fee.item}</td>
+                  {TAIWAN_EXTRA_FEES.map((fee) => (
+                    <tr key={fee.id} className="hover:bg-[#FAF9F8]">
+                      <td className="px-4 py-3 font-semibold text-[#111111] whitespace-nowrap">{fee.item}</td>
                       <td className="px-4 py-3 text-[#555555]">{fee.spec}</td>
-                      <td className="px-4 py-3 font-bold font-mono text-[#A67C52]">{fee.price}</td>
+                      <td className="px-4 py-3 font-bold font-mono text-[#A67C52] whitespace-nowrap">{fee.price}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="mt-3 text-xs text-[#777777]">
-              * 註：行情價依各地區、施工難度與樓層可能略有浮動，簽約前請務必請店家註明超長收費標準。
+            <p className="mt-3 text-sm text-[#777777]">
+              * 註：行情價依各地區、施工難度與樓層可能略有浮動，簽約前請務必請店家註明超長收費標準（{AC_INSTALL_FEES.pendingRetailNote}）。
             </p>
           </div>
         )}
@@ -290,13 +286,13 @@ export function AcInstallChecklist() {
 
                     <div className="flex-1 select-none">
                       <p
-                        className={`text-sm font-bold transition-colors ${
+                        className={`text-base font-bold transition-colors ${
                           isChecked ? "text-[#A67C52] line-through decoration-black/30" : "text-[#111111]"
                         }`}
                       >
                         {item.label}
                       </p>
-                      <p className="mt-1 text-xs leading-relaxed text-[#555555]">
+                      <p className="mt-1 text-base leading-relaxed text-[#555555]">
                         {item.detail}
                       </p>
                     </div>

@@ -38,7 +38,7 @@ export default function AcInstallChecklistPage() {
         <div className="mt-4 max-w-2xl">
           <div className="inline-flex items-center gap-2 font-mono text-xs text-[#8C6438] bg-[#F7F3EE] px-3 py-1 rounded-full border border-[#A67C52]/30 shadow-2xs">
             <span>✦</span>
-            <span className="font-semibold">INSTALLATION CHECKLIST · 2026</span>
+            <span className="font-semibold">2026 冷氣安裝檢核</span>
           </div>
           <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-[#111111] sm:text-3xl">
             冷氣安裝施工避坑與加價檢核表

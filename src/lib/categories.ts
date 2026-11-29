@@ -1,3 +1,5 @@
+import { COMBINED_SUBSIDY_MAX, formatTwd } from "./site-data";
+
 export type CategorySlug = "air-conditioner" | "refrigerator" | "washing-machine" | "tv";
 
 export interface CategoryTheme {
@@ -30,7 +32,7 @@ export const categories: Category[] = [
     keywords: ["變頻冷氣", "冷氣坪數", "冷氣推薦", "分離式冷氣", "冷氣噸數", "冷氣安裝", "冷氣補助2026"],
     hubIntro:
       "從坪數噸數計算、西曬頂樓加成，到室外機散熱與排水防漏，幫你選對冷氣噸數，吹得涼爽又極度省電。",
-    highlights: ["室內實坪 × 環境熱源加成", "2026 補助退稅最高 5,000 元", "室外機散熱與加價避坑"],
+    highlights: ["室內實坪 × 環境熱源加成", `2026 補助退稅最高 ${formatTwd(COMBINED_SUBSIDY_MAX)} 元`, "室外機散熱與加價避坑"],
     theme: {
       primary: "#A67C52",
       bgLight: "bg-[#FAF9F8]",

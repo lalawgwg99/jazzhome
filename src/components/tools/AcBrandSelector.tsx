@@ -305,37 +305,37 @@ export function AcBrandSelector() {
         </div>
 
         <div className="mt-5 overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="border-b border-black/[0.08] bg-[#FAF9F8] text-xs font-bold text-[#111111] font-mono">
+          <table className="w-full min-w-[600px] text-left text-base">
+            <thead className="border-b border-black/[0.08] bg-[#FAF9F8] text-base font-bold text-[#111111]">
               <tr>
-                <th className="px-4 py-3">比較項目</th>
+                <th className="px-4 py-3 whitespace-nowrap">比較項目</th>
                 <th className="px-4 py-3 text-[#A67C52]">分離式冷氣 (一對一 / 一對多)</th>
                 <th className="px-4 py-3 text-[#111111]">窗型冷氣 (變頻 / 定頻)</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-black/[0.04] text-[#444444]">
               <tr className="hover:bg-[#FAF9F8]">
-                <td className="px-4 py-3 font-bold text-[#111111]">室內運轉噪音</td>
+                <td className="px-4 py-3 font-bold text-[#111111] whitespace-nowrap">室內運轉噪音</td>
                 <td className="px-4 py-3 font-semibold text-[#A67C52]">極度安靜 (約 19 ～ 26 dB，壓縮機在外牆)</td>
                 <td className="px-4 py-3 text-[#555555]">壓縮機在同機身，稍有運轉聲 (約 38 ～ 48 dB)</td>
               </tr>
               <tr className="hover:bg-[#FAF9F8]">
-                <td className="px-4 py-3 font-bold text-[#111111]">省電能效 CSPF</td>
+                <td className="px-4 py-3 font-bold text-[#111111] whitespace-nowrap">省電能效 CSPF</td>
                 <td className="px-4 py-3 font-semibold text-[#A67C52]">最高 (CSPF 達 6.5 ～ 7.42 一級能效)</td>
                 <td className="px-4 py-3 text-[#555555]">變頻一級約 CSPF 5.0 ～ 6.0，定頻較耗電</td>
               </tr>
               <tr className="hover:bg-[#FAF9F8]">
-                <td className="px-4 py-3 font-bold text-[#111111]">施工與安裝要求</td>
+                <td className="px-4 py-3 font-bold text-[#111111] whitespace-nowrap">施工與安裝要求</td>
                 <td className="px-4 py-3 text-[#555555]">需室外機陽台平台、洗洞、拉銅管與抽真空</td>
                 <td className="px-4 py-3 font-semibold text-[#111111]">只要有窗型冷氣孔，塞入固定封板即可</td>
               </tr>
               <tr className="hover:bg-[#FAF9F8]">
-                <td className="px-4 py-3 font-bold text-[#111111]">故障與漏水風險</td>
+                <td className="px-4 py-3 font-bold text-[#111111] whitespace-nowrap">故障與漏水風險</td>
                 <td className="px-4 py-3 text-[#555555]">排水管需確保下坡斜度，否則室內滲水</td>
                 <td className="px-4 py-3 font-semibold text-[#111111]">冷凝水直接流向戶外，機體結構極為耐操</td>
               </tr>
               <tr className="hover:bg-[#FAF9F8]">
-                <td className="px-4 py-3 font-bold text-[#111111]">推薦適用空間</td>
+                <td className="px-4 py-3 font-bold text-[#111111] whitespace-nowrap">推薦適用空間</td>
                 <td className="px-4 py-3 font-medium text-[#111111]">新成屋、臥室睡眠空間、客餐廳、大樓住宅</td>
                 <td className="px-4 py-3 font-medium text-[#111111]">老公寓無外機平台、租屋套房、舊窗型孔無痛換新</td>
               </tr>

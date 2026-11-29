@@ -25,7 +25,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
           </Link>
         </h3>
 
-        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#555555]">
+        <p className="mt-2 line-clamp-2 text-base leading-relaxed text-[#555555]">
           {article.description}
         </p>
       </div>

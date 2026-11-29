@@ -155,7 +155,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
                 30 秒重點結論速讀
               </h2>
             </div>
-            <ul className="mt-3.5 space-y-2.5 text-xs sm:text-sm text-[#333333]">
+            <ul className="mt-3.5 space-y-2.5 text-base text-[#333333]">
               {article.takeaways.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2">
                   <span className="text-[#A67C52] font-bold">✓</span>
@@ -207,8 +207,8 @@ export default async function BlogPage({ params }: BlogPageProps) {
               {section.table && (
                 <div className="my-6 overflow-hidden rounded-xl border border-black/[0.08] bg-white shadow-2xs">
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-sm">
-                      <thead className="border-b border-black/[0.08] bg-[#FAF9F8] text-xs font-bold text-[#111111] font-mono">
+                    <table className="w-full min-w-[540px] text-left text-base">
+                      <thead className="border-b border-black/[0.08] bg-[#FAF9F8] text-base font-bold text-[#111111]">
                         <tr>
                           {section.table.headers.map((h, hIdx) => (
                             <th key={hIdx} className="px-4 py-3.5 whitespace-nowrap">
@@ -217,7 +217,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
                           ))}
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-black/[0.04] text-xs sm:text-sm text-[#444444]">
+                      <tbody className="divide-y divide-black/[0.04] text-base text-[#444444]">
                         {section.table.rows.map((row, rIdx) => (
                           <tr key={rIdx} className="hover:bg-[#FAF9F8] transition-colors">
                             {row.map((cell, cIdx) => (
@@ -236,7 +236,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
               {/* Callout Box rendering */}
               {section.callout && (
                 <div
-                  className={`rounded-xl p-5 border text-sm leading-relaxed ${
+                  className={`rounded-xl p-5 border text-base leading-relaxed ${
                     section.callout.type === "warning"
                       ? "border-[#B45309]/30 bg-[#FFFBEB] text-[#92400E]"
                       : section.callout.type === "tip"
@@ -244,7 +244,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
                       : "border-black/[0.08] bg-[#FAF9F8] text-[#111111]"
                   }`}
                 >
-                  <p className="font-bold flex items-center gap-1.5 mb-1 text-sm">
+                  <p className="font-bold flex items-center gap-1.5 mb-1 text-base">
                     <span>
                       {section.callout.type === "warning"
                         ? "⚠️"
@@ -254,7 +254,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
                     </span>
                     <span>{section.callout.title}</span>
                   </p>
-                  <p className="text-xs sm:text-sm text-inherit/90">
+                  <p className="text-base text-inherit/90">
                     {section.callout.text}
                   </p>
                 </div>

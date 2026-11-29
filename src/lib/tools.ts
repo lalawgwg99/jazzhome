@@ -1,4 +1,5 @@
 import type { CategorySlug } from "./categories";
+import { COMBINED_SUBSIDY_MAX, formatTwd } from "./site-data";
 
 export interface Tool {
   slug: string;
@@ -16,7 +17,7 @@ export const tools: Tool[] = [
     slug: "ac-calculator",
     name: "冷氣坪數與噸數計算器",
     shortName: "冷氣噸數",
-    description: "輸入房間實坪或長寬公尺、頂樓西曬加成，試算建議 kW 與 2026 補助退稅（汰舊＋退稅最高 5,000 元，須舊機回收）。",
+    description: `輸入房間實坪或長寬公尺、頂樓西曬加成，試算建議 kW 與 2026 補助退稅（汰舊＋退稅最高 ${formatTwd(COMBINED_SUBSIDY_MAX)} 元，須舊機回收）。`,
     category: "air-conditioner",
     icon: "❄️",
     badge: "熱門工具",
