@@ -1,4 +1,4 @@
-name: Deploy to Cloudflare Pages
+name: Build check
 
 on:
   push:
@@ -37,10 +37,7 @@ jobs:
           NEXT_PUBLIC_LINE_URL: ${{ vars.NEXT_PUBLIC_LINE_URL }}
           NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID }}
 
-      - name: Deploy to Cloudflare Pages
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy out --project-name=jazzhome
+      # 部署由 Cloudflare Pages 的 GitHub 整合負責（push 到 main 即自動建置部署）。
+      # 這裡不另用 wrangler 部署：CLOUDFLARE_API_TOKEN 已失效，
+      # wrangler 步驟自 2026-08-17 起每次都失敗，雙路徑只會製造紅燈。
+      # 此 workflow 只負責建置驗證.
