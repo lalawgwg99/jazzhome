@@ -1,9 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { LineCta } from "@/components/LineCta";
+import { lineUrl } from "@/lib/monetization";
 import {
   AC_FORMULA,
+  AC_INSTALL_FEES,
   COMBINED_SUBSIDY_MAX,
   SCRAP_SUBSIDY,
   SITE_VERIFICATION,
@@ -63,8 +66,12 @@ export function AcCalculator() {
   // 估算假設：夏季 120 天 x 每天 8 小時 x 每 kW 耗電約 0.38 kW x 電價 4.5 元/度，僅供參考
   const yearlyPowerSavings = Math.round((120 * 8 * (suggestedKw * 0.38) * 4.5) / 100) * 100;
 
-  const handleCopy = () => {
-    const text = `【JazzHome 台灣冷氣選購與補助試算報告】\n房間實坪：${currentPing} 坪\n環境熱源條件：${[
+  // 對應銅管規格（直接讀 site-data.ts，不硬寫數字）
+  const matchedCopperFee =
+    suggestedKw <= 3.6 ? AC_INSTALL_FEES.items[0] : AC_INSTALL_FEES.items[1];
+
+  const buildReportText = () =>
+    `【JazzHome 台灣冷氣選購與補助試算報告】\n房間實坪：${currentPing} 坪\n環境熱源條件：${[
       isTopFloor && `頂樓/鐵皮(+${AC_FORMULA.heatFactors.topFloor * 100}%)`,
       isWestFacing && `西曬/落地大窗(+${AC_FORMULA.heatFactors.westFacing * 100}%)`,
       isOpenSpace && `客餐廳開放格局(+${AC_FORMULA.heatFactors.openSpace * 100}%)`,
@@ -72,16 +79,24 @@ export function AcCalculator() {
       hasHeavyHeat && `多人/電器熱源(+${AC_FORMULA.heatFactors.heavyHeat * 100}%)`,
     ]
       .filter(Boolean)
-      .join("、") || "一般標準室內"}\n建議冷房能力：${calculatedKw} kW（約 ${calculatedTons} 台灣噸）\n推薦市售規格：${suggestedKw} kW 機種\n2026 預估政府補助退稅：NT$ ${totalGovSavings.toLocaleString()} 元（${hasOldAcToScrap ? `汰舊換新 $${formatTwd(SCRAP_SUBSIDY.amount)} + ` : "無舊機回收，僅"}貨物稅退稅 $${taxRefund}；汰舊補助購買期限至 ${SCRAP_SUBSIDY.purchaseDeadline}）\n預估年省電費：約 NT$ ${yearlyPowerSavings.toLocaleString()} 元 / 夏季（夏季 120 天 x 每天 8 小時 x 電價 4.5 元估算）`;
+      .join("、") || "一般標準室內"}\n建議冷房能力：${calculatedKw} kW（約 ${calculatedTons} 台灣噸）\n推薦市售規格：${suggestedKw} kW 機種\n適用銅管參考：${matchedCopperFee.item}（${matchedCopperFee.price}）\n2026 預估政府補助退稅：NT$ ${totalGovSavings.toLocaleString()} 元（${hasOldAcToScrap ? `汰舊換新 $${formatTwd(SCRAP_SUBSIDY.amount)} + ` : "無舊機回收，僅"}貨物稅退稅 $${taxRefund}；汰舊補助購買期限至 ${SCRAP_SUBSIDY.purchaseDeadline}）\n預估年省電費：約 NT$ ${yearlyPowerSavings.toLocaleString()} 元 / 夏季（夏季 120 天 x 每天 8 小時 x 電價 4.5 元估算）`;
 
-    navigator.clipboard.writeText(text).then(() => {
+  const handleCopy = () => {
+    navigator.clipboard.writeText(buildReportText()).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     });
   };
 
+  const handleCopyAndOpenLine = () => {
+    navigator.clipboard?.writeText(buildReportText()).catch(() => {});
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+    window.open(lineUrl, "_blank", "noopener,noreferrer");
+  };
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 pb-20 md:pb-0">
       {/* Inset Group 1: Area Input & Method Toggle */}
       <div className="skm-card border border-black/[0.08] bg-white p-6 sm:p-7 shadow-2xs">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -247,7 +262,10 @@ export function AcCalculator() {
       </div>
 
       {/* Inset Group 3: Realtime Calculated Results + Subsidies + Electricity */}
-      <div className="skm-card overflow-hidden border border-[#A67C52]/30 bg-white p-6 sm:p-8 shadow-2xs">
+      <div
+        id="ac-result-card"
+        className="scroll-mt-20 skm-card overflow-hidden border border-[#A67C52]/30 bg-white p-6 sm:p-8 shadow-2xs"
+      >
         <div className="flex items-center justify-between">
           <div>
             <div className="flex items-center gap-2">
@@ -354,6 +372,33 @@ export function AcCalculator() {
           市售主力機型為 2.2kW (約3-4坪)、2.8kW (約4-5坪)、3.6kW (約6-7坪)、4.1kW (約7-8坪)、5.0kW (約8-10坪)、6.3kW (約10-12坪)、7.1kW (約12-14坪)。
           若房間有頂樓或西曬，請務必按照加成後的 <strong>{suggestedKw} kW</strong> 選購，避免壓縮機在夏日午後長時間超頻運轉損耗。
         </div>
+
+        {/* Closed-loop Next Step: Match copper pipe & jump to checklist / LINE */}
+        <div className="mt-5 rounded-xl bg-[#F7F3EE] p-4.5 border border-[#A67C52]/30">
+          <p className="text-base font-bold text-[#111111]">
+            下一步：核對 {suggestedKw} kW 安裝加價行情
+          </p>
+          <p className="mt-1 text-base text-[#555555] leading-relaxed">
+            此級距適用 <strong>{matchedCopperFee.item}</strong>（超過標準 {AC_INSTALL_FEES.standardCopperPipeMeters} 米：{matchedCopperFee.price}）。簽約前先對過銅管、鐵架與洗洞行情，或直接把試算報告貼到 LINE 免費審圖。
+          </p>
+          <div className="mt-3.5 flex flex-wrap gap-2.5">
+            <Link
+              href="/tools/ac-install-checklist"
+              className="skm-btn inline-flex items-center gap-1.5 rounded-md bg-white px-4 py-2.5 text-sm font-bold text-[#111111] border border-black/[0.1] hover:border-[#A67C52]/60 hover:text-[#A67C52]"
+            >
+              <span>核對安裝加價檢核表</span>
+              <span>→</span>
+            </Link>
+            <button
+              type="button"
+              onClick={handleCopyAndOpenLine}
+              className="skm-btn inline-flex items-center gap-1.5 rounded-md bg-[#111111] px-4 py-2.5 text-sm font-semibold text-[#D4AF37] border border-[#A67C52]/40 hover:bg-black"
+            >
+              <span>複製報告並開啟 LINE 審圖</span>
+              <span>↗</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* LINE Banner */}
@@ -362,6 +407,26 @@ export function AcCalculator() {
         title="不確定室外機散熱空間與洗洞位置？"
         description={`已為您試算需約 ${suggestedKw} kW（${calculatedTons} 噸）。把大樓陽台照片或格局圖傳到 LINE，幫您免費看室外機能不能裝、會不會產生額外施工加價。`}
       />
+
+      {/* Mobile Sticky Result Bar */}
+      <div className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-[#A67C52]/40 bg-[#111111]/95 px-4 py-3 text-white backdrop-blur-md shadow-lg">
+        <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-xs text-stone-400 font-mono">即時試算結果</p>
+            <p className="text-base font-bold font-mono text-white truncate">
+              建議 <span className="text-[#D4AF37]">{suggestedKw} kW</span>
+              <span className="mx-1.5 text-stone-500">·</span>
+              補助 <span className="text-[#D4AF37]">${totalGovSavings.toLocaleString()}</span>
+            </p>
+          </div>
+          <a
+            href="#ac-result-card"
+            className="skm-btn shrink-0 rounded-md bg-[#A67C52] px-3.5 py-2 text-sm font-bold text-white"
+          >
+            看報告 ↓
+          </a>
+        </div>
+      </div>
     </div>
   );
 }

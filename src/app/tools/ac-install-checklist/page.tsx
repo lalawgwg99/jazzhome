@@ -23,16 +23,16 @@ export default function AcInstallChecklistPage() {
     <>
       <JsonLd data={breadcrumb} />
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
-        <nav className="flex items-center gap-1.5 text-sm text-[#8E8E93]">
-          <Link href="/" className="hover:text-[#0071E3] transition-colors">
+        <nav className="flex items-center gap-1.5 text-sm text-[#777777]">
+          <Link href="/" className="hover:text-[#A67C52] transition-colors">
             首頁
           </Link>
           <span>/</span>
-          <Link href="/tools" className="hover:text-[#0071E3] transition-colors">
+          <Link href="/tools" className="hover:text-[#A67C52] transition-colors">
             選購計算器總覽
           </Link>
           <span>/</span>
-          <span className="text-[#1C1C1E] font-medium">冷氣安裝檢核</span>
+          <span className="text-[#111111] font-semibold">冷氣安裝檢核</span>
         </nav>
 
         <div className="mt-4 max-w-2xl">
@@ -56,7 +56,7 @@ export default function AcInstallChecklistPage() {
           <span>延伸閱讀指南：</span>
           <Link
             href="/blog/ac-install-pitfalls"
-            className="text-[#0071E3] font-semibold hover:underline"
+            className="text-[#8C6438] font-semibold hover:text-[#A67C52] hover:underline"
           >
             冷氣安裝 10 大避坑指南：室外機、排水、管線與驗收清單 →
           </Link>

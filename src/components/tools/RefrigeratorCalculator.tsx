@@ -89,7 +89,7 @@ export function RefrigeratorCalculator() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 pb-20 md:pb-0">
       {/* Inset Group 1: Family Members & Habits */}
       <div className="skm-card border border-black/[0.08] bg-white p-6 sm:p-7 shadow-2xs">
         <span className="text-xs font-bold uppercase tracking-wider text-[#A67C52] font-mono">
@@ -236,7 +236,10 @@ export function RefrigeratorCalculator() {
       </div>
 
       {/* Inset Group 2: Results & Taiwan Refund */}
-      <div className="skm-card overflow-hidden border border-[#A67C52]/30 bg-white p-6 sm:p-8 shadow-2xs">
+      <div
+        id="fridge-result-card"
+        className="scroll-mt-20 skm-card overflow-hidden border border-[#A67C52]/30 bg-white p-6 sm:p-8 shadow-2xs"
+      >
         <div className="flex items-center justify-between">
           <div>
             <div className="flex items-center gap-2">
@@ -325,6 +328,26 @@ export function RefrigeratorCalculator() {
         title="廚房空間有限？不確定冰箱能不能順利進門？"
         description="拍下廚房預留位置與大門通道照片傳到 LINE，由專業師傅免費幫您核對尺寸、散熱與搬運動線。"
       />
+
+      {/* Mobile Sticky Result Bar */}
+      <div className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-[#A67C52]/40 bg-[#111111]/95 px-4 py-3 text-white backdrop-blur-md shadow-lg">
+        <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-xs text-stone-400 font-mono">即時試算結果</p>
+            <p className="text-base font-bold font-mono text-white truncate">
+              建議 <span className="text-[#D4AF37]">{recommendedLiters} L</span>
+              <span className="mx-1.5 text-stone-500">·</span>
+              退稅 <span className="text-[#D4AF37]">${taxRefund.toLocaleString()}</span>
+            </p>
+          </div>
+          <a
+            href="#fridge-result-card"
+            className="skm-btn shrink-0 rounded-md bg-[#A67C52] px-3.5 py-2 text-sm font-bold text-white"
+          >
+            看報告 ↓
+          </a>
+        </div>
+      </div>
     </div>
   );
 }

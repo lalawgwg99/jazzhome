@@ -26,7 +26,7 @@ export function ToolFooterNav({ currentSlug }: { currentSlug: string }) {
         <h2 className="text-base font-bold text-[#111111]">繼續算下一題</h2>
         <Link
           href="/tools"
-          className="text-sm font-semibold text-[#0071E3] hover:underline"
+          className="text-sm font-semibold text-[#8C6438] hover:text-[#A67C52] hover:underline"
         >
           全部 6 支工具 →
         </Link>

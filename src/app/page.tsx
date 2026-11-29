@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { MonetizationFunnel } from "@/components/MonetizationFunnel";
 import { HeroMiniCalculator } from "@/components/tools/HeroMiniCalculator";
 import { SubsidyCountdown } from "@/components/tools/SubsidyCountdown";
+import { HomeBrandShowcase } from "@/components/HomeBrandShowcase";
 import {
   AcIcon,
   RefrigeratorIcon,
@@ -18,7 +19,6 @@ import { getLatestArticles } from "@/lib/articles";
 import { faqs } from "@/lib/faq";
 import { buildFaqJsonLd, buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
-import { AC_BRANDS } from "@/lib/brands";
 import {
   COMBINED_SUBSIDY_MAX,
   SITE_VERIFICATION,
@@ -76,22 +76,22 @@ export default function HomePage() {
                 </span>
               </div>
 
-              {/* Quick Jump Links */}
-              <div className="flex flex-wrap gap-2 pt-2">
-                {[
-                  { name: "冷氣噸數試算", link: "/tools/ac-calculator" },
-                  { name: "標準安裝加價表", link: "/tools/ac-install-checklist" },
-                  { name: "10大冷氣品牌庫", link: "/tools/ac-brand-matrix" },
-                  { name: "好市多冰箱容量", link: "/tools/refrigerator-calculator" },
-                ].map((tag) => (
-                  <Link
-                    key={tag.name}
-                    href={tag.link}
-                    className="skm-btn rounded-md bg-white px-3.5 py-2 text-sm font-medium text-[#111111] border border-black/[0.08] hover:border-[#A67C52]/60 hover:text-[#A67C52] shadow-2xs"
-                  >
-                    {tag.name} ↗
-                  </Link>
-                ))}
+              {/* Focused Primary & Secondary CTA */}
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Link
+                  href="/tools"
+                  className="skm-btn inline-flex items-center gap-2 rounded-md bg-[#111111] px-5 py-3 text-base font-semibold text-[#D4AF37] border border-[#A67C52]/40 shadow-xs hover:bg-black"
+                >
+                  <span>開始試算規格</span>
+                  <span>→</span>
+                </Link>
+                <Link
+                  href="/tools/ac-install-checklist"
+                  className="skm-btn inline-flex items-center gap-1.5 rounded-md bg-white px-5 py-3 text-base font-semibold text-[#111111] border border-black/[0.1] hover:border-[#A67C52]/60 hover:text-[#A67C52] shadow-2xs"
+                >
+                  <span>查看安裝加價行情</span>
+                  <span>↗</span>
+                </Link>
               </div>
             </div>
 
@@ -261,42 +261,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-6 overflow-hidden rounded-xl border border-black/[0.08] bg-white shadow-2xs">
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[760px] text-left text-base">
-                <thead className="border-b border-black/[0.08] bg-[#FAF9F8] text-base font-bold text-[#555555]">
-                  <tr>
-                    <th className="px-4 py-3.5 whitespace-nowrap">品牌</th>
-                    <th className="px-4 py-3.5 whitespace-nowrap">2025/2026 現行主力旗艦</th>
-                    <th className="px-4 py-3.5 whitespace-nowrap">型態支援</th>
-                    <th className="px-4 py-3.5">核心技術特色</th>
-                    <th className="px-4 py-3.5">最推薦使用場景</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-black/[0.04] text-[#222222]">
-                  {AC_BRANDS.slice(0, 10).map((b) => (
-                    <tr key={b.id} className="hover:bg-[#FAF9F8] transition-colors">
-                      <td className="px-4 py-3.5 font-bold text-[#111111] whitespace-nowrap">
-                        {b.chineseName}
-                      </td>
-                      <td className="px-4 py-3.5 font-mono text-base text-[#111111] whitespace-nowrap">
-                        {b.splitSeries[0]?.name || b.currentGenTag}
-                      </td>
-                      <td className="px-4 py-3.5 whitespace-nowrap text-base">
-                        {b.typesSupported === "both" ? "分離式 + 窗型" : "僅分離式"}
-                      </td>
-                      <td className="px-4 py-3.5 text-[#555555] max-w-sm leading-relaxed">
-                        {b.pros[0]}
-                      </td>
-                      <td className="px-4 py-3.5 text-[#111111] font-medium">
-                        {b.bestFor}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
+          <HomeBrandShowcase />
         </div>
       </section>
 
