@@ -11,10 +11,12 @@ export function TvDistanceCalculator() {
   const [distance, setDistance] = useState(2.4);
   const [copied, setCopied] = useState(false);
 
+  // 幾何換算：距離 = (螢幕寬/2) / tan(視角/2)。16:9 寬 = 對角線 x 0.8716，
+  // 40° 視角距離約為對角線 x 1.2，30° 約為對角線 x 1.6（65吋：2.0m / 2.6m）。
   const calculateDistances = (size: number) => {
     const screenWidthCm = size * 2.54 * 0.8716; // 16:9 width
-    const thxM = Math.round((size * 2.54 * 3.0) / 10) / 10;
-    const smpteM = Math.round((size * 2.54 * 3.8) / 10) / 10;
+    const thxM = Math.round(size * 2.54 * 1.2) / 100;
+    const smpteM = Math.round(size * 2.54 * 1.6) / 100;
     return {
       cinema: thxM,
       everyday: smpteM,
@@ -23,8 +25,8 @@ export function TvDistanceCalculator() {
   };
 
   const calculateSizes = (distM: number) => {
-    const idealCinemaInches = Math.round((distM * 100) / (2.54 * 3.0));
-    const idealEverydayInches = Math.round((distM * 100) / (2.54 * 3.8));
+    const idealCinemaInches = Math.round((distM * 100) / (2.54 * 1.2));
+    const idealEverydayInches = Math.round((distM * 100) / (2.54 * 1.6));
 
     const closestSize = COMMON_TV_SIZES.reduce((prev, curr) =>
       Math.abs(curr - idealCinemaInches) < Math.abs(prev - idealCinemaInches) ? curr : prev
@@ -198,7 +200,7 @@ export function TvDistanceCalculator() {
             </div>
 
             <div className="rounded-lg bg-[#FAF9F8] p-4 text-xs leading-relaxed text-[#555555] border border-black/[0.04]">
-              📏 <strong>尺寸參考：</strong> {tvSize} 吋電視的螢幕本體寬度約為 <strong>{distResult.widthCm} 公分</strong>。購買前請確認電視櫃或預計壁掛牆面寬度是否充足。
+              📏 <strong>尺寸參考：</strong> {tvSize} 吋電視的螢幕本體寬度約為 <strong>{distResult.widthCm} 公分</strong>。算式：THX 40° 距離 ≈ 對角線 × 1.2、SMPTE 30° ≈ 對角線 × 1.6。購買前請確認電視櫃或預計壁掛牆面寬度是否充足。
             </div>
           </div>
         ) : (

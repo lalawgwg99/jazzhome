@@ -4,7 +4,7 @@ import { useState } from "react";
 import { LineCta } from "@/components/LineCta";
 
 type CookingHabit = "eating_out" | "supermarket" | "costco_heavy";
-type KitchenWidth = "narrow_60" | "standard_68" | "wide_80";
+type KitchenWidth = "narrow_60" | "standard_68" | "mid_75" | "wide_80";
 
 export function RefrigeratorCalculator() {
   const [persons, setPersons] = useState(3);
@@ -32,7 +32,12 @@ export function RefrigeratorCalculator() {
   let doorDesc = "兼顧獨立蔬果室、獨立製冰與大冷凍，完全不混味且省電。";
   let brandRecommendations = "Panasonic 國際牌 / Hitachi 日立 / Mitsubishi 三菱電機 (日本原裝)";
 
-  if (kitchenWidth === "narrow_60") {
+  if (recommendedLiters < 250) {
+    // 160~240L 不可能裝 500L 級五門/六門：單身外食族用雙門/三門小冰箱即可
+    doorType = "雙門 / 三門小冰箱 (150~250L)";
+    doorDesc = "單身或外食為主，冷凍獨立雙門即可，不必買 500L 級五門／六門大冰箱。";
+    brandRecommendations = "Panasonic / 日立 / 三菱電機 小容量雙門";
+  } else if (kitchenWidth === "narrow_60") {
     doorType = "日系 60cm 窄身五門 / 三門款式";
     doorDesc = "專為台灣都會小廚房設計，寬度僅 60 公分卻有 400L~500L 大容量。";
     brandRecommendations = "Panasonic 鋼板五門 / 日立窄身多門 / 三菱小六門";
@@ -43,8 +48,8 @@ export function RefrigeratorCalculator() {
   }
 
   // 2026 Taiwan Tax refund for Refrigerator (1st/2nd energy efficiency tier)
-  // < 400L refund $1200, >= 400L refund $2000
-  const taxRefund = recommendedLiters >= 400 ? 2000 : 1200;
+  // <200L 退 500、200~399L 退 1,200、>=400L 退 2,000（財政部級距）
+  const taxRefund = recommendedLiters < 200 ? 500 : recommendedLiters >= 400 ? 2000 : 1200;
 
   const handleCopy = () => {
     const habitMap = {
@@ -58,6 +63,8 @@ export function RefrigeratorCalculator() {
         ? "窄身小廚房 (<60cm)"
         : kitchenWidth === "standard_68"
         ? "標準空間 (65~68.5cm)"
+        : kitchenWidth === "mid_75"
+        ? "寬敞空間 (75~80cm)"
         : "寬敞空間 (>80cm)"
     }\n建議總容量：約 ${recommendedLiters} 公升 (冷藏約 ${fridgeLiters}L / 冷凍約 ${freezLiters}L)\n推薦門型格局：${doorType}\n推薦品牌方向：${brandRecommendations}\n2026 貨物稅退稅：最高退 NT$ ${taxRefund} 元\n進門動線提醒：電梯門、大門與廚房門淨寬需大於機身寬度 5cm 以上。`;
 
@@ -144,7 +151,7 @@ export function RefrigeratorCalculator() {
           <label className="text-sm font-bold text-[#111111]">
             廚房預留寬度（含散熱）
           </label>
-          <div className="mt-3 grid gap-2 sm:grid-cols-3">
+          <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 id: "narrow_60" as const,
@@ -155,6 +162,11 @@ export function RefrigeratorCalculator() {
                 id: "standard_68" as const,
                 label: "標準空間 (65~75cm)",
                 desc: "台灣主流大樓尺寸，適合 68.5cm 日系多門",
+              },
+              {
+                id: "mid_75" as const,
+                label: "寬敞空間 (75~80cm)",
+                desc: "75~80cm 常見機寬，可放 500L 級多門",
               },
               {
                 id: "wide_80" as const,
@@ -270,7 +282,14 @@ export function RefrigeratorCalculator() {
               NT$ {taxRefund.toLocaleString()}
             </p>
             <p className="mt-2 text-xs text-[#555555]">
-              {recommendedLiters >= 400 ? "≥ 400L 退稅 2,000 元" : "< 400L 退稅 1,200 元"}
+              {recommendedLiters < 200
+                ? "< 200L 退稅 500 元"
+                : recommendedLiters >= 400
+                ? "≥ 400L 退稅 2,000 元"
+                : "200~399L 退稅 1,200 元"}
+            </p>
+            <p className="mt-1 text-[11px] text-[#777777]">
+              1 級能效＋舊機回收可再申請汰舊換新 $3,000，購買至 2026/12/31、申請至 2027/01/31。
             </p>
           </div>
         </div>

@@ -28,7 +28,7 @@ export const metadata = buildMetadata({
 export default function AcBrandMatrixPage() {
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: "首頁", path: "/" },
-    { name: "選購工具", path: "/tools" },
+    { name: "選購計算器總覽", path: "/tools" },
     { name: "十大冷氣品牌與型態選型庫", path: "/tools/ac-brand-matrix" },
   ]);
 
@@ -43,7 +43,7 @@ export default function AcBrandMatrixPage() {
           </Link>
           <span>/</span>
           <Link href="/tools" className="hover:text-[#0071E3] transition-colors">
-            選購工具
+            選購計算器總覽
           </Link>
           <span>/</span>
           <span className="text-[#1C1C1E] font-medium">冷氣品牌與型態庫</span>
@@ -58,7 +58,10 @@ export default function AcBrandMatrixPage() {
             台灣十大冷氣品牌與型態選型檢索
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-[#636366]">
-            匯整大金、國際牌、日立、富士通、LG、禾聯、東元、聲寶、三菱重工、奇美等 10 大品牌主力系列、產地保固、CSPF 能效與分離式 vs 窗型冷氣全方位對照。
+            匯整大金、國際牌、日立、富士通、LG、禾聯、東元、聲寶、三菱重工、奇美等 10 大品牌主力系列、產地保固、CSPF 能效與分離式 vs 窗型冷氣全方位對照。價格為未含安裝之市售區間，依 kW 與機型而定。
+          </p>
+          <p className="mt-2 text-xs leading-relaxed text-[#777777]">
+            提醒：三菱重工（MHI）與三菱電機（ME）為不同品牌，本站品牌庫收錄三菱重工；選購時請以型號與保固卡上的品牌全名為準，勿混淆。
           </p>
         </div>
 

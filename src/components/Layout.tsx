@@ -116,7 +116,7 @@ export function Footer() {
             </div>
             <div className="rounded-lg bg-white p-3.5 border border-black/[0.06] shadow-2xs">
               <p className="font-bold text-[#111111]">財政部賦稅署</p>
-              <p className="text-[#777777] mt-1 font-sans">貨物稅條例第11條之1節能電器退稅 ($1,200~$2,000)</p>
+              <p className="text-[#777777] mt-1 font-sans">貨物稅條例第11條之1節能電器退稅 ($500~$2,000，依機種與級距而定)</p>
             </div>
             <div className="rounded-lg bg-white p-3.5 border border-black/[0.06] shadow-2xs">
               <p className="font-bold text-[#111111]">經濟部標準檢驗局</p>

@@ -62,6 +62,10 @@ export default function ToolsPage() {
             <p className="mt-3 text-sm leading-relaxed text-[#555555]">
               買家電不靠感覺。先用計算器精準試算規格與 2026 政府節能補助，再用檢核表核對安裝加價行情，把預算精準花在刀口上。
             </p>
+            <p className="mt-2 text-xs leading-relaxed text-[#777777]">
+              資料更新 2026-11-29。汰舊換新補助購買期限至 2026/12/31、申請至 2027/01/31，經費用罄可能提前截止，詳見{" "}
+              <a href="https://save3000.moeaea.gov.tw" target="_blank" rel="noreferrer" className="font-semibold text-[#8C6438] underline">經濟部能源署補助官網</a>。
+            </p>
           </div>
         </div>
       </section>

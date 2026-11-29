@@ -14,7 +14,7 @@ export const metadata = buildMetadata({
 export default function WashingMachineCalculatorPage() {
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: "首頁", path: "/" },
-    { name: "選購工具", path: "/tools" },
+    { name: "選購計算器總覽", path: "/tools" },
     { name: "洗衣機容量與選型決策器", path: "/tools/washing-machine-calculator" },
   ]);
 
@@ -28,7 +28,7 @@ export default function WashingMachineCalculatorPage() {
           </Link>
           <span>/</span>
           <Link href="/tools" className="hover:text-[#0071E3] transition-colors">
-            選購工具
+            選購計算器總覽
           </Link>
           <span>/</span>
           <span className="text-[#1C1C1E] font-medium">洗衣機容量與選型</span>

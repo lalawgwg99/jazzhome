@@ -14,14 +14,16 @@ export function WashingMachineCalculator() {
   const [fabricCare, setFabricCare] = useState<FabricCare>("standard");
   const [copied, setCopied] = useState(false);
 
-  // Capacity calculation (kg): (members * 1.5kg * 2.5 days) + safety
-  let baseKg = familyMembers * 3.0 + 2.0;
+  // Capacity bands (industry guides)：1-2 人 7-9kg、3-4 人 10-12kg、5 人以上 13kg+；
+  // 雙人薄床包至少 12kg、鋪棉兩用被 15kg、雙人厚冬被 17kg
+  let baseKg = familyMembers <= 2 ? 8 : familyMembers <= 4 ? 11 : 14;
   if (beddingType === "double") baseKg = Math.max(baseKg, 12);
-  if (beddingType === "heavy") baseKg = Math.max(baseKg, 15);
+  if (beddingType === "heavy") baseKg = Math.max(baseKg, 17);
 
-  const recommendedKg = Math.min(20, Math.max(9, Math.round(baseKg)));
+  const recommendedKg = Math.min(17, Math.max(7, Math.round(baseKg)));
 
-  // Drum vs Top-load decision
+  // Drum vs Top-load decision：5 人以上、陽台通風佳且一般棉質時，同級滾筒選擇少、單價高，
+  // 故推薦直立大容量；其餘情況優先滾筒（省水、護衣、洗脫烘方便）
   const isDrumRecommended =
     balconySun === "humid" || fabricCare === "delicate" || familyMembers <= 4;
 
@@ -207,6 +209,11 @@ export function WashingMachineCalculator() {
               {decisionDesc}
             </p>
           </div>
+        </div>
+
+        <div className="mt-4 rounded-lg bg-[#FAF9F8] p-4 border border-black/[0.06] text-xs text-[#555555]">
+          ✦ <strong>洗脫烘提醒：</strong>
+          洗脫烘一體的烘乾容量約為洗衣量的 6 成，厚被、鋪棉寢具一次烘不乾，請分批或送洗；5 人以上、陽台通風佳且一般棉質時，同級滾筒選擇少、單價高，故推薦直立大容量。
         </div>
 
         <div className="mt-4 rounded-lg bg-[#FAF9F8] p-4 border border-black/[0.06] text-xs text-[#555555]">

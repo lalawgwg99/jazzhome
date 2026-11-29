@@ -20,7 +20,7 @@ import { siteConfig } from "@/lib/site";
 import { AC_BRANDS } from "@/lib/brands";
 
 export const metadata = buildMetadata({
-  title: `${siteConfig.name}｜冷氣坪數噸數、安裝加價避坑、冰箱容量生活決策`,
+  title: "冷氣坪數噸數、安裝加價避坑、冰箱容量生活決策",
   description: siteConfig.description,
   keywords: [
     "冷氣推薦",
@@ -49,7 +49,7 @@ export default function HomePage() {
             <div className="lg:col-span-7 space-y-4">
               <div className="inline-flex items-center gap-2 font-mono text-[11px] text-[#8C6438] bg-[#F7F3EE] px-3 py-1 rounded-full border border-[#A67C52]/30 shadow-2xs">
                 <span>✦</span>
-                <span className="font-semibold">2026 節能家電特企 · 汰舊換新+退稅最高折抵 NT$ 5,000</span>
+                <span className="font-semibold">2026 節能家電特企 · 汰舊換新+退稅最高可申請 NT$ 5,000（須舊機回收）</span>
               </div>
 
               <h1 className="text-2xl font-extrabold tracking-tight text-[#111111] sm:text-4xl sm:leading-[1.25]">
@@ -61,7 +61,7 @@ export default function HomePage() {
               </h1>
 
               <p className="text-xs sm:text-sm leading-relaxed text-[#555555]">
-                整合 2026 經濟部汰舊換新補助 NT$ 3,000 + 貨物稅退稅最高 NT$ 2,000 元，以及台灣第一線標準安裝加價收費透明行情。
+                整合 2026 經濟部汰舊換新補助 NT$ 3,000 + 貨物稅退稅最高 NT$ 2,000 元，以及台灣第一線標準安裝加價收費透明行情。汰舊補助購買期限至 2026/12/31、申請至 2027/01/31，經費用罄可能提前截止。
               </p>
 
               {/* Quick Jump Links */}
@@ -229,7 +229,7 @@ export default function HomePage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-black/[0.04] text-[#222222]">
-                  {AC_BRANDS.slice(0, 8).map((b) => (
+                  {AC_BRANDS.slice(0, 10).map((b) => (
                     <tr key={b.id} className="hover:bg-[#FAF9F8] transition-colors">
                       <td className="px-4 py-3.5 font-bold text-[#111111] whitespace-nowrap">
                         {b.chineseName}

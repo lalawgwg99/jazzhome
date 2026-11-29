@@ -15,17 +15,18 @@ export function HeroMiniCalculator() {
   const [persons, setPersons] = useState(3);
   const [isCostco, setIsCostco] = useState(true);
 
-  // AC Calculation
-  let kwPerPing = 0.55;
+  // AC Calculation：與工具頁同一基準 0.58 kW/坪；噸數以市售慣用 2.8 kW ≈ 1 噸換算
+  let kwPerPing = 0.58;
   if (isWestSun) kwPerPing += 0.1;
   if (isTopFloor) kwPerPing += 0.1;
   const acKw = Math.round(pings * kwPerPing * 10) / 10;
-  const acTons = (acKw / 2.3).toFixed(1);
+  const acTons = (acKw / 2.8).toFixed(1);
   const acSubsidy = 3000 + (acKw >= 3.6 ? 2000 : 1600);
 
   // Fridge Calculation
   const fridgeLiters = persons * 70 + 100 + (isCostco ? 140 : 0);
-  const fridgeTaxRefund = fridgeLiters >= 400 ? 2000 : 1200;
+  // 貨物稅退稅級距：<200L 退 500、200~399L 退 1,200、>=400L 退 2,000
+  const fridgeTaxRefund = fridgeLiters < 200 ? 500 : fridgeLiters >= 400 ? 2000 : 1200;
 
   return (
     <div className="skm-card overflow-hidden bg-white p-5 sm:p-6 shadow-sm border border-[#A67C52]/25">
@@ -130,7 +131,7 @@ export function HeroMiniCalculator() {
                 <span>✦</span> 2026 節能補助特企
               </span>
               <span className="font-bold font-mono text-[#D4AF37]">
-                最高現折 NT$ {acSubsidy.toLocaleString()}
+                最高可申請 NT$ {acSubsidy.toLocaleString()}（須舊機回收）
               </span>
             </div>
           </div>
