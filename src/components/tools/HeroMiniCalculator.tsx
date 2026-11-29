@@ -15,11 +15,13 @@ export function HeroMiniCalculator() {
   const [persons, setPersons] = useState(3);
   const [isCostco, setIsCostco] = useState(true);
 
-  // AC Calculation：與工具頁同一基準 0.58 kW/坪；噸數以市售慣用 2.8 kW ≈ 1 噸換算
-  let kwPerPing = 0.58;
-  if (isWestSun) kwPerPing += 0.1;
-  if (isTopFloor) kwPerPing += 0.1;
-  const acKw = Math.round(pings * kwPerPing * 10) / 10;
+  // AC Calculation：與工具頁、FAQ 同一模型：基準 0.58 kW/坪，頂樓／西曬各 +20%，合計上限 +40%；
+  // 噸數以市售慣用 2.8 kW ≈ 1 噸換算
+  let multiplier = 1.0;
+  if (isWestSun) multiplier += 0.2;
+  if (isTopFloor) multiplier += 0.2;
+  multiplier = Math.min(multiplier, 1.4);
+  const acKw = Math.round(pings * 0.58 * multiplier * 10) / 10;
   const acTons = (acKw / 2.8).toFixed(1);
   const acSubsidy = 3000 + (acKw >= 3.6 ? 2000 : 1600);
 
@@ -52,7 +54,7 @@ export function HeroMiniCalculator() {
               : "text-[#666666] hover:text-[#111111]"
           }`}
         >
-          🧊 冰箱容量美學換算
+          🧊 冰箱容量與門寬試算
         </button>
       </div>
 
