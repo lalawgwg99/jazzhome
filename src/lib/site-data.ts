@@ -148,11 +148,11 @@ export interface AcInstallFeeItem {
 
 /**
  * 台灣冷氣標準安裝常見額外加價行情（以 src/lib/faq.ts 2026-11-29 核實為準）
- * 待核實全國電子最新官方價目表，待取得官方原文後統一更新此處即可全站同步。
+ * 安裝行情為市場訪價區間，實際報價以現場估價為準。
  */
 export const AC_INSTALL_FEES = {
   standardCopperPipeMeters: 5,
-  pendingRetailNote: "對齊全國電子最新官方價目表：待核實",
+  pendingRetailNote: "安裝行情為市場訪價區間，實際報價以現場估價為準",
   items: [
     {
       id: "copper-23",
@@ -229,7 +229,7 @@ export const AC_INSTALL_FEES = {
     {
       id: "pipe-trunking",
       item: "化妝管槽 (管路飾蓋)",
-      spec: "保護管線、美觀防風化",
+      spec: "保護管線、美觀防風化（價格待核實）",
       price: "約 $500 ～ $1,500 / 米",
       minPrice: 500,
       maxPrice: 1500,
@@ -268,6 +268,18 @@ export interface ChangelogEntry {
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
     date: "2026-11-30",
+    tag: "數據更正",
+    title: "修正安裝行情來源說法與化妝管槽標註",
+    summary:
+      "安裝行情從來不是對齊任何單一通路價目表，公開頁面說法修正為市場訪價區間；新增的化妝管槽價格標註待核實。",
+    items: [
+      "「對齊全國電子最新官方價目表」說法全站移除，改為「安裝行情為市場訪價區間，實際報價以現場估價為準」。",
+      "化妝管槽 $500–1,500／米為本次新增項目，價格尚未核實，試算器與紀錄頁同步標註待核實。",
+    ],
+    sources: "站內 site-data.ts",
+  },
+  {
+    date: "2026-11-30",
     tag: "功能升級",
     title: "冷氣安裝報價試算器上線與公開核實紀錄頁",
     summary:
@@ -276,7 +288,7 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
       "冷氣安裝檢核頁新增互動報價試算器：自動扣除標準安裝 5 米銅管，依管徑、鐵架材質、洗洞數、排水器、拆舊機與危險施工即時計算合理加價區間。",
       "新增公開 /changelog 核實與更正紀錄頁，全站核實日期皆可點擊查閱。",
     ],
-    sources: "站內 site-data.ts（2026-11-29 核實行情；對齊全國電子最新官方價目表：待核實）",
+    sources: "站內 site-data.ts（2026-11-29 核實行情；化妝管槽 $500–1,500／米為新增項目，價格待核實）",
   },
   {
     date: "2026-11-29",
@@ -285,7 +297,7 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
     summary:
       "將散落於首頁、6 支計算器、FAQ 與專欄的補助日期、退稅級距、冷房公式與安裝行情抽成共用常數 src/lib/site-data.ts，消除跨頁數字落差。",
     items: [
-      "統一冷氣安裝避坑專欄與檢核表行情數字（對齊 src/lib/faq.ts 核實區間，並標註待核實全國電子最新官方價目表）。",
+      "統一冷氣安裝避坑專欄與檢核表行情數字（以 src/lib/faq.ts 核實區間為準）。",
       "首頁 FAQ 精簡為 5 題短答並直連工具頁、移除重複 LINE 卡片、全站 15 處英文眉標中文化、手機 390px 內文與表格全面達 16px。",
       "冷氣試算器串連安裝加價檢核表與一鍵複製報告開啟 LINE 審圖；冷氣與冰箱試算器新增手機版黏底即時結果條。",
     ],
