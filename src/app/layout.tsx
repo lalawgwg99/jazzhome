@@ -17,6 +17,19 @@ export default function RootLayout({
 }) {
   return (
     <html lang="zh-Hant-TW" className="h-full scroll-smooth">
+      <head>
+        {/* 襯線標題字（B 版編輯雜誌首頁用）：next/font 不支援繁中子集，改用 Google Fonts 直連；載不到時退回系統宋體 */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body className="flex min-h-full flex-col overflow-x-clip bg-[#FAF9F8] text-[#111111] antialiased selection:bg-[#A67C52]/20 selection:text-[#A67C52]">
         <GoogleAnalytics />
         <Header />

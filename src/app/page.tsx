@@ -1,22 +1,11 @@
 import Link from "next/link";
-import { ArticleCard } from "@/components/ArticleCard";
 import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
-import { MonetizationFunnel } from "@/components/MonetizationFunnel";
-import { HeroMiniCalculator } from "@/components/tools/HeroMiniCalculator";
+import { LineCta } from "@/components/LineCta";
 import { SubsidyCountdown } from "@/components/tools/SubsidyCountdown";
-import { HomeBrandShowcase } from "@/components/HomeBrandShowcase";
-import {
-  AcIcon,
-  RefrigeratorIcon,
-  WasherIcon,
-  TvIcon,
-  ChecklistIcon,
-  BoutiqueIcon,
-} from "@/components/Icons";
-import { categories } from "@/lib/categories";
 import { getLatestArticles } from "@/lib/articles";
 import { faqs } from "@/lib/faq";
+import { monetization } from "@/lib/monetization";
 import { buildFaqJsonLd, buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 import {
@@ -40,338 +29,158 @@ export const metadata = buildMetadata({
   ],
 });
 
+// 專欄分類短稱（本期專欄眉標用）
+const CATEGORY_SHORT: Record<string, string> = {
+  "air-conditioner": "冷氣",
+  refrigerator: "冰箱",
+  "washing-machine": "洗衣機",
+  tv: "電視",
+};
+
+// 決策工具索引（編號清單，點了進工具頁）
+const TOOL_INDEX = [
+  { n: "01", name: "冷氣坪數與噸數計算器", slug: "ac-calculator" },
+  { n: "02", name: "冷氣安裝避坑檢核表", slug: "ac-install-checklist" },
+  { n: "03", name: "十大冷氣品牌選型庫", slug: "ac-brand-matrix" },
+  { n: "04", name: "冰箱容量試算器", slug: "refrigerator-calculator" },
+  { n: "05", name: "洗衣機容量決策器", slug: "washing-machine-calculator" },
+  { n: "06", name: "電視觀看距離計算器", slug: "tv-distance" },
+];
+
+// 品牌索引行（短名，順序與品牌庫一致）
+const BRAND_INDEX = [
+  "大金",
+  "國際牌",
+  "日立",
+  "三菱重工",
+  "富士通",
+  "LG",
+  "禾聯",
+  "東元",
+  "聲寶",
+  "奇美",
+];
+
 export default function HomePage() {
-  const latestArticles = getLatestArticles(6);
+  const featured = getLatestArticles(1)[0];
 
   return (
     <>
       <JsonLd data={buildFaqJsonLd(faqs)} />
 
-      {/* Hero Section */}
-      <section className="border-b border-black/[0.08] bg-[#FAF9F8] py-10 sm:py-12">
+      {/* Hero：編輯雜誌式 — 眉標＋襯線巨標＋金線＋副標，留白拉大 */}
+      <section className="border-b border-black/[0.08] bg-[#FDFCF9] py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-            {/* Left Column */}
-            <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 font-mono text-xs text-[#8C6438] bg-[#F7F3EE] px-3 py-1 rounded-full border border-[#A67C52]/30 shadow-2xs">
-                <span>✦</span>
-                <span className="font-semibold">
-                  2026 節能家電特企 · 汰舊換新+退稅最高可申請 NT$ {formatTwd(COMBINED_SUBSIDY_MAX)}（須舊機回收）
-                </span>
-              </div>
-
-              <h1 className="text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl sm:leading-[1.25]">
-                買家電，先算清楚。
-              </h1>
-
-              <p className="text-base leading-relaxed text-[#555555]">
-                選對頂級家電規格，避開現場施工加價爭議。JazzHome
-                把台灣複雜的工程規則化為精準答案——每個數字都有官方來源，算式公開，核實日寫清楚。
-              </p>
-
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-base">
-                <SubsidyCountdown />
-                <Link
-                  href="/changelog"
-                  className="font-mono text-xs text-[#777777] hover:text-[#A67C52] underline decoration-black/20 underline-offset-4"
-                >
-                  全站數字核實於 {SITE_VERIFICATION.lastVerifiedDate} · 查看更正紀錄 ↗
-                </Link>
-              </div>
-
-              {/* Focused Primary & Secondary CTA */}
-              <div className="flex flex-wrap gap-3 pt-2">
-                <Link
-                  href="/tools"
-                  className="skm-btn inline-flex items-center gap-2 rounded-md bg-[#111111] px-5 py-3 text-base font-semibold text-[#D4AF37] border border-[#A67C52]/40 shadow-xs hover:bg-black"
-                >
-                  <span>開始試算規格</span>
-                  <span>→</span>
-                </Link>
-                <Link
-                  href="/tools/ac-install-checklist"
-                  className="skm-btn inline-flex items-center gap-1.5 rounded-md bg-white px-5 py-3 text-base font-semibold text-[#111111] border border-black/[0.1] hover:border-[#A67C52]/60 hover:text-[#A67C52] shadow-2xs"
-                >
-                  <span>查看安裝加價行情</span>
-                  <span>↗</span>
-                </Link>
-              </div>
-            </div>
-
-            {/* Right Column */}
-            <div className="lg:col-span-5">
-              <HeroMiniCalculator />
-            </div>
+          <p className="text-[11px] font-semibold tracking-[0.14em] text-[#8C6438]">
+            家電研究室 — 數字有來源 · 算式公開 · 錯了就認
+          </p>
+          <h1 className="mt-5 font-serif text-[44px] font-bold leading-[1.15] tracking-[0.01em] text-[#111111] sm:text-[56px] md:text-[64px]">
+            買家電，
+            <br />
+            先算清楚。
+          </h1>
+          <div className="mt-6 h-[2px] w-16 bg-[#A67C52]" />
+          <p className="mt-6 max-w-[560px] text-base leading-[1.85] text-[#555555]">
+            我們把台灣複雜的家電規格、補助規則與安裝行情，一條一條算給你看。汰舊換新＋退稅，合計最高領回
+            NT$ {formatTwd(COMBINED_SUBSIDY_MAX)}。
+          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-base">
+            <SubsidyCountdown />
+            <Link
+              href="/changelog"
+              className="font-mono text-xs text-[#777777] hover:text-[#A67C52] underline decoration-black/20 underline-offset-4"
+            >
+              全站數字核實於 {SITE_VERIFICATION.lastVerifiedDate} · 查看更正紀錄 ↗
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Decision Cards ("你現在卡在哪一題？") */}
-      <section className="border-b border-black/[0.08] bg-white py-10 sm:py-12">
+      {/* 主區：左右不對稱兩欄 — 左本期專欄主打，右決策工具編號索引 */}
+      <section className="border-b border-black/[0.08] bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-            <div className="flex items-center gap-2">
-              <span className="text-[#A67C52] text-sm">✦</span>
-              <h2 className="text-xl font-bold text-[#111111] tracking-wide">
-                你現在卡在哪一題？
-              </h2>
-            </div>
-            <p className="text-xs font-mono text-[#777777]">
-              決策工具 · 依核心痛點快速切入
-            </p>
-          </div>
-
-          <div className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              {
-                category: "冷氣噸數",
-                icon: <AcIcon size={20} className="text-[#A67C52]" />,
-                title: "冷氣坪數與噸數試算",
-                problem: "客廳 9 坪有西曬，到底要買 5.0kW 還是 6.3kW？",
-                cta: "開始試算",
-                link: "/tools/ac-calculator",
-              },
-              {
-                category: "安裝避坑",
-                icon: <ChecklistIcon size={20} className="text-[#A67C52]" />,
-                title: "冷氣安裝現場加價檢核",
-                problem: "師傅到場說銅管超長、要洗洞，收費多少才合理？",
-                cta: "查看行情與檢核表",
-                link: "/tools/ac-install-checklist",
-              },
-              {
-                category: "品牌選型",
-                icon: <BoutiqueIcon size={20} className="text-[#A67C52]" />,
-                title: "10 大冷氣品牌選型庫",
-                problem: "大金、國際、日立、三菱、禾聯，哪台符合預算？",
-                cta: "比較 10 大品牌",
-                link: "/tools/ac-brand-matrix",
-              },
-              {
-                category: "冰箱容量",
-                icon: <RefrigeratorIcon size={20} className="text-[#A67C52]" />,
-                title: "冰箱容量與好市多囤貨",
-                problem: "好市多大採購肉品冷凍放不下？廚房門會卡住嗎？",
-                cta: "試算公升數與門寬",
-                link: "/tools/refrigerator-calculator",
-              },
-              {
-                category: "洗衣洗量",
-                icon: <WasherIcon size={20} className="text-[#A67C52]" />,
-                title: "洗衣機公斤數與洗脫烘",
-                problem: "洗床單被套要買幾公斤？買洗脫烘還是熱泵乾衣？",
-                cta: "評估公斤數與機型",
-                link: "/tools/washing-machine-calculator",
-              },
-              {
-                category: "電視視距",
-                icon: <TvIcon size={20} className="text-[#A67C52]" />,
-                title: "電視觀看距離與尺寸",
-                problem: "沙發到電視牆 2.8 公尺，買 65 吋還是 75 吋？",
-                cta: "換算最佳吋數",
-                link: "/tools/tv-distance",
-              },
-            ].map((item, idx) => (
-              <Link
-                key={idx}
-                href={item.link}
-                className="skm-card group p-5 bg-white flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between text-sm font-mono text-[#777777]">
-                    <div className="flex items-center gap-2">
-                      <span className="rounded bg-[#FAF9F8] px-2 py-0.5 font-bold text-[#A67C52] border border-[#A67C52]/20 font-sans">
-                        {item.category}
-                      </span>
-                      <span>{item.icon}</span>
-                    </div>
-                  </div>
-
-                  <h3 className="mt-3 text-lg font-bold text-[#111111] group-hover:text-[#A67C52] transition-colors tracking-wide">
-                    {item.title}
-                  </h3>
-
-                  <p className="mt-1.5 text-base text-[#555555] leading-relaxed font-sans">
-                    {item.problem}
+          <div className="grid lg:grid-cols-12">
+            {/* 本期專欄 */}
+            <div className="py-10 sm:py-12 lg:col-span-7 lg:border-r lg:border-black/[0.08] lg:pr-10">
+              {featured && (
+                <Link href={`/blog/${featured.slug}`} className="group block">
+                  <p className="text-[11px] font-semibold tracking-[0.12em] text-[#8C6438]">
+                    本期專欄 · {CATEGORY_SHORT[featured.category] ?? "家電"}
                   </p>
-                </div>
-
-                <div className="mt-5 pt-3 border-t border-black/[0.05] flex items-center justify-end">
-                  <span className="inline-flex items-center gap-1.5 rounded-md bg-[#FAF9F8] px-3.5 py-2 text-sm font-bold text-[#111111] border border-black/[0.08] group-hover:border-[#A67C52]/60 group-hover:text-[#A67C52] transition-colors">
-                    <span>{item.cta}</span>
-                    <span>→</span>
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Why trust JazzHome */}
-      <section className="border-b border-black/[0.08] bg-white py-10 sm:py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex items-center gap-2">
-            <span className="text-[#A67C52] text-sm">✦</span>
-            <h2 className="text-xl font-bold text-[#111111] tracking-wide">
-              為什麼信 JazzHome
-            </h2>
-          </div>
-          <div className="mt-6 grid gap-3.5 sm:grid-cols-3">
-            <div className="skm-card p-5 bg-white">
-              <p className="text-lg font-bold text-[#111111]">數字有來源</p>
-              <p className="mt-1.5 text-base leading-relaxed text-[#555555]">
-                經濟部能源署、財政部賦稅署、標準檢驗局，全部對照官方公告，不寫沒出處的數字。
-              </p>
+                  <h2 className="mt-3 font-serif text-[26px] font-bold leading-[1.4] text-[#111111] group-hover:text-[#A67C52] sm:text-[28px]">
+                    {featured.title}
+                  </h2>
+                  <p className="mt-3 max-w-[560px] text-base leading-[1.8] text-[#555555]">
+                    {featured.description}
+                  </p>
+                  <p className="mt-4 font-mono text-xs text-[#999999]">
+                    閱讀 {featured.readingMinutes} 分鐘 · 核實於{" "}
+                    {featured.verification?.lastVerified ?? featured.publishedAt}
+                  </p>
+                  <p className="mt-4 text-base font-bold text-[#8C6438]">
+                    繼續讀專欄 →
+                  </p>
+                </Link>
+              )}
             </div>
-            <div className="skm-card p-5 bg-white">
-              <p className="text-lg font-bold text-[#111111]">算式公開</p>
-              <p className="mt-1.5 text-base leading-relaxed text-[#555555]">
-                每支工具的公式都寫在頁面上，照著算會得到同一個答案；算式錯了，整站一起改。
-              </p>
-            </div>
-            <div className="skm-card p-5 bg-white">
-              <p className="text-lg font-bold text-[#111111]">錯了就認、每天更新</p>
-              <p className="mt-1.5 text-base leading-relaxed text-[#555555]">
-                2026-11-29 全站大核實，電視距離公式一次修掉 2.5
-                倍誤差；數字一有變動就改，核實日寫在每一頁。
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* 2026 Taiwan 10-Brand Benchmark */}
-      <section className="border-b border-black/[0.08] bg-[#FAF9F8] py-10 sm:py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-[#A67C52] text-sm">✦</span>
-                <p className="font-mono text-xs font-semibold tracking-wider text-[#A67C52]">
-                  2026 品牌規格對照
-                </p>
+            {/* 決策工具索引 */}
+            <div className="border-t border-black/[0.08] py-10 sm:py-12 lg:col-span-5 lg:border-t-0 lg:pl-10">
+              <p className="text-[11px] font-semibold tracking-[0.12em] text-[#999999]">
+                決策工具索引
+              </p>
+              <div className="mt-2">
+                {TOOL_INDEX.map((tool) => (
+                  <Link
+                    key={tool.slug}
+                    href={`/tools/${tool.slug}`}
+                    className="group flex items-baseline gap-3 border-b border-black/[0.06] py-3 last:border-b-0"
+                  >
+                    <span className="font-mono text-xs text-[#A67C52]">
+                      {tool.n}
+                    </span>
+                    <span className="text-[15px] font-semibold text-[#111111] group-hover:text-[#A67C52]">
+                      {tool.name}
+                    </span>
+                    <span className="ml-auto text-sm text-[#BBBBBB] transition-transform group-hover:translate-x-0.5 group-hover:text-[#A67C52]">
+                      ↗
+                    </span>
+                  </Link>
+                ))}
               </div>
-              <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#111111] sm:text-3xl">
-                台灣 10 大冷氣品牌最新世代規格速查
-              </h2>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 品牌索引：一行小字，不做卡片、不做三階展示 */}
+      <section className="border-b border-black/[0.08] bg-[#FAF9F8]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-5">
+          <p className="text-[13px] leading-relaxed tracking-[0.03em] text-[#999999]">
+            品牌索引 — {BRAND_INDEX.join(" · ")}
             <Link
               href="/tools/ac-brand-matrix"
-              className="text-base font-semibold text-[#111111] hover:text-[#A67C52] hover:underline"
+              className="ml-3 font-semibold text-[#111111] hover:text-[#A67C52] hover:underline"
             >
               開啟 10 大品牌規格庫 ↗
             </Link>
-          </div>
-
-          <HomeBrandShowcase />
-        </div>
-      </section>
-
-      {/* Category Handbooks */}
-      <section className="border-b border-black/[0.08] bg-white py-10 sm:py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex items-baseline justify-between">
-            <div className="flex items-center gap-2">
-              <span className="text-[#A67C52] text-sm">✦</span>
-              <h2 className="text-2xl font-extrabold tracking-tight text-[#111111] sm:text-3xl">
-                四大品類家電選購研究
-              </h2>
-            </div>
-          </div>
-
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            {categories.map((cat) => {
-              const IconComp =
-                cat.slug === "air-conditioner"
-                  ? AcIcon
-                  : cat.slug === "refrigerator"
-                  ? RefrigeratorIcon
-                  : cat.slug === "washing-machine"
-                  ? WasherIcon
-                  : TvIcon;
-
-              const spaceTag =
-                cat.slug === "air-conditioner"
-                  ? "空間溫控"
-                  : cat.slug === "refrigerator"
-                  ? "食材保鮮"
-                  : cat.slug === "washing-machine"
-                  ? "衣物洗護"
-                  : "客廳影音";
-
-              return (
-                <Link
-                  key={cat.slug}
-                  href={`/topics/${cat.slug}`}
-                  className="skm-card group p-6 bg-white flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between text-sm font-mono text-[#777777]">
-                      <span className="rounded bg-[#FAF9F8] px-2 py-0.5 font-bold text-[#A67C52] border border-[#A67C52]/20 font-sans">
-                        {spaceTag}
-                      </span>
-                      <span className="font-bold text-[#111111] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
-                        ↗
-                      </span>
-                    </div>
-
-                    <div className="mt-3.5 flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#FAF9F8] border border-black/[0.06] shadow-2xs group-hover:border-[#A67C52]/40 transition-colors">
-                        <IconComp size={22} className="text-[#A67C52]" />
-                      </div>
-                      <h3 className="text-lg font-bold text-[#111111] group-hover:text-[#A67C52] transition-colors tracking-wide">
-                        {cat.name}選購指南
-                      </h3>
-                    </div>
-
-                    <p className="mt-2.5 text-base leading-relaxed text-[#555555]">
-                      {cat.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-4 flex flex-wrap gap-1.5 pt-3 border-t border-black/[0.05] font-mono text-xs">
-                    {cat.highlights.map((h) => (
-                      <span
-                        key={h}
-                        className="rounded bg-[#FAF9F8] px-2 py-0.5 text-[#555555] border border-black/[0.04]"
-                      >
-                        {h}
-                      </span>
-                    ))}
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Latest Editorial Articles */}
-      <section className="border-b border-black/[0.08] bg-[#FAF9F8] py-10 sm:py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex items-baseline justify-between">
-            <div className="flex items-center gap-2">
-              <span className="text-[#A67C52] text-sm">✦</span>
-              <h2 className="text-2xl font-extrabold tracking-tight text-[#111111] sm:text-3xl">
-                專欄研究與避坑指南
-              </h2>
-            </div>
-          </div>
-
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {latestArticles.map((article) => (
-              <ArticleCard key={article.slug} article={article} />
-            ))}
-          </div>
+          </p>
         </div>
       </section>
 
       {/* FAQ Section */}
       <FaqSection />
 
-      {/* Monetization Funnel */}
-      <MonetizationFunnel />
+      {/* LINE 導流（全站首頁只留這一處） */}
+      <section className="bg-[#FAF9F8] py-14 sm:py-16">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <LineCta
+            variant="banner"
+            title={monetization.lineConsultTitle}
+            description={monetization.lineConsultDesc}
+          />
+        </div>
+      </section>
     </>
   );
 }
