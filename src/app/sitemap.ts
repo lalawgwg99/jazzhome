@@ -10,8 +10,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url;
 
   const staticPages: MetadataRoute.Sitemap = [
-    { url: `${base}/`, lastModified: new Date("2026-11-29"), changeFrequency: "weekly", priority: 1 },
-    { url: `${base}/tools`, lastModified: new Date("2026-11-29"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/`, lastModified: new Date("2026-11-30"), changeFrequency: "weekly", priority: 1 },
+    { url: `${base}/tools`, lastModified: new Date("2026-11-30"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/changelog`, lastModified: new Date("2026-11-30"), changeFrequency: "weekly", priority: 0.6 },
   ];
 
   const topicPages = categories.map((c) => ({

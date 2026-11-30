@@ -141,6 +141,9 @@ export interface AcInstallFeeItem {
   item: string;
   spec: string;
   price: string;
+  minPrice: number;
+  maxPrice: number;
+  unit: string;
 }
 
 /**
@@ -156,66 +159,162 @@ export const AC_INSTALL_FEES = {
       item: "超出標準銅管 (2分3分)",
       spec: "適用 2.2kW ~ 3.6kW，標準安裝含 5 米",
       price: "約 $300 ～ $450 / 米",
+      minPrice: 300,
+      maxPrice: 450,
+      unit: "米",
     },
     {
       id: "copper-245",
       item: "超出標準銅管 (2分4分/5分)",
       spec: "適用 4.1kW ~ 7.1kW+",
       price: "約 $450 ～ $600 / 米",
+      minPrice: 450,
+      maxPrice: 600,
+      unit: "米",
     },
     {
       id: "bracket-galvanized",
       item: "室外機安裝架 (鍍鋅 A 架)",
       spec: "標準 A 架",
       price: "約 $1,000 ～ $1,500 / 組",
+      minPrice: 1000,
+      maxPrice: 1500,
+      unit: "組",
     },
     {
       id: "bracket-stainless",
       item: "室外機安裝架 (不鏽鋼)",
       spec: "豪華懸臂架，耐用不易鏽",
       price: "約 $2,500 ～ $3,500 / 組",
+      minPrice: 2500,
+      maxPrice: 3500,
+      unit: "組",
     },
     {
       id: "rc-drilling",
       item: "RC 鋼筋水泥洗洞",
       spec: "厚度 15~20cm 內",
       price: "約 $800 ～ $1,500 / 洞",
+      minPrice: 800,
+      maxPrice: 1500,
+      unit: "洞",
     },
     {
       id: "drain-pump",
       item: "加裝微電腦排水泵浦",
       spec: "含電源線與排水軟管",
       price: "約 $1,500 ～ $2,500 / 台",
+      minPrice: 1500,
+      maxPrice: 2500,
+      unit: "台",
     },
     {
       id: "power-cable",
       item: "電源線延長",
       spec: "視線徑粗細而定",
       price: "約 $80 ～ $150 / 米",
+      minPrice: 80,
+      maxPrice: 150,
+      unit: "米",
     },
     {
       id: "drain-pipe",
       item: "排水管延長",
       spec: "軟管",
       price: "約 $50 ～ $100 / 米",
+      minPrice: 50,
+      maxPrice: 100,
+      unit: "米",
     },
     {
       id: "pipe-trunking",
       item: "化妝管槽 (管路飾蓋)",
       spec: "保護管線、美觀防風化",
       price: "約 $500 ～ $1,500 / 米",
+      minPrice: 500,
+      maxPrice: 1500,
+      unit: "米",
     },
     {
       id: "remove-old-ac",
       item: "拆舊機",
       spec: "舊分離式拆除工資，非回收費",
       price: "約 $1,500 ～ $3,500 / 次",
+      minPrice: 1500,
+      maxPrice: 3500,
+      unit: "次",
     },
     {
       id: "hazard-install",
       item: "外牆危險施工費",
       spec: "外牆無站立點/需吊掛",
       price: "約 $1,000 ～ $4,000 / 次",
+      minPrice: 1000,
+      maxPrice: 4000,
+      unit: "次",
     },
   ] satisfies AcInstallFeeItem[],
 } as const;
+
+export interface ChangelogEntry {
+  date: string;
+  tag: "數據更正" | "單一資料源" | "功能升級" | "品牌升級";
+  title: string;
+  summary: string;
+  items: string[];
+  sources?: string;
+}
+
+export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
+  {
+    date: "2026-11-30",
+    tag: "功能升級",
+    title: "冷氣安裝報價試算器上線與公開核實紀錄頁",
+    summary:
+      "將靜態冷氣安裝加價行情表升級為可互動試算的現場估價單，並公開全站數據更正與核實時間軸。",
+    items: [
+      "冷氣安裝檢核頁新增互動報價試算器：自動扣除標準安裝 5 米銅管，依管徑、鐵架材質、洗洞數、排水器、拆舊機與危險施工即時計算合理加價區間。",
+      "新增公開 /changelog 核實與更正紀錄頁，全站核實日期皆可點擊查閱。",
+    ],
+    sources: "站內 site-data.ts（2026-11-29 核實行情；對齊全國電子最新官方價目表：待核實）",
+  },
+  {
+    date: "2026-11-29",
+    tag: "單一資料源",
+    title: "全站補助、公式、安裝行情統一單一資料源與體驗升級",
+    summary:
+      "將散落於首頁、6 支計算器、FAQ 與專欄的補助日期、退稅級距、冷房公式與安裝行情抽成共用常數 src/lib/site-data.ts，消除跨頁數字落差。",
+    items: [
+      "統一冷氣安裝避坑專欄與檢核表行情數字（對齊 src/lib/faq.ts 核實區間，並標註待核實全國電子最新官方價目表）。",
+      "首頁 FAQ 精簡為 5 題短答並直連工具頁、移除重複 LINE 卡片、全站 15 處英文眉標中文化、手機 390px 內文與表格全面達 16px。",
+      "冷氣試算器串連安裝加價檢核表與一鍵複製報告開啟 LINE 審圖；冷氣與冰箱試算器新增手機版黏底即時結果條。",
+    ],
+    sources: "經濟部能源署 save3000.moeaea.gov.tw、財政部賦稅署、各品牌 2026 原廠型錄",
+  },
+  {
+    date: "2026-11-29",
+    tag: "品牌升級",
+    title: "品牌定位定稿「買家電，先算清楚。」與汰舊補助即時倒數",
+    summary:
+      "確立三大原則「數字有來源、算式公開、錯了就認每天更新」，並上線前端日曆日即時倒數元件。",
+    items: [
+      "首頁新增經濟部汰舊換新 $3,000 補助購買期限（2026/12/31）即時倒數。",
+      "6 支工具頁底部補齊互連導覽與核實日、官方來源註記。",
+    ],
+    sources: "經濟部能源署、財政部賦稅署、標準檢驗局",
+  },
+  {
+    date: "2026-11-29",
+    tag: "數據更正",
+    title: "全站數據大核實（20 檔同步修正）",
+    summary:
+      "逐一比對國際標準與官方公告，公開修正既有公式誤差與過時規格，確保全站算式一致。",
+    items: [
+      "電視觀看距離公式修正：原 3.0 / 3.8 倍率修正為 THX 40°（1.2 倍）與 SMPTE 30°（1.6 倍），一次修正 2.5 倍誤差。",
+      "冷氣噸數換算全站統一為市售慣用 2.8 kW ≈ 1 台灣噸，並明載選購以 kW 為準。",
+      "電冰箱貨物稅退稅補齊三級距：<200L 退 $500、200~399L 退 $1,200、≥400L 退 $2,000。",
+      "富士通 GENERAL 原廠保固年限更正為 7 年。",
+    ],
+    sources: "THX / SMPTE 國際標準、財政部貨物稅退稅級距、富士通台灣官網",
+  },
+];

@@ -162,6 +162,9 @@ export function Footer() {
           <Link href="/topics/tv" className="hover:text-[#111111] transition-colors">
             智慧電視
           </Link>
+          <Link href="/changelog" className="hover:text-[#111111] transition-colors">
+            核實紀錄
+          </Link>
           <a
             href={lineUrl}
             target="_blank"

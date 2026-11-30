@@ -51,7 +51,11 @@ export function ToolFooterNav({ currentSlug }: { currentSlug: string }) {
         ))}
       </div>
       <p className="mt-4 text-xs leading-relaxed text-[#777777]">
-        ✓ 本頁數字核實於 {SITE_VERIFICATION.lastVerifiedDate}。{SOURCES[currentSlug] ?? ""}
+        ✓ 本頁數字核實於{" "}
+        <Link href="/changelog" className="font-semibold text-[#8C6438] hover:underline">
+          {SITE_VERIFICATION.lastVerifiedDate}（查看更正紀錄）
+        </Link>
+        。{SOURCES[currentSlug] ?? ""}
       </p>
     </div>
   );
