@@ -155,7 +155,7 @@ export function AcBrandSelector() {
                       {brand.marketPriceRange}
                     </span>
                     <span className="text-[11px] text-[#777777]">
-                      保固 {brand.warranty.compressor}
+                      全機 {brand.warranty.allParts}・壓縮機 {brand.warranty.compressor}
                     </span>
                     <span className="mt-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#FAF9F8] border border-black/[0.08] text-[10px] font-bold text-[#777777] ml-auto">
                       {isExpanded ? "▲" : "▼"}
@@ -188,6 +188,14 @@ export function AcBrandSelector() {
                         </span>
                       )}
                       <span className="text-[#777777] ml-auto font-mono">{brand.cspfRating}</span>
+                    </div>
+
+                    {/* Warranty Detail */}
+                    <div className="rounded-lg bg-white p-3 border border-black/[0.06] shadow-2xs">
+                      <p className="font-bold text-[#111111]">
+                        【保固年限（2026 年購買）】：全機 {brand.warranty.allParts}・壓縮機 {brand.warranty.compressor}
+                      </p>
+                      <p className="text-[11px] text-[#555555] mt-1">{brand.warranty.note}</p>
                     </div>
 
                     {/* Split Series List */}
