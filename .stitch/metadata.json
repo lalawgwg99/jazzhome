@@ -1,0 +1,22 @@
+{
+  "projectId": "10860276612163022850",
+  "title": "JazzHome — 台灣家電選購決策站",
+  "designSystem": {
+    "assetId": "assets/68f8bc4e54644ba68ce7b9802bbb808c",
+    "name": "Warm Editorial Minimalism",
+    "sourceDoc": ".stitch/DESIGN.md",
+    "primaryColor": "#A67C52",
+    "backgroundColor": "#FAF9F8",
+    "darkInstrumentColor": "#111111",
+    "goldHighlightColor": "#D4AF37"
+  },
+  "screens": [
+    {
+      "id": "9e7f7e9529a142178a8e7a9641b43e14",
+      "title": "JazzHome 冷氣安裝避坑與現場加價報價試算器",
+      "deviceType": "DESKTOP",
+      "screenshot": ".stitch/designs/ac-install-quote.png",
+      "html": ".stitch/designs/ac-install-quote.html"
+    }
+  ]
+}
