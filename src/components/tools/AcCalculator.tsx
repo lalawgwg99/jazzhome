@@ -437,6 +437,70 @@ export function AcCalculator() {
         </div>
       </div>
 
+      {/* Budget-Tier Honest Picks (No fake rankings, explicit pros & trade-offs) */}
+      <div className="skm-card border border-black/[0.08] bg-white p-6 sm:p-7 shadow-2xs">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+          <div>
+            <span className="font-mono text-xs font-semibold text-[#8C6438]">
+              算完下一步 · 預算對號入座
+            </span>
+            <h2 className="mt-0.5 text-xl font-extrabold text-[#111111]">
+              依你算出的 {suggestedKw} kW，3 個預算帶怎麼挑？（優缺點講白）
+            </h2>
+          </div>
+          <Link
+            href="/tools/ac-brand-matrix"
+            className="text-sm font-semibold text-[#8C6438] hover:text-[#A67C52] hover:underline whitespace-nowrap"
+          >
+            開啟 10 大品牌完整規格庫 ↗
+          </Link>
+        </div>
+
+        <div className="mt-5 grid gap-4 lg:grid-cols-3">
+          {[
+            {
+              tier: "經濟實用帶",
+              brands: "禾聯 / 東元 / 奇美（一級變頻）",
+              pros: "主機入手門檻低，一樣能申請 2026 汰舊換新＋貨物稅退稅；適合租屋、客房或預算優先。",
+              cons: "老實說缺點：極低頻靜音表現與溫濕細緻控溫略遜日系旗艦，淺眠主臥建議往上加一階。",
+            },
+            {
+              tier: "均衡主力帶",
+              brands: "國際牌 UX/LJ、LG DUALCOOL",
+              pros: "CSPF 省電表現強、台灣維修據點與料件充足，App 智慧控溫與日常除濕機能完整。",
+              cons: "老實說缺點：旺季熱門級距常缺貨；部分省電與防鏽規格需核對指定系列型號，別只看品牌名。",
+            },
+            {
+              tier: "頂規靜音帶",
+              brands: "大金橫綱 Z / 日立尊榮 / 三菱重工",
+              pros: "室內機極靜音（部分旗艦低至 19dB）、控溫平順且室外機耐操，適合主臥與長時間開機客廳。",
+              cons: "老實說缺點：主機單價高，且部分大噸數室外機體積較大，小陽台務必先量散熱與回風空間。",
+            },
+          ].map((item) => (
+            <div
+              key={item.tier}
+              className="rounded-xl border border-black/[0.08] bg-[#FAF9F8] p-5 flex flex-col justify-between"
+            >
+              <div>
+                <span className="inline-block rounded-full bg-[#F7F3EE] px-2.5 py-0.5 text-xs font-bold text-[#8C6438] border border-[#A67C52]/30">
+                  {item.tier}
+                </span>
+                <h3 className="mt-2.5 text-base font-bold text-[#111111]">
+                  {item.brands}
+                </h3>
+                <p className="mt-2 text-base leading-relaxed text-[#333333]">
+                  <strong className="text-[#111111]">適合誰：</strong>
+                  {item.pros}
+                </p>
+              </div>
+              <p className="mt-3 border-t border-black/[0.06] pt-3 text-sm leading-relaxed text-[#7C2D12]">
+                {item.cons}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* Reference Notes */}
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="rounded-xl bg-[#FFF7ED] p-5 text-base leading-relaxed text-[#7C2D12] border border-[#EA580C]/25">

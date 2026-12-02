@@ -248,6 +248,75 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 敢講真話：3 個我們常勸退客人的真相 */}
+      <section className="border-b border-black/[0.08] bg-[#FAF9F8] py-12 sm:py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.12em] text-[#8C6438]">
+                只說真話 · 買前先勸退
+              </p>
+              <h2 className="mt-1 font-serif text-2xl font-bold text-[#111111] sm:text-3xl">
+                賣場業務不會主動告訴你的 3 件事
+              </h2>
+            </div>
+            <Link
+              href="/tools/ac-install-checklist"
+              className="text-sm font-semibold text-[#8C6438] hover:text-[#A67C52] hover:underline"
+            >
+              直接對照安裝加價報價試算器 ↗
+            </Link>
+          </div>
+
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {[
+              {
+                tag: "報價單紅線",
+                title: "「標準安裝免費」常被現場加價 $8,000+",
+                desc: "忘扣標配 5 米銅管、不寫鐵架材質、把免費廢四機回收混成拆機費——簽約前先對過這 6 條紅線。",
+                href: "/blog/ac-quote-redline-breakdown",
+                cta: "看報價單紅線拆解 →",
+              },
+              {
+                tag: "冷氣勸退",
+                title: "陽台放得下，就別硬裝「一對多」冷氣",
+                desc: "共用室外機只要夏天一壞全屋停擺，遠端拉管超長加價與單開一房低頻效率都容易吃虧。",
+                href: "/blog/why-avoid-multi-split-ac",
+                cta: "看一對一 vs 一對多拆解 →",
+              },
+              {
+                tag: "洗衣機勸退",
+                title: "這 3 種陽台別買「洗脫烘一體」",
+                desc: "烘乾容量通常只有洗衣量 6 成，4 人家庭塞滿照洗保證烘不乾；先對照人數與 220V 電壓再下單。",
+                href: "/blog/who-should-not-buy-washer-dryer",
+                cta: "看 3 大地雷與替代解 →",
+              },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="skm-card group flex flex-col justify-between bg-white p-6"
+              >
+                <div>
+                  <span className="inline-block rounded-full bg-[#F7F3EE] px-2.5 py-0.5 text-xs font-bold text-[#8C6438] border border-[#A67C52]/30">
+                    {item.tag}
+                  </span>
+                  <h3 className="mt-3 text-lg font-bold leading-snug text-[#111111] group-hover:text-[#A67C52] transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-base leading-relaxed text-[#555555]">
+                    {item.desc}
+                  </p>
+                </div>
+                <p className="mt-5 border-t border-black/[0.06] pt-3 text-sm font-bold text-[#8C6438] group-hover:text-[#A67C52]">
+                  {item.cta}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 品牌索引：一行清楚導覽 */}
       <section className="border-b border-black/[0.08] bg-[#FAF9F8]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 py-5">
