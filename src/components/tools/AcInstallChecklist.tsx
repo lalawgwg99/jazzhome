@@ -87,17 +87,29 @@ const CHECKLIST_ITEMS: CheckItem[] = [
   },
 ];
 
-// 共用 site-data.ts 安裝行情
+// 共用 site-data.ts 安裝行情（單一資料源，絕不硬寫數字）
 const TAIWAN_EXTRA_FEES = AC_INSTALL_FEES.items;
-
-const FEE_MAP = Object.fromEntries(
-  TAIWAN_EXTRA_FEES.map((f) => [f.id, f])
-);
+const FEE_MAP = Object.fromEntries(TAIWAN_EXTRA_FEES.map((f) => [f.id, f]));
 
 const STAGE_CONFIG = {
-  before: { name: "第一階段：簽約購機前確認", badge: "購機前" },
-  during: { name: "第二階段：安裝當日施工監工", badge: "施工中" },
-  after: { name: "第三階段：完工交機防漏與補助單據", badge: "驗收與補助" },
+  before: {
+    num: "01",
+    name: "第一階段：簽約購機前確認（避開合約陷阱）",
+    subtitle: "動工前白紙黑字寫明，防止到場坐地起價",
+    badge: "購機前",
+  },
+  during: {
+    num: "02",
+    name: "第二階段：安裝當日施工監工（核心技術環節）",
+    subtitle: "決定冷房效率、耐用度與漏水機率的關鍵",
+    badge: "施工中",
+  },
+  after: {
+    num: "03",
+    name: "第三階段：完工交機防漏與補助單據（售後保固必做）",
+    subtitle: `確保保固合規與最高 $${formatTwd(COMBINED_SUBSIDY_MAX)} 政府補助退稅`,
+    badge: "驗收與補助",
+  },
 };
 
 type PipeSpec = "copper-23" | "copper-245";
@@ -270,7 +282,9 @@ export function AcInstallChecklist() {
       return `[${isChecked ? "✓" : " "}] ${item.label} (${item.detail})`;
     });
 
-    const summary = `【JazzHome 台灣冷氣安裝避坑檢核進度 (${checkedIds.size}/${CHECKLIST_ITEMS.length} - ${progressPercent}%)】\n\n` + lines.join("\n");
+    const summary =
+      `【JazzHome 台灣冷氣安裝避坑檢核進度 (${checkedIds.size}/${CHECKLIST_ITEMS.length} - ${progressPercent}%)】\n\n` +
+      lines.join("\n");
     navigator.clipboard.writeText(summary).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
@@ -278,81 +292,93 @@ export function AcInstallChecklist() {
   };
 
   return (
-    <div className="space-y-6 pb-20 md:pb-0">
-      {/* Interactive Field Quote Estimator */}
-      <div className="skm-card border border-[#A67C52]/30 bg-white p-6 sm:p-7 shadow-2xs">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="space-y-8 pb-20 md:pb-0">
+      {/* Stitch High-Fidelity 7:5 Interactive Field Quote Estimator */}
+      <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
+        {/* Left Control Card (7 cols) */}
+        <div className="lg:col-span-7 skm-card border border-black/[0.08] bg-white p-6 sm:p-8 shadow-2xs space-y-7">
+          {/* Step 01: Copper Pipe Spec */}
           <div>
-            <span className="text-xs font-bold tracking-wider text-[#A67C52] font-mono">
-              互動報價試算器
-            </span>
-            <h2 className="mt-1 text-xl font-extrabold text-[#111111]">
-              冷氣安裝「現場加價」合理區間試算
-            </h2>
-            <p className="mt-1 text-base text-[#555555]">
-              勾選自家施工條件，立即算出合理加價總額，對照師傅報價單不踩坑。
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={handleResetQuote}
-            className="skm-btn self-start sm:self-center rounded-md bg-[#FAF9F8] px-3.5 py-2 text-xs font-semibold text-[#555555] border border-black/[0.08] hover:text-[#111111]"
-          >
-            重設為標準安裝
-          </button>
-        </div>
+            <div className="flex items-baseline justify-between gap-2">
+              <div>
+                <span className="font-mono text-xs font-semibold text-[#8C6438]">
+                  步驟 01
+                </span>
+                <h2 className="mt-0.5 text-lg font-bold text-[#111111]">
+                  冷媒銅管管徑等級
+                </h2>
+              </div>
+              <span className="text-xs text-[#777777]">冷媒系統規格</span>
+            </div>
 
-        <div className="mt-6 grid gap-6 lg:grid-cols-12">
-          {/* Left Controls */}
-          <div className="lg:col-span-7 space-y-5">
-            {/* Copper Pipe Spec */}
-            <div>
-              <p className="text-sm font-bold text-[#111111]">1. 冷氣銅管管徑</p>
-              <div className="mt-2 grid grid-cols-2 gap-2.5">
-                {[
-                  {
-                    id: "copper-23" as const,
-                    title: "2分3分銅管",
-                    sub: "2.2 ~ 3.6 kW 機種",
-                    price: FEE_MAP["copper-23"].price,
-                  },
-                  {
-                    id: "copper-245" as const,
-                    title: "2分4分 / 5分銅管",
-                    sub: "4.1 ~ 7.1 kW+ 大機種",
-                    price: FEE_MAP["copper-245"].price,
-                  },
-                ].map((opt) => (
+            <div className="mt-3.5 grid gap-3 sm:grid-cols-2">
+              {[
+                {
+                  id: "copper-23" as const,
+                  title: "2分3分銅管",
+                  sub: "適用 2.2 ~ 3.6 kW（小坪數／臥室）",
+                  price: FEE_MAP["copper-23"].price,
+                },
+                {
+                  id: "copper-245" as const,
+                  title: "2分4分 / 5分銅管",
+                  sub: "適用 4.1 ~ 7.1 kW+（客廳／大空間）",
+                  price: FEE_MAP["copper-245"].price,
+                },
+              ].map((opt) => {
+                const selected = pipeSpec === opt.id;
+                return (
                   <button
                     key={opt.id}
                     type="button"
                     onClick={() => setPipeSpec(opt.id)}
-                    className={`skm-btn rounded-xl p-3.5 text-left border transition-all ${
-                      pipeSpec === opt.id
+                    className={`skm-btn relative rounded-xl p-4 text-left border transition-all ${
+                      selected
                         ? "border-[#A67C52] bg-[#F7F3EE] shadow-2xs"
-                        : "border-black/[0.08] bg-white hover:bg-[#FAF9F8]"
+                        : "border-black/[0.08] bg-white hover:border-[#A67C52]/40 hover:bg-[#FAF9F8]"
                     }`}
                   >
-                    <p className="text-base font-bold text-[#111111]">{opt.title}</p>
-                    <p className="mt-0.5 text-xs text-[#555555]">{opt.sub}</p>
-                    <p className="mt-1 font-mono text-xs font-semibold text-[#8C6438]">
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="text-base font-bold text-[#111111]">{opt.title}</p>
+                      <span
+                        className={`mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border ${
+                          selected
+                            ? "border-[#A67C52] bg-[#A67C52]/15"
+                            : "border-black/[0.2] bg-white"
+                        }`}
+                      >
+                        {selected && (
+                          <span className="h-2 w-2 rounded-full bg-[#A67C52]" />
+                        )}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-sm text-[#555555]">{opt.sub}</p>
+                    <p className="mt-2 font-mono text-sm font-bold text-[#8C6438]">
                       {opt.price}
                     </p>
                   </button>
-                ))}
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Step 02: Copper Pipe Length */}
+          <div className="border-t border-black/[0.06] pt-6">
+            <div className="flex items-baseline justify-between gap-2">
+              <div>
+                <span className="font-mono text-xs font-semibold text-[#8C6438]">
+                  步驟 02
+                </span>
+                <h2 className="mt-0.5 text-lg font-bold text-[#111111]">
+                  室內外機銅管總長度
+                </h2>
               </div>
+              <span className="text-xs text-[#777777]">
+                原廠標配通常含 {AC_INSTALL_FEES.standardCopperPipeMeters} 米
+              </span>
             </div>
 
-            {/* Copper Pipe Length */}
-            <div className="rounded-xl bg-[#FAF9F8] p-4 border border-black/[0.06]">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-sm font-bold text-[#111111]">
-                  2. 預估銅管總長（標準安裝已含 {AC_INSTALL_FEES.standardCopperPipeMeters} 米）
-                </span>
-                <span className="rounded bg-white px-3 py-1 font-mono text-sm font-bold text-[#8C6438] border border-[#A67C52]/30 whitespace-nowrap">
-                  {totalCopperMeters} 米（超長 {extraCopperMeters} 米）
-                </span>
-              </div>
+            <div className="mt-4 flex items-center gap-4">
               <input
                 type="range"
                 min={5}
@@ -360,61 +386,114 @@ export function AcInstallChecklist() {
                 step={1}
                 value={totalCopperMeters}
                 onChange={(e) => setTotalCopperMeters(Number(e.target.value))}
-                className="mt-3 h-2 w-full cursor-pointer appearance-none rounded-lg bg-[#E5E5EA] accent-[#A67C52]"
+                className="h-2 flex-1 cursor-pointer appearance-none rounded-lg bg-[#EAE1DB] accent-[#A67C52]"
               />
-              <div className="mt-1.5 flex justify-between font-mono text-xs text-[#777777]">
-                <span>5 米（不加價）</span>
-                <span>12 米</span>
-                <span>20 米</span>
+              <div className="shrink-0 text-right">
+                <span className="font-mono text-2xl font-extrabold text-[#A67C52]">
+                  {totalCopperMeters}
+                </span>
+                <span className="ml-1 text-sm font-semibold text-[#111111]">米</span>
+                <span className="ml-1.5 text-xs text-[#777777]">
+                  （超長 {extraCopperMeters} 米）
+                </span>
               </div>
             </div>
 
-            {/* Bracket */}
-            <div>
-              <p className="text-sm font-bold text-[#111111]">3. 室外機安裝鐵架</p>
-              <div className="mt-2 grid gap-2 sm:grid-cols-3">
-                {[
-                  { id: "none" as const, label: "不需要", sub: "落地 / 既有平台" },
-                  {
-                    id: "bracket-galvanized" as const,
-                    label: "鍍鋅 A 架",
-                    sub: FEE_MAP["bracket-galvanized"].price,
-                  },
-                  {
-                    id: "bracket-stainless" as const,
-                    label: "不鏽鋼架",
-                    sub: FEE_MAP["bracket-stainless"].price,
-                  },
-                ].map((opt) => (
+            <div className="mt-3 rounded-lg bg-[#F7F3EE] px-4 py-2.5 text-sm text-[#6E4D2A] border border-[#A67C52]/20">
+              ⓘ 標準安裝通常包含 {AC_INSTALL_FEES.standardCopperPipeMeters} 米原廠認證保溫冷媒銅管與控制線，超出 {AC_INSTALL_FEES.standardCopperPipeMeters} 米之長度才需計費。
+            </div>
+          </div>
+
+          {/* Step 03: Outdoor Bracket */}
+          <div className="border-t border-black/[0.06] pt-6">
+            <div className="flex items-baseline justify-between gap-2">
+              <div>
+                <span className="font-mono text-xs font-semibold text-[#8C6438]">
+                  步驟 03
+                </span>
+                <h2 className="mt-0.5 text-lg font-bold text-[#111111]">
+                  室外機固定支撐架
+                </h2>
+              </div>
+              <span className="text-xs text-[#777777]">耐重與防蝕安全規範</span>
+            </div>
+
+            <div className="mt-3.5 grid gap-2.5 sm:grid-cols-3">
+              {[
+                {
+                  id: "none" as const,
+                  label: "已有平台 / 落地",
+                  sub: "無須加購鐵架",
+                  price: "$0",
+                },
+                {
+                  id: "bracket-galvanized" as const,
+                  label: "鍍鋅 A 架",
+                  sub: "一般大樓標準架",
+                  price: FEE_MAP["bracket-galvanized"].price,
+                },
+                {
+                  id: "bracket-stainless" as const,
+                  label: "不鏽鋼架",
+                  sub: "耐蝕豪華懸臂架",
+                  price: FEE_MAP["bracket-stainless"].price,
+                },
+              ].map((opt) => {
+                const selected = bracketType === opt.id;
+                return (
                   <button
                     key={opt.id}
                     type="button"
                     onClick={() => setBracketType(opt.id)}
-                    className={`skm-btn rounded-xl p-3 text-left border transition-all ${
-                      bracketType === opt.id
-                        ? "border-[#A67C52] bg-[#F7F3EE]"
-                        : "border-black/[0.08] bg-white hover:bg-[#FAF9F8]"
+                    className={`skm-btn rounded-xl p-3.5 text-left border transition-all ${
+                      selected
+                        ? "border-[#A67C52] bg-[#F7F3EE] shadow-2xs"
+                        : "border-black/[0.08] bg-white hover:border-[#A67C52]/40 hover:bg-[#FAF9F8]"
                     }`}
                   >
-                    <p className="text-sm font-bold text-[#111111]">{opt.label}</p>
-                    <p className="mt-0.5 text-xs text-[#777777]">{opt.sub}</p>
+                    <div className="flex items-center justify-between gap-1">
+                      <p className="text-base font-bold text-[#111111]">{opt.label}</p>
+                      <span
+                        className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+                          selected
+                            ? "border-[#A67C52] bg-[#A67C52]/15"
+                            : "border-black/[0.2] bg-white"
+                        }`}
+                      >
+                        {selected && (
+                          <span className="h-2 w-2 rounded-full bg-[#A67C52]" />
+                        )}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs text-[#555555]">{opt.sub}</p>
+                    <p className="mt-1.5 font-mono text-xs font-bold text-[#8C6438]">
+                      {opt.price}
+                    </p>
                   </button>
-                ))}
-              </div>
+                );
+              })}
             </div>
+          </div>
 
-            {/* Drilling & Trunking Counters */}
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl bg-[#FAF9F8] p-3.5 border border-black/[0.06] flex items-center justify-between gap-2">
-                <div>
-                  <p className="text-sm font-bold text-[#111111]">4. RC 水泥洗洞</p>
-                  <p className="text-xs text-[#777777]">{FEE_MAP["rc-drilling"].price}</p>
-                </div>
+          {/* Step 04 & 05: RC Drilling & Trunking Steppers */}
+          <div className="grid gap-3.5 sm:grid-cols-2 border-t border-black/[0.06] pt-6">
+            <div className="rounded-xl bg-[#FAF9F8] p-4 border border-black/[0.06]">
+              <span className="font-mono text-xs font-semibold text-[#8C6438]">
+                步驟 04
+              </span>
+              <p className="mt-0.5 text-base font-bold text-[#111111]">
+                RC 鋼筋水泥洗洞
+              </p>
+              <p className="text-xs text-[#555555]">厚度 15~20cm 內牆面</p>
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <span className="font-mono text-xs font-bold text-[#8C6438]">
+                  {FEE_MAP["rc-drilling"].price}
+                </span>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setDrillCount(Math.max(0, drillCount - 1))}
-                    className="skm-btn h-8 w-8 rounded-md bg-white border border-black/[0.1] font-bold text-[#111111]"
+                    className="skm-btn h-8 w-8 rounded-md bg-white border border-black/[0.1] font-bold text-[#111111] hover:border-[#A67C52]"
                     aria-label="減少洗洞數"
                   >
                     −
@@ -425,24 +504,32 @@ export function AcInstallChecklist() {
                   <button
                     type="button"
                     onClick={() => setDrillCount(Math.min(4, drillCount + 1))}
-                    className="skm-btn h-8 w-8 rounded-md bg-white border border-black/[0.1] font-bold text-[#111111]"
+                    className="skm-btn h-8 w-8 rounded-md bg-white border border-black/[0.1] font-bold text-[#111111] hover:border-[#A67C52]"
                     aria-label="增加洗洞數"
                   >
                     +
                   </button>
                 </div>
               </div>
+            </div>
 
-              <div className="rounded-xl bg-[#FAF9F8] p-3.5 border border-black/[0.06] flex items-center justify-between gap-2">
-                <div>
-                  <p className="text-sm font-bold text-[#111111]">5. 化妝管槽（米）</p>
-                  <p className="text-xs text-[#777777]">{FEE_MAP["pipe-trunking"].price}</p>
-                </div>
+            <div className="rounded-xl bg-[#FAF9F8] p-4 border border-black/[0.06]">
+              <span className="font-mono text-xs font-semibold text-[#8C6438]">
+                步驟 05
+              </span>
+              <p className="mt-0.5 text-base font-bold text-[#111111]">
+                室外修飾管槽（米）
+              </p>
+              <p className="text-xs text-[#555555]">保護管線、美觀防風化</p>
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <span className="font-mono text-xs font-bold text-[#8C6438]">
+                  {FEE_MAP["pipe-trunking"].price}
+                </span>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setTrunkingMeters(Math.max(0, trunkingMeters - 1))}
-                    className="skm-btn h-8 w-8 rounded-md bg-white border border-black/[0.1] font-bold text-[#111111]"
+                    className="skm-btn h-8 w-8 rounded-md bg-white border border-black/[0.1] font-bold text-[#111111] hover:border-[#A67C52]"
                     aria-label="減少管槽米數"
                   >
                     −
@@ -453,7 +540,7 @@ export function AcInstallChecklist() {
                   <button
                     type="button"
                     onClick={() => setTrunkingMeters(Math.min(15, trunkingMeters + 1))}
-                    className="skm-btn h-8 w-8 rounded-md bg-white border border-black/[0.1] font-bold text-[#111111]"
+                    className="skm-btn h-8 w-8 rounded-md bg-white border border-black/[0.1] font-bold text-[#111111] hover:border-[#A67C52]"
                     aria-label="增加管槽米數"
                   >
                     +
@@ -461,175 +548,219 @@ export function AcInstallChecklist() {
                 </div>
               </div>
             </div>
+          </div>
 
-            {/* Extra Toggles */}
-            <div className="grid gap-2 sm:grid-cols-3">
+          {/* Special Environment Items (Full-width clean rows like Stitch design) */}
+          <div className="border-t border-black/[0.06] pt-6">
+            <div className="flex items-baseline justify-between gap-2">
+              <p className="text-sm font-bold text-[#111111]">特殊環境項目</p>
+              <span className="text-xs text-[#777777]">依現場情況選填</span>
+            </div>
+
+            <div className="mt-3 space-y-2.5">
               {[
                 {
                   checked: needDrainPump,
                   onChange: setNeedDrainPump,
                   label: "微電腦排水泵浦",
+                  desc: "樑柱無法鑽孔或重力排水無法達到斜度時使用",
                   price: FEE_MAP["drain-pump"].price,
                 },
                 {
                   checked: needRemoveOldAc,
                   onChange: setNeedRemoveOldAc,
                   label: "拆舊分離式冷氣",
+                  desc: "舊分離式拆除工資，非政府廢四機免費回收清運",
                   price: FEE_MAP["remove-old-ac"].price,
                 },
                 {
                   checked: needHazardWork,
                   onChange: setNeedHazardWork,
-                  label: "外牆危險施工費",
+                  label: "外牆無立足點高空危險施工費",
+                  desc: "無陽台護欄外牆，需繫安全繩或吊掛作業",
                   price: FEE_MAP["hazard-install"].price,
                 },
               ].map((item) => (
                 <label
                   key={item.label}
-                  className={`flex cursor-pointer items-start gap-2.5 rounded-xl p-3 border transition-all ${
+                  className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl px-4 py-3.5 border transition-all ${
                     item.checked
                       ? "border-[#A67C52] bg-[#F7F3EE]"
-                      : "border-black/[0.08] bg-white hover:bg-[#FAF9F8]"
+                      : "border-black/[0.06] bg-[#FAF9F8] hover:border-[#A67C52]/40"
                   }`}
                 >
-                  <input
-                    type="checkbox"
-                    checked={item.checked}
-                    onChange={(e) => item.onChange(e.target.checked)}
-                    className="mt-1 h-4 w-4 shrink-0 rounded accent-[#A67C52]"
-                  />
-                  <div>
-                    <p className="text-sm font-bold text-[#111111]">{item.label}</p>
-                    <p className="text-xs text-[#777777]">{item.price}</p>
+                  <div className="flex items-start gap-3">
+                    <input
+                      type="checkbox"
+                      checked={item.checked}
+                      onChange={(e) => item.onChange(e.target.checked)}
+                      className="mt-1 h-4 w-4 shrink-0 rounded accent-[#A67C52]"
+                    />
+                    <div>
+                      <p className="text-base font-bold text-[#111111]">{item.label}</p>
+                      <p className="text-sm text-[#555555]">{item.desc}</p>
+                    </div>
                   </div>
+                  <span className="font-mono text-sm font-bold text-[#8C6438] whitespace-nowrap shrink-0">
+                    {item.price}
+                  </span>
                 </label>
               ))}
             </div>
-          </div>
 
-          {/* Right Live Quote Summary */}
-          <div
-            id="install-quote-result"
-            className="scroll-mt-20 lg:col-span-5 flex flex-col justify-between rounded-xl bg-[#111111] p-5 sm:p-6 text-white border border-[#A67C52]/30 shadow-sm"
-          >
-            <div>
-              <p className="font-mono text-xs text-[#A67C52] tracking-wider">
-                現場額外加價合理區間
-              </p>
-              <p className="mt-1.5 text-2xl sm:text-3xl font-extrabold font-mono tracking-tight text-white">
-                {totalMax === 0
-                  ? "NT$ 0"
-                  : `NT$ ${formatTwd(totalMin)} ～ ${formatTwd(totalMax)}`}
-              </p>
-              <p className="mt-1 text-sm text-stone-300">
-                {totalMax === 0
-                  ? "目前皆在標準安裝 5 米內，無額外加價項目。"
-                  : "不含冷氣主機費用；實際報價依現場樓層與管線難度為準。"}
-              </p>
-
-              <div className="mt-4 border-t border-white/10 pt-4 space-y-2.5">
-                {quoteLines.length === 0 ? (
-                  <p className="text-sm text-stone-400">
-                    請從左側勾選現場可能發生的施工項目。
-                  </p>
-                ) : (
-                  quoteLines.map((line) => (
-                    <div
-                      key={line.label}
-                      className="flex items-start justify-between gap-2 text-sm"
-                    >
-                      <div>
-                        <p className="font-semibold text-white">{line.label}</p>
-                        <p className="text-xs text-stone-400">{line.qtyText}</p>
-                      </div>
-                      <span className="font-mono font-bold text-[#D4AF37] whitespace-nowrap">
-                        ${formatTwd(line.min)}~${formatTwd(line.max)}
-                      </span>
-                    </div>
-                  ))
-                )}
-              </div>
-            </div>
-
-            <div className="mt-6 space-y-2.5 border-t border-white/10 pt-4">
+            <div className="mt-4 flex justify-end">
               <button
                 type="button"
-                onClick={handleCopyQuoteAndLine}
-                className="skm-btn flex w-full items-center justify-center gap-1.5 rounded-md bg-[#A67C52] px-4 py-3 text-sm font-bold text-white hover:bg-[#8C6438]"
+                onClick={handleResetQuote}
+                className="text-xs font-semibold text-[#777777] hover:text-[#111111] underline underline-offset-4"
               >
-                <span>複製報價明細並開啟 LINE 審單</span>
-                <span>↗</span>
+                重設為標準安裝（$0）
               </button>
-              <button
-                type="button"
-                onClick={handleCopyQuote}
-                className="skm-btn flex w-full items-center justify-center gap-1.5 rounded-md bg-white/10 px-4 py-2.5 text-sm font-semibold text-stone-200 hover:bg-white/15"
-              >
-                {quoteCopied ? "✓ 已複製明細文字" : "📋 僅複製預估明細"}
-              </button>
-              <p className="text-xs text-stone-400 leading-relaxed">
-                核實日 {SITE_VERIFICATION.lastVerifiedDate} · {AC_INSTALL_FEES.pendingRetailNote}
-              </p>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Inset Group: Progress Bar & Actions */}
-      <div className="skm-card border border-black/[0.08] bg-white p-6 sm:p-7 shadow-2xs">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <span className="text-xs font-bold tracking-wider text-[#A67C52] font-mono">
-              施工監工與避坑進度
+        {/* Right Obsidian Live Instrument Panel (5 cols, sticky on desktop) */}
+        <div
+          id="install-quote-result"
+          className="scroll-mt-20 lg:col-span-5 lg:sticky lg:top-24 rounded-xl bg-[#111111] p-6 sm:p-7 text-white border border-[#A67C52]/35 shadow-sm"
+        >
+          <div className="flex items-center justify-between gap-2 text-xs font-mono">
+            <span className="text-[#D4AF37] font-semibold">即時試算結果</span>
+            <span className="text-stone-400">
+              {SITE_VERIFICATION.lastVerifiedDate} 核實基準
             </span>
-            <div className="mt-1 flex items-baseline gap-2">
-              <span className="text-3xl font-bold tracking-tight text-[#111111] font-mono">
-                {progressPercent}%
-              </span>
-              <span className="text-sm font-medium text-[#777777]">
-                （已查核 {checkedIds.size} / {CHECKLIST_ITEMS.length} 項）
-              </span>
+          </div>
+
+          <p className="mt-3 text-sm text-stone-300">現場額外加價合理區間</p>
+          <p className="mt-1 text-3xl sm:text-4xl font-extrabold font-mono tracking-tight text-[#D4AF37]">
+            {totalMax === 0
+              ? "NT$ 0"
+              : `NT$ ${formatTwd(totalMin)} ～ ${formatTwd(totalMax)}`}
+          </p>
+
+          <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300 border border-emerald-400/25">
+            <span>✓</span>
+            <span>
+              {totalMax === 0
+                ? "目前皆在標準安裝範圍內，無額外加價"
+                : "符合台灣常態施工合理行情區間"}
+            </span>
+          </div>
+
+          {/* Itemized Extra Fees */}
+          <div className="mt-5 border-t border-white/10 pt-4">
+            <p className="text-xs font-mono text-stone-400 mb-3">
+              費用明細清單（超出標準安裝項目）
+            </p>
+            {quoteLines.length === 0 ? (
+              <p className="text-sm text-stone-400">
+                尚未勾選任何超長或特殊施工項目。
+              </p>
+            ) : (
+              <div className="space-y-3">
+                {quoteLines.map((line) => (
+                  <div
+                    key={line.label}
+                    className="flex items-start justify-between gap-3 text-sm"
+                  >
+                    <div>
+                      <p className="font-semibold text-white">{line.label}</p>
+                      <p className="text-xs text-stone-400">{line.qtyText}</p>
+                    </div>
+                    <span className="font-mono font-bold text-[#D4AF37] whitespace-nowrap">
+                      NT$ {formatTwd(line.min)} ～ {formatTwd(line.max)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Standard Included ($0) Reference — Directly from Stitch UX */}
+          <div className="mt-5 border-t border-white/10 pt-4 space-y-2 text-xs text-stone-400">
+            <div className="flex items-center justify-between">
+              <span>標配 {AC_INSTALL_FEES.standardCopperPipeMeters} 米銅管與控制線</span>
+              <span>含於標準安裝 ($0)</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span>室內外機基本定位固定</span>
+              <span>含於標準安裝 ($0)</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span>真空泵抽真空與基本試運轉</span>
+              <span>含於標準安裝 ($0)</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          {/* Primary & Secondary Actions */}
+          <div className="mt-6 space-y-2.5">
+            <button
+              type="button"
+              onClick={handleCopyQuoteAndLine}
+              className="skm-btn flex w-full items-center justify-center gap-1.5 rounded-md bg-[#D4AF37] px-4 py-3 text-sm font-extrabold text-[#111111] hover:bg-[#e0be4e]"
+            >
+              <span>複製報價明細並開啟 LINE 免費審單</span>
+              <span>↗</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleCopyQuote}
+              className="skm-btn flex w-full items-center justify-center gap-1.5 rounded-md bg-white/10 px-4 py-2.5 text-sm font-semibold text-stone-200 border border-white/10 hover:bg-white/15"
+            >
+              {quoteCopied ? "✓ 已複製試算明細至剪貼簿" : "📋 複製試算明細至剪貼簿"}
+            </button>
+          </div>
+
+          <p className="mt-4 text-xs text-stone-400 leading-relaxed">
+            ⓘ 報價區間依台灣第一線市場行情整理（{AC_INSTALL_FEES.pendingRetailNote}），實際費用以師傅現場勘查書面報價單為準。
+          </p>
+        </div>
+      </div>
+
+      {/* Checklist Progress Bar */}
+      <div className="skm-card border border-black/[0.08] bg-white p-6 shadow-2xs">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex-1">
+            <div className="flex items-baseline justify-between gap-2">
+              <p className="text-base font-bold text-[#111111]">
+                施工監工與避坑進度 {progressPercent}%
+                <span className="ml-2 text-sm font-normal text-[#777777]">
+                  （已查核 {checkedIds.size} / {CHECKLIST_ITEMS.length} 項）
+                </span>
+              </p>
+              <span className="font-mono text-sm font-bold text-[#A67C52]">
+                {progressPercent}%
+              </span>
+            </div>
+            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#FAF9F8] border border-black/[0.06]">
+              <div
+                className="h-full rounded-full bg-[#A67C52] transition-all duration-300 ease-out"
+                style={{ width: `${progressPercent}%` }}
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={handleSelectAll}
-              className="skm-btn rounded-md bg-[#FAF9F8] px-3.5 py-1.5 text-xs font-semibold text-[#555555] border border-black/[0.06] hover:text-[#111111]"
+              className="skm-btn rounded-md bg-[#FAF9F8] px-3.5 py-2 text-xs font-semibold text-[#555555] border border-black/[0.08] hover:text-[#111111]"
             >
-              {checkedIds.size === CHECKLIST_ITEMS.length ? "重設清單" : "全選"}
+              {checkedIds.size === CHECKLIST_ITEMS.length ? "重設清單" : "一鍵全選"}
             </button>
             <button
               type="button"
               onClick={handleCopySummary}
-              className="skm-btn inline-flex items-center gap-1.5 rounded-md bg-[#111111] px-4 py-1.5 text-xs font-semibold text-[#D4AF37] border border-[#A67C52]/40 shadow-xs hover:bg-black"
+              className="skm-btn inline-flex items-center gap-1.5 rounded-md bg-[#111111] px-4 py-2 text-xs font-semibold text-[#D4AF37] border border-[#A67C52]/40 shadow-xs hover:bg-black"
             >
-              {copied ? (
-                <>
-                  <span className="text-[#D4AF37]">✓</span>
-                  <span>已複製文字</span>
-                </>
-              ) : (
-                <>
-                  <span>📋</span>
-                  <span>複製檢核表</span>
-                </>
-              )}
+              {copied ? "✓ 已複製報告" : "📋 複製檢核進度報告"}
             </button>
           </div>
         </div>
-
-        {/* Progress Bar */}
-        <div className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-[#FAF9F8] border border-black/[0.06]">
-          <div
-            className="h-full rounded-full bg-[#A67C52] transition-all duration-300 ease-out"
-            style={{ width: `${progressPercent}%` }}
-          />
-        </div>
       </div>
 
-      {/* Taiwan Installation Extra Fees Collapsible Card */}
+      {/* Collapsible 11-Item Market Fee Table */}
       <div className="skm-card overflow-hidden border border-black/[0.08] bg-white shadow-2xs">
         <button
           type="button"
@@ -648,7 +779,7 @@ export function AcInstallChecklist() {
             </div>
           </div>
           <span className="text-sm font-semibold text-[#A67C52] shrink-0 ml-2">
-            {showFeeTable ? "收起行情" : "查看行情 ›"}
+            {showFeeTable ? "收起行情" : "展開行情 ›"}
           </span>
         </button>
 
@@ -666,9 +797,13 @@ export function AcInstallChecklist() {
                 <tbody className="divide-y divide-black/[0.04] text-[#444444]">
                   {TAIWAN_EXTRA_FEES.map((fee) => (
                     <tr key={fee.id} className="hover:bg-[#FAF9F8]">
-                      <td className="px-4 py-3 font-semibold text-[#111111] whitespace-nowrap">{fee.item}</td>
+                      <td className="px-4 py-3 font-semibold text-[#111111] whitespace-nowrap">
+                        {fee.item}
+                      </td>
                       <td className="px-4 py-3 text-[#555555]">{fee.spec}</td>
-                      <td className="px-4 py-3 font-bold font-mono text-[#A67C52] whitespace-nowrap">{fee.price}</td>
+                      <td className="px-4 py-3 font-bold font-mono text-[#A67C52] whitespace-nowrap">
+                        {fee.price}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -681,69 +816,104 @@ export function AcInstallChecklist() {
         )}
       </div>
 
-      {/* Checklist Sections by Stage */}
-      {(["before", "during", "after"] as const).map((stage) => {
-        const stageItems = CHECKLIST_ITEMS.filter((i) => i.stage === stage);
-        const stageConfig = STAGE_CONFIG[stage];
+      {/* Three-Stage Inspection Checklist (Stitch Numbered Badge Layout) */}
+      <div className="space-y-5">
+        <div>
+          <h2 className="text-2xl font-extrabold tracking-tight text-[#111111]">
+            冷氣施工避坑三階段查核
+          </h2>
+          <p className="mt-1 text-base text-[#555555]">
+            點擊方框標記查驗進度，施工現場逐一核對不當冤大頭。
+          </p>
+        </div>
 
-        return (
-          <div key={stage} className="skm-card overflow-hidden border border-black/[0.08] bg-white shadow-2xs">
-            <div className="border-b border-black/[0.05] bg-[#FAF9F8] px-6 py-3.5 flex items-center justify-between">
-              <h3 className="text-base font-bold text-[#111111]">{stageConfig.name}</h3>
-              <span className="rounded-md bg-white px-2.5 py-0.5 text-xs font-semibold text-[#555555] border border-black/[0.06]">
-                {stageConfig.badge}
-              </span>
+        {(["before", "during", "after"] as const).map((stage) => {
+          const stageItems = CHECKLIST_ITEMS.filter((i) => i.stage === stage);
+          const stageConfig = STAGE_CONFIG[stage];
+
+          return (
+            <div
+              key={stage}
+              className="skm-card overflow-hidden border border-black/[0.08] bg-white shadow-2xs"
+            >
+              <div className="border-b border-black/[0.06] bg-[#FAF9F8] px-6 py-4 flex items-center justify-between gap-3">
+                <div className="flex items-start gap-3">
+                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#8C6438] font-mono text-xs font-bold text-white">
+                    {stageConfig.num}
+                  </span>
+                  <div>
+                    <h3 className="text-base sm:text-lg font-bold text-[#111111]">
+                      {stageConfig.name}
+                    </h3>
+                    <p className="text-sm text-[#777777]">{stageConfig.subtitle}</p>
+                  </div>
+                </div>
+                <span className="hidden sm:inline-block rounded-md bg-white px-2.5 py-1 text-xs font-semibold text-[#555555] border border-black/[0.06] shrink-0">
+                  {stageConfig.badge}
+                </span>
+              </div>
+
+              <div className="divide-y divide-black/[0.04] p-2 sm:p-3">
+                {stageItems.map((item) => {
+                  const isChecked = checkedIds.has(item.id);
+                  return (
+                    <label
+                      key={item.id}
+                      className={`flex cursor-pointer items-start gap-3.5 rounded-xl p-3.5 transition-all ${
+                        isChecked ? "bg-[#F7F3EE]/60" : "hover:bg-[#FAF9F8]"
+                      }`}
+                    >
+                      <div className="pt-0.5">
+                        <button
+                          type="button"
+                          onClick={() => toggleItem(item.id)}
+                          aria-pressed={isChecked}
+                          className={`flex h-5 w-5 items-center justify-center rounded border transition-all ${
+                            isChecked
+                              ? "border-[#8C6438] bg-[#8C6438] text-white"
+                              : "border-black/[0.25] bg-white hover:border-[#A67C52]"
+                          }`}
+                        >
+                          {isChecked && (
+                            <svg
+                              className="h-3.5 w-3.5"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              stroke="currentColor"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={3}
+                                d="M5 13l4 4L19 7"
+                              />
+                            </svg>
+                          )}
+                        </button>
+                      </div>
+
+                      <div className="flex-1 select-none">
+                        <p
+                          className={`text-base font-bold transition-colors ${
+                            isChecked
+                              ? "text-[#8C6438] line-through decoration-black/25"
+                              : "text-[#111111]"
+                          }`}
+                        >
+                          {item.label}
+                        </p>
+                        <p className="mt-1 text-base leading-relaxed text-[#555555]">
+                          {item.detail}
+                        </p>
+                      </div>
+                    </label>
+                  );
+                })}
+              </div>
             </div>
-
-            <div className="divide-y divide-black/[0.04] p-2">
-              {stageItems.map((item) => {
-                const isChecked = checkedIds.has(item.id);
-                return (
-                  <label
-                    key={item.id}
-                    className={`flex cursor-pointer items-start gap-3.5 rounded-xl p-3.5 transition-all ${
-                      isChecked
-                        ? "bg-[#FAF9F8]"
-                        : "hover:bg-black/[0.02]"
-                    }`}
-                  >
-                    <div className="pt-0.5">
-                      <button
-                        type="button"
-                        onClick={() => toggleItem(item.id)}
-                        className={`flex h-5 w-5 items-center justify-center rounded-full border transition-all ${
-                          isChecked
-                            ? "border-[#A67C52] bg-[#A67C52] text-white"
-                            : "border-black/[0.2] bg-white hover:border-[#A67C52]"
-                        }`}
-                      >
-                        {isChecked && (
-                          <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                          </svg>
-                        )}
-                      </button>
-                    </div>
-
-                    <div className="flex-1 select-none">
-                      <p
-                        className={`text-base font-bold transition-colors ${
-                          isChecked ? "text-[#A67C52] line-through decoration-black/30" : "text-[#111111]"
-                        }`}
-                      >
-                        {item.label}
-                      </p>
-                      <p className="mt-1 text-base leading-relaxed text-[#555555]">
-                        {item.detail}
-                      </p>
-                    </div>
-                  </label>
-                );
-              })}
-            </div>
-          </div>
-        );
-      })}
+          );
+        })}
+      </div>
 
       {/* LINE Banner CTA */}
       <LineCta
@@ -765,7 +935,7 @@ export function AcInstallChecklist() {
           </div>
           <a
             href="#install-quote-result"
-            className="skm-btn shrink-0 rounded-md bg-[#A67C52] px-3.5 py-2 text-sm font-bold text-white"
+            className="skm-btn shrink-0 rounded-md bg-[#D4AF37] px-3.5 py-2 text-sm font-extrabold text-[#111111]"
           >
             看明細 ↓
           </a>
