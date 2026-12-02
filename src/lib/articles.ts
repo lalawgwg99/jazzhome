@@ -1149,8 +1149,8 @@ export const articles: Article[] = [
     verification: {
       levels: ["spec-verified", "field-tested"],
       specSource: "JazzHome 單一資料源 site-data.ts（2026-11-29 核實台灣市場區間）",
-      lastVerified: "2026-12-02",
-      note: "文中報價拆解為依台灣第一線常見情境與站內行情區間建立之「實務模擬對照」，非單一業者報價；實際費用依現場樓層、管線走向與地區報價為準（對齊全國電子最新官方價目表：待核實）。",
+      lastVerified: "2026-12-03",
+      note: "文中報價拆解為依台灣第一線常見情境與站內行情區間建立之「實務模擬對照」，非單一業者報價；實際費用依現場樓層、管線走向與地區報價為準。安裝行情為市場訪價區間，非對齊任何單一通路價目表。",
     },
     sections: [
       {

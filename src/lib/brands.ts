@@ -115,7 +115,7 @@ export const AC_BRANDS: BrandInfo[] = [
     tierColor: { bg: "bg-[#F7F3EE]", text: "text-[#8C6438]", border: "border-[#A67C52]/30" },
     logoText: "MHI",
     origin: "泰國 (日本原廠三菱重工航太技術)",
-    warranty: { compressor: "15年（業界最長）", allParts: "7年", note: "2026 特級保固：2026 年購買指定系列並上網完成保固登錄，全機 7 年、壓縮機 15 年；非家庭用戶全機 1 年。來源：上洋產業三菱重工空調官網。" },
+    warranty: { compressor: "15年（業界最長）", allParts: "7年", note: "2026 特級保固：2026 年購買指定系列並上網完成保固登錄，全機 7 年、主機板 7 年、壓縮機 15 年；非家庭用戶全機 1 年。來源：上洋產業三菱重工空調官網。" },
     typesSupported: "split",
     splitSeries: [
       { name: "晴空系列 (ZST2 / ZSXT 頂級旗艦)", level: "頂級旗艦", feature: "JETFLOW 航太噴射氣流、3D Auto 廣角超長送風達 17 米、降溫速度市場第一、溫控極度精確" },
@@ -139,7 +139,7 @@ export const AC_BRANDS: BrandInfo[] = [
     tierColor: { bg: "bg-[#F7F3EE]", text: "text-[#8C6438]", border: "border-[#A67C52]/30" },
     logoText: "GENERAL",
     origin: "泰國 / 中國 (日本富士通將軍技術)",
-    warranty: { compressor: "7年", allParts: "7年", note: "官方歷年保固表：2026/01/01–2026/09/30 購買全機 7 年保固，壓縮機含於全機內（無 10 年）；2026 年 10 月以後購買適用保固官方尚未公告，待核實。舊機以購買時保固為準。" },
+    warranty: { compressor: "7年", allParts: "7年", note: "官方 2026–2027 保固通知：2026/01/01–2027/12/31 家庭用戶購買，完成保證書線上登錄或寄回保證書享全機 7 年保固，壓縮機含於全機內（無單獨 10 年）；非家庭用戶全機 1 年。登錄期限官方未載明，舊機以購買時保固為準。來源：台灣富士通將軍 2026-2027 保固通知與歷年保固表（2026.11.9 版）。" },
     typesSupported: "split",
     splitSeries: [
       { name: "nocria Z 旗艦系列", level: "頂級旗艦", feature: "自動濾網打掃機器人、世界初潔淨風科技、0.5℃ 精細微調溫、雙重加熱除菌" },
@@ -163,7 +163,7 @@ export const AC_BRANDS: BrandInfo[] = [
     tierColor: { bg: "bg-[#5856D6]/10", text: "text-[#5856D6]", border: "border-[#5856D6]/20" },
     logoText: "LG",
     origin: "泰國 / 韓國 (LG 雙迴轉壓縮機)",
-    warranty: { compressor: "待核實", allParts: "待核實", note: "LG 台灣官網目前僅公告 2025 年購買活動（完成註冊全機延長至 7 年、壓縮機 10 年，登錄至 2026/01/15）；2026 年購買是否續享官方尚未公告，待核實，購買前請向 LG 確認。" },
+    warranty: { compressor: "待核實", allParts: "待核實", note: "LG 台灣官網目前僅公告 2025 年購買活動（一般全機 3 年，2026/01/15 前完成註冊延長全機 7 年、主機板 7 年，指定機型壓縮機 10 年）；2026 年購買是否續享官方尚未公告，待核實，購買前請向 LG 確認。" },
     typesSupported: "split",
     splitSeries: [
       { name: "DUALCOOL AI 2.0 (極智 / 極淨系列)", level: "頂級智慧", feature: "AI 氣流溫濕智控、AI 凍潔淨化、雙迴轉變頻壓縮機省電 70%、UVnano 紫外線殺菌、Plasmaster 800萬離子" },
@@ -215,7 +215,7 @@ export const AC_BRANDS: BrandInfo[] = [
     tierColor: { bg: "bg-[#10B981]/10", text: "text-[#059669]", border: "border-[#10B981]/20" },
     logoText: "TECO",
     origin: "台灣組裝 (東元重電馬達技術)",
-    warranty: { compressor: "10年", allParts: "7年", note: "家庭用戶完成保固登錄後：全機 7 年、主機板 7 年、壓縮機 10 年；未登錄無法享有完整保固服務，以保證書為準。非家庭用戶全機 1 年。來源：東元家電官方公告。" },
+    warranty: { compressor: "10年", allParts: "7年", note: "2019/01/01 起家庭用戶購買 R410A／R32 變頻家用空調新品（福利品、變頻多聯不適用），完成線上保證書登錄或寄回回函後：全機 7 年、主機板 7 年、壓縮機 10 年；未完成登錄全機 3 年。非家庭用戶全機 1 年。來源：東元家電官方保固公告（2026-07-24）。" },
     typesSupported: "both",
     splitSeries: [
       { name: "HS8 頂級旗艦系列 (2025/2026 最新)", level: "頂級一級", feature: "R32 頂級變頻、CSPF 超一級能效、燦金防鏽鋁鰭片、自體淨除霉、馬達極致耐操" },
@@ -242,7 +242,7 @@ export const AC_BRANDS: BrandInfo[] = [
     tierColor: { bg: "bg-[#10B981]/10", text: "text-[#059669]", border: "border-[#10B981]/20" },
     logoText: "SAMPO",
     origin: "台灣組裝製造",
-    warranty: { compressor: "待核實", allParts: "待核實", note: "聲寶官網與官方說明書未公開冷氣保固年限，年限以隨機保證書規定為準；購買前請向經銷商確認全機與壓縮機年限。" },
+    warranty: { compressor: "待核實", allParts: "待核實", note: "聲寶官網產品頁、服務頁與官方說明書均未公開自有冷氣（AM／AU 系列）保固年限，說明書僅載明依隨機保證書規定；官網瑞智 RECHI 頁的「全機 7 年、壓縮機 10 年」為瑞智品牌、非聲寶自有冷氣。購買前請向經銷商確認全機與壓縮機年限。" },
     typesSupported: "both",
     splitSeries: [
       { name: "VF 新經典系列 / JF 旗艦系列 (最新款)", level: "頂級一級", feature: "七大金級防鏽科技 (炫金散熱片 + U型銅管防鏽處理 + 控制盒保護)、Pico Pure 水離子抑菌、一級變頻冷暖" },
