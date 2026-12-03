@@ -117,8 +117,8 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
         {/* Article Header */}
         <header className="mt-6 border-b border-black/[0.08] pb-8">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#777777]">
-            <span className="flex items-center gap-1.5 font-semibold text-[#8C6438] bg-[#F7F3EE] px-2.5 py-0.5 rounded-full border border-[#A67C52]/30">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#777777]">
+            <span className="flex items-center gap-1.5 font-semibold tracking-[0.12em] text-[#8C6438]">
               <CategoryIconComp size={14} className="text-[#A67C52]" />
               <span>{category.name}研究</span>
             </span>
@@ -131,11 +131,11 @@ export default async function BlogPage({ params }: BlogPageProps) {
             <span>{article.readingMinutes} 分鐘閱讀</span>
           </div>
 
-          <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-[#111111] sm:text-4xl sm:leading-[1.25]">
+          <h1 className="mt-4 font-serif text-[32px] font-bold leading-[1.3] text-[#111111] sm:text-[40px]">
             {article.title}
           </h1>
 
-          <p className="mt-4 text-base leading-relaxed text-[#555555]">
+          <p className="mt-4 text-base leading-[1.8] text-[#555555]">
             {article.description}
           </p>
 
@@ -146,20 +146,20 @@ export default async function BlogPage({ params }: BlogPageProps) {
           )}
         </header>
 
-        {/* 30-Second Key Takeaways Card */}
+        {/* 30-Second Key Takeaways */}
         {article.takeaways && article.takeaways.length > 0 && (
-          <div className="skm-card my-8 bg-white p-6 sm:p-7 border border-[#A67C52]/30 shadow-2xs">
-            <div className="flex items-center gap-2">
-              <span className="text-[#A67C52] text-sm font-bold">✦</span>
-              <h2 className="text-sm font-bold text-[#111111] uppercase tracking-wide">
-                30 秒重點結論速讀
-              </h2>
-            </div>
-            <ul className="mt-3.5 space-y-2.5 text-base text-[#333333]">
+          <div className="my-10 border-t-2 border-[#A67C52] pt-5">
+            <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+              ✦ 30 秒重點結論速讀
+            </p>
+            <ul className="mt-3">
               {article.takeaways.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-2">
-                  <span className="text-[#A67C52] font-bold">✓</span>
-                  <span className="leading-relaxed">{item}</span>
+                <li
+                  key={idx}
+                  className="flex items-start gap-2.5 border-b border-black/[0.05] py-2.5 text-base text-[#333333] last:border-b-0"
+                >
+                  <span className="font-bold text-[#A67C52]">✓</span>
+                  <span className="leading-[1.7]">{item}</span>
                 </li>
               ))}
             </ul>
@@ -167,18 +167,21 @@ export default async function BlogPage({ params }: BlogPageProps) {
         )}
 
         {/* Table of Contents Quick Nav */}
-        <div className="my-6 rounded-xl bg-[#FAF9F8] p-4.5 border border-black/[0.08]">
-          <p className="text-xs font-bold text-[#777777] uppercase tracking-wider font-mono">
+        <div className="my-8">
+          <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#777777]">
             章節目錄導讀
           </p>
-          <div className="mt-2.5 flex flex-wrap gap-2">
+          <div className="mt-2 border-t border-black/[0.08]">
             {article.sections.map((section, idx) => (
               <a
                 key={idx}
                 href={`#section-${idx}`}
-                className="skm-btn rounded-md bg-white px-3 py-1.5 text-xs font-medium text-[#111111] shadow-2xs hover:text-[#A67C52] hover:border-[#A67C52]/50 border border-black/[0.08]"
+                className="flex min-h-[44px] items-center gap-3 border-b border-black/[0.05] text-base font-medium text-[#111111] transition-colors hover:text-[#A67C52]"
               >
-                {section.heading.split("、")[1] || section.heading}
+                <span className="font-mono text-xs font-bold text-[#A67C52]">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span>{section.heading.split("、")[1] || section.heading}</span>
               </a>
             ))}
           </div>
@@ -188,7 +191,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
         <div className="mt-10 space-y-12">
           {article.sections.map((section, idx) => (
             <section key={idx} id={`section-${idx}`} className="space-y-4 scroll-mt-20">
-              <h2 className="text-xl font-bold tracking-tight text-[#111111] sm:text-2xl">
+              <h2 className="font-serif text-[24px] font-bold leading-snug text-[#111111] sm:text-[26px]">
                 {section.heading}
               </h2>
 
@@ -196,7 +199,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
                 {section.body.map((p, pIdx) => (
                   <p
                     key={pIdx}
-                    className="text-base leading-relaxed text-[#333333]"
+                    className="text-base leading-[1.85] text-[#333333]"
                   >
                     {p}
                   </p>
@@ -205,46 +208,44 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
               {/* Table rendering */}
               {section.table && (
-                <div className="my-6 overflow-hidden rounded-xl border border-black/[0.08] bg-white shadow-2xs">
-                  <div className="overflow-x-auto">
-                    <table className="w-full min-w-[540px] text-left text-base">
-                      <thead className="border-b border-black/[0.08] bg-[#FAF9F8] text-base font-bold text-[#111111]">
-                        <tr>
-                          {section.table.headers.map((h, hIdx) => (
-                            <th key={hIdx} className="px-4 py-3.5 whitespace-nowrap">
-                              {h}
-                            </th>
+                <div className="my-6 overflow-x-auto">
+                  <table className="w-full text-left text-base">
+                    <thead className="border-y border-black/[0.12] text-base font-bold text-[#111111]">
+                      <tr>
+                        {section.table.headers.map((h, hIdx) => (
+                          <th key={hIdx} className="py-3 pr-3 align-top">
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-black/[0.05] text-base text-[#444444]">
+                      {section.table.rows.map((row, rIdx) => (
+                        <tr key={rIdx}>
+                          {row.map((cell, cIdx) => (
+                            <td key={cIdx} className="break-words py-3 pr-3 align-top font-medium">
+                              {cell}
+                            </td>
                           ))}
                         </tr>
-                      </thead>
-                      <tbody className="divide-y divide-black/[0.04] text-base text-[#444444]">
-                        {section.table.rows.map((row, rIdx) => (
-                          <tr key={rIdx} className="hover:bg-[#FAF9F8] transition-colors">
-                            {row.map((cell, cIdx) => (
-                              <td key={cIdx} className="px-4 py-3 font-medium">
-                                {cell}
-                              </td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
               )}
 
-              {/* Callout Box rendering */}
+              {/* Callout rendering — color block, full-bleed on mobile */}
               {section.callout && (
                 <div
-                  className={`rounded-xl p-5 border text-base leading-relaxed ${
+                  className={`-mx-4 px-4 py-5 text-base leading-[1.8] sm:-mx-6 sm:px-6 ${
                     section.callout.type === "warning"
-                      ? "border-[#B45309]/30 bg-[#FFFBEB] text-[#92400E]"
+                      ? "bg-[#FFFBEB] text-[#92400E]"
                       : section.callout.type === "tip"
-                      ? "border-[#A67C52]/30 bg-[#F7F3EE] text-[#8C6438]"
-                      : "border-black/[0.08] bg-[#FAF9F8] text-[#111111]"
+                      ? "bg-[#F7F3EE] text-[#8C6438]"
+                      : "bg-[#F3EFE9] text-[#111111]"
                   }`}
                 >
-                  <p className="font-bold flex items-center gap-1.5 mb-1 text-base">
+                  <p className="mb-1 flex items-center gap-1.5 font-bold">
                     <span>
                       {section.callout.type === "warning"
                         ? "⚠️"
@@ -254,35 +255,31 @@ export default async function BlogPage({ params }: BlogPageProps) {
                     </span>
                     <span>{section.callout.title}</span>
                   </p>
-                  <p className="text-base text-inherit/90">
-                    {section.callout.text}
-                  </p>
+                  <p>{section.callout.text}</p>
                 </div>
               )}
             </section>
           ))}
         </div>
 
-        {/* Related Tool Quick Card */}
+        {/* Related Tool */}
         {relatedTool && (
-          <div className="skm-card mt-12 bg-white p-6 sm:p-7 border border-[#A67C52]/30 shadow-2xs">
+          <div className="mt-14 border-t-2 border-[#111111] pt-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="space-y-1">
+              <div>
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FAF9F8] border border-black/[0.06]">
-                    {toolIcons[relatedTool.slug] || <AcIcon size={20} className="text-[#A67C52]" />}
-                  </div>
-                  <p className="text-base font-bold text-[#111111]">
+                  {toolIcons[relatedTool.slug] || <AcIcon size={22} className="text-[#A67C52]" />}
+                  <p className="text-lg font-bold text-[#111111]">
                     搭配使用：{relatedTool.name}
                   </p>
                 </div>
-                <p className="text-xs leading-relaxed text-[#555555]">
+                <p className="mt-1.5 text-sm leading-[1.7] text-[#555555]">
                   {relatedTool.description}
                 </p>
               </div>
               <Link
                 href={`/tools/${relatedTool.slug}`}
-                className="skm-btn inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md bg-[#111111] px-5 py-2.5 text-xs font-semibold text-[#D4AF37] border border-[#A67C52]/40 shadow-xs hover:bg-black"
+                className="skm-btn inline-flex min-h-[48px] shrink-0 items-center justify-center gap-1.5 bg-[#111111] px-5 text-base font-semibold text-[#D4AF37] hover:bg-black"
               >
                 <span>立即開啟試算</span>
                 <span>→</span>

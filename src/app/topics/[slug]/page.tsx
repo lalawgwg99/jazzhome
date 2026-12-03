@@ -77,34 +77,23 @@ export default async function TopicPage({ params }: TopicPageProps) {
             <span className="text-[#111111] font-semibold">{category.name}選品手帳</span>
           </nav>
 
-          <div className="mt-4 flex items-center gap-3.5">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white border border-[#A67C52]/30 shadow-2xs">
-              <CategoryIconComp size={28} className="text-[#A67C52]" />
-            </div>
-            <div>
-              <p className="font-mono text-xs font-semibold tracking-wider text-[#A67C52]">
-                2026 品類選購總覽
-              </p>
-              <h1 className="mt-0.5 text-2xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
-                {category.name}選購、規格與施工避坑手帳
-              </h1>
-            </div>
+          <div className="mt-5">
+            <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+              <CategoryIconComp size={16} className="text-[#A67C52]" />
+              <span>2026 品類選購總覽</span>
+            </p>
+            <h1 className="mt-2 font-serif text-[32px] font-bold leading-[1.3] text-[#111111] sm:text-[40px]">
+              {category.name}選購、規格與施工避坑手帳
+            </h1>
           </div>
 
-          <p className="mt-4 text-base leading-relaxed text-[#52525B] max-w-3xl">
+          <p className="mt-4 max-w-3xl text-base leading-[1.8] text-[#52525B]">
             {category.hubIntro}
           </p>
 
-          <div className="mt-6 flex flex-wrap gap-2 pt-4 border-t border-black/[0.06]">
-            {category.highlights.map((h) => (
-              <span
-                key={h}
-                className="rounded bg-white px-2.5 py-1 text-xs font-mono text-[#27272A] border border-black/[0.08] shadow-2xs"
-              >
-                {h}
-              </span>
-            ))}
-          </div>
+          <p className="mt-5 border-t border-black/[0.06] pt-4 font-mono text-xs leading-relaxed text-[#555555]">
+            {category.highlights.join(" · ")}
+          </p>
         </div>
       </section>
 
@@ -116,7 +105,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
               <p className="font-mono text-xs font-semibold tracking-wider text-[#A67C52]">
                 互動試算工具
               </p>
-              <h2 className="mt-1 text-xl font-extrabold tracking-tight text-[#111111] sm:text-2xl">
+              <h2 className="mt-1 font-serif text-[26px] font-bold text-[#111111]">
                 {category.slug === "air-conditioner" && "冷氣坪數與噸數試算"}
                 {category.slug === "refrigerator" && "冰箱容量與公升數試算"}
                 {category.slug === "washing-machine" && "洗衣機公斤數與洗脫烘決策"}
@@ -138,7 +127,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
               <p className="font-mono text-xs font-semibold tracking-wider text-[#71717A]">
                 2026 品牌規格對照
               </p>
-              <h2 className="mt-1 text-xl font-extrabold tracking-tight text-[#18181B] sm:text-2xl">
+              <h2 className="mt-1 font-serif text-[26px] font-bold text-[#111111]">
                 台灣 10 大冷氣品牌最新規格庫（分離式 vs 窗型）
               </h2>
               <p className="mt-1 text-base text-[#555555]">
@@ -157,41 +146,34 @@ export default async function TopicPage({ params }: TopicPageProps) {
               <p className="font-mono text-xs font-semibold tracking-wider text-[#71717A]">
                 專屬工具庫
               </p>
-              <h2 className="mt-1 text-xl font-extrabold tracking-tight text-[#18181B] sm:text-2xl">
+              <h2 className="mt-1 font-serif text-[26px] font-bold text-[#111111]">
                 {category.name}專屬工具庫
               </h2>
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="border-t border-black/[0.08]">
             {categoryTools.map((tool, idx) => (
               <Link
                 key={tool.slug}
                 href={`/tools/${tool.slug}`}
-                className="skm-card group p-5 bg-white flex flex-col justify-between"
+                className="group flex items-start gap-4 border-b border-black/[0.06] py-5"
               >
-                <div>
-                  <div className="flex items-center justify-between text-xs font-mono text-[#71717A]">
-                    <span>0{idx + 1}</span>
-                  </div>
-
-                  <div className="mt-3 flex items-center gap-2">
-                    <span className="text-xl">{tool.icon}</span>
-                    <h3 className="text-base font-bold text-[#111111] group-hover:text-[#A67C52] transition-colors">
-                      {tool.name}
-                    </h3>
-                  </div>
-
-                  <p className="mt-2 text-base leading-relaxed text-[#555555]">
+                <span className="mt-1 font-mono text-sm font-bold text-[#A67C52]">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <h3 className="flex items-center gap-2 text-lg font-bold text-[#111111] transition-colors group-hover:text-[#A67C52]">
+                    <span>{tool.icon}</span>
+                    <span>{tool.name}</span>
+                  </h3>
+                  <p className="mt-1 text-base leading-[1.7] text-[#555555]">
                     {tool.description}
                   </p>
                 </div>
-
-                <div className="mt-4 flex items-center justify-end border-t border-black/[0.06] pt-3">
-                  <span className="inline-flex items-center gap-1 rounded-md bg-[#FAF9F8] px-3 py-1.5 text-sm font-bold text-[#111111] border border-black/[0.08] group-hover:border-[#A67C52]/60 group-hover:text-[#A67C52] transition-colors">
-                    開啟試算 →
-                  </span>
-                </div>
+                <span className="mt-1 shrink-0 text-base font-bold text-[#8C6438] transition-colors group-hover:text-[#A67C52]">
+                  開啟試算 →
+                </span>
               </Link>
             ))}
           </div>
@@ -203,21 +185,19 @@ export default async function TopicPage({ params }: TopicPageProps) {
             <p className="font-mono text-xs font-semibold tracking-wider text-[#71717A]">
               深度專欄
             </p>
-            <h2 className="mt-1 text-xl font-extrabold tracking-tight text-[#18181B] sm:text-2xl">
+            <h2 className="mt-1 font-serif text-[26px] font-bold text-[#111111]">
               {category.name}深度專欄與避坑指南
             </h2>
           </div>
 
           {categoryArticles.length > 0 ? (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="border-t border-black/[0.08]">
               {categoryArticles.map((article) => (
                 <ArticleCard key={article.slug} article={article} />
               ))}
             </div>
           ) : (
-            <div className="taicalc-card p-8 text-center text-xs text-[#71717A]">
-              專題文章持續整理中。
-            </div>
+            <p className="py-8 text-base text-[#777777]">專題文章持續整理中。</p>
           )}
         </section>
 

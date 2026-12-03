@@ -51,12 +51,11 @@ export default function ToolsPage() {
           </nav>
 
           <div className="mt-4 max-w-3xl">
-            <div className="inline-flex items-center gap-2 font-mono text-xs text-[#8C6438] bg-[#F7F3EE] px-3 py-1 rounded-full border border-[#A67C52]/30 shadow-2xs">
-              <span>✦</span>
-              <span className="font-semibold">2026 全站選購計算器</span>
-            </div>
+            <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+              ✦ 2026 全站選購計算器
+            </p>
 
-            <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
+            <h1 className="mt-3 font-serif text-[32px] font-bold leading-[1.3] text-[#111111] sm:text-[40px]">
               家電選購與施工評估計算器
             </h1>
 
@@ -71,39 +70,29 @@ export default function ToolsPage() {
         </div>
       </section>
 
-      {/* Tools Grid */}
+      {/* Tools Index — numbered rows */}
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-x-12 border-t border-black/[0.08] lg:grid-cols-2">
           {tools.map((tool, idx) => (
             <Link
               key={tool.slug}
               href={`/tools/${tool.slug}`}
-              className="skm-card group flex flex-col justify-between p-6 bg-white"
+              className="group flex items-start gap-4 border-b border-black/[0.06] py-6"
             >
-              <div>
-                <div className="flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#FAF9F8] border border-black/[0.06] shadow-2xs group-hover:border-[#A67C52]/40 transition-colors">
-                    {toolIcons[tool.slug] || <AcIcon size={28} className="text-[#A67C52]" />}
-                  </div>
-                  <span className="font-mono text-xs text-[#777777]">
-                    0{idx + 1}
-                  </span>
-                </div>
-
-                <h2 className="mt-4 text-lg font-bold tracking-wide text-[#111111] group-hover:text-[#A67C52] transition-colors">
-                  {tool.name}
+              <span className="mt-1 font-mono text-sm font-bold text-[#A67C52]">
+                {String(idx + 1).padStart(2, "0")}
+              </span>
+              <div className="min-w-0 flex-1">
+                <h2 className="flex items-center gap-2.5 text-lg font-bold text-[#111111] transition-colors group-hover:text-[#A67C52]">
+                  {toolIcons[tool.slug] || <AcIcon size={28} className="text-[#A67C52]" />}
+                  <span>{tool.name}</span>
                 </h2>
-
-                <p className="mt-2 text-base leading-relaxed text-[#555555]">
+                <p className="mt-1.5 text-base leading-[1.7] text-[#555555]">
                   {tool.description}
                 </p>
-              </div>
-
-              <div className="mt-6 flex items-center justify-end border-t border-black/[0.05] pt-3.5">
-                <span className="inline-flex items-center gap-1.5 rounded-md bg-[#FAF9F8] px-3.5 py-2 text-sm font-bold text-[#111111] border border-black/[0.08] group-hover:border-[#A67C52]/60 group-hover:text-[#A67C52] transition-colors">
-                  <span>開啟試算</span>
-                  <span>→</span>
-                </span>
+                <p className="mt-2.5 text-base font-bold text-[#8C6438] transition-colors group-hover:text-[#A67C52]">
+                  開啟試算 →
+                </p>
               </div>
             </Link>
           ))}

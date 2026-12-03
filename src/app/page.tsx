@@ -106,10 +106,9 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#F7F3EE] px-3 py-1 border border-[#A67C52]/30 text-xs font-semibold text-[#8C6438]">
-                <span>✦</span>
-                <span>家電研究室 — 數字有來源 · 算式公開 · 錯了就認</span>
-              </div>
+              <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+                ✦ 家電研究室 — 數字有來源 · 算式公開 · 錯了就認
+              </p>
 
               <h1 className="mt-5 font-serif text-[42px] font-bold leading-[1.15] tracking-[0.01em] text-[#111111] sm:text-[54px] md:text-[60px]">
                 買家電，
@@ -137,14 +136,14 @@ export default function HomePage() {
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
                   href="/tools"
-                  className="skm-btn inline-flex items-center gap-2 rounded-md bg-[#111111] px-5 py-3 text-base font-semibold text-[#D4AF37] border border-[#A67C52]/40 shadow-xs hover:bg-black"
+                  className="skm-btn inline-flex min-h-[48px] items-center gap-2 bg-[#111111] px-5 text-base font-semibold text-[#D4AF37] hover:bg-black"
                 >
                   <span>開啟 6 支選購計算器</span>
                   <span>→</span>
                 </Link>
                 <Link
                   href="/tools/ac-install-checklist"
-                  className="skm-btn inline-flex items-center gap-1.5 rounded-md bg-white px-5 py-3 text-base font-semibold text-[#111111] border border-black/[0.1] hover:border-[#A67C52]/60 hover:text-[#A67C52] shadow-2xs"
+                  className="skm-btn inline-flex min-h-[48px] items-center gap-1.5 bg-[#F3EFE9] px-5 text-base font-semibold text-[#111111] hover:text-[#A67C52]"
                 >
                   <span>現場安裝加價試算</span>
                   <span>↗</span>
@@ -187,17 +186,17 @@ export default function HomePage() {
               )}
 
               {secondaryArticles.length > 0 && (
-                <div className="mt-8 grid gap-4 border-t border-black/[0.08] pt-6 sm:grid-cols-2">
+                <div className="mt-8 grid gap-x-8 border-t border-black/[0.08] sm:grid-cols-2">
                   {secondaryArticles.map((art) => (
                     <Link
                       key={art.slug}
                       href={`/blog/${art.slug}`}
-                      className="group rounded-xl border border-black/[0.06] bg-[#FAF9F8] p-4 transition-all hover:border-[#A67C52]/50 hover:bg-white"
+                      className="group block border-b border-black/[0.06] py-5 sm:border-b-0"
                     >
                       <span className="font-mono text-xs font-semibold text-[#8C6438]">
                         {CATEGORY_SHORT[art.category] ?? "家電"} · {art.publishedAt}
                       </span>
-                      <h3 className="mt-1.5 text-base font-bold leading-snug text-[#111111] group-hover:text-[#A67C52] transition-colors">
+                      <h3 className="mt-1.5 font-serif text-lg font-bold leading-snug text-[#111111] group-hover:text-[#A67C52] transition-colors">
                         {art.title}
                       </h3>
                     </Link>
@@ -256,7 +255,7 @@ export default function HomePage() {
               <p className="text-xs font-semibold tracking-[0.12em] text-[#8C6438]">
                 只說真話 · 買前先勸退
               </p>
-              <h2 className="mt-1 font-serif text-2xl font-bold text-[#111111] sm:text-3xl">
+              <h2 className="mt-1 font-serif text-[26px] font-bold text-[#111111] sm:text-[32px]">
                 賣場業務不會主動告訴你的 3 件事
               </h2>
             </div>
@@ -268,9 +267,10 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <div className="mt-8 grid gap-x-10 md:grid-cols-3">
             {[
               {
+                n: "01",
                 tag: "報價單紅線",
                 title: "「標準安裝免費」常被現場加價 $8,000+",
                 desc: "忘扣標配 5 米銅管、不寫鐵架材質、把免費廢四機回收混成拆機費——簽約前先對過這 6 條紅線。",
@@ -278,6 +278,7 @@ export default function HomePage() {
                 cta: "看報價單紅線拆解 →",
               },
               {
+                n: "02",
                 tag: "冷氣勸退",
                 title: "陽台放得下，就別硬裝「一對多」冷氣",
                 desc: "共用室外機只要夏天一壞全屋停擺，遠端拉管超長加價與單開一房低頻效率都容易吃虧。",
@@ -285,6 +286,7 @@ export default function HomePage() {
                 cta: "看一對一 vs 一對多拆解 →",
               },
               {
+                n: "03",
                 tag: "洗衣機勸退",
                 title: "這 3 種陽台別買「洗脫烘一體」",
                 desc: "烘乾容量通常只有洗衣量 6 成，4 人家庭塞滿照洗保證烘不乾；先對照人數與 220V 電壓再下單。",
@@ -295,20 +297,23 @@ export default function HomePage() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="skm-card group flex flex-col justify-between bg-white p-6"
+                className="group block border-t-2 border-[#111111] py-6"
               >
-                <div>
-                  <span className="inline-block rounded-full bg-[#F7F3EE] px-2.5 py-0.5 text-xs font-bold text-[#8C6438] border border-[#A67C52]/30">
+                <div className="flex items-baseline justify-between">
+                  <span className="font-mono text-sm font-bold text-[#A67C52]">
+                    {item.n}
+                  </span>
+                  <span className="font-mono text-xs font-semibold tracking-[0.12em] text-[#8C6438]">
                     {item.tag}
                   </span>
-                  <h3 className="mt-3 text-lg font-bold leading-snug text-[#111111] group-hover:text-[#A67C52] transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-base leading-relaxed text-[#555555]">
-                    {item.desc}
-                  </p>
                 </div>
-                <p className="mt-5 border-t border-black/[0.06] pt-3 text-sm font-bold text-[#8C6438] group-hover:text-[#A67C52]">
+                <h3 className="mt-3 font-serif text-xl font-bold leading-snug text-[#111111] group-hover:text-[#A67C52] transition-colors">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-base leading-[1.8] text-[#555555]">
+                  {item.desc}
+                </p>
+                <p className="mt-4 text-base font-bold text-[#8C6438] group-hover:text-[#A67C52]">
                   {item.cta}
                 </p>
               </Link>
