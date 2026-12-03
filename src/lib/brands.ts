@@ -163,7 +163,7 @@ export const AC_BRANDS: BrandInfo[] = [
     tierColor: { bg: "bg-[#5856D6]/10", text: "text-[#5856D6]", border: "border-[#5856D6]/20" },
     logoText: "LG",
     origin: "泰國 / 韓國 (LG 雙迴轉壓縮機)",
-    warranty: { compressor: "待核實", allParts: "待核實", note: "LG 台灣官網目前僅公告 2025 年購買活動（一般全機 3 年，2026/01/15 前完成註冊延長全機 7 年、主機板 7 年，指定機型壓縮機 10 年）；2026 年購買是否續享官方尚未公告，待核實，購買前請向 LG 確認。" },
+    warranty: { compressor: "10年", allParts: "待核實", note: "LG 台灣官方現行頁面載明雙迴轉變頻壓縮機 10 年保固；全機與主機板年限官方產品頁未公開（2025 年購買活動：一般全機 3 年，2026/01/15 前完成註冊延長全機 7 年、主機板 7 年），2026 年購買是否續享待官方公告，購買前請向 LG 確認。" },
     typesSupported: "split",
     splitSeries: [
       { name: "DUALCOOL AI 2.0 (極智 / 極淨系列)", level: "頂級智慧", feature: "AI 氣流溫濕智控、AI 凍潔淨化、雙迴轉變頻壓縮機省電 70%、UVnano 紫外線殺菌、Plasmaster 800萬離子" },
@@ -242,7 +242,7 @@ export const AC_BRANDS: BrandInfo[] = [
     tierColor: { bg: "bg-[#10B981]/10", text: "text-[#059669]", border: "border-[#10B981]/20" },
     logoText: "SAMPO",
     origin: "台灣組裝製造",
-    warranty: { compressor: "待核實", allParts: "待核實", note: "聲寶官網產品頁、服務頁與官方說明書均未公開自有冷氣（AM／AU 系列）保固年限，說明書僅載明依隨機保證書規定；官網瑞智 RECHI 頁的「全機 7 年、壓縮機 10 年」為瑞智品牌、非聲寶自有冷氣。購買前請向經銷商確認全機與壓縮機年限。" },
+    warranty: { compressor: "待核實", allParts: "待核實", note: "聲寶官網產品頁、服務頁與官方說明書均未公開自有冷氣（AM／AU 系列）保固年限，說明書僅載明依隨機保證書規定；官網瑞智 RECHI 頁的「全機 7 年、壓縮機 10 年」為瑞智品牌、非聲寶自有冷氣。現行通路規格普遍標示全機 3 年、壓縮機 10 年、主機板 7 年，購買後一個月內登錄全機升級 7 年（待聲寶官方確認）。購買前請向經銷商確認全機與壓縮機年限。" },
     typesSupported: "both",
     splitSeries: [
       { name: "VF 新經典系列 / JF 旗艦系列 (最新款)", level: "頂級一級", feature: "七大金級防鏽科技 (炫金散熱片 + U型銅管防鏽處理 + 控制盒保護)、Pico Pure 水離子抑菌、一級變頻冷暖" },
