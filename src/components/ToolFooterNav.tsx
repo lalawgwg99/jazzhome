@@ -21,36 +21,41 @@ const SOURCES: Record<string, string> = {
 export function ToolFooterNav({ currentSlug }: { currentSlug: string }) {
   const others = tools.filter((t) => t.slug !== currentSlug);
   return (
-    <div className="mt-10 border-t border-black/[0.06] pt-6">
+    <div className="mt-14 border-t border-black/[0.08] pt-8">
       <div className="flex items-baseline justify-between gap-2">
-        <h2 className="text-base font-bold text-[#111111]">繼續算下一題</h2>
+        <h2 className="text-[26px] font-bold leading-snug text-[#111111]">
+          繼續算下一題
+        </h2>
         <Link
           href="/tools"
-          className="text-sm font-semibold text-[#8C6438] hover:text-[#A67C52] hover:underline"
+          className="shrink-0 text-sm font-semibold text-[#8C6438] hover:text-[#A67C52] hover:underline"
         >
           全部 6 支工具 →
         </Link>
       </div>
-      <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-        {others.map((t) => (
+      <div className="mt-2 divide-y divide-black/[0.08]">
+        {others.map((t, i) => (
           <Link
             key={t.slug}
             href={`/tools/${t.slug}`}
-            className="skm-card group p-4 bg-white"
+            className="group flex min-h-[56px] items-center gap-4 py-4"
           >
-            <div className="flex items-center gap-2 text-sm">
-              <span>{t.icon}</span>
-              <span className="font-bold text-[#111111] group-hover:text-[#A67C52] transition-colors">
-                {t.name}
+            <span className="font-mono text-sm font-semibold text-[#A67C52]">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-base font-bold text-[#111111] transition-colors group-hover:text-[#A67C52]">
+                {t.icon} {t.name}
               </span>
-            </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#555555]">
-              {t.summary}
-            </p>
+              <span className="mt-0.5 block text-sm leading-relaxed text-[#666666]">
+                {t.summary}
+              </span>
+            </span>
+            <span className="shrink-0 font-semibold text-[#A67C52]">→</span>
           </Link>
         ))}
       </div>
-      <p className="mt-4 text-xs leading-relaxed text-[#777777]">
+      <p className="mt-4 text-sm leading-relaxed text-[#777777]">
         ✓ 本頁數字核實於{" "}
         <Link href="/changelog" className="font-semibold text-[#8C6438] hover:underline">
           {SITE_VERIFICATION.lastVerifiedDate}（查看更正紀錄）

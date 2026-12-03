@@ -29,7 +29,7 @@ export function LineCta({
         target="_blank"
         rel="noopener noreferrer"
         onClick={handleClick}
-        className="skm-btn inline-flex items-center gap-2 rounded-full bg-[#111111] px-4 py-2 text-xs font-semibold text-[#D4AF37] border border-[#A67C52]/40 shadow-xs hover:bg-black"
+        className="skm-btn inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#111111] px-4 py-2 text-sm font-semibold text-[#D4AF37] hover:bg-black"
       >
         <LineLogo className="h-4 w-4 text-[#06C755]" />
         <span>LINE 免費諮詢</span>
@@ -39,23 +39,24 @@ export function LineCta({
 
   if (variant === "banner") {
     return (
-      <div className="skm-card bg-white p-6 sm:p-7 border border-[#A67C52]/30 shadow-2xs">
+      <div className="border-t border-black/[0.08] pt-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-2">
-              <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#06C755]/10 text-xs text-[#06C755]">
-                <LineLogo className="h-3.5 w-3.5" />
-              </span>
-              <p className="text-base font-bold text-[#111111]">{title}</p>
-            </div>
-            <p className="max-w-xl text-base leading-relaxed text-[#555555]">{description}</p>
+          <div>
+            <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+              <LineLogo className="h-3.5 w-3.5 text-[#06C755]" />
+              LINE 免費諮詢
+            </p>
+            <p className="mt-2 text-xl font-bold text-[#111111]">{title}</p>
+            <p className="mt-1.5 max-w-xl text-base leading-relaxed text-[#555555]">
+              {description}
+            </p>
           </div>
           <a
             href={lineUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleClick}
-            className="skm-btn inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-[#111111] px-6 py-3 text-sm font-semibold text-[#D4AF37] border border-[#A67C52]/40 shadow-xs hover:bg-black"
+            className="skm-btn inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-md bg-[#111111] px-6 py-3 text-sm font-semibold text-[#D4AF37] hover:bg-black"
           >
             <LineLogo className="h-4 w-4 text-[#06C755]" />
             <span>傳照片免費評估 ↗</span>
@@ -66,27 +67,26 @@ export function LineCta({
   }
 
   return (
-    <div className="skm-card bg-white p-6 sm:p-7 border border-black/[0.08] shadow-2xs">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FAF9F8] border border-black/[0.06]">
-          <LineLogo className="h-6 w-6 text-[#06C755]" />
-        </div>
-        <div className="flex-1 space-y-2">
-          <p className="text-base font-bold text-[#111111]">{title}</p>
-          <p className="text-xs sm:text-sm leading-relaxed text-[#555555]">{description}</p>
-          <div className="pt-2">
-            <a
-              href={lineUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={handleClick}
-              className="skm-btn inline-flex items-center gap-2 rounded-md bg-[#111111] px-5 py-2.5 text-xs font-semibold text-[#D4AF37] border border-[#A67C52]/40 shadow-xs hover:bg-black"
-            >
-              <span>加入 LINE 官方帳號諮詢</span>
-              <span>→</span>
-            </a>
-          </div>
-        </div>
+    <div className="border-t border-black/[0.08] pt-8">
+      <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+        <LineLogo className="h-3.5 w-3.5 text-[#06C755]" />
+        LINE 免費諮詢
+      </p>
+      <p className="mt-2 text-xl font-bold text-[#111111]">{title}</p>
+      <p className="mt-1.5 max-w-xl text-base leading-relaxed text-[#555555]">
+        {description}
+      </p>
+      <div className="mt-4">
+        <a
+          href={lineUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={handleClick}
+          className="skm-btn inline-flex min-h-[48px] items-center gap-2 rounded-md bg-[#111111] px-5 py-3 text-sm font-semibold text-[#D4AF37] hover:bg-black"
+        >
+          <span>加入 LINE 官方帳號諮詢</span>
+          <span>→</span>
+        </a>
       </div>
     </div>
   );

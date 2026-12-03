@@ -36,11 +36,8 @@ export default function RefrigeratorCalculatorPage() {
         </nav>
 
         <div className="mt-4 max-w-2xl">
-          <div className="inline-flex items-center gap-2 font-mono text-xs text-[#8C6438] bg-[#F7F3EE] px-3 py-1 rounded-full border border-[#A67C52]/30 shadow-2xs">
-            <span>✦</span>
-            <span className="font-semibold">科學容量公式 · 門寬動線避坑</span>
-          </div>
-          <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-[#111111] sm:text-3xl">
+          <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">✦ 科學容量公式 · 門寬動線避坑</p>
+          <h1 className="mt-3 font-serif text-[32px] font-bold leading-tight text-[#111111] sm:text-[40px]">
             冰箱容量與格局試算器
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">

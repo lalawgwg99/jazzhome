@@ -55,7 +55,7 @@ export function Header() {
             href={lineUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="skm-btn inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-3.5 sm:px-5 py-2 text-xs sm:text-sm font-medium text-[#D4AF37] border border-[#A67C52]/40 shadow-xs hover:bg-black whitespace-nowrap"
+            className="skm-btn inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#111111] px-3.5 sm:px-5 py-2 text-xs sm:text-sm font-medium text-[#D4AF37] hover:bg-black whitespace-nowrap"
           >
             <span className="sm:hidden">LINE 審圖</span>
             <span className="hidden sm:inline">LINE 免費審圖諮詢</span>
@@ -65,7 +65,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="flex h-9 w-9 items-center justify-center rounded-md border border-black/[0.1] md:hidden text-sm text-[#111111]"
+            className="flex h-11 w-11 items-center justify-center rounded-md bg-[#F3EFE9] md:hidden text-base text-[#111111]"
             aria-label="開啟選單"
           >
             {mobileOpen ? "✕" : "☰"}
@@ -111,20 +111,20 @@ export function Footer() {
             全站冷房算式、CSPF 能效等級與補助金額，均對照中華民國主管機關當年度最新法規與官方公告：
           </p>
 
-          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-sm">
-            <div className="rounded-lg bg-white p-3.5 border border-black/[0.06] shadow-2xs">
+          <div className="mt-6 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="border-t border-black/[0.08] pt-4">
               <p className="font-bold text-[#111111]">{SCRAP_SUBSIDY.officialName}</p>
               <p className="text-[#555555] mt-1 font-sans">住宅家電汰舊換新節能補助 ${formatTwd(SCRAP_SUBSIDY.amount)} 元</p>
             </div>
-            <div className="rounded-lg bg-white p-3.5 border border-black/[0.06] shadow-2xs">
+            <div className="border-t border-black/[0.08] pt-4">
               <p className="font-bold text-[#111111]">{TAX_REFUND.officialName}</p>
               <p className="text-[#555555] mt-1 font-sans">貨物稅條例第11條之1節能電器退稅 (${formatTwd(TAX_REFUND.minAmount)}~${formatTwd(TAX_REFUND.maxAmount)}，依機種與級距而定)</p>
             </div>
-            <div className="rounded-lg bg-white p-3.5 border border-black/[0.06] shadow-2xs">
+            <div className="border-t border-black/[0.08] pt-4">
               <p className="font-bold text-[#111111]">經濟部標準檢驗局</p>
               <p className="text-[#555555] mt-1 font-sans">CNS 14409 冷氣機 CSPF 能源效率等級標準</p>
             </div>
-            <div className="rounded-lg bg-white p-3.5 border border-black/[0.06] shadow-2xs">
+            <div className="border-t border-black/[0.08] pt-4">
               <p className="font-bold text-[#111111]">各大品牌 2026 原廠手冊</p>
               <p className="text-[#555555] mt-1 font-sans">大金、國際、日立、三菱等最新型錄規格</p>
             </div>
