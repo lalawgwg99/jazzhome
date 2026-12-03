@@ -146,6 +146,20 @@ export default async function BlogPage({ params }: BlogPageProps) {
           )}
         </header>
 
+        {/* Article hero image */}
+        {article.image && (
+          <figure className="mt-8">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={article.image}
+              alt={article.imageAlt ?? article.title}
+              width={1280}
+              height={720}
+              className="aspect-[16/9] w-full object-cover"
+            />
+          </figure>
+        )}
+
         {/* 30-Second Key Takeaways */}
         {article.takeaways && article.takeaways.length > 0 && (
           <div className="my-10 border-t-2 border-[#A67C52] pt-5">

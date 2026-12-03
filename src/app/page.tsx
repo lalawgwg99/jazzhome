@@ -166,6 +166,16 @@ export default function HomePage() {
             <div className="py-10 sm:py-12 lg:col-span-7 lg:border-r lg:border-black/[0.08] lg:pr-10">
               {featured && (
                 <Link href={`/blog/${featured.slug}`} className="group block">
+                  {featured.image && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={featured.image}
+                      alt={featured.imageAlt ?? featured.title}
+                      width={1280}
+                      height={720}
+                      className="mb-5 aspect-[16/9] w-full object-cover"
+                    />
+                  )}
                   <p className="text-xs font-semibold tracking-[0.12em] text-[#8C6438]">
                     本期專欄 · {CATEGORY_SHORT[featured.category] ?? "家電"}
                   </p>

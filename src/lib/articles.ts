@@ -34,6 +34,8 @@ export interface Article {
   updatedAt?: string;
   readingMinutes: number;
   featured?: boolean;
+  image?: string; // 專欄主圖（public/images/articles/ 下的 webp）
+  imageAlt?: string;
   takeaways?: string[]; // 30秒重點摘要 (Apple Newsroom / Wirecutter 專業可讀性)
   sections: ArticleSection[];
   affiliateProducts?: AffiliateProduct[];
@@ -897,6 +899,8 @@ export const articles: Article[] = [
   },
   {
     slug: "refrigerator-winter-power-myths",
+    image: "/images/articles/fridge-winter.webp",
+    imageAlt: "冬天把採買食材放進冰箱的廚房插畫",
     title: "冰箱冬天耗電反而高？變頻壓縮機的 3 個誤解",
     description:
       "冬天氣溫低，冰箱壓縮機理應更輕鬆，為什麼有人覺得電費沒降？拆解環境溫度、變頻與定頻壓縮機的運作差異，以及太冷的陽台反而讓冷凍室升溫的盲點。",
@@ -1342,6 +1346,8 @@ export const articles: Article[] = [
   },
   {
     slug: "ac-winter-heating-cost-calculation",
+    image: "/images/articles/ac-winter-heating.webp",
+    imageAlt: "變頻冷氣開暖氣的客廳插畫：窗外寒流、室內暖風",
     title: "變頻冷氣冬天開暖氣耗電嗎？一小時與一整個冬天的試算，附 4 個設定技巧",
     description:
       "冷氣暖氣不是用電熱絲發熱，而是把室外熱量搬進室內。用台電非夏月電價與暖房 COP 試算：一小時多少錢、一整個冬天多少錢，以及寒流時為什麼會變貴。",

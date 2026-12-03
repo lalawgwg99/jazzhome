@@ -1,6 +1,7 @@
 "use client";
 
 import { useState} from "react";
+import { AcInstallDiagram } from "./diagrams";
 import { LineCta} from "@/components/LineCta";
 import { lineUrl} from "@/lib/monetization";
 import {
@@ -359,6 +360,8 @@ selected? "text-[#D4AF37]": "text-[#8C6438]"
 })}
 </div>
 </div>
+
+<AcInstallDiagram />
 
 {/* Step 02: Copper Pipe Length */}
 <div className="mt-10 border-t border-black/[0.08] pt-8">

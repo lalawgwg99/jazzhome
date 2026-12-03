@@ -1,6 +1,7 @@
 "use client";
 
 import { useState} from "react";
+import { TvDistanceDiagram } from "./diagrams";
 import { LineCta} from "@/components/LineCta";
 import { lineUrl} from "@/lib/monetization";
 import { SITE_VERIFICATION} from "@/lib/site-data";
@@ -103,6 +104,8 @@ mode === "distance"
 </button>
 </div>
 </div>
+
+<TvDistanceDiagram />
 
 {/* Step 02: Value Selection */}
 <div className="mt-10 border-t border-black/[0.08] pt-8">
