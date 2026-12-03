@@ -203,6 +203,17 @@ export default function HomePage() {
                       href={`/blog/${art.slug}`}
                       className="group block border-b border-black/[0.06] py-5 sm:border-b-0"
                     >
+                      {art.image && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={art.image}
+                          alt={art.imageAlt ?? art.title}
+                          width={1280}
+                          height={720}
+                          loading="lazy"
+                          className="mb-3 aspect-[16/9] w-full object-cover"
+                        />
+                      )}
                       <span className="font-mono text-xs font-semibold text-[#8C6438]">
                         {CATEGORY_SHORT[art.category] ?? "家電"} · {art.publishedAt}
                       </span>

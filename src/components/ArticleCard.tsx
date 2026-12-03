@@ -12,6 +12,17 @@ export function ArticleCard({ article }: ArticleCardProps) {
   return (
     <article className="group border-b border-black/[0.06]">
       <Link href={`/blog/${article.slug}`} className="block py-5">
+        {article.image && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={article.image}
+            alt={article.imageAlt ?? article.title}
+            width={1280}
+            height={720}
+            loading="lazy"
+            className="mb-4 aspect-[16/9] w-full object-cover"
+          />
+        )}
         <p className="flex items-baseline gap-2.5 font-mono text-xs text-[#777777]">
           <span className="font-semibold tracking-[0.12em] text-[#8C6438]">
             {category?.name}

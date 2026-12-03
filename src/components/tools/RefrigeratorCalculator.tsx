@@ -1,6 +1,7 @@
 "use client";
 
 import { useState} from "react";
+import { FridgeDoorDiagram } from "./diagrams";
 import { LineCta} from "@/components/LineCta";
 import { lineUrl} from "@/lib/monetization";
 import {
@@ -249,6 +250,8 @@ selected? "text-stone-300": "text-[#666666]"
 })}
 </div>
 </div>
+
+<FridgeDoorDiagram />
 
 {/* Preferences */}
 <div className="mt-10 border-t border-black/[0.08] pt-8">

@@ -140,3 +140,161 @@ export function AcInstallDiagram() {
     </figure>
   );
 }
+
+export function AcHeatDiagram() {
+  return (
+    <figure className="mt-6">
+      <svg
+        viewBox="0 0 720 400"
+        role="img"
+        aria-label="冷氣熱源加成示意圖：頂樓、西曬、挑高與開放空間如何增加冷房負荷"
+        className="h-auto w-full"
+      >
+        {/* roof sun */}
+        <circle cx="360" cy="34" r="17" fill="none" stroke={GOLD} strokeWidth="2.5" />
+        <path d="M360 6 v-4 M332 16 l-4 -4 M388 16 l4 -4 M326 34 h-6 M394 34 h6" stroke={GOLD} strokeWidth="2.5" />
+        <path d="M330 56 l-8 14 M360 58 v16 M390 56 l8 14" stroke={GOLD} strokeWidth="2.2" />
+        <text x="430" y="40" fontSize="22" fontWeight="700" fill={GOLD}>
+          頂樓日曬 +20%
+        </text>
+        {/* room */}
+        <rect x="120" y="86" width="480" height="250" fill="none" stroke={INK} strokeWidth="2.5" />
+        <line x1="120" y1="336" x2="600" y2="336" stroke={INK} strokeWidth="2.5" />
+        {/* west window */}
+        <rect x="120" y="140" width="10" height="110" fill="#F3D9A4" />
+        <path d="M70 160 l34 12 M66 196 l38 6 M70 232 l34 -10" stroke={GOLD} strokeWidth="2.5" />
+        <text x="30" y="132" fontSize="22" fontWeight="700" fill={GOLD}>
+          西曬
+        </text>
+        <text x="30" y="160" fontSize="21" fill={GREY}>
+          +20%
+        </text>
+        {/* AC unit */}
+        <rect x="440" y="104" width="130" height="40" rx="7" fill="#FFFFFF" stroke={INK} strokeWidth="2.5" />
+        <path d="M470 152 q5 20 -3 34 M505 152 q5 20 -3 34 M540 152 q5 20 -3 34" fill="none" stroke={GOLD} strokeWidth="2.2" />
+        <text x="505" y="98" textAnchor="middle" fontSize="21" fill={GREY}>
+          冷氣
+        </text>
+        {/* high ceiling dimension */}
+        <line x1="632" y1="86" x2="632" y2="336" stroke={INK} strokeWidth="2" />
+        <path d="M632 86 l-5 12 h10 z M632 336 l-5 -12 h10 z" fill={INK} />
+        <text x="644" y="200" fontSize="22" fontWeight="700" fill={GOLD}>
+          挑高
+        </text>
+        <text x="644" y="228" fontSize="21" fill={GREY}>
+          +15%
+        </text>
+        {/* open plan arrow */}
+        <path d="M600 290 h56 M644 282 l12 8 -12 8" stroke={GOLD} strokeWidth="2.5" fill="none" />
+        <text x="600" y="322" fontSize="21" fill={GREY}>
+          連通餐廚
+        </text>
+        {/* sofa */}
+        <path d="M190 336 v-44 q0 -10 10 -10 h14 v34 h64 v20" fill="none" stroke={INK} strokeWidth="2.5" />
+        <text x="360" y="382" textAnchor="middle" fontSize="22" fill={GREY}>
+          熱源越多，要買的噸數越大（加成上限 +40%）
+        </text>
+      </svg>
+      <figcaption className="mt-2 text-sm leading-[1.7] text-[#777777]">
+        頂樓與西曬各 +20%、挑高與開放連通各 +15%，多項同時成立時加成合計上限 +40%。
+      </figcaption>
+    </figure>
+  );
+}
+
+export function FridgeDoorDiagram() {
+  return (
+    <figure className="mt-6">
+      <svg
+        viewBox="0 0 720 380"
+        role="img"
+        aria-label="冰箱門寬動線示意圖：冰箱寬度、門洞寬度與轉彎空間"
+        className="h-auto w-full"
+      >
+        {/* walls (top-down plan) */}
+        <path d="M60 90 H330 M420 90 H660" stroke={INK} strokeWidth="3" />
+        <text x="375" y="76" textAnchor="middle" fontSize="22" fontWeight="700" fill={GOLD}>
+          門洞
+        </text>
+        {/* doorway width arrow */}
+        <line x1="330" y1="116" x2="420" y2="116" stroke={GOLD} strokeWidth="2.2" />
+        <path d="M330 116 l12 -5 v10 z M420 116 l-12 -5 v10 z" fill={GOLD} />
+        <text x="375" y="146" textAnchor="middle" fontSize="21" fill={GREY}>
+          要比冰箱寬
+        </text>
+        {/* fridge */}
+        <rect x="318" y="180" width="114" height="76" fill="#F3EFE9" stroke={INK} strokeWidth="2.5" />
+        <line x1="375" y1="180" x2="375" y2="256" stroke={INK} strokeWidth="1.6" />
+        <text x="375" y="224" textAnchor="middle" fontSize="22" fontWeight="700" fill={INK}>
+          冰箱
+        </text>
+        {/* fridge width arrow */}
+        <line x1="318" y1="278" x2="432" y2="278" stroke={INK} strokeWidth="2.2" />
+        <path d="M318 278 l12 -5 v10 z M432 278 l-12 -5 v10 z" fill={INK} />
+        <text x="375" y="308" textAnchor="middle" fontSize="21" fill={GREY}>
+          冰箱寬度
+        </text>
+        {/* moving path */}
+        <path d="M375 330 V256" stroke={GOLD} strokeWidth="2.5" strokeDasharray="8 6" />
+        <path d="M375 180 V150" stroke={GOLD} strokeWidth="2.5" strokeDasharray="8 6" />
+        <path d="M375 150 l-6 12 h12 z" fill={GOLD} />
+        {/* turn radius note */}
+        <path d="M520 330 a90 90 0 0 1 90 -90" fill="none" stroke={GREY} strokeWidth="2" strokeDasharray="6 6" />
+        <text x="560" y="330" fontSize="21" fill={GREY}>
+          走道轉彎
+        </text>
+        <text x="560" y="356" fontSize="21" fill={GREY}>
+          要留迴轉空間
+        </text>
+        <text x="120" y="76" fontSize="22" fill={GREY}>
+          廚房
+        </text>
+        <text x="120" y="356" fontSize="22" fill={GREY}>
+          客廳／玄關
+        </text>
+      </svg>
+      <figcaption className="mt-2 text-sm leading-[1.7] text-[#777777]">
+        量寬度時把門洞、電梯與走道轉彎一起量；冰箱寬度加上兩側各 1–2 公分散熱間隙，才是真正需要的空間。
+      </figcaption>
+    </figure>
+  );
+}
+
+export function WasherCapacityDiagram() {
+  const tiers = [
+    { kg: "8 kg", who: "1–2 人", r: 34 },
+    { kg: "11 kg", who: "3–4 人", r: 44 },
+    { kg: "14 kg", who: "5 人以上", r: 54 },
+    { kg: "17 kg", who: "雙人厚冬被", r: 64 },
+  ];
+  return (
+    <figure className="mt-6">
+      <svg
+        viewBox="0 0 720 330"
+        role="img"
+        aria-label="洗衣機公斤數對照示意圖：8、11、14、17 公斤分別適合的人數與被單"
+        className="h-auto w-full"
+      >
+        <line x1="24" y1="268" x2="696" y2="268" stroke={INK} strokeWidth="2.5" />
+        {tiers.map((t, i) => {
+          const cx = 105 + i * 170;
+          return (
+            <g key={t.kg}>
+              <circle cx={cx} cy={268 - t.r} r={t.r} fill="#F3EFE9" stroke={INK} strokeWidth="2.5" />
+              <circle cx={cx} cy={268 - t.r} r={t.r * 0.55} fill="none" stroke={GOLD} strokeWidth="2.2" />
+              <text x={cx} y={268 - t.r * 2 - 14} textAnchor="middle" fontSize="25" fontWeight="700" fill={INK}>
+                {t.kg}
+              </text>
+              <text x={cx} y={300} textAnchor="middle" fontSize="22" fill={GREY}>
+                {t.who}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+      <figcaption className="mt-2 text-sm leading-[1.7] text-[#777777]">
+        公斤數看的是最重的那一洗：冬天厚被塞不進去，日常衣服再少也沒用；烘乾量約只有洗衣量的 6 成。
+      </figcaption>
+    </figure>
+  );
+}

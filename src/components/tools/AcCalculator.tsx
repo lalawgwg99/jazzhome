@@ -1,6 +1,7 @@
 "use client";
 
 import { useState} from "react";
+import { AcHeatDiagram } from "./diagrams";
 import Link from "next/link";
 import { LineCta} from "@/components/LineCta";
 import { lineUrl} from "@/lib/monetization";
@@ -297,6 +298,8 @@ onChange={setHasHeavyHeat}
 />
 </div>
 </div>
+
+<AcHeatDiagram />
 
 {/* Step 03: Old AC Scrap Toggle */}
 <div className="mt-10 border-t border-black/[0.08] pt-8">

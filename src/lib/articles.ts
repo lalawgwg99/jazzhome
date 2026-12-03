@@ -46,6 +46,8 @@ export interface Article {
 export const articles: Article[] = [
   {
     slug: "ac-2026-subsidies-and-tax-refund",
+    image: "/images/articles/ac-2026-subsidies-and-tax-refund.webp",
+    imageAlt: "在家算冷氣補助與退稅的插畫：計算機、存錢筒與新冷氣",
     title: `2026 台灣冷氣節能補助與退稅全攻略：最高現省 ${formatTwd(COMBINED_SUBSIDY_MAX)} 元申請流程與避坑`,
     description:
       `經濟部住宅家電汰舊換新節能補助（${formatTwd(SCRAP_SUBSIDY.amount)}元）與財政部貨物稅退稅（最高${formatTwd(TAX_REFUND.maxAmount)}元）合併申請教學。發票品名、廢四機回收聯單與退稅帳戶注意事項一次搞懂。`,
@@ -113,6 +115,8 @@ export const articles: Article[] = [
   },
   {
     slug: "ac-brand-comparison-taiwan",
+    image: "/images/articles/ac-brand-comparison-taiwan.webp",
+    imageAlt: "賣場展示牆上一排不同設計的冷氣插畫",
     title: "2026 台灣五大冷氣品牌深度評比：大金、日立、國際、三菱電機、三菱重工誰最適合你？",
     description:
       "日本原裝 vs 台灣組裝、壓縮機技術、CSPF 省電能效、防霉防臭塗層與售後維修速度。深入解析台灣消費者最在意的 5 大冷氣品牌定位與真實優缺點。",
@@ -170,6 +174,8 @@ export const articles: Article[] = [
   },
   {
     slug: "air-conditioner-tonnage-guide",
+    image: "/images/articles/air-conditioner-tonnage-guide.webp",
+    imageAlt: "用捲尺量客廳坪數選冷氣噸數的插畫",
     title: "冷氣坪數怎麼算？1 坪要幾噸冷氣一次搞懂（附 2026 台灣實務對照表）",
     description:
       "買冷氣最怕吹不涼或買太大浪費電。用台灣常見室內坪數對照表，教你精確估算冷氣噸數與 kW 冷房能力，頂樓西曬加成一次算好。",
@@ -242,6 +248,8 @@ export const articles: Article[] = [
   },
   {
     slug: "ac-install-pitfalls",
+    image: "/images/articles/ac-install-pitfalls.webp",
+    imageAlt: "技師站梯子安裝冷氣室內機的插畫",
     title: "冷氣安裝 10 大避坑指南與台灣現場加價行情：室外機、排水、管線與驗收",
     description:
       "冷氣三分靠機器，七分靠安裝！第一線安裝實務整理。室外機散熱空間、排水走管、洗洞抽真空、保固範圍與標準安裝額外加價收費標準，簽約必看。",
@@ -286,6 +294,8 @@ export const articles: Article[] = [
   },
   {
     slug: "refrigerator-japanese-vs-french-door",
+    image: "/images/articles/refrigerator-japanese-vs-french-door.webp",
+    imageAlt: "日系多門冰箱與法式對開冰箱並排比較的插畫",
     title: "日系多門 vs 法式十字對開：蔬果室在中間好用嗎？台灣主婦熱門痛點對決",
     description:
       "日本原裝五六門（Panasonic/Hitachi/Mitsubishi）與歐美法式四門對開（LG/Samsung/Whirlpool）深度比較。解析蔬果室高度、自動製冰管路清潔、大湯鍋平放收納與廚房動線。",
@@ -336,6 +346,8 @@ export const articles: Article[] = [
   },
   {
     slug: "refrigerator-costco-stocking-guide",
+    image: "/images/articles/refrigerator-costco-stocking-guide.webp",
+    imageAlt: "把好市多大量採買食材放進冰箱的插畫",
     title: "好市多大採購必看！大冷凍室冰箱挑選指南與保鮮黑科技實測",
     description:
       "愛買 Costco 牛排生鮮、冷凍水餃與炸物？傳統冰箱冷凍庫永遠塞不下。教你挑選冷凍佔比超過 35% 的大冷凍室冰箱，以及 -3°C 微凍結、瞬冷凍保鮮技術解析。",
@@ -376,6 +388,8 @@ export const articles: Article[] = [
   },
   {
     slug: "refrigerator-capacity-guide",
+    image: "/images/articles/refrigerator-capacity-guide.webp",
+    imageAlt: "冰箱裝滿食材、全家在餐桌用餐的廚房插畫",
     title: "冰箱公升數怎麼挑？一人 100L 公式、好市多囤貨與大家庭容量精算法",
     description:
       "買太小天天塞爆、買太大耗電佔廚房。完整拆解同住人數基礎公式、自煮頻率、好市多大包裝冷凍佔比，以及進門搬運動線與左右散熱預留標準。",
@@ -440,6 +454,8 @@ export const articles: Article[] = [
   },
   {
     slug: "inverter-vs-fixed-ac",
+    image: "/images/articles/inverter-vs-fixed-ac.webp",
+    imageAlt: "變頻冷氣平穩送風與定頻冷氣間歇運轉對比插畫",
     title: "變頻冷氣 vs 定頻冷氣真實電費差距：CSPF 能效換算、開機 8 小時耗電量與汰舊換新回本年限",
     description:
       "定頻冷氣真的比較耗電嗎？租屋族或客房值得換變頻嗎？深度拆解壓縮機啟動電流、CSPF 季節能效比計算，以及實測每天開 8 小時每月電費差價與 2026 補助回本試算。",
@@ -497,6 +513,8 @@ export const articles: Article[] = [
   },
   {
     slug: "washing-machine-drum-vs-top",
+    image: "/images/articles/washing-machine-drum-vs-top.webp",
+    imageAlt: "滾筒洗衣機與直立式洗衣機並排的插畫",
     title: "滾筒洗衣機 vs 直立洗衣機全方位評比：省水耗電、衣物打結、洗淨力與陽台開門空間對決",
     description:
       "滾筒真的洗比較乾淨嗎？直立式洗程真的比較快嗎？從摔打式洗滌原理、溫水去油垢、用水量電費差距、洗脫烘一體便利性到陽台開門迴旋半徑，幫你做出零後悔決策。",
@@ -553,6 +571,8 @@ export const articles: Article[] = [
   },
   {
     slug: "tv-size-distance-guide",
+    image: "/images/articles/tv-size-distance-guide.webp",
+    imageAlt: "在沙發上看大電視的客廳插畫",
     title: "4K 電視觀看距離與尺寸全對照：沙發 2~3.5 公尺黃金比例與 40° 劇院沉浸視野實測",
     description:
       "買 65 吋怕太近壓迫、買 55 吋怕太小後悔？完整拆解 THX 40° 劇院沉浸視野與 SMPTE 30° 日常舒適視角公式，附客廳沙發深度與電視壁掛高度精算表。",
@@ -620,6 +640,8 @@ export const articles: Article[] = [
   },
   {
     slug: "tv-oled-vs-qled",
+    image: "/images/articles/tv-oled-vs-qled.webp",
+    imageAlt: "兩台電視同播星空夜景、深黑與鮮豔對比的插畫",
     title: "OLED vs Mini-LED vs QLED 電視面板終極對決：暗室純黑、客廳採光反光與防烙印實測指南",
     description:
       "OLED 真的會烙印嗎？Mini-LED 亮度有多強？深度評比自發光純黑對比、HDR 峰值亮度、大落地窗反光抗眩光處理，以及 120Hz/144Hz PS5 遊戲低延遲支援。",
@@ -675,6 +697,8 @@ export const articles: Article[] = [
   },
   {
     slug: "ac-copper-pipe-leak-pitfalls",
+    image: "/images/articles/ac-copper-pipe-leak-pitfalls.webp",
+    imageAlt: "技師用壓力錶檢查室外機銅管的插畫",
     title: "冷氣安裝 3 大致命血淚避坑：沼氣腐蝕穿孔、抽真空不足、排水倒灌滲水實務解析",
     description:
       "冷氣壞掉 80% 不是機器問題，而是安裝偷工減料。深度剖析大樓排水管沼氣侵蝕鋁鰭片、抽真空未達 15 分鐘導致壓縮機酸化，以及排水坡度倒灌的防範方法。",
@@ -734,6 +758,8 @@ export const articles: Article[] = [
   },
   {
     slug: "refrigerator-kitchen-clearance-guide",
+    image: "/images/articles/refrigerator-kitchen-clearance-guide.webp",
+    imageAlt: "搬運工用推車把冰箱推進窄門框的插畫",
     title: "買冰箱量尺寸全攻略：大門淨寬、電梯對角線、廚房散熱死角與老屋樓梯搬運避坑",
     description:
       "全台冰箱退貨原因第一名不是功能不喜歡，而是「師傅送到現場進不去」！完整拆解電梯門淨寬、住家內玄關門框、廚房走道迴旋半徑與左右散熱預留標準。",
@@ -779,6 +805,8 @@ export const articles: Article[] = [
   },
   {
     slug: "washing-machine-balcony-plumbing-guide",
+    image: "/images/articles/washing-machine-balcony-plumbing-guide.webp",
+    imageAlt: "陽台洗衣機排水管接到地排的插畫",
     title: "陽台洗衣機水電安裝指南：220V 電壓改裝、排水孔溢水回堵與熱泵乾衣機堆疊規劃",
     description:
       "陽台裝洗衣機最怕水電規格不合！深度解析滾筒洗脫烘與歐美熱泵乾衣機 220V 專用迴路配線、陽台落水頭排水防溢流、以及洗衣機+乾衣機上下堆疊防震安全工法。",
@@ -817,6 +845,8 @@ export const articles: Article[] = [
   },
   {
     slug: "ac-winter-buying-guide",
+    image: "/images/articles/ac-winter-buying-guide.webp",
+    imageAlt: "冬天在賣場看冷氣展示的插畫",
     title: "冬天買冷氣最划算？淡季＋補助截止前的 5 個實戰判斷",
     description:
       "汰舊換新補助購買期限只到 2026/12/31，冬天又是冷氣淡季。檔期鬆、師傅有空、補助還在，這三件事同時成立的時間一年只有一次，買之前先對這 5 個判斷。",
@@ -977,6 +1007,8 @@ export const articles: Article[] = [
   },
   {
     slug: "washing-machine-winter-blanket-capacity-signs",
+    image: "/images/articles/washing-machine-winter-blanket-capacity-signs.webp",
+    imageAlt: "把厚冬被放進大容量洗衣機的插畫",
     title: "冬天厚被子洗不動？洗衣機公斤數挑錯的 3 個徵兆",
     description:
       "冬天厚被塞進洗衣機，洗完還是濕、脫水轉不動、只能拆開分兩次洗——多半不是機器壞了，是公斤數買錯了。對照 LG 官方的裝載規則與容量建議，用 3 個徵兆一次判斷。",
@@ -1048,6 +1080,8 @@ export const articles: Article[] = [
   },
   {
     slug: "tv-winter-living-room-size-quick-calc",
+    image: "/images/articles/tv-winter-living-room-size-quick-calc.webp",
+    imageAlt: "冬天全家裹毯子在客廳看電視的插畫",
     title: "冬天客廳換電視：尺寸與距離的 3 個速算",
     description:
       "冬天客廳常多人一起看，尺寸挑錯不是太小看不清、就是側邊座位看得吃力。先量眼距，再用 SMPTE 30° 與 THX 40° 兩個標準速算，三步算出適合的吋數。",
@@ -1128,6 +1162,8 @@ export const articles: Article[] = [
   },
   {
     slug: "ac-quote-redline-breakdown",
+    image: "/images/articles/ac-quote-redline-breakdown.webp",
+    imageAlt: "用放大鏡與紅筆檢視冷氣報價單的插畫",
     title: "冷氣安裝報價單紅線拆解：3 種最常見灌水與漏項話術，簽約前先對這 6 條",
     description:
       "標榜「標準安裝免費」為什麼到場常暴增 6,000～10,000 元？直接用台灣第一線常見報價單情境畫紅線拆解：銅管超長、鐵架材質、拆舊機與廢四機回收重複收費，簽約前一次看懂。",
@@ -1226,6 +1262,8 @@ export const articles: Article[] = [
   },
   {
     slug: "why-avoid-multi-split-ac",
+    image: "/images/articles/why-avoid-multi-split-ac.webp",
+    imageAlt: "一台室外機銅管分路連到三個房間的房屋剖面插畫",
     title: "為什麼第一線常勸退「一對多」冷氣？3 個屋主裝完才懂的代價",
     description:
       "建商陽台小，業務都推「一對二／一對三」省空間？先算清楚一壞全停風險、單開一房的低頻耗電盲點與超長銅管加價，搞懂什麼情況才真的該裝一對多。",
@@ -1287,6 +1325,8 @@ export const articles: Article[] = [
   },
   {
     slug: "who-should-not-buy-washer-dryer",
+    image: "/images/articles/who-should-not-buy-washer-dryer.webp",
+    imageAlt: "小陽台放洗脫烘、衣服晾不乾的插畫",
     title: "這 3 種陽台別硬買「洗脫烘一體」：買完 3 個月就後悔的真實原因與替代解",
     description:
       "洗脫烘一體很方便，但不是每個台灣家庭都適合。揭露烘乾容量只有洗衣量 6 成、棉絮堵塞與電壓限制 3 大地雷，直接幫你決定該買洗脫烘、洗烘堆疊還是直立式。",

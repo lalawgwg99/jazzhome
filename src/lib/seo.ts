@@ -9,6 +9,7 @@ interface PageSeo {
   type?: "website" | "article";
   publishedAt?: string;
   updatedAt?: string;
+  image?: string; // 站內路徑（如 /images/articles/xxx.webp），分享卡用
 }
 
 export function buildMetadata({
@@ -19,10 +20,12 @@ export function buildMetadata({
   type = "website",
   publishedAt,
   updatedAt,
+  image,
 }: PageSeo): Metadata {
   const url = `${siteConfig.url}${path}`;
   const fullTitle =
     title === siteConfig.name ? title : `${title} | ${siteConfig.name}`;
+  const imageUrl = image ? `${siteConfig.url}${image}` : undefined;
 
   return {
     title: fullTitle,
@@ -38,11 +41,13 @@ export function buildMetadata({
       type: type === "article" ? "article" : "website",
       publishedTime: publishedAt,
       modifiedTime: updatedAt ?? publishedAt,
+      images: imageUrl ? [{ url: imageUrl, width: 1280, height: 720 }] : undefined,
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
+      images: imageUrl ? [imageUrl] : undefined,
     },
     alternates: {
       canonical: url,

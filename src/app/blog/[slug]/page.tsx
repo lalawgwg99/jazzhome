@@ -45,6 +45,7 @@ export async function generateMetadata({ params }: BlogPageProps) {
     type: "article",
     publishedAt: article.publishedAt,
     updatedAt: article.updatedAt,
+    image: article.image,
   });
 }
 
