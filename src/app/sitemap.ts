@@ -10,9 +10,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url;
 
   const staticPages: MetadataRoute.Sitemap = [
-    { url: `${base}/`, lastModified: new Date("2026-12-03"), changeFrequency: "weekly", priority: 1 },
-    { url: `${base}/tools`, lastModified: new Date("2026-12-03"), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${base}/changelog`, lastModified: new Date("2026-12-03"), changeFrequency: "weekly", priority: 0.6 },
+    { url: `${base}/`, lastModified: new Date("2026-12-06"), changeFrequency: "weekly", priority: 1 },
+    { url: `${base}/tools`, lastModified: new Date("2026-12-06"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/changelog`, lastModified: new Date("2026-12-06"), changeFrequency: "weekly", priority: 0.6 },
   ];
 
   const topicPages = categories.map((c) => ({
@@ -31,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const toolPages = tools.map((t) => ({
     url: `${base}/tools/${t.slug}`,
-    lastModified: new Date(t.slug === "ac-brand-matrix" ? "2026-12-03" : "2026-11-29"),
+    lastModified: new Date(t.slug === "ac-brand-matrix" ? "2026-12-06" : "2026-11-29"),
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
