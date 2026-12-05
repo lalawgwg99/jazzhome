@@ -43,6 +43,14 @@ export const TAX_REFUND = {
     midAmount: 1200,
     largeAmount: 2000,
   },
+  dehumidifier: {
+    // 額定除濕能力（公升/日）級距，依財政部稅額表（2026-12-05 核實）
+    midMinLitersPerDay: 9,
+    largeMinLitersPerDay: 12,
+    smallAmount: 500,
+    midAmount: 900,
+    largeAmount: 1200,
+  },
 } as const;
 
 export const COMBINED_SUBSIDY_MAX =
@@ -66,6 +74,16 @@ export function getFridgeTaxRefund(liters: number): number {
     return TAX_REFUND.fridge.largeAmount;
   }
   return TAX_REFUND.fridge.midAmount;
+}
+
+export function getDehumidifierTaxRefund(litersPerDay: number): number {
+  if (litersPerDay < TAX_REFUND.dehumidifier.midMinLitersPerDay) {
+    return TAX_REFUND.dehumidifier.smallAmount;
+  }
+  if (litersPerDay >= TAX_REFUND.dehumidifier.largeMinLitersPerDay) {
+    return TAX_REFUND.dehumidifier.largeAmount;
+  }
+  return TAX_REFUND.dehumidifier.midAmount;
 }
 
 export const AC_FORMULA = {
