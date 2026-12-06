@@ -51,7 +51,7 @@
 ### 電冰箱
 - [x] 冰箱冬天耗電反而高？變頻壓縮機的 3 個誤解（2026-11-30 已發，slug: refrigerator-winter-power-myths）
 - [x] 除濕機選購：坪數、公升數與冬天除濕 3 個判斷（2026-12-05 已發，slug: dehumidifier-capacity-winter-buying-guide；品類依設備屬性歸冷氣空調，隊列位置不變）
-- [ ] 冰箱散熱留多少？左右後方預留尺寸與耗電關係
+- [x] 冰箱散熱留多少？左右後方預留尺寸與耗電關係（2026-12-06 已發，slug: refrigerator-ventilation-clearance-power-guide）
 - [ ] 冰箱壓縮機變頻 vs 定頻：電費差多少、怎麼看標示
 - [ ] 冰箱異味 4 大來源與除臭拆解
 
