@@ -29,18 +29,23 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap"
           rel="stylesheet"
         />
+        {/* Affiliates.One Home365 頻道驗證＋Ad Link：平台要求代碼置於 <head> */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "var ConverlyCustomData = {channelId: null};",
+          }}
+        />
+        <script
+          async
+          defer
+          src="https://cdn.adotone.com/production/adlinks/4ea56ffe4bad67dafd901913775122aea1146c6fa54272db72d29a95b0e9190f.js"
+        />
       </head>
       <body className="flex min-h-full flex-col overflow-x-clip bg-[#FAF9F8] text-[#111111] antialiased selection:bg-[#A67C52]/20 selection:text-[#A67C52]">
         <GoogleAnalytics />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
-        {/* Affiliates.One Home365 頻道驗證＋Ad Link：以原始 HTML 輸出，避免 React 把外部 script 提升到 head 導致平台驗證不到 </body> 前的完整代碼 */}
-        <div
-          dangerouslySetInnerHTML={{
-            __html: `<script>var ConverlyCustomData = {channelId: null};</script><script async defer src="https://cdn.adotone.com/production/adlinks/4ea56ffe4bad67dafd901913775122aea1146c6fa54272db72d29a95b0e9190f.js"></script>`,
-          }}
-        />
       </body>
     </html>
   );
