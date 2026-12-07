@@ -8,11 +8,16 @@ interface LineCtaProps {
   description?: string;
 }
 
+// LINE 官方帳號尚未定案（2026-12-08 榮德指示先移除所有 LINE 按鈕）。
+// 定案後把 LINE_ENABLED 改回 true 即可全站恢復。
+const LINE_ENABLED = false;
+
 export function LineCta({
   variant = "primary",
   title = monetization.lineConsultTitle,
   description = monetization.lineConsultDesc,
 }: LineCtaProps) {
+  if (!LINE_ENABLED) return null;
   const handleClick = () => {
     if (typeof window !== "undefined" && window.gtag) {
       window.gtag("event", "line_click", {

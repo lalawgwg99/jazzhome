@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { lineUrl } from "@/lib/monetization";
 import { SCRAP_SUBSIDY, TAX_REFUND, formatTwd } from "@/lib/site-data";
 import { BrandLogo } from "@/components/Icons";
 
@@ -52,17 +51,6 @@ export function Header() {
 
         {/* Right VIP Action */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          <a
-            href={lineUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="skm-btn inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#111111] px-3.5 sm:px-5 py-2 text-xs sm:text-sm font-medium text-[#D4AF37] hover:bg-black whitespace-nowrap"
-          >
-            <span className="sm:hidden">LINE 審圖</span>
-            <span className="hidden sm:inline">LINE 免費審圖諮詢</span>
-            <span className="font-mono text-xs text-[#D4AF37]">↗</span>
-          </a>
-
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -166,14 +154,6 @@ export function Footer() {
           <Link href="/changelog" className="hover:text-[#111111] transition-colors">
             核實紀錄
           </Link>
-          <a
-            href={lineUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-[#111111] transition-colors font-medium text-[#A67C52]"
-          >
-            LINE 免費審圖諮詢 ↗
-          </a>
         </div>
       </div>
     </footer>
