@@ -51,6 +51,13 @@ export function TcoBlock({ model }: { model: AcModel }) {
           }
           value={`NT$ ${formatTwd(tco.price)}`}
         />
+        {tco.installEstimate > 0 ? (
+          <Row
+            label="安裝估價（另計）"
+            sub="市場行情估算，依現場條件"
+            value={`+ NT$ ${formatTwd(tco.installEstimate)}`}
+          />
+        ) : null}
         <Row
           label="汰舊換新補助"
           sub={gradePending ? "級數待核實，暫不計入" : tco.subsidyEligible ? "1 級適用，須回收舊機" : "非 1 級不適用"}

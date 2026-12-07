@@ -48,8 +48,12 @@ export const MODEL_TIER_LABEL: Record<ModelTier, string> = {
 /** 電費估算單價（與冷氣計算器一致：夏季估算每度 4.5 元） */
 export const ELECTRICITY_RATE = 4.5;
 
+/** 機器價（安裝另計）型號的安裝估價，僅供跨型號比較與總持有成本估算（市場行情，依現場條件） */
+export const INSTALL_ESTIMATE = 4000;
+
 export interface ModelTco {
   price: number;
+  installEstimate: number;
   subsidy: number;
   taxRefund: number;
   netPrice: number;
@@ -64,11 +68,13 @@ export function computeTco(m: AcModel): ModelTco {
   const subsidy = subsidyEligible ? SCRAP_SUBSIDY.amount : 0;
   const taxRefund =
     m.energyGrade === 1 || m.energyGrade === 2 ? getAcTaxRefund(m.kw) : 0;
-  const netPrice = m.price - subsidy - taxRefund;
+  const installEstimate = m.priceIncludesInstall === false ? INSTALL_ESTIMATE : 0;
+  const netPrice = m.price + installEstimate - subsidy - taxRefund;
   const annualCost =
     m.annualKwh != null ? Math.round(m.annualKwh * ELECTRICITY_RATE) : null;
   return {
     price: m.price,
+    installEstimate,
     subsidy,
     taxRefund,
     netPrice,
@@ -98,9 +104,13 @@ export function recommendModels(suggestedKw: number): AcModel[] {
     );
     const pool = strict.length > 0 ? strict : tolerant;
     if (pool.length === 0) continue;
-    const best = [...pool].sort(
-      (a, b) => computeTco(a).netPrice - computeTco(b).netPrice,
-    )[0];
+    // CSPF 未核實的型號不優先推薦（仍列在型號庫並標示待核實）
+    const best = [...pool].sort((a, b) => {
+      const av = a.cspf != null && a.cspfVerified ? 0 : 1;
+      const bv = b.cspf != null && b.cspfVerified ? 0 : 1;
+      if (av !== bv) return av - bv;
+      return computeTco(a).netPrice - computeTco(b).netPrice;
+    })[0];
     picks.push(best);
   }
   return picks;
@@ -344,7 +354,7 @@ export const AC_MODELS: AcModel[] = [
   // ── 三菱重工 ─────────────────────────────────
   {
     slug: "mitsubishi-heavy-dxk35zsxt2-w",
-    brandId: "mitsubishi-heavy",
+    brandId: "mitsubishi_heavy",
     brandName: "三菱重工",
     series: "未來 ZSXT2",
     tier: "flagship",
@@ -370,7 +380,7 @@ export const AC_MODELS: AcModel[] = [
   },
   {
     slug: "mitsubishi-heavy-dxk35zst2-w",
-    brandId: "mitsubishi-heavy",
+    brandId: "mitsubishi_heavy",
     brandName: "三菱重工",
     series: "晴空 ZST2",
     tier: "main",
@@ -396,7 +406,7 @@ export const AC_MODELS: AcModel[] = [
   },
   {
     slug: "mitsubishi-heavy-dxk36ztlt2-w",
-    brandId: "mitsubishi-heavy",
+    brandId: "mitsubishi_heavy",
     brandName: "三菱重工",
     series: "朝日 ZTLT2",
     tier: "entry",

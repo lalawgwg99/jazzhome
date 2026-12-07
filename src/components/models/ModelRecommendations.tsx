@@ -16,7 +16,9 @@ export function ModelRecommendations({ suggestedKw }: { suggestedKw: number }) {
             算完下一步 · 符合規格的型號
           </span>
           <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
-            {suggestedKw} kW 規格，3 個預算帶各挑 1 台（先過規格，再看價格）
+            {picks.length > 0
+              ? `${suggestedKw} kW 規格，3 個預算帶各挑 1 台（先過規格，再看價格）`
+              : `${suggestedKw} kW 規格：型號庫覆蓋說明`}
           </h2>
         </div>
         <Link
@@ -68,6 +70,7 @@ export function ModelRecommendations({ suggestedKw }: { suggestedKw: number }) {
                     NT$ {formatTwd(tco.netPrice)}
                     <span className="ml-2 align-middle font-sans text-xs font-medium text-[#666666]">
                       補助後淨價（售價 {formatTwd(tco.price)}
+                      {tco.installEstimate > 0 ? ` ＋ 安裝估價 ${formatTwd(tco.installEstimate)}` : ""}
                       {tco.subsidy > 0 ? ` − 補助 ${formatTwd(tco.subsidy)}` : ""}
                       {tco.taxRefund > 0 ? ` − 退稅 ${formatTwd(tco.taxRefund)}` : ""}）
                     </span>
