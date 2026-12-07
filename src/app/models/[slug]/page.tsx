@@ -17,6 +17,7 @@ import {
   type WasherModel,
 } from "@/lib/models";
 import { AC_BRANDS } from "@/lib/brands";
+import type { AffiliatePlatform } from "@/lib/monetization";
 import { formatTwd } from "@/lib/site-data";
 import { buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
@@ -114,7 +115,7 @@ function BuySection({
 }: {
   slug: string;
   name: string;
-  platform: "momo" | "pchome" | "shopee" | "coupang";
+  platform: AffiliatePlatform;
   channelName: string;
   url: string;
   price: number;
