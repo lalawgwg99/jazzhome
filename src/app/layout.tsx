@@ -31,6 +31,17 @@ export default function RootLayout({
         />
       </head>
       <body className="flex min-h-full flex-col overflow-x-clip bg-[#FAF9F8] text-[#111111] antialiased selection:bg-[#A67C52]/20 selection:text-[#A67C52]">
+        {/* Affiliates.One Home365 頻道驗證＋Ad Link（分潤連結自動轉換） */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "var ConverlyCustomData = {channelId: null};",
+          }}
+        />
+        <script
+          async
+          defer
+          src="https://cdn.adotone.com/production/adlinks/4ea56ffe4bad67dafd901913775122aea1146c6fa54272db72d29a95b0e9190f.js"
+        />
         <GoogleAnalytics />
         <Header />
         <main className="flex-1">{children}</main>
