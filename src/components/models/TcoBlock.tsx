@@ -1,0 +1,87 @@
+import { computeTco, ELECTRICITY_RATE, type AcModel } from "@/lib/models";
+import { formatTwd } from "@/lib/site-data";
+
+function Row({
+  label,
+  value,
+  sub,
+  strong = false,
+}: {
+  label: string;
+  value: string;
+  sub?: string;
+  strong?: boolean;
+}) {
+  return (
+    <div className="flex items-baseline justify-between gap-4 border-b border-white/10 py-3 last:border-b-0">
+      <div>
+        <span className="text-sm text-white/70">{label}</span>
+        {sub ? <span className="ml-2 text-xs text-white/40">{sub}</span> : null}
+      </div>
+      <span
+        className={
+          strong
+            ? "font-mono text-[28px] font-bold leading-none text-[#D4AF37]"
+            : "font-mono text-base text-white"
+        }
+      >
+        {value}
+      </span>
+    </div>
+  );
+}
+
+export function TcoBlock({ model }: { model: AcModel }) {
+  const tco = computeTco(model);
+  const gradePending = model.energyGrade == null;
+  return (
+    <div className="-mx-4 bg-[#111111] px-4 py-6 text-white sm:-mx-6 sm:px-6 lg:mx-0 lg:px-8">
+      <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#D4AF37]">
+        總持有成本 · 先算清楚再買
+      </p>
+      <div className="mt-2">
+        <Row
+          label="通路售價"
+          sub={
+            model.priceIncludesInstall === true
+              ? "含基本安裝"
+              : model.priceIncludesInstall === false
+                ? "機器價，安裝另計"
+                : "安裝條件下單前確認"
+          }
+          value={`NT$ ${formatTwd(tco.price)}`}
+        />
+        <Row
+          label="汰舊換新補助"
+          sub={gradePending ? "級數待核實，暫不計入" : tco.subsidyEligible ? "1 級適用，須回收舊機" : "非 1 級不適用"}
+          value={tco.subsidy > 0 ? `− NT$ ${formatTwd(tco.subsidy)}` : "—"}
+        />
+        <Row
+          label="貨物稅退稅"
+          sub={gradePending ? "級數待核實，暫不計入" : model.kw >= 3.6 ? "3.6kW 以上級距" : "未滿 3.6kW 級距"}
+          value={tco.taxRefund > 0 ? `− NT$ ${formatTwd(tco.taxRefund)}` : "—"}
+        />
+        <Row label="補助後淨價" value={`NT$ ${formatTwd(tco.netPrice)}`} strong />
+        <Row
+          label="預估年電費"
+          sub={
+            tco.annualKwh != null
+              ? `年耗電約 ${formatTwd(tco.annualKwh)} 度 × ${ELECTRICITY_RATE} 元${model.annualKwhSource === "estimate" ? "（估算）" : ""}`
+              : "CSPF 待核實，暫無法試算"
+          }
+          value={tco.annualCost != null ? `NT$ ${formatTwd(tco.annualCost)} / 年` : "待核實"}
+        />
+        {tco.tenYearCost != null ? (
+          <Row
+            label="10 年總持有成本"
+            sub="淨價＋10 年電費"
+            value={`NT$ ${formatTwd(tco.tenYearCost)}`}
+          />
+        ) : null}
+      </div>
+      <p className="mt-4 text-xs leading-relaxed text-white/50">
+        補助與退稅須符合當期辦法（汰舊換新購買與舊機回收至 2026/12/31，經費用罄可能提前截止，不保證領得到）；年電費為估算，實際依使用時數與電價級距而異。售價為 {model.priceCheckedAt} 查價，實際以通路頁面為準。
+      </p>
+    </div>
+  );
+}

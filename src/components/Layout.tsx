@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { href: "/topics/washing-machine", label: "洗衣機" },
   { href: "/topics/tv", label: "智慧電視" },
   { href: "/tools", label: "選購計算器" },
+  { href: "/models", label: "型號庫" },
 ];
 
 export function Header() {

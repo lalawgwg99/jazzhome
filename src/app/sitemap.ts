@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { articles } from "@/lib/articles";
 import { categories } from "@/lib/categories";
 import { tools } from "@/lib/tools";
+import { AC_MODELS } from "@/lib/models";
 import { siteConfig } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -36,5 +37,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticPages, ...topicPages, ...blogPages, ...toolPages];
+  const modelPages = [
+    { url: `${base}/models`, lastModified: new Date("2026-12-07"), changeFrequency: "weekly" as const, priority: 0.9 },
+    ...AC_MODELS.map((m) => ({
+      url: `${base}/models/${m.slug}`,
+      lastModified: new Date(m.priceCheckedAt),
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
+  ];
+
+  return [...staticPages, ...topicPages, ...blogPages, ...toolPages, ...modelPages];
 }

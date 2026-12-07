@@ -1,4 +1,4 @@
-export type AffiliatePlatform = "momo" | "pchome" | "shopee";
+export type AffiliatePlatform = "momo" | "pchome" | "shopee" | "coupang";
 
 export interface AffiliateProduct {
   name: string;
@@ -15,13 +15,27 @@ export const affiliatePlatforms: Record<
   momo: { name: "Momo 購物網", tagBg: "bg-[#D80064]/10", tagText: "text-[#D80064]" },
   pchome: { name: "PChome 24h", tagBg: "bg-[#DF0000]/10", tagText: "text-[#DF0000]" },
   shopee: { name: "蝦皮商城", tagBg: "bg-[#EE4D2D]/10", tagText: "text-[#EE4D2D]" },
+  coupang: { name: "酷澎", tagBg: "bg-[#4285F4]/10", tagText: "text-[#4285F4]" },
 };
 
 export const affiliateLinks = {
   momo: process.env.NEXT_PUBLIC_AFFILIATE_MOMO ?? "",
   pchome: process.env.NEXT_PUBLIC_AFFILIATE_PCHOME ?? "",
   shopee: process.env.NEXT_PUBLIC_AFFILIATE_SHOPEE ?? "",
+  coupang: process.env.NEXT_PUBLIC_AFFILIATE_COUPANG ?? "",
 } as const;
+
+/**
+ * 分潤連結接線：環境變數填入聯盟網 deeplink 前綴後，購買連結自動帶分潤參數；
+ * 未填時直連通路商品頁。換通路策略只改環境變數，不改型號資料。
+ */
+export function buildBuyUrl(platform: AffiliatePlatform, rawUrl: string): string {
+  const prefix = affiliateLinks[platform];
+  if (!prefix) return rawUrl;
+  return prefix.includes("{url}")
+    ? prefix.replace("{url}", encodeURIComponent(rawUrl))
+    : prefix + encodeURIComponent(rawUrl);
+}
 
 export const lineUrl =
   process.env.NEXT_PUBLIC_LINE_URL ?? "https://line.me/R/ti/p/@jazzhome";
