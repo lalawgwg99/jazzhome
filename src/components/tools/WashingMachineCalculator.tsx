@@ -1,6 +1,7 @@
 "use client";
 
 import { useState} from "react";
+import { WasherRecommendations } from "@/components/models/CategoryRecommendations";
 import { WasherCapacityDiagram } from "./diagrams";
 import { LineCta} from "@/components/LineCta";
 import { lineUrl} from "@/lib/monetization";
@@ -299,6 +300,8 @@ className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 
 </div>
 </div>
 </div>
+
+<WasherRecommendations kg={recommendedKg} />
 
 {/* Reference tips — open text */}
 <div className="grid gap-10 sm:grid-cols-2 sm:gap-12">

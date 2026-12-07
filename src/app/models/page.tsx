@@ -1,82 +1,159 @@
 import Link from "next/link";
-import { AC_MODELS, computeTco, MODEL_TIER_LABEL, type ModelTier } from "@/lib/models";
-import { AC_BRANDS } from "@/lib/brands";
+import {
+  AC_MODELS,
+  FRIDGE_MODELS,
+  WASHER_MODELS,
+  computeTco,
+  computeFridgeTco,
+  computeWasherTco,
+  MODEL_TIER_LABEL,
+  type ModelTier,
+} from "@/lib/models";
 import { formatTwd } from "@/lib/site-data";
 import { buildMetadata } from "@/lib/seo";
 import { AffiliateDisclosure } from "@/components/AffiliateDisclosure";
 
 export const metadata = buildMetadata({
-  title: "冷氣型號庫：30 台主力型號價格、補助與總持有成本",
+  title: "型號庫：冷氣、冰箱、洗衣機價格與總持有成本",
   description:
-    "10 大品牌 × 3 價位帶共 30 台現行主力冷氣型號：CSPF 與能效級數對能源署登錄、通路售價逐台查價、補助退稅後淨價與 10 年總持有成本一次算清。",
+    "54 台主力型號（冷氣 30、冰箱 12、洗衣機 12）：規格對能源署登錄、通路售價逐台查價、補助退稅後淨價與 10 年總持有成本一次算清，先算再買。",
   path: "/models",
-  keywords: ["冷氣型號", "冷氣價格", "冷氣補助", "CSPF", "總持有成本"],
+  keywords: ["冷氣型號", "冰箱型號", "洗衣機型號", "家電補助", "總持有成本"],
 });
 
 const TIER_ORDER: ModelTier[] = ["entry", "main", "flagship"];
 
+function groupByBrand<T extends { brandName: string; tier: ModelTier }>(models: T[]) {
+  const brands: { name: string; models: T[] }[] = [];
+  for (const m of models) {
+    const g = brands.find((b) => b.name === m.brandName);
+    if (g) g.models.push(m);
+    else brands.push({ name: m.brandName, models: [m] });
+  }
+  for (const g of brands) {
+    g.models.sort((a, b) => TIER_ORDER.indexOf(a.tier) - TIER_ORDER.indexOf(b.tier));
+  }
+  return brands;
+}
+
+function ModelRow({
+  slug,
+  tier,
+  title,
+  sub,
+  netPrice,
+  netLabel,
+}: {
+  slug: string;
+  tier: ModelTier;
+  title: string;
+  sub: string;
+  netPrice: number;
+  netLabel: string;
+}) {
+  return (
+    <Link
+      href={`/models/${slug}`}
+      className="group flex min-h-[56px] flex-wrap items-center gap-x-4 gap-y-1 py-4"
+    >
+      <span className="w-14 shrink-0 font-mono text-xs font-semibold tracking-[0.14em] text-[#8C6438]">
+        {MODEL_TIER_LABEL[tier]}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-base font-bold text-[#111111] group-hover:underline">{title}</span>
+        <span className="block text-sm text-[#666666]">{sub}</span>
+      </span>
+      <span className="text-right">
+        <span className="block font-mono text-lg font-bold text-[#111111]">NT$ {formatTwd(netPrice)}</span>
+        <span className="block text-xs text-[#666666]">{netLabel}</span>
+      </span>
+    </Link>
+  );
+}
+
 export default function ModelsIndexPage() {
+  const acBrands = groupByBrand(AC_MODELS);
+  const fridgeBrands = groupByBrand(FRIDGE_MODELS);
+  const washerBrands = groupByBrand(WASHER_MODELS);
+
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
       <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
         型號庫 · 規格對能源署登錄 · 售價逐台查價
       </p>
       <h1 className="mt-2 font-serif text-[32px] font-bold leading-tight text-[#111111] sm:text-[40px]">
-        冷氣型號庫：先算總持有成本，再決定買哪台
+        型號庫：先算總持有成本，再決定買哪台
       </h1>
       <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#444444]">
-        10 大品牌 × 3 價位帶共 30 台現行主力型號。每台的 CSPF 與級數以經濟部能源署登錄為準，售價逐台開通路商品頁查價，淨價把汰舊換新補助與貨物稅退稅都算進去。還沒算坪數的，先用
-        <Link href="/tools/ac-calculator" className="font-semibold text-[#8C6438] underline">
-          冷氣坪數計算器
+        冷氣 30 台、冰箱 12 台、洗衣機 12 台，共 54 台現行主力型號。每台規格以經濟部能源署登錄或原廠型錄為準，售價逐台開通路商品頁查價，淨價把補助與退稅都算進去（洗衣機無補助，頁面明講）。還沒算規格的，先用
+        <Link href="/tools" className="font-semibold text-[#8C6438] underline">
+          選購計算器
         </Link>
-        算出 kW 再回來挑。
+        算出你需要的規格再回來挑。
       </p>
 
-      {AC_BRANDS.map((brand) => {
-        const models = AC_MODELS.filter((m) => m.brandId === brand.id).sort(
-          (a, b) => TIER_ORDER.indexOf(a.tier) - TIER_ORDER.indexOf(b.tier),
-        );
-        if (models.length === 0) return null;
-        return (
-          <section key={brand.id} className="mt-12 border-t border-black/[0.08] pt-8">
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <h2 className="text-[26px] font-bold text-[#111111]">{brand.name}</h2>
-              <span className="text-sm text-[#666666]">{brand.chineseName} · {brand.tierLabel}</span>
-            </div>
-            <div className="mt-2 divide-y divide-black/[0.08]">
-              {models.map((m) => {
-                const tco = computeTco(m);
-                return (
-                  <Link
-                    key={m.slug}
-                    href={`/models/${m.slug}`}
-                    className="group flex min-h-[56px] flex-wrap items-center gap-x-4 gap-y-1 py-4"
-                  >
-                    <span className="w-14 shrink-0 font-mono text-xs font-semibold tracking-[0.14em] text-[#8C6438]">
-                      {MODEL_TIER_LABEL[m.tier]}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-base font-bold text-[#111111] group-hover:underline">
-                        {m.series} {m.indoorModel}
-                      </span>
-                      <span className="block text-sm text-[#666666]">
-                        {m.kw} kW · CSPF {m.cspf ?? "待核實"}
-                        {m.energyGrade ? ` · ${m.energyGrade} 級` : " · 級數待核實"} · {m.channel.name}
-                      </span>
-                    </span>
-                    <span className="text-right">
-                      <span className="block font-mono text-lg font-bold text-[#111111]">
-                        NT$ {formatTwd(tco.netPrice)}
-                      </span>
-                      <span className="block text-xs text-[#666666]">補助後淨價</span>
-                    </span>
-                  </Link>
-                );
-              })}
-            </div>
-          </section>
-        );
-      })}
+      <h2 className="mt-14 text-[28px] font-bold text-[#111111]">冷氣 · 30 台</h2>
+      {acBrands.map((g) => (
+        <section key={g.name} className="mt-8 border-t border-black/[0.08] pt-6">
+          <h3 className="text-[22px] font-bold text-[#111111]">{g.name}</h3>
+          <div className="mt-1 divide-y divide-black/[0.08]">
+            {g.models.map((m) => (
+              <ModelRow
+                key={m.slug}
+                slug={m.slug}
+                tier={m.tier}
+                title={`${m.series} ${m.indoorModel}`}
+                sub={`${m.kw} kW · CSPF ${m.cspf ?? "待核實"}${m.energyGrade ? ` · ${m.energyGrade} 級` : " · 級數待核實"} · ${m.channel.name}`}
+                netPrice={computeTco(m).netPrice}
+                netLabel="補助後淨價"
+              />
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <h2 className="mt-16 text-[28px] font-bold text-[#111111]">冰箱 · 12 台</h2>
+      {fridgeBrands.map((g) => (
+        <section key={g.name} className="mt-8 border-t border-black/[0.08] pt-6">
+          <h3 className="text-[22px] font-bold text-[#111111]">{g.name}</h3>
+          <div className="mt-1 divide-y divide-black/[0.08]">
+            {g.models.map((m) => (
+              <ModelRow
+                key={m.slug}
+                slug={m.slug}
+                tier={m.tier}
+                title={`${m.series} ${m.model}`}
+                sub={`${m.liters}L · ${m.doorType}${m.energyGrade ? ` · ${m.energyGrade} 級` : " · 級數待核實"} · ${m.channel.name}`}
+                netPrice={computeFridgeTco(m).netPrice}
+                netLabel="補助後淨價"
+              />
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <h2 className="mt-16 text-[28px] font-bold text-[#111111]">洗衣機 · 12 台</h2>
+      <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#666666]">
+        台灣洗衣機沒有 1–5 級能源分級，本站以省水標章與節能標章呈現；洗衣機不在政府補助與退稅範圍，價格為入手總價。
+      </p>
+      {washerBrands.map((g) => (
+        <section key={g.name} className="mt-8 border-t border-black/[0.08] pt-6">
+          <h3 className="text-[22px] font-bold text-[#111111]">{g.name}</h3>
+          <div className="mt-1 divide-y divide-black/[0.08]">
+            {g.models.map((m) => (
+              <ModelRow
+                key={m.slug}
+                slug={m.slug}
+                tier={m.tier}
+                title={`${m.series} ${m.model}`}
+                sub={`${m.kg}kg · ${m.formFactor}${m.dryKg ? ` · 洗脫烘 ${m.dryKg}kg` : ""} · ${m.waterLabel} · ${m.channel.name}`}
+                netPrice={computeWasherTco(m).netPrice}
+                netLabel="入手總價"
+              />
+            ))}
+          </div>
+        </section>
+      ))}
 
       <AffiliateDisclosure className="mt-12" />
       <p className="mt-1 text-xs leading-relaxed text-[#8E8E93]">

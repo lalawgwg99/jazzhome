@@ -1,6 +1,7 @@
 "use client";
 
 import { useState} from "react";
+import { FridgeRecommendations } from "@/components/models/CategoryRecommendations";
 import { FridgeDoorDiagram } from "./diagrams";
 import { LineCta} from "@/components/LineCta";
 import { lineUrl} from "@/lib/monetization";
@@ -378,6 +379,8 @@ className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 
 </div>
 </div>
 </div>
+
+<FridgeRecommendations liters={recommendedLiters} />
 
 {/* Clearance warning — open text */}
 <div className="border-t border-black/[0.08] pt-6">

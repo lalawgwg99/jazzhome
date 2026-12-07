@@ -15,7 +15,7 @@ interface BuyButtonProps {
   channelName: string;
   rawUrl: string;
   price: number;
-  source: "model-page" | "calculator" | "models-index";
+  source: "model-page" | "calculator" | "models-index" | "fridge-calculator" | "washer-calculator";
   compact?: boolean;
 }
 

@@ -1,4 +1,4 @@
-import { getAcTaxRefund, SCRAP_SUBSIDY } from "@/lib/site-data";
+import { getAcTaxRefund, getFridgeTaxRefund, SCRAP_SUBSIDY } from "@/lib/site-data";
 import type { AffiliatePlatform } from "@/lib/monetization";
 
 /**
@@ -896,3 +896,730 @@ export const AC_MODELS: AcModel[] = [
     sources: "奇美官網產品頁；能源署 114 年基準開放資料（2026-12-07 更新版）CSPF 6.27 第 1 級；蝦皮直營商品頁 2026-12-07 查價",
   },
 ];
+
+// ---------------------------------------------------------------------------
+// 冰箱型號庫（2026-12-07 查證，~/workspace/jazzhome-models/fridge.md）
+// 能效以能源署登錄或原廠標示圖為準；三星三台年耗電登錄明細未取得，標待核實。
+// ---------------------------------------------------------------------------
+
+export interface FridgeModel {
+  slug: string;
+  brandId: string;
+  brandName: string;
+  series: string;
+  tier: ModelTier;
+  model: string;
+  liters: number;
+  doorType: string;
+  energyGrade: number | null;
+  gradeNote?: string;
+  annualKwh: number | null;
+  annualKwhVerified: boolean;
+  price: number;
+  priceIncludesInstall: boolean | null;
+  priceNote: string;
+  channel: { platform: AffiliatePlatform; name: string; url: string };
+  priceCheckedAt: string;
+  registrationNo?: string;
+  pros: string[];
+  cons: string[];
+  bestFor: string;
+  sources: string;
+}
+
+export const FRIDGE_MODELS: FridgeModel[] = [
+  {
+    slug: "panasonic-nr-b301vg-x1",
+    brandId: "panasonic",
+    brandName: "國際牌",
+    series: "鏡面雙門",
+    tier: "entry",
+    model: "NR-B301VG-X1",
+    liters: 300,
+    doorType: "雙門（上冷藏下冷凍）",
+    energyGrade: 1,
+    annualKwh: 288,
+    annualKwhVerified: false,
+    price: 21111,
+    priceIncludesInstall: true,
+    priceNote: "含標準安裝＋舊機回收；備貨 2–21 工作天，補助死線前下單須確認回收排程",
+    channel: { platform: "shopee", name: "蝦皮商城（蝦皮直營）", url: "https://shopee.tw/product/116309859/23271049871" },
+    priceCheckedAt: "2026-12-07",
+    registrationNo: "RFN-112-0031",
+    pros: ["-3°C 微凍結，肉品免解凍", "窄身 601mm，小宅友善"],
+    cons: ["能源署明細頁待補（年耗電取自授權經銷商標示圖）", "備貨天數長，12/31 前須確認回收排得進"],
+    bestFor: "1–2 人小家庭、廚房寬度有限的人",
+    sources: "國際牌官網產品頁；能源署登錄 RFN-112-0031（經銷商標示圖）；蝦皮直營商品頁 2026-12-07 查價",
+  },
+  {
+    slug: "panasonic-nr-b493tv",
+    brandId: "panasonic",
+    brandName: "國際牌",
+    series: "雙門",
+    tier: "main",
+    model: "NR-B493TV",
+    liters: 498,
+    doorType: "雙門",
+    energyGrade: 1,
+    annualKwh: 300,
+    annualKwhVerified: true,
+    price: 27590,
+    priceIncludesInstall: null,
+    priceNote: "蝦皮商城價，是否含標準安裝未明示；通路價差大，下單前確認",
+    channel: { platform: "shopee", name: "蝦皮商城（順發3C）", url: "https://shopee.tw/product/116026822/18467711833" },
+    priceCheckedAt: "2026-12-07",
+    registrationNo: "RFN-111-0095",
+    pros: ["498L 雙門大容量，年耗電僅 300 度", "能源署登錄明細已核實"],
+    cons: ["售價是否含安裝未明示", "雙門無自動製冰"],
+    bestFor: "3–4 人家庭、要大容量雙門的人",
+    sources: "國際牌官網商城；能源署登錄 RFN-111-0095 明細核實；蝦皮商城商品頁 2026-12-07 查價",
+  },
+  {
+    slug: "panasonic-nr-f653wx",
+    brandId: "panasonic",
+    brandName: "國際牌",
+    series: "六門",
+    tier: "flagship",
+    model: "NR-F653WX",
+    liters: 650,
+    doorType: "六門",
+    energyGrade: 1,
+    gradeNote: "已以 116 新基準登錄 1 級（RFN1-115-0533），2027 年新基準下仍為 1 級",
+    annualKwh: 312,
+    annualKwhVerified: true,
+    price: 86490,
+    priceIncludesInstall: true,
+    priceNote: "含標準安裝＋舊機回收；寬 750mm、深 745mm，下單前量門寬與電梯",
+    channel: { platform: "shopee", name: "蝦皮商城（蝦皮直營）", url: "https://shopee.tw/product/116309859/48471099888" },
+    priceCheckedAt: "2026-12-07",
+    registrationNo: "RFN1-115-0533",
+    pros: ["650L 日製六門，自動製冰＋微凍結", "116 新基準仍 1 級，跨年補助資格穩"],
+    cons: ["機身大，門寬/電梯/散熱都要先量", "價格帶高"],
+    bestFor: "大家庭、要日製六門旗艦的人",
+    sources: "國際牌官網產品頁；能源署登錄 RFN1-115-0533（116 新基準）；蝦皮直營商品頁 2026-12-07 查價",
+  },
+  {
+    slug: "hitachi-rv36c",
+    brandId: "hitachi",
+    brandName: "日立",
+    series: "三門",
+    tier: "entry",
+    model: "RV36C",
+    liters: 331,
+    doorType: "三門",
+    energyGrade: 1,
+    gradeNote: "116 新基準登錄 1 級（RFN1-115-0164）",
+    annualKwh: 264,
+    annualKwhVerified: true,
+    price: 30728,
+    priceIncludesInstall: true,
+    priceNote: "含運送＋定位＋舊機回收",
+    channel: { platform: "pchome", name: "PChome 24h", url: "https://24h.pchome.com.tw/prod/DPAC95-A900G9427" },
+    priceCheckedAt: "2026-12-07",
+    registrationNo: "RFN1-115-0164",
+    pros: ["自動製冰，年耗電 264 度為同級低", "116 新基準 1 級"],
+    cons: ["冷凍室僅 69L，囤貨族不夠", "泰國製"],
+    bestFor: "2–3 人、重視製冰與省電的人",
+    sources: "日立官網產品頁；能源署登錄 RFN1-115-0164；PChome 商品頁 2026-12-07 查價",
+  },
+  {
+    slug: "hitachi-r-hsf54yj",
+    brandId: "hitachi",
+    brandName: "日立",
+    series: "六門",
+    tier: "main",
+    model: "R-HSF54YJ",
+    liters: 537,
+    doorType: "六門（上層對開）",
+    energyGrade: 1,
+    gradeNote: "官網載符合 2027 新 1 級",
+    annualKwh: 276,
+    annualKwhVerified: true,
+    price: 57408,
+    priceIncludesInstall: true,
+    priceNote: "含標準安裝",
+    channel: { platform: "momo", name: "momo 購物網", url: "https://www.momoshop.com.tw/product/15573636" },
+    priceCheckedAt: "2026-12-07",
+    registrationNo: "RFN-115-0082",
+    pros: ["65cm 窄身六門，後方散熱 0mm 貼牆放", "年耗電 276 度，537L 中很省"],
+    cons: ["價格高於同容量雙門約一倍"],
+    bestFor: "廚房深度有限、要六門分類的人",
+    sources: "日立官網產品頁；能源署登錄 RFN-115-0082；momo 商品頁 2026-12-07 查價",
+  },
+  {
+    slug: "hitachi-r-gg670yj",
+    brandId: "hitachi",
+    brandName: "日立",
+    series: "六門琉璃",
+    tier: "flagship",
+    model: "R-GG670YJ",
+    liters: 662,
+    doorType: "六門琉璃（上層對開）",
+    energyGrade: 1,
+    gradeNote: "116 新基準登錄 1 級（RFN1-115-0618，明細已核實）",
+    annualKwh: 300,
+    annualKwhVerified: true,
+    price: 89608,
+    priceIncludesInstall: true,
+    priceNote: "含配送基本安裝＋舊機回收",
+    channel: { platform: "shopee", name: "蝦皮商城（HITACHI 品牌旗艦館）", url: "https://shopee.tw/HITACHI-日立-662L-一級能效-日製六門琉璃變頻冰箱-RGG670YJ-i.81844674.48718857584" },
+    priceCheckedAt: "2026-12-07",
+    registrationNo: "RFN1-115-0618",
+    pros: ["真空冰溫室＋自動製冰，日製琉璃門面", "662L 年耗電僅 300 度"],
+    cons: ["旗艦價格", "機身大，先量進門動線"],
+    bestFor: "大家庭、要日製旗艦六門的人",
+    sources: "日立官網產品頁；能源署登錄 RFN1-115-0618 明細核實；蝦皮旗艦館商品頁 2026-12-07 查價",
+  },
+  {
+    slug: "lg-gn-hl392bsn",
+    brandId: "lg",
+    brandName: "LG",
+    series: "雙門",
+    tier: "entry",
+    model: "GN-HL392BSN",
+    liters: 395,
+    doorType: "雙門（上冷凍）",
+    energyGrade: 1,
+    annualKwh: 264,
+    annualKwhVerified: true,
+    price: 19812,
+    priceIncludesInstall: true,
+    priceNote: "限時折後價含標準安裝；舊機回收口徑未明示，下單前確認",
+    channel: { platform: "momo", name: "momo 購物網", url: "https://www.momoshop.com.tw/product/12197006" },
+    priceCheckedAt: "2026-12-07",
+    registrationNo: "RFN-112-0114",
+    pros: ["395L 入門帶最低淨價", "年耗電 264 度已核實"],
+    cons: ["上冷凍設計，冷藏取物要彎腰", "395L 退稅落 $1,200 級距（非 $2,000）"],
+    bestFor: "預算優先的 2–3 人家庭",
+    sources: "LG 官網產品頁；能源署登錄 RFN-112-0114 明細核實；momo 商品頁 2026-12-07 查價",
+  },
+  {
+    slug: "lg-gn-hl567svn",
+    brandId: "lg",
+    brandName: "LG",
+    series: "雙門",
+    tier: "main",
+    model: "GN-HL567SVN",
+    liters: 525,
+    doorType: "雙門（上冷凍）",
+    energyGrade: 1,
+    gradeNote: "2026 年為 1 級（RFN-112-0135）；116 新基準 2027-01-01 生效後降為 2 級，跨年購買補助資格須再確認",
+    annualKwh: 300,
+    annualKwhVerified: true,
+    price: 25900,
+    priceIncludesInstall: true,
+    priceNote: "含標準安裝＋舊機回收",
+    channel: { platform: "momo", name: "myfone 購物", url: "https://www.myfone.com.tw/mbuy/prod/P0000203622929-LG%20%E6%A8%82%E9%87%91" },
+    priceCheckedAt: "2026-12-07",
+    registrationNo: "RFN-112-0135",
+    pros: ["525L 雙門主力帶最低價", "2026 年內補助＋退稅共 $5,000 成立"],
+    cons: ["2027 新基準降 2 級，跨年買補助資格變", "上冷凍設計"],
+    bestFor: "2026 年內換機、要大容量低價的人",
+    sources: "LG 官網產品頁；能源署登錄 RFN-112-0135；myfone 商品頁 2026-12-07 查價",
+  },
+  {
+    slug: "lg-gv-nb61bg",
+    brandId: "lg",
+    brandName: "LG",
+    series: "四門鏡面",
+    tier: "flagship",
+    model: "GV-NB61BG",
+    liters: 619,
+    doorType: "四門（法式對開，鏡面）",
+    energyGrade: 1,
+    annualKwh: 336,
+    annualKwhVerified: true,
+    price: 47044,
+    priceIncludesInstall: true,
+    priceNote: "券後價含標準安裝＋舊機回收",
+    channel: { platform: "shopee", name: "蝦皮商城（蝦皮直營）", url: "https://shopee.tw/product/116309859/28442555389" },
+    priceCheckedAt: "2026-12-07",
+    registrationNo: "RFN-114-0065",
+    pros: ["619L 四門鏡面，自動製冰＋隨選變溫", "旗艦帶價格約日製六門的一半"],
+    cons: ["無 InstaView 門中門", "年耗電 336 度為旗艦帶最高"],
+    bestFor: "要四門大容量、預算中段的人",
+    sources: "LG 官網產品頁；能源署登錄 RFN-114-0065；蝦皮直營商品頁 2026-12-07 查價",
+  },
+  {
+    slug: "samsung-rt35cg562cb1tw",
+    brandId: "samsung",
+    brandName: "三星",
+    series: "雙門",
+    tier: "entry",
+    model: "RT35CG562CB1TW",
+    liters: 351,
+    doorType: "雙門",
+    energyGrade: 1,
+    gradeNote: "登錄 RFN-112-0064 已交叉確認 1 級；登錄明細年耗電未取得（通路載 252 度/年）",
+    annualKwh: null,
+    annualKwhVerified: false,
+    price: 21900,
+    priceIncludesInstall: true,
+    priceNote: "含基本安裝＋舊機回收",
+    channel: { platform: "shopee", name: "蝦皮商城（樂坊生活旗艦館）", url: "https://shopee.tw/product/1208362621/27575904786" },
+    priceCheckedAt: "2026-12-07",
+    registrationNo: "RFN-112-0064",
+    pros: ["351L 雙門，1 級補助資格已確認"],
+    cons: ["年耗電官方明細未取得，電費暫無法精算"],
+    bestFor: "2–3 人、偏好三星的人",
+    sources: "三星官網規格頁；能源署登錄 RFN-112-0064（補助查詢交叉確認）；蝦皮商城商品頁 2026-12-07 查價",
+  },
+  {
+    slug: "samsung-rt53dg7a1cs9tw",
+    brandId: "samsung",
+    brandName: "三星",
+    series: "雙門",
+    tier: "main",
+    model: "RT53DG7A1CS9TW",
+    liters: 532,
+    doorType: "雙門",
+    energyGrade: 1,
+    gradeNote: "登錄清單列 1 級；登錄編號與明細年耗電未取得（通路載 300 度/年）",
+    annualKwh: null,
+    annualKwhVerified: false,
+    price: 32900,
+    priceIncludesInstall: null,
+    priceNote: "神腦售價，配裝與回收條款未明示，下單前確認",
+    channel: { platform: "momo", name: "神腦生活", url: "https://online.senao.com.tw/mart/1370843" },
+    priceCheckedAt: "2026-12-07",
+    pros: ["532L 雙門大容量"],
+    cons: ["年耗電與登錄編號待核實", "安裝回收條款未明示"],
+    bestFor: "要三星大容量雙門的人",
+    sources: "三星官網規格頁；能源署登錄清單（1 級）；神腦商品頁 2026-12-07 查價",
+  },
+  {
+    slug: "samsung-rm90f64e1wtw",
+    brandId: "samsung",
+    brandName: "三星",
+    series: "Bespoke AI 四門",
+    tier: "flagship",
+    model: "RM90F64E1WTW",
+    liters: 631,
+    doorType: "四門（Bespoke AI Hybrid）",
+    energyGrade: 3,
+    gradeNote: "第 3 級（登錄清單＋官網雙證實）：不適用汰舊換新 $3,000 與貨物稅退稅，總持有成本不扣補助",
+    annualKwh: null,
+    annualKwhVerified: false,
+    price: 86900,
+    priceIncludesInstall: null,
+    priceNote: "蝦皮賣家價，安裝口徑未明示；官方通路價帶約 $116,910–149,900",
+    channel: { platform: "shopee", name: "蝦皮購物（麥麥賣家電）", url: "https://shopee.tw/SAMSUNG三星-631L-AI™-Hybrid-四門旗艦冰箱-冰峰白-RM90F64E1WTW-i.5778573.50862146413" },
+    priceCheckedAt: "2026-12-07",
+    pros: ["AI 食材偵測、自動製冰，功能旗艦"],
+    cons: ["第 3 級：無補助、無退稅，比同價 1 級機多付 $5,000", "年耗電待核實"],
+    bestFor: "功能優先、不在意補助的人（先看同價 1 級機再決定）",
+    sources: "三星官網產品頁（第 3 級）；能源署登錄清單（3 級）；蝦皮商品頁 2026-12-07 查價",
+  },
+];
+
+export interface FridgeTco {
+  price: number;
+  subsidy: number;
+  taxRefund: number;
+  netPrice: number;
+  yearlyPowerCost: number | null;
+  tenYearTotal: number | null;
+}
+
+export function computeFridgeTco(m: FridgeModel): FridgeTco {
+  const subsidy = m.energyGrade === 1 ? SCRAP_SUBSIDY.amount : 0;
+  const taxRefund =
+    m.energyGrade != null && m.energyGrade <= 2 ? getFridgeTaxRefund(m.liters) : 0;
+  const netPrice = m.price - subsidy - taxRefund;
+  const yearlyPowerCost =
+    m.annualKwh != null ? Math.round(m.annualKwh * ELECTRICITY_RATE) : null;
+  const tenYearTotal =
+    yearlyPowerCost != null ? netPrice + yearlyPowerCost * 10 : null;
+  return { price: m.price, subsidy, taxRefund, netPrice, yearlyPowerCost, tenYearTotal };
+}
+
+/** 依計算器建議容量推薦：容量先過規格（≥95% 建議值、≤1.5 倍），同帶 1 級優先、淨價最低 */
+export function recommendFridgeModels(targetLiters: number): { tier: ModelTier; model: FridgeModel }[] {
+  if (targetLiters > 700) return [];
+  const picks: { tier: ModelTier; model: FridgeModel }[] = [];
+  for (const tier of ["entry", "main", "flagship"] as ModelTier[]) {
+    const pool = FRIDGE_MODELS.filter(
+      (m) => m.tier === tier && m.liters >= targetLiters * 0.95 && m.liters <= targetLiters * 1.5,
+    );
+    const fallback = FRIDGE_MODELS.filter(
+      (m) => m.tier === tier && m.liters >= targetLiters * 0.85,
+    );
+    const use = pool.length > 0 ? pool : fallback;
+    if (use.length === 0) continue;
+    const best = [...use].sort((a, b) => {
+      const ag = a.energyGrade === 1 ? 0 : 1;
+      const bg = b.energyGrade === 1 ? 0 : 1;
+      if (ag !== bg) return ag - bg;
+      return computeFridgeTco(a).netPrice - computeFridgeTco(b).netPrice;
+    })[0];
+    picks.push({ tier, model: best });
+  }
+  return picks;
+}
+
+// ---------------------------------------------------------------------------
+// 洗衣機型號庫（2026-12-07 查證，~/workspace/jazzhome-models/washer.md）
+// 台灣洗衣機無 1–5 級分級：以省水標章（金級/普級）＋節能標章有無呈現。
+// 洗衣機不在汰舊換新補助與貨物稅退稅範圍，總持有成本不扣補助。
+// ---------------------------------------------------------------------------
+
+export interface WasherModel {
+  slug: string;
+  brandId: string;
+  brandName: string;
+  series: string;
+  tier: ModelTier;
+  model: string;
+  kg: number;
+  formFactor: string;
+  dryKg: number | null;
+  waterLabel: string;
+  energyLabel: string;
+  annualKwh: number | null;
+  annualKwhNote?: string;
+  price: number;
+  priceIncludesInstall: boolean | null;
+  priceNote: string;
+  channel: { platform: AffiliatePlatform; name: string; url: string };
+  priceCheckedAt: string;
+  pros: string[];
+  cons: string[];
+  bestFor: string;
+  sources: string;
+}
+
+export const WASHER_MODELS: WasherModel[] = [
+  {
+    slug: "panasonic-na-v105ndh",
+    brandId: "panasonic",
+    brandName: "國際牌",
+    series: "強效抑菌溫水滾筒",
+    tier: "entry",
+    model: "NA-V105NDH-W",
+    kg: 10.5,
+    formFactor: "滾筒式",
+    dryKg: 6,
+    waterLabel: "金級省水標章",
+    energyLabel: "節能標章待核實（官網耗電量 0.0066 kWh/kg 低於基準，ea03 獲證頁未查到）",
+    annualKwh: 14.4,
+    annualKwhNote: "依官網耗電量推算（不含烘乾）",
+    price: 20805,
+    priceIncludesInstall: true,
+    priceNote: "含標準安裝",
+    channel: { platform: "shopee", name: "蝦皮商城（蝦皮直營）", url: "https://shopee.tw/product/116309859/24511709750" },
+    priceCheckedAt: "2026-12-07",
+    pros: ["5 段溫水洗衣、DD 變頻", "10.5kg 洗脫烘入門價"],
+    cons: ["烘乾為溫風加熱式（非熱泵），烘乾電費較高", "中國製，全機保固 1 年"],
+    bestFor: "1–2 人、要溫水洗與烘乾功能的人",
+    sources: "國際牌官網產品頁；蝦皮直營商品頁 2026-12-07 查價",
+  },
+  {
+    slug: "panasonic-na-v120hdh",
+    brandId: "panasonic",
+    brandName: "國際牌",
+    series: "溫水滾筒",
+    tier: "main",
+    model: "NA-V120HDH-G",
+    kg: 12,
+    formFactor: "滾筒式",
+    dryKg: 8,
+    waterLabel: "金級省水標章",
+    energyLabel: "未取得節能標章（官網明標「－」），耗電量官網未公布",
+    annualKwh: null,
+    price: 21937,
+    priceIncludesInstall: true,
+    priceNote: "券後價含標準安裝＋舊機回收",
+    channel: { platform: "shopee", name: "蝦皮商城（蝦皮直營）", url: "https://shopee.tw/classid-i.116309859.16681991111" },
+    priceCheckedAt: "2026-12-07",
+    pros: ["機深僅 595mm，淺陽台友善", "12kg／烘 8kg 主力規格"],
+    cons: ["無節能標章，年耗電無官方數據", "與入門價差僅約 $1,100"],
+    bestFor: "3–4 人、陽台深度有限的人",
+    sources: "國際牌官網產品頁；蝦皮直營商品頁 2026-12-07 查價",
+  },
+  {
+    slug: "panasonic-na-v170rph",
+    brandId: "panasonic",
+    brandName: "國際牌",
+    series: "智慧聯網熱泵",
+    tier: "flagship",
+    model: "NA-V170RPH",
+    kg: 17,
+    formFactor: "滾筒式",
+    dryKg: 10,
+    waterLabel: "金級省水標章",
+    energyLabel: "節能標章待核實（官網耗電量 0.0069 kWh/kg，ea03 獲證頁未查到）",
+    annualKwh: 24.4,
+    annualKwhNote: "依官網耗電量推算（不含烘乾）",
+    price: 59760,
+    priceIncludesInstall: true,
+    priceNote: "限時折後價含標準安裝；需 15A 專用插座與接地（接地施工費另計）",
+    channel: { platform: "momo", name: "momo 購物網", url: "https://www.momoshop.com.tw/product/14091600" },
+    priceCheckedAt: "2026-12-07",
+    pros: ["Heat Pump 熱泵烘乾（原廠宣稱較加熱式省電 55%）", "洗劑自動投入、nanoe X、台灣製"],
+    cons: ["烘 10kg 小於洗 17kg，滿載需分批烘", "機重 105kg，安裝條件要先確認"],
+    bestFor: "5 人以上大家庭、常烘衣的人",
+    sources: "國際牌官網產品頁；momo 商品頁 2026-12-07 查價（PChome 同價交叉）",
+  },
+  {
+    slug: "hitachi-bd-1054hvo",
+    brandId: "hitachi",
+    brandName: "日立",
+    series: "變頻蒸氣滾筒",
+    tier: "entry",
+    model: "BD-1054HVO",
+    kg: 10.5,
+    formFactor: "滾筒式",
+    dryKg: null,
+    waterLabel: "金級省水標章",
+    energyLabel: "節能標章待核實（官網未列）",
+    annualKwh: null,
+    price: 14628,
+    priceIncludesInstall: true,
+    priceNote: "含配送＋基本安裝（偏遠/無電梯另加價）",
+    channel: { platform: "shopee", name: "蝦皮商城（HITACHI 品牌旗艦館）", url: "https://shopee.tw/lp/meta/81844674/49608023950?__mobile__=1" },
+    priceCheckedAt: "2026-12-07",
+    pros: ["入門帶最低價滾筒", "變頻蒸氣洗"],
+    cons: ["無烘乾功能（洗脫烘姊妹型 BD-D1054HVO 另價）", "產地與保固待原廠複核"],
+    bestFor: "預算優先、不需要烘乾的人",
+    sources: "日立官網產品頁；蝦皮旗艦館商品頁 2026-12-07 查價",
+  },
+  {
+    slug: "hitachi-bd-sx120hj",
+    brandId: "hitachi",
+    brandName: "日立",
+    series: "日製滾筒洗脫烘",
+    tier: "main",
+    model: "BD-SX120HJ",
+    kg: 12,
+    formFactor: "滾筒式（日本製）",
+    dryKg: 8,
+    waterLabel: "金級省水標章",
+    energyLabel: "節能標章待核實",
+    annualKwh: null,
+    price: 64886,
+    priceIncludesInstall: true,
+    priceNote: "含標準安裝",
+    channel: { platform: "shopee", name: "蝦皮商城", url: "https://shopee.tw/%E6%97%A5%E7%AB%8B%E5%AE%B6%E9%9B%BB%E3%80%90BDSX120HJ-W%E3%80%91%E6%97%A5%E8%A3%BD%E5%B7%A6%E9%96%8B12%E5%85%AC%E6%96%A4%E6%BB%BE%E7%AD%92%E6%B4%97%E8%84%AB%E7%83%98%E6%B4%97%E8%A1%A3%E6%A9%9F-%E6%98%9F%E7%87%A6%E7%99%BD%28%E5%90%AB%E6%A8%99%E6%BA%89%E5%AE%89%E8%A3%9D%29-i.4318615.26955717353" },
+    priceCheckedAt: "2026-12-07",
+    pros: ["日本製、AI 智能感測、洗劑自動投入", "風熨斗烘衣 65°C 低溫護衣"],
+    cons: ["價格約同規格台廠機 3 倍", "烘衣容量通路有 6kg 說法，以官網 8kg 為準"],
+    bestFor: "預算充足、要日製品質的人",
+    sources: "日立官網產品頁（烘衣 8kg）；蝦皮商城商品頁 2026-12-07 查價",
+  },
+  {
+    slug: "hitachi-bd-sx150jj",
+    brandId: "hitachi",
+    brandName: "日立",
+    series: "日製熱泵滾筒",
+    tier: "flagship",
+    model: "BD-SX150JJ",
+    kg: 15,
+    formFactor: "滾筒式（日本製熱泵）",
+    dryKg: 8,
+    waterLabel: "金級省水標章",
+    energyLabel: "節能標章待核實",
+    annualKwh: null,
+    price: 73508,
+    priceIncludesInstall: true,
+    priceNote: "左開價，含配送＋基本安裝；需 15A 以上單獨插座與接地",
+    channel: { platform: "shopee", name: "蝦皮商城（HITACHI 品牌旗艦館）", url: "https://shopee.tw/lp/meta/81844674/25437928798?__mobile__=1" },
+    priceCheckedAt: "2026-12-07",
+    pros: ["熱泵除濕式烘衣、無烘乾濾盒", "15kg 日製旗艦"],
+    cons: ["旗艦帶最高價", "烘 8kg 小於洗 15kg"],
+    bestFor: "預算充足、常烘衣的大家庭",
+    sources: "日立官網產品頁；蝦皮旗艦館商品頁 2026-12-07 查價",
+  },
+  {
+    slug: "lg-wd-s90vdw",
+    brandId: "lg",
+    brandName: "LG",
+    series: "AI DD 滾筒",
+    tier: "entry",
+    model: "WD-S90VDW",
+    kg: 9,
+    formFactor: "滾筒式",
+    dryKg: 6,
+    waterLabel: "普級省水標章",
+    energyLabel: "ea03 查無節能標章登錄",
+    annualKwh: null,
+    price: 19720,
+    priceIncludesInstall: true,
+    priceNote: "券後價含標準安裝＋舊機回收（查價快取，下單前再確認）",
+    channel: { platform: "shopee", name: "蝦皮商城（蝦皮直營）", url: "https://shopee.tw/product/116309859/17007827650" },
+    priceCheckedAt: "2026-12-07",
+    pros: ["AI DD 直驅變頻，馬達保固 10 年", "蒸洗脫烘＋TurboWash"],
+    cons: ["9kg 為 LG 滾筒最小容量，3 人以上偏小", "省水僅普級"],
+    bestFor: "1–2 人小家庭",
+    sources: "LG 官網產品頁；ea03 查無登錄；蝦皮直營商品頁 2026-12-07 查價",
+  },
+  {
+    slug: "lg-wd-s13vdw",
+    brandId: "lg",
+    brandName: "LG",
+    series: "AI DD 滾筒",
+    tier: "main",
+    model: "WD-S13VDW",
+    kg: 13,
+    formFactor: "滾筒式",
+    dryKg: 8,
+    waterLabel: "金級省水標章",
+    energyLabel: "節能標章證書已於 2023/08/31 失效且不得展期，現行不得宣稱（通路舊文案勿信）",
+    annualKwh: null,
+    price: 30579,
+    priceIncludesInstall: true,
+    priceNote: "券後價含標準安裝＋舊機回收（查價快取，下單前再確認）",
+    channel: { platform: "shopee", name: "蝦皮商城（蝦皮直營）", url: "https://shopee.tw/product/116309859/16842041832" },
+    priceCheckedAt: "2026-12-07",
+    pros: ["13kg／烘 8kg 主力規格", "AI DD 直驅變頻"],
+    cons: ["節能標章已失效，無現行官方耗電數據", "冷凝式烘乾（非熱泵）"],
+    bestFor: "3–4 人、要 LG 主力規格的人",
+    sources: "LG 官網產品頁；ea03 失效清單（證書 2023/08/31 失效）；蝦皮直營商品頁 2026-12-07 查價",
+  },
+  {
+    slug: "lg-wd-s15ndb",
+    brandId: "lg",
+    brandName: "LG",
+    series: "蒸氣變頻滾筒",
+    tier: "flagship",
+    model: "WD-S15NDB",
+    kg: 15,
+    formFactor: "滾筒式",
+    dryKg: 8,
+    waterLabel: "金級省水標章",
+    energyLabel: "節能標章有效（證書 1150730，實測 0.0065 kWh/kg，優於基準約 16%）",
+    annualKwh: 20.3,
+    annualKwhNote: "ea03 實測值換算（不含烘乾）",
+    price: 40375,
+    priceIncludesInstall: true,
+    priceNote: "券後價含配送＋基本安裝（查價快取，下單前再確認）；機寬 650mm 先量櫃體",
+    channel: { platform: "shopee", name: "蝦皮商城（蝦皮直營）", url: "https://shopee.tw/%E3%80%90%E8%9D%A6%E7%9A%AE%E7%9B%B4%E7%87%9F%E3%80%91LG%E6%A8%82%E9%87%9115%E5%85%AC%E6%96%A4%E8%92%B8%E6%B0%A3%E8%AE%8A%E9%A0%BB%E6%BB%BE%E7%AD%92%E6%B4%97%E8%A1%A3%E6%A9%9F-%28%E8%92%B8%E6%B4%97%E8%84%AB%E7%83%98%29WD-S15NDB-%E5%A4%A7%E5%9E%8D%E9%85%8D%E9%80%81-i.116309859.43774465281" },
+    priceCheckedAt: "2026-12-07",
+    pros: ["12 台中唯一現行有效節能標章，有官方實測耗電", "15kg 大容量"],
+    cons: ["水冷凝式烘乾（非熱泵）", "機寬 650mm、開門總深 1,145mm"],
+    bestFor: "重視官方省電數據的大家庭",
+    sources: "LG 官網產品頁；ea03 獲證頁（證書 1150730）；蝦皮直營商品頁 2026-12-07 查價",
+  },
+  {
+    slug: "toshiba-aw-m1150pta",
+    brandId: "toshiba",
+    brandName: "東芝",
+    series: "直立定頻",
+    tier: "entry",
+    model: "AW-M1150PTA(WW)",
+    kg: 10.5,
+    formFactor: "直立式（定頻）",
+    dryKg: null,
+    waterLabel: "金級省水標章",
+    energyLabel: "ea03 未列節能標章",
+    annualKwh: null,
+    price: 10390,
+    priceIncludesInstall: true,
+    priceNote: "券後價含配送＋安裝",
+    channel: { platform: "shopee", name: "蝦皮商城（愛買）", url: "https://shopee.tw/TOSHIBA%E6%9D%B1%E8%8A%9D10.5KG%E5%AE%9A%E9%A0%BB%E6%B4%97%E8%A1%A3%E6%A9%9FAW-M1150PTA%28WW%29_%E5%90%AB%E9%85%8D%E9%80%81-%E5%AE%89%E8%A3%9D%E3%80%90%E6%84%9B%E8%B2%B7%E3%80%91-i.19788054.54660889608" },
+    priceCheckedAt: "2026-12-07",
+    pros: ["全庫最低價，萬元有找", "直立式免彎腰、維修便宜"],
+    cons: ["定頻非變頻，衣物磨損較高", "無烘乾功能"],
+    bestFor: "預算極限優先、租屋族",
+    sources: "蝦皮商城商品頁 2026-12-07 查價（momo $9,990 交叉）",
+  },
+  {
+    slug: "toshiba-twd-t33b135uwta",
+    brandId: "toshiba",
+    brandName: "東芝",
+    series: "變頻滾筒洗脫烘",
+    tier: "main",
+    model: "TWD-T33B135UWTA(WS)",
+    kg: 12.5,
+    formFactor: "滾筒式（變頻）",
+    dryKg: 8,
+    waterLabel: "金級省水標章",
+    energyLabel: "ea03 未列節能標章",
+    annualKwh: null,
+    price: 19688,
+    priceIncludesInstall: null,
+    priceNote: "券後價，頁面僅標大型配送、安裝未明示；PChome 原廠直營 $20,900 明示含基本安裝＋回收",
+    channel: { platform: "shopee", name: "蝦皮商城（蝦皮直營）", url: "https://shopee.tw/%E3%80%90%E8%9D%A6%E7%9A%AE%E7%9B%B4%E7%87%9F%E3%80%91TOSHIBA%E6%9D%B1%E8%8A%9D12.5kg%E8%AE%8A%E9%A0%BB%E6%BB%BE%E7%AD%92%E6%B4%97%E8%84%AB%E7%83%98%E6%B4%97%E8%A1%A3%E6%A9%9FTWD-T33B135UWTA%28WS%29-%E5%A4%A7%E5%9E%8B%E9%85%8D%E9%80%81-i.116309859.48971254130" },
+    priceCheckedAt: "2026-12-07",
+    pros: ["主力帶最低價洗脫烘", "BLDC 變頻，馬達保固 10 年"],
+    cons: ["安裝條件未明示，下單前確認", "無官方耗電數據"],
+    bestFor: "3–4 人、預算優先要洗脫烘的人",
+    sources: "蝦皮直營商品頁 2026-12-07 查價（PChome 原廠直營交叉）",
+  },
+  {
+    slug: "toshiba-twd-t37bp160mwta",
+    brandId: "toshiba",
+    brandName: "東芝",
+    series: "JAPANDi 原色洗",
+    tier: "flagship",
+    model: "TWD-T37BP160MWTA(WT)",
+    kg: 15,
+    formFactor: "滾筒式（變頻）",
+    dryKg: 9,
+    waterLabel: "金級省水標章",
+    energyLabel: "ea03 未列節能標章",
+    annualKwh: null,
+    price: 26752,
+    priceIncludesInstall: null,
+    priceNote: "券後價，安裝未明示；PChome 原廠直營 $29,900 明示含基本安裝＋回收",
+    channel: { platform: "shopee", name: "蝦皮商城（蝦皮直營）", url: "https://shopee.tw/%E3%80%90%E8%9D%A6%E7%9A%AE%E7%9B%B4%E7%87%9F%E3%80%91TOSHIBA%E6%9D%B1%E8%8A%9D15kg%E8%AE%8A%E9%A0%BB%E6%BB%BE%E7%AD%92%E6%B4%97%E8%84%AB%E7%83%98%E6%B4%97%E8%A1%A3%E6%A9%9FTWD-T37BP160MWTA%28WT%29-%E5%A4%A7%E5%9E%8D%E9%85%8D%E9%80%81-i.116309859.45621235372" },
+    priceCheckedAt: "2026-12-07",
+    pros: ["15kg／烘 9kg，旗艦帶最低價", "紅點設計獎、蒸氣、IoT"],
+    cons: ["安裝條件未明示", "無官方耗電數據"],
+    bestFor: "大家庭、要大容量低價洗脫烘的人",
+    sources: "蝦皮直營商品頁 2026-12-07 查價（PChome 原廠直營交叉）",
+  },
+];
+
+export interface WasherTco {
+  price: number;
+  installEstimate: number;
+  netPrice: number;
+  yearlyPowerCost: number | null;
+  tenYearTotal: number | null;
+}
+
+export function computeWasherTco(m: WasherModel): WasherTco {
+  const installEstimate = m.priceIncludesInstall === false ? INSTALL_ESTIMATE : 0;
+  const netPrice = m.price + installEstimate;
+  const yearlyPowerCost =
+    m.annualKwh != null ? Math.round(m.annualKwh * ELECTRICITY_RATE) : null;
+  const tenYearTotal =
+    yearlyPowerCost != null ? netPrice + yearlyPowerCost * 10 : null;
+  return { price: m.price, installEstimate, netPrice, yearlyPowerCost, tenYearTotal };
+}
+
+/** 依計算器建議公斤數推薦：容量先過規格（≥建議值 −0.5kg、≤建議值 +4kg），同帶淨價最低 */
+export function recommendWasherModels(targetKg: number): { tier: ModelTier; model: WasherModel }[] {
+  if (targetKg > 17) return [];
+  const picks: { tier: ModelTier; model: WasherModel }[] = [];
+  for (const tier of ["entry", "main", "flagship"] as ModelTier[]) {
+    const pool = WASHER_MODELS.filter(
+      (m) => m.tier === tier && m.kg >= targetKg - 0.5 && m.kg <= targetKg + 4,
+    );
+    const fallback = WASHER_MODELS.filter((m) => m.tier === tier && m.kg >= targetKg - 1.5);
+    const use = pool.length > 0 ? pool : fallback;
+    if (use.length === 0) continue;
+    const best = [...use].sort(
+      (a, b) => computeWasherTco(a).netPrice - computeWasherTco(b).netPrice,
+    )[0];
+    picks.push({ tier, model: best });
+  }
+  return picks;
+}
+
+export type ModelCategory = "ac" | "fridge" | "washer";
+
+export function getModelCategory(slug: string): ModelCategory | null {
+  if (AC_MODELS.some((m) => m.slug === slug)) return "ac";
+  if (FRIDGE_MODELS.some((m) => m.slug === slug)) return "fridge";
+  if (WASHER_MODELS.some((m) => m.slug === slug)) return "washer";
+  return null;
+}
+
+export function getFridgeBySlug(slug: string): FridgeModel | undefined {
+  return FRIDGE_MODELS.find((m) => m.slug === slug);
+}
+
+export function getWasherBySlug(slug: string): WasherModel | undefined {
+  return WASHER_MODELS.find((m) => m.slug === slug);
+}
