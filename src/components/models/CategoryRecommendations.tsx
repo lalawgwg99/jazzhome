@@ -18,9 +18,11 @@ export function FridgeRecommendations({ liters }: { liters: number }) {
         算完下一步 · 符合規格的型號
       </p>
       <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
-        {picks.length > 0
-          ? `${liters}L 規格，3 個預算帶各挑 1 台（先過規格，再看價格）`
-          : `${liters}L 規格：型號庫覆蓋說明`}
+        {picks.length === 0
+          ? `${liters}L 規格：型號庫覆蓋說明`
+          : picks.length === 3
+            ? `${liters}L 規格，3 個預算帶各挑 1 台（先過規格，再看價格）`
+            : `${liters}L 規格，符合的有 ${picks.length} 台（先過規格，再看價格）`}
       </h2>
       <Link href="/models" className="mt-1 inline-block text-sm font-semibold text-[#8C6438] underline">
         看全部型號庫 →
@@ -103,9 +105,11 @@ export function WasherRecommendations({ kg }: { kg: number }) {
         算完下一步 · 符合規格的型號
       </p>
       <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
-        {picks.length > 0
-          ? `${kg}kg 規格，3 個預算帶各挑 1 台（先過規格，再看價格）`
-          : `${kg}kg 規格：型號庫覆蓋說明`}
+        {picks.length === 0
+          ? `${kg}kg 規格：型號庫覆蓋說明`
+          : picks.length === 3
+            ? `${kg}kg 規格，3 個預算帶各挑 1 台（先過規格，再看價格）`
+            : `${kg}kg 規格，符合的有 ${picks.length} 台（先過規格，再看價格）`}
       </h2>
       <Link href="/models" className="mt-1 inline-block text-sm font-semibold text-[#8C6438] underline">
         看全部型號庫 →
