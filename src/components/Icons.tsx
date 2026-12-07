@@ -5,40 +5,18 @@ interface IconProps extends React.SVGProps<SVGSVGElement> {
   className?: string;
 }
 
-// Bespoke Brand Monogram Logo (Architectural J+H Luxury Crest)
+// Home365 brand mark: bold roof chevron + 365 (selected 2026-12-07)
 export function BrandLogo({ size = 28, className = "" }: IconProps) {
   return (
-    <svg
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/icon-192.png"
+      alt="Home365"
       width={size}
       height={size}
-      viewBox="0 0 32 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
       className={className}
-    >
-      <rect width="32" height="32" rx="7" fill="#111111" />
-      {/* Home365: roof line + 365 (daily-verified promise) */}
-      <path
-        d="M7 14.5 L16 6.5 L25 14.5"
-        stroke="#D4AF37"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        fill="none"
-      />
-      <text
-        x="16"
-        y="26"
-        textAnchor="middle"
-        fontFamily="Georgia, 'Times New Roman', serif"
-        fontSize="10.5"
-        fontWeight="700"
-        letterSpacing="0.5"
-        fill="#FFFFFF"
-      >
-        365
-      </text>
-    </svg>
+      style={{ borderRadius: Math.max(4, Math.round(size * 0.22)) }}
+    />
   );
 }
 
