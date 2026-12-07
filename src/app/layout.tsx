@@ -35,16 +35,11 @@ export default function RootLayout({
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
-        {/* Affiliates.One Home365 頻道驗證＋Ad Link（分潤連結自動轉換）；平台要求置於 </body> 之前 */}
-        <script
+        {/* Affiliates.One Home365 頻道驗證＋Ad Link：以原始 HTML 輸出，避免 React 把外部 script 提升到 head 導致平台驗證不到 </body> 前的完整代碼 */}
+        <div
           dangerouslySetInnerHTML={{
-            __html: "var ConverlyCustomData = {channelId: null};",
+            __html: `<script>var ConverlyCustomData = {channelId: null};</script><script async defer src="https://cdn.adotone.com/production/adlinks/4ea56ffe4bad67dafd901913775122aea1146c6fa54272db72d29a95b0e9190f.js"></script>`,
           }}
-        />
-        <script
-          async
-          defer
-          src="https://cdn.adotone.com/production/adlinks/4ea56ffe4bad67dafd901913775122aea1146c6fa54272db72d29a95b0e9190f.js"
         />
       </body>
     </html>
