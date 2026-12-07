@@ -29,16 +29,11 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap"
           rel="stylesheet"
         />
-        {/* Affiliates.One Home365 頻道驗證＋Ad Link：平台要求代碼置於 <head> */}
+        {/* Affiliates.One Home365 頻道驗證＋Ad Link：單一 inline script 保證設定先定義、再載入 Ad Link 程式（React 提升外部 script 會打亂順序，導致回報失敗） */}
         <script
           dangerouslySetInnerHTML={{
-            __html: "var ConverlyCustomData = {channelId: null};",
+            __html: `var ConverlyCustomData = {channelId: null};(function(){var s=document.createElement("script");s.async=true;s.defer=true;s.src="https://cdn.adotone.com/production/adlinks/4ea56ffe4bad67dafd901913775122aea1146c6fa54272db72d29a95b0e9190f.js";document.head.appendChild(s);})();`,
           }}
-        />
-        <script
-          async
-          defer
-          src="https://cdn.adotone.com/production/adlinks/4ea56ffe4bad67dafd901913775122aea1146c6fa54272db72d29a95b0e9190f.js"
         />
       </head>
       <body className="flex min-h-full flex-col overflow-x-clip bg-[#FAF9F8] text-[#111111] antialiased selection:bg-[#A67C52]/20 selection:text-[#A67C52]">
