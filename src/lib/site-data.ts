@@ -1,5 +1,5 @@
 /**
- * JazzHome 全站單一資料源（Single Source of Truth）
+ * Home365 全站單一資料源（Single Source of Truth）
  * 所有補助日期／金額、貨物稅退稅級距、冷氣熱源公式、安裝行情統一由此匯出。
  * 數值以 src/lib/faq.ts 與官方公告為準；改動數字前必須對照官方來源並同步更新核實日。
  */
@@ -284,6 +284,18 @@ export interface ChangelogEntry {
 }
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
+  {
+    date: "2026-12-07",
+    tag: "品牌升級",
+    title: "本站更名為 Home365：365 是每天核實更新的承諾",
+    summary:
+      "原 JazzHome 更名為 Home365。365 代表本站的日常：每天檢查補助、退稅、保固與行情有沒有變，有變就改、錯了就認。網址與內容不變，所有工具與專欄照常運作。",
+    items: [
+      "站名由 JazzHome 改為 Home365，標語「買家電，先算清楚」與「數字有來源、算式公開、錯了就認」不變。",
+      "網址維持不變，既有書籤與連結皆可正常使用；自有網域規劃中，屆時將以轉址無縫搬移。",
+    ],
+    sources: "本站公告（2026-12-07）",
+  },
   {
     date: "2026-12-07",
     tag: "數據更正",

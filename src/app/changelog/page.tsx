@@ -13,10 +13,10 @@ import {
 export const metadata = buildMetadata({
   title: "數據核實與更正紀錄（透明更新日誌）",
   description:
-    "JazzHome 公開全站補助期限、冷房公式、品牌保固與安裝行情的核實日期、官方來源與更正紀錄。錯了就認、有變就改。",
+    "Home365 公開全站補助期限、冷房公式、品牌保固與安裝行情的核實日期、官方來源與更正紀錄。錯了就認、有變就改。",
   path: "/changelog",
   keywords: [
-    "JazzHome 更新紀錄",
+    "Home365 更新紀錄",
     "家電補助核實",
     "冷氣公式更正",
     "家電數據來源",
@@ -54,7 +54,7 @@ export default function ChangelogPage() {
             </h1>
 
             <p className="mt-3 text-base leading-relaxed text-[#555555]">
-              JazzHome 堅持「數字有來源、算式公開、錯了就認」。本站所有補助金額、法規期限、品牌保固與施工行情皆集中管理於單一資料源，任何修正或更新均完整公開於此頁。
+              Home365 堅持「數字有來源、算式公開、錯了就認」。本站所有補助金額、法規期限、品牌保固與施工行情皆集中管理於單一資料源，任何修正或更新均完整公開於此頁。
             </p>
           </div>
         </div>

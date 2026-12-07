@@ -28,7 +28,7 @@ export function Header() {
           <BrandLogo size={32} className="shadow-2xs rounded-lg transition-transform group-hover:scale-105" />
           <div className="flex flex-col">
             <span className="font-extrabold text-base tracking-[0.14em] text-[#111111] uppercase font-sans leading-none">
-              JAZZHOME
+              HOME365
             </span>
             <span className="text-xs font-medium tracking-wider text-[#A67C52] uppercase mt-0.5">
               台灣家電生活決策手帳
@@ -138,10 +138,10 @@ export function Footer() {
           <BrandLogo size={28} />
           <div>
             <p className="font-extrabold text-[#111111] text-base tracking-wider uppercase font-sans">
-              JAZZHOME 台灣家電生活決策手帳
+              HOME365 台灣家電生活決策手帳
             </p>
             <p className="mt-0.5 text-xs text-[#777777]">
-              © {new Date().getFullYear()} JazzHome. 台灣家電選購與施工避坑決策手帳。
+              © {new Date().getFullYear()} Home365. 台灣家電選購與施工避坑決策手帳。
             </p>
           </div>
         </div>

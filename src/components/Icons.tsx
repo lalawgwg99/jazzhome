@@ -17,21 +17,27 @@ export function BrandLogo({ size = 28, className = "" }: IconProps) {
       className={className}
     >
       <rect width="32" height="32" rx="7" fill="#111111" />
-      {/* Precision architectural geometric J + H */}
+      {/* Home365: roof line + 365 (daily-verified promise) */}
       <path
-        d="M9 10V20C9 21.6569 10.3431 23 12 23C13.6569 23 15 21.6569 15 20V10"
-        stroke="#FFFFFF"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M17 10V22M23 10V22M17 16H23"
+        d="M7 14.5 L16 6.5 L25 14.5"
         stroke="#D4AF37"
-        strokeWidth="2"
+        strokeWidth="2.2"
         strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
       />
-      {/* Luxury gold sparkle point */}
-      <circle cx="12" cy="10" r="1.2" fill="#D4AF37" />
+      <text
+        x="16"
+        y="26"
+        textAnchor="middle"
+        fontFamily="Georgia, 'Times New Roman', serif"
+        fontSize="10.5"
+        fontWeight="700"
+        letterSpacing="0.5"
+        fill="#FFFFFF"
+      >
+        365
+      </text>
     </svg>
   );
 }
