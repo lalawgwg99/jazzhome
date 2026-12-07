@@ -29,18 +29,18 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap"
           rel="stylesheet"
         />
-        {/* Affiliates.One Home365 頻道驗證＋Ad Link：單一 inline script 保證設定先定義、再載入 Ad Link 程式（React 提升外部 script 會打亂順序，導致回報失敗） */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `var ConverlyCustomData = {channelId: null};(function(){var s=document.createElement("script");s.async=true;s.defer=true;s.src="https://cdn.adotone.com/production/adlinks/4ea56ffe4bad67dafd901913775122aea1146c6fa54272db72d29a95b0e9190f.js";document.head.appendChild(s);})();`,
-          }}
-        />
       </head>
       <body className="flex min-h-full flex-col overflow-x-clip bg-[#FAF9F8] text-[#111111] antialiased selection:bg-[#A67C52]/20 selection:text-[#A67C52]">
         <GoogleAnalytics />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        {/* Affiliates.One Home365 頻道驗證＋Ad Link：與 TaiCalc 已驗證通過的作法一致，原始代碼置於 </body> 之前（inline 設定在前、外部 script 在後，順序不被 React 提升打亂） */}
+        <div
+          dangerouslySetInnerHTML={{
+            __html: `<script>var ConverlyCustomData = {channelId: null};</script><script async defer src="https://cdn.adotone.com/production/adlinks/4ea56ffe4bad67dafd901913775122aea1146c6fa54272db72d29a95b0e9190f.js"></script>`,
+          }}
+        />
       </body>
     </html>
   );
