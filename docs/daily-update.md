@@ -57,7 +57,7 @@
 
 ### 洗衣機
 - [x] 冬天厚被子洗不動？洗衣機公斤數挑錯的 3 個徵兆（2026-12-01 已發，slug: washing-machine-winter-blanket-capacity-signs）
-- [ ] 洗脫烘烘不乾的 5 個原因：從裝機位置查起
+- [x] 洗脫烘烘不乾的 5 個原因：從裝機位置查起（2026-12-07 已發，slug: washer-dryer-not-drying-troubleshooting）
 - [ ] 洗衣機脫水震動大？陽台地面與水平調整 3 招
 - [ ] 洗衣機陽台水電檢查：買之前先量這 4 個尺寸
 
