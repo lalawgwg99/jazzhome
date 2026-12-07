@@ -83,6 +83,7 @@ export function ModelRecommendations({ suggestedKw }: { suggestedKw: number }) {
                     platform={m.channel.platform}
                     channelName={m.channel.name}
                     rawUrl={m.channel.url}
+                    affiliateUrl={m.channel.affiliateUrl}
                     price={m.price}
                     source="calculator"
                     compact

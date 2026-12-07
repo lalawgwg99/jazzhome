@@ -74,6 +74,7 @@ export function FridgeRecommendations({ liters }: { liters: number }) {
                     platform={m.channel.platform}
                     channelName={m.channel.name}
                     rawUrl={m.channel.url}
+                    affiliateUrl={m.channel.affiliateUrl}
                     price={m.price}
                     source="fridge-calculator"
                   />
@@ -160,6 +161,7 @@ export function WasherRecommendations({ kg }: { kg: number }) {
                     platform={m.channel.platform}
                     channelName={m.channel.name}
                     rawUrl={m.channel.url}
+                    affiliateUrl={m.channel.affiliateUrl}
                     price={m.price}
                     source="washer-calculator"
                   />

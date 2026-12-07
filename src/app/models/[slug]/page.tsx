@@ -111,6 +111,7 @@ function BuySection({
   platform,
   channelName,
   url,
+  affiliateUrl,
   price,
 }: {
   slug: string;
@@ -118,6 +119,7 @@ function BuySection({
   platform: AffiliatePlatform;
   channelName: string;
   url: string;
+  affiliateUrl?: string;
   price: number;
 }) {
   return (
@@ -128,6 +130,7 @@ function BuySection({
         platform={platform}
         channelName={channelName}
         rawUrl={url}
+        affiliateUrl={affiliateUrl}
         price={price}
         source="model-page"
       />
@@ -287,7 +290,7 @@ function AcPage({ m }: { m: AcModel }) {
         </div>
         <div>
           <TcoBlock model={m} />
-          <BuySection slug={m.slug} name={`${m.brandName} ${m.indoorModel}`} platform={m.channel.platform} channelName={m.channel.name} url={m.channel.url} price={m.price} />
+          <BuySection slug={m.slug} name={`${m.brandName} ${m.indoorModel}`} platform={m.channel.platform} channelName={m.channel.name} url={m.channel.url} affiliateUrl={m.channel.affiliateUrl} price={m.price} />
           <ToolLink category="ac" />
           <Siblings items={siblings} />
         </div>
@@ -358,7 +361,7 @@ function FridgePage({ m }: { m: FridgeModel }) {
         </div>
         <div>
           <FridgeTcoBlock model={m} />
-          <BuySection slug={m.slug} name={`${m.brandName} ${m.model}`} platform={m.channel.platform} channelName={m.channel.name} url={m.channel.url} price={m.price} />
+          <BuySection slug={m.slug} name={`${m.brandName} ${m.model}`} platform={m.channel.platform} channelName={m.channel.name} url={m.channel.url} affiliateUrl={m.channel.affiliateUrl} price={m.price} />
           <ToolLink category="fridge" />
           <Siblings items={siblings} />
         </div>
@@ -432,7 +435,7 @@ function WasherPage({ m }: { m: WasherModel }) {
         </div>
         <div>
           <WasherTcoBlock model={m} />
-          <BuySection slug={m.slug} name={`${m.brandName} ${m.model}`} platform={m.channel.platform} channelName={m.channel.name} url={m.channel.url} price={m.price} />
+          <BuySection slug={m.slug} name={`${m.brandName} ${m.model}`} platform={m.channel.platform} channelName={m.channel.name} url={m.channel.url} affiliateUrl={m.channel.affiliateUrl} price={m.price} />
           <ToolLink category="washer" />
           <Siblings items={siblings} />
         </div>

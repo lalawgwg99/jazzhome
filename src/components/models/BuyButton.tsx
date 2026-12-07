@@ -14,6 +14,7 @@ interface BuyButtonProps {
   platform: AffiliatePlatform;
   channelName: string;
   rawUrl: string;
+  affiliateUrl?: string;
   price: number;
   source: "model-page" | "calculator" | "models-index" | "fridge-calculator" | "washer-calculator";
   compact?: boolean;
@@ -25,11 +26,12 @@ export function BuyButton({
   platform,
   channelName,
   rawUrl,
+  affiliateUrl,
   price,
   source,
   compact = false,
 }: BuyButtonProps) {
-  const href = buildBuyUrl(platform, rawUrl);
+  const href = affiliateUrl ?? buildBuyUrl(platform, rawUrl);
   const handleClick = () => {
     window.gtag?.("event", "affiliate_click", {
       model_slug: modelSlug,
