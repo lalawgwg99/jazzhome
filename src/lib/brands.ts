@@ -67,6 +67,7 @@ export const AC_BRANDS: BrandInfo[] = [
       { name: "UJ 精緻系列 (取代舊LJ/QX系列)", level: "國民熱銷", feature: "2025/2026 全新升級款！全面導入 nanoe™ X、24小時防霉監控、銀離子水盤、全新質感外觀" },
       { name: "UK/U 標準系列", level: "標準系列", feature: "防霉監控、自體淨、乾燥防霉、銀離子水盤、3D 氣流、R32 環保冷媒（官方系列頁）" },
       { name: "K 標準系列", level: "入門實用", feature: "一級能效、基本自體淨防霉、預算首選" },
+      { name: "Y 舒適系列", level: "現行系列", feature: "台灣官網現行在售系列（CS-Y22BA2／CS-Y50BA2／CS-Y71BA2 等），規格以官網產品頁為準" },
     ],
     windowSeries: [
       { name: "CW-R / CW-P 變頻一級窗型系列", feature: "一級能效變頻窗型、nanoe™ X 抑菌、左吹/右吹/雙吹規格齊全" },
@@ -95,6 +96,7 @@ export const AC_BRANDS: BrandInfo[] = [
       { name: "尊榮系列 (NTB / NJF 世代)", level: "頂級旗艦", feature: "凍結洗淨 3.0⁺ (室內外機油污加熱軟化+電離淨化)、iWarm 智控暖房、iDry 智控除濕、PM2.5 偵測 LCM 顯示、雲端智慧控" },
       { name: "頂級系列 (N/JP1 / N/JK 世代)", level: "高階款", feature: "面板自動開啟、凍結洗淨 3.0（冷暖機型油污去除；冷專為 1.0 送風乾燥）、日本製壓縮機、體感舒適科技" },
       { name: "旗艦系列 (H/QP1 / H/QK) / 精品系列 (Y/SP1 / Y/SK)", level: "國民熱賣", feature: "固定面板、成熟耐用、在地經銷指名度極高" },
+      { name: "超值系列 (N/JL) / 豪華系列 (VP) / 優質系列 (YH) / 定速系列", level: "其他現行系列", feature: "日立官網下載專區列示之現行系列，規格與能效以官網型錄為準" },
     ],
     windowSeries: [
       { name: "NR1/HR・N/HV 變頻窗型系列 (冷暖)", feature: "一級能效變頻窗型、自體防霉（官方現行窗型系列）" },
@@ -164,14 +166,14 @@ export const AC_BRANDS: BrandInfo[] = [
     tierColor: { bg: "bg-[#5856D6]/10", text: "text-[#5856D6]", border: "border-[#5856D6]/20" },
     logoText: "LG",
     origin: "泰國 / 韓國 (LG 雙迴轉壓縮機)",
-    warranty: { compressor: "10年", allParts: "待核實", note: "LG 台灣官方現行頁面載明雙迴轉變頻壓縮機 10 年保固；全機與主機板年限官方產品頁未公開（2025 年購買活動：一般全機 3 年，2026/01/15 前完成註冊延長全機 7 年、主機板 7 年），2026 年購買是否續享待官方公告，購買前請向 LG 確認。" },
+    warranty: { compressor: "10年", allParts: "7年", note: "LG 台灣官方保固政策：雙迴轉變頻壓縮機 10 年；全機 7 年（一般 3 年＋延長 4 年，適用產品購買日期 2019–2026 年）；主機板 7 年（2018 年（含）後上市機型，2017 年（含）前 3 年）；商用空調全機／壓縮機／主機板各 3 年。來源：LG 台灣保固政策頁與一對一空調頁（2026-12-08 核實）。" },
     typesSupported: "split",
     splitSeries: [
       { name: "DUALCOOL AI 2.0 (極智 / 極淨系列)", level: "頂級智慧", feature: "AI 氣流溫濕智控、AI 凍潔淨化、雙迴轉變頻壓縮機省電 70%、UVnano 紫外線殺菌、Plasmaster 800萬離子" },
       { name: "DUALCOOL 極適系列 / 極效系列", level: "中高階款", feature: "『舒適風+』柔和間接氣流避免直吹、四段能耗管理、LG ThinQ App 雲端操控" },
       { name: "DUALCOOL 經典 WiFi 系列", level: "美型入門", feature: "極簡現代純白面板、全系列標配 WiFi 遠端操控" },
     ],
-    pros: ["LG ThinQ 智慧家電生態整合業界第一 (手機隨時看耗電開機)", "雙迴轉變頻壓縮機低震動且省電 70%", "極簡現代美型外觀，與現代裝潢百搭"],
+    pros: ["LG ThinQ 智慧家電生態整合業界第一 (手機隨時看耗電開機)", "雙迴轉變頻壓縮機低震動且省電 70%", "極簡現代美型外觀，與現代裝潢百搭", "全機 7 年、主機板 7 年、壓縮機 10 年原廠保固（2019–2026 年購買）"],
     cons: ["部分老一輩冷氣師傅對韓系電路較不熟悉", "無窗型機種"],
     bestFor: "智慧家庭愛好者、重視裝潢外觀、習慣出門在外遠端開關冷氣者",
     marketPriceRange: "$24,000 ～ $56,000",
@@ -194,6 +196,7 @@ export const AC_BRANDS: BrandInfo[] = [
       { name: "SL 尊榮系列 (2025/2026 最新旗艦)", level: "頂級一級", feature: "高效沼氣防護 2.0 (抵抗排水管硫化氫腐蝕)、超越 2025/2026 新能效一級、芬多精清淨" },
       { name: "AT 奢華系列 / JT 旗艦系列", level: "熱銷變頻", feature: "耀金沼氣防護、R32 變頻一級能效、自體防霉" },
       { name: "GF / SK / GA 國民系列", level: "超值入門", feature: "全台銷量龐大、抗腐蝕防鏽、性價比極高" },
+      { name: "TG 系列 / KC 系列", level: "新登錄世代", feature: "2026/09 能源署登錄新線（TG36H：CSPF 6.24、年耗電 685 度），通路上架進度以禾聯官網為準" },
     ],
     windowSeries: [
       { name: "HW 變頻一級窗型系列 (全台窗型霸主)", feature: "台灣窗型市佔第一！右吹/左吹/雙吹規格最齊、一級能效變頻冷暖超省電" },
@@ -221,6 +224,7 @@ export const AC_BRANDS: BrandInfo[] = [
     splitSeries: [
       { name: "HS8 頂級旗艦系列 (2025/2026 最新)", level: "頂級一級", feature: "R32 頂級變頻、CSPF 超一級能效、燦金防鏽鋁鰭片、自體淨除霉、馬達極致耐操" },
       { name: "HS / GA 系列", level: "國民熱賣", feature: "重電級馬達技術、藍波防鏽、性價比極高" },
+      { name: "GAT6 精品系列 / ZRT3 系列", level: "現行精品", feature: "GA 家族現行精品線（GAT6 銅管強化防護、能源署登錄 1 級），規格以東元官網型錄為準" },
     ],
     windowSeries: [
       { name: "MW 變頻一級窗型系列", feature: "東元耐用馬達、變頻一級省電、窗型冷暖" },
@@ -273,7 +277,7 @@ export const AC_BRANDS: BrandInfo[] = [
     typesSupported: "both",
     splitSeries: [
       { name: "星揚系列 (HK1)", level: "最新系列", feature: "官網標 NEW。3D 進風系統、雙導風板 180 度智慧風感、CozyWind 輕柔風、雙極離子與 UV 光殺菌、自凍清洗、i 智能隨身感、全直流變頻 5D 動力" },
-      { name: "曜風系列 (HN1) / 舒活系列 (HQ1)", level: "2026 新世代", feature: "2026/11 新能效核准世代（舒活為通路限定）。CSPF 一級能效、i 智能隨身感、無段風速 1% 微調、負離子淨化、自凍清洗再淨化、R32 冷媒" },
+      { name: "曜風系列 (HN1) / 舒活系列 (HQ1)", level: "2026 新世代", feature: "2026/11 新能效核准世代（舒活為通路限定），含 SA 新登錄型號（RC-SA0HQ1／RC-SA1HN1 等，2026/11/12 登錄）。CSPF 一級能效、i 智能隨身感、無段風速 1% 微調、負離子淨化、自凍清洗再淨化、R32 冷媒" },
       { name: "星雅系列 (HA1) / 星緻系列 (HG1)", level: "現行主力", feature: "自凍清洗、符合 2025 年新能效 1 級標準、雙核心晶片速冷速熱、高效防鏽金鰭片（星緻雙金鰭片＋銀灰護盾銅管）、i 智能隨身感" },
       { name: "星爵系列 (HT5) / 星曜系列 (HR5)", level: "經典主力", feature: "自凍清洗、防蟲防火電器盒、i 智能隨身感、全直流變頻 5D；星曜快易潔上掀式出風口免拆外殼清潔。另有吊隱／落地／嵌入四方吹 HT5 形式與一對多 HA1/HT3" },
     ],
