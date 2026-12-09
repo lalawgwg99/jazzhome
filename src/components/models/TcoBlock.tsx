@@ -1,16 +1,19 @@
 import { computeTco, ELECTRICITY_RATE, type AcModel } from "@/lib/models";
 import { formatTwd } from "@/lib/site-data";
+import { CountUp } from "./CountUp";
 
 function Row({
   label,
   value,
   sub,
   strong = false,
+  countValue,
 }: {
   label: string;
   value: string;
   sub?: string;
   strong?: boolean;
+  countValue?: number;
 }) {
   return (
     <div className="flex items-baseline justify-between gap-4 border-b border-white/10 py-3 last:border-b-0">
@@ -25,7 +28,7 @@ function Row({
             : "font-mono text-base text-white"
         }
       >
-        {value}
+        {countValue != null ? <CountUp value={countValue} /> : value}
       </span>
     </div>
   );
@@ -35,7 +38,7 @@ export function TcoBlock({ model }: { model: AcModel }) {
   const tco = computeTco(model);
   const gradePending = model.energyGrade == null;
   return (
-    <div className="-mx-4 bg-[#111111] px-4 py-6 text-white sm:-mx-6 sm:px-6 lg:mx-0 lg:px-8">
+    <div className="anim-fade-up -mx-4 bg-[#111111] px-4 py-6 text-white sm:-mx-6 sm:px-6 lg:mx-0 lg:px-8">
       <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#D4AF37]">
         總持有成本 · 先算清楚再買
       </p>
@@ -68,7 +71,7 @@ export function TcoBlock({ model }: { model: AcModel }) {
           sub={gradePending ? "級數待核實，暫不計入" : model.kw >= 3.6 ? "3.6kW 以上級距" : "未滿 3.6kW 級距"}
           value={tco.taxRefund > 0 ? `− NT$ ${formatTwd(tco.taxRefund)}` : "—"}
         />
-        <Row label="補助後淨價" value={`NT$ ${formatTwd(tco.netPrice)}`} strong />
+        <Row label="補助後淨價" value={`NT$ ${formatTwd(tco.netPrice)}`} strong countValue={tco.netPrice} />
         <Row
           label="預估年電費"
           sub={

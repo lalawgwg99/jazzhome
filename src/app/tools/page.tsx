@@ -26,13 +26,13 @@ export default function ToolsPage() {
     { name: "選購計算器", path: "/tools" },
   ]);
 
-  const toolIcons: Record<string, React.ReactNode> = {
-    "ac-calculator": <AcIcon size={28} className="text-[#A67C52]" />,
-    "ac-install-checklist": <ChecklistIcon size={28} className="text-[#A67C52]" />,
-    "ac-brand-matrix": <BoutiqueIcon size={28} className="text-[#A67C52]" />,
-    "refrigerator-calculator": <RefrigeratorIcon size={28} className="text-[#A67C52]" />,
-    "washing-machine-calculator": <WasherIcon size={28} className="text-[#A67C52]" />,
-    "tv-distance": <TvIcon size={28} className="text-[#A67C52]" />,
+  const toolIcons: Record<string, string> = {
+    "ac-calculator": "/images/categories/air-conditioner.webp",
+    "ac-install-checklist": "/images/categories/air-conditioner.webp",
+    "ac-brand-matrix": "/images/categories/air-conditioner.webp",
+    "refrigerator-calculator": "/images/categories/refrigerator.webp",
+    "washing-machine-calculator": "/images/categories/washing-machine.webp",
+    "tv-distance": "/images/categories/tv.webp",
   };
 
   return (
@@ -84,7 +84,14 @@ export default function ToolsPage() {
               </span>
               <div className="min-w-0 flex-1">
                 <h2 className="flex items-center gap-2.5 text-lg font-bold text-[#111111] transition-colors group-hover:text-[#A67C52]">
-                  {toolIcons[tool.slug] || <AcIcon size={28} className="text-[#A67C52]" />}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={toolIcons[tool.slug] ?? "/images/categories/air-conditioner.webp"}
+                    alt=""
+                    width={640}
+                    height={640}
+                    className="h-11 w-11 shrink-0 rounded-md object-cover transition-transform duration-300 group-hover:-translate-y-0.5"
+                  />
                   <span>{tool.name}</span>
                 </h2>
                 <p className="mt-1.5 text-base leading-[1.7] text-[#555555]">

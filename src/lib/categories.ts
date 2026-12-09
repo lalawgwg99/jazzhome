@@ -16,6 +16,7 @@ export interface Category {
   shortName: string;
   description: string;
   icon: string;
+  iconImage: string;
   keywords: string[];
   hubIntro: string;
   highlights: string[];
@@ -25,6 +26,7 @@ export interface Category {
 export const categories: Category[] = [
   {
     slug: "air-conditioner",
+    iconImage: "/images/categories/air-conditioner.webp",
     name: "冷氣空調",
     shortName: "冷氣",
     description: "變頻冷氣選購、坪數噸數計算、施工避坑與 2026 節能補助退稅",
@@ -43,6 +45,7 @@ export const categories: Category[] = [
   },
   {
     slug: "refrigerator",
+    iconImage: "/images/categories/refrigerator.webp",
     name: "電冰箱",
     shortName: "冰箱",
     description: "家庭人數容量換算、好市多大冷凍挑選、日系多門 vs 對開優劣",
@@ -61,6 +64,7 @@ export const categories: Category[] = [
   },
   {
     slug: "washing-machine",
+    iconImage: "/images/categories/washing-machine.webp",
     name: "洗衣機",
     shortName: "洗衣機",
     description: "滾筒 vs 直立式全方位對比、洗脫烘決策、被單公斤數推薦",
@@ -79,6 +83,7 @@ export const categories: Category[] = [
   },
   {
     slug: "tv",
+    iconImage: "/images/categories/tv.webp",
     name: "智慧電視",
     shortName: "電視",
     description: "客廳觀看距離與 4K 黃金吋數、OLED / Mini-LED 面板選購全指南",

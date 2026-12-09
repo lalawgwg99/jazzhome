@@ -6,17 +6,20 @@ import {
   type WasherModel,
 } from "@/lib/models";
 import { formatTwd } from "@/lib/site-data";
+import { CountUp } from "./CountUp";
 
 function Row({
   label,
   value,
   sub,
   strong = false,
+  countValue,
 }: {
   label: string;
   value: string;
   sub?: string;
   strong?: boolean;
+  countValue?: number;
 }) {
   return (
     <div className="flex items-baseline justify-between gap-4 border-b border-white/10 py-3 last:border-b-0">
@@ -31,7 +34,7 @@ function Row({
             : "font-mono text-base text-white"
         }
       >
-        {value}
+        {countValue != null ? <CountUp value={countValue} /> : value}
       </span>
     </div>
   );
@@ -78,7 +81,7 @@ export function FridgeTcoBlock({ model }: { model: FridgeModel }) {
         sub={tco.taxRefund > 0 ? refundTier : "3 級以上不適用"}
         value={tco.taxRefund > 0 ? `− NT$ ${formatTwd(tco.taxRefund)}` : "—"}
       />
-      <Row label="補助後淨價" value={`NT$ ${formatTwd(tco.netPrice)}`} strong />
+      <Row label="補助後淨價" value={`NT$ ${formatTwd(tco.netPrice)}`} strong countValue={tco.netPrice} />
       <Row
         label="預估年電費"
         sub={
@@ -116,7 +119,7 @@ export function WasherTcoBlock({ model }: { model: WasherModel }) {
         <Row label="安裝估價（另計）" sub="市場行情估算，依現場條件" value={`+ NT$ ${formatTwd(tco.installEstimate)}`} />
       ) : null}
       <Row label="政府補助／退稅" sub="洗衣機不適用" value="—" />
-      <Row label="入手總價" value={`NT$ ${formatTwd(tco.netPrice)}`} strong />
+      <Row label="入手總價" value={`NT$ ${formatTwd(tco.netPrice)}`} strong countValue={tco.netPrice} />
       <Row
         label="預估年電費（洗程）"
         sub={

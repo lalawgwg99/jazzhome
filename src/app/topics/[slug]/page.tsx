@@ -77,14 +77,24 @@ export default async function TopicPage({ params }: TopicPageProps) {
             <span className="text-[#111111] font-semibold">{category.name}選品手帳</span>
           </nav>
 
-          <div className="mt-5">
-            <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
-              <CategoryIconComp size={16} className="text-[#A67C52]" />
-              <span>2026 品類選購總覽</span>
-            </p>
-            <h1 className="mt-2 font-serif text-[32px] font-bold leading-[1.3] text-[#111111] sm:text-[40px]">
-              {category.name}選購、規格與施工避坑手帳
-            </h1>
+          <div className="mt-5 flex items-start gap-4 sm:gap-6">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={category.iconImage}
+              alt={`${category.name}圖標`}
+              width={640}
+              height={640}
+              className="anim-float h-20 w-20 shrink-0 object-cover sm:h-28 sm:w-28"
+            />
+            <div>
+              <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+                <CategoryIconComp size={16} className="text-[#A67C52]" />
+                <span>2026 品類選購總覽</span>
+              </p>
+              <h1 className="mt-2 font-serif text-[32px] font-bold leading-[1.3] text-[#111111] sm:text-[40px]">
+                {category.name}選購、規格與施工避坑手帳
+              </h1>
+            </div>
           </div>
 
           <p className="mt-4 max-w-3xl text-base leading-[1.8] text-[#52525B]">

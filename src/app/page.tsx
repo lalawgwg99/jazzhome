@@ -5,6 +5,7 @@ import { LineCta } from "@/components/LineCta";
 import { HeroMiniCalculator } from "@/components/tools/HeroMiniCalculator";
 import { SubsidyCountdown } from "@/components/tools/SubsidyCountdown";
 import { getLatestArticles } from "@/lib/articles";
+import { categories } from "@/lib/categories";
 import { faqs } from "@/lib/faq";
 import { monetization } from "@/lib/monetization";
 import { buildFaqJsonLd, buildMetadata } from "@/lib/seo";
@@ -154,6 +155,46 @@ export default function HomePage() {
             <div className="lg:col-span-5">
               <HeroMiniCalculator />
             </div>
+          </div>
+
+          <div className="anim-fade-up mt-10 overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/hero-living-room.webp"
+              alt="客廳裡的冷氣、電視與冰箱，窗邊午後光線"
+              width={1600}
+              height={900}
+              className="anim-hero-drift w-full object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* 品類入口：圖標＋名稱，連到各品類手帳 */}
+      <section className="border-b border-black/[0.08] bg-[#FAF9F8]">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+          <div className="grid grid-cols-4 gap-2 sm:gap-6">
+            {categories.map((c, i) => (
+              <Link
+                key={c.slug}
+                href={`/topics/${c.slug}`}
+                className="cat-icon-link group flex flex-col items-center gap-1 text-center"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={c.iconImage}
+                  alt={`${c.name}圖標`}
+                  width={640}
+                  height={640}
+                  className="anim-float h-[76px] w-[76px] object-cover sm:h-24 sm:w-24"
+                  style={{ animationDelay: `${i * 0.7}s` }}
+                />
+                <span className="text-sm font-bold text-[#111111] transition-colors group-hover:text-[#A67C52] sm:text-base">
+                  {c.shortName}
+                </span>
+                <span className="hidden text-xs text-[#777777] sm:block">選購手帳 →</span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

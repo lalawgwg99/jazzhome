@@ -25,7 +25,7 @@ export function buildMetadata({
   const url = `${siteConfig.url}${path}`;
   const fullTitle =
     title === siteConfig.name ? title : `${title} | ${siteConfig.name}`;
-  const imageUrl = image ? `${siteConfig.url}${image}` : undefined;
+  const imageUrl = `${siteConfig.url}${image ?? "/images/og-home365.png"}`;
 
   return {
     title: fullTitle,
@@ -41,13 +41,13 @@ export function buildMetadata({
       type: type === "article" ? "article" : "website",
       publishedTime: publishedAt,
       modifiedTime: updatedAt ?? publishedAt,
-      images: imageUrl ? [{ url: imageUrl, width: 1280, height: 720 }] : undefined,
+      images: [{ url: imageUrl, width: image ? 1280 : 1200, height: image ? 720 : 630 }],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: imageUrl ? [imageUrl] : undefined,
+      images: [imageUrl],
     },
     alternates: {
       canonical: url,

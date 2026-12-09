@@ -85,3 +85,26 @@ input[type="range"] {
   accent-color: #A67C52;
   cursor: pointer;
 }
+
+/* Home365 micro-animations (2026-12-09) */
+@keyframes h365-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+@keyframes h365-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes h365-drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.03); }
+}
+.anim-float { animation: h365-float 5s ease-in-out infinite alternate; }
+.anim-fade-up { animation: h365-fade-up 0.6s ease-out both; }
+.anim-hero-drift { animation: h365-drift 24s ease-in-out infinite alternate; }
+.cat-icon-link img { transition: transform 0.35s ease; }
+.cat-icon-link:hover img { transform: translateY(-4px) scale(1.04); }
+@media (prefers-reduced-motion: reduce) {
+  .anim-float, .anim-fade-up, .anim-hero-drift { animation: none; }
+  .cat-icon-link img { transition: none; }
+}
