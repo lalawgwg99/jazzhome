@@ -286,6 +286,18 @@ export interface ChangelogEntry {
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
     date: "2026-12-10",
+    tag: "功能升級",
+    title: "新增智慧清潔主題：掃地機器人選購指南上線，Dreame 三款蝦皮連結接線",
+    summary:
+      "Dreame 追覓直連連結實點驗證落地美國站、無法服務台灣讀者，改走蝦皮 Dreame 追覓台灣官方旗艦店（活動 3205，6.17%）產生三款在售機種追蹤連結並寫入選購指南；新增智慧清潔品類頁與品類圖標。",
+    items: [
+      "選購指南：掃地機器人吸力、拖地方式、基座與避障一次看懂，附 X60 Ultra Extreme、X60 Track、Aqua 10 Roller 三台對照。",
+      "Dreame 直連（6979，11%）三條連結實點皆落地美國／全球站（X50 Ultra 999.99 美元、L40 Ultra 售完、H14 Pro 無售價），不採用；台灣官網僅 X50 Ultra 在售（NT$24,980）。",
+      "蝦皮在售三款（2026-12-10 官方旗艦店實查）：X60 Ultra Extreme $30,688、X60 Track $33,688、Aqua 10 Roller $18,688，皆為台灣公司貨。",
+    ],
+  },
+  {
+    date: "2026-12-10",
     tag: "數據更正",
     title: "54 台售價複查：日立冷氣降 $1,700、日立洗衣漲 $2,472；Dreame 追覓審核通過",
     summary:

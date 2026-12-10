@@ -174,7 +174,9 @@ export default function HomePage() {
       <section className="border-b border-black/[0.08] bg-[#FAF9F8]">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
           <div className="grid grid-cols-4 gap-2 sm:gap-6">
-            {categories.map((c, i) => (
+            {categories
+              .filter((c) => c.slug !== "cleaning")
+              .map((c, i) => (
               <Link
                 key={c.slug}
                 href={`/topics/${c.slug}`}
@@ -196,6 +198,23 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
+          <Link
+            href="/topics/cleaning"
+            className="cat-icon-link mt-6 flex items-center gap-3 border-t border-black/[0.06] pt-5"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/categories/cleaning.webp"
+              alt="智慧清潔圖標"
+              width={640}
+              height={640}
+              className="anim-float h-11 w-11 object-cover"
+            />
+            <span className="text-sm font-bold text-[#111111]">
+              智慧清潔 · 掃地機器人選購指南
+            </span>
+            <span className="text-xs text-[#777777]">吸力、拖地、基座一次看懂 →</span>
+          </Link>
         </div>
       </section>
 

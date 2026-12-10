@@ -88,7 +88,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
             />
             <div>
               <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
-                <CategoryIconComp size={16} className="text-[#A67C52]" />
+                {category.slug !== "cleaning" && <CategoryIconComp size={16} className="text-[#A67C52]" />}
                 <span>2026 品類選購總覽</span>
               </p>
               <h1 className="mt-2 font-serif text-[32px] font-bold leading-[1.3] text-[#111111] sm:text-[40px]">
@@ -108,7 +108,8 @@ export default async function TopicPage({ params }: TopicPageProps) {
       </section>
 
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 space-y-16">
-        {/* Section 1: Embedded Interactive Core Calculator */}
+        {/* Section 1: Embedded Interactive Core Calculator（智慧清潔無計算器，隱藏） */}
+        {category.slug !== "cleaning" && (
         <section>
           <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-6">
             <div>
@@ -129,6 +130,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
           {category.slug === "washing-machine" && <WashingMachineCalculator />}
           {category.slug === "tv" && <TvDistanceCalculator />}
         </section>
+        )}
 
         {/* Section 2: If AC, show 10-Brand Selector directly */}
         {category.slug === "air-conditioner" && (

@@ -1,6 +1,6 @@
 import { COMBINED_SUBSIDY_MAX, formatTwd } from "./site-data";
 
-export type CategorySlug = "air-conditioner" | "refrigerator" | "washing-machine" | "tv";
+export type CategorySlug = "air-conditioner" | "refrigerator" | "washing-machine" | "tv" | "cleaning";
 
 export interface CategoryTheme {
   primary: string;
@@ -92,6 +92,25 @@ export const categories: Category[] = [
     hubIntro:
       "依沙發與電視牆距離科學計算最佳吋數，解析 OLED 極致純黑與 Mini-LED 高亮度抗反光差異，打造零疲勞觀影體驗。",
     highlights: ["THX 4K 劇院沉浸視野試算", "OLED vs Mini-LED 客廳採光選型", "壁掛 vs 電視櫃安裝注意事項"],
+    theme: {
+      primary: "#A67C52",
+      bgLight: "bg-[#FAF9F8]",
+      borderLight: "border-[#A67C52]/30",
+      badgeText: "text-[#8C6438]",
+      hoverGlow: "shadow-2xs",
+    },
+  },
+  {
+    slug: "cleaning",
+    iconImage: "/images/categories/cleaning.webp",
+    name: "智慧清潔",
+    shortName: "清潔",
+    description: "掃地機器人選購、吸力與拖地方式、基座與避障一次看懂",
+    icon: "🧹",
+    keywords: ["掃地機器人推薦", "掃地機器人吸力", "Dreame 追覓", "掃拖機器人", "洗地機"],
+    hubIntro:
+      "掃地機器人先看吸力、拖地方式與基座，再看避障與越障：數字有來源、價格以通路為準，買前先對照自家地板與家具高度。",
+    highlights: ["吸力 Pa 怎麼讀、不要只比數字", "拖地三種做法：拖布、滾筒、履帶", "基座自清潔與避障越障一次看懂"],
     theme: {
       primary: "#A67C52",
       bgLight: "bg-[#FAF9F8]",
