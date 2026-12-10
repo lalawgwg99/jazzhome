@@ -72,6 +72,16 @@ export const tools: Tool[] = [
     icon: "📺",
     summary: "客廳深度與 4K 最佳吋數對照",
   },
+  {
+    slug: "dehumidifier-calculator",
+    name: "除濕機坪數與公升數試算器",
+    shortName: "除濕機公升數",
+    description: "依房間坪數與潮濕環境（一般／一樓頂樓地下室／常室內晾衣），用能源署公式算建議公升數，再對 2026 新制能效分級與貨物稅退稅。",
+    category: "dehumidifier",
+    icon: "💧",
+    badge: "2026 新制",
+    summary: "坪數 × 3.3 × 0.24 × 新制分級 × 退稅試算",
+  },
 ];
 
 export function getToolBySlug(slug: string): Tool | undefined {

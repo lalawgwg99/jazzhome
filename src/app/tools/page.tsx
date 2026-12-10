@@ -33,6 +33,7 @@ export default function ToolsPage() {
     "refrigerator-calculator": "/images/categories/refrigerator.webp",
     "washing-machine-calculator": "/images/categories/washing-machine.webp",
     "tv-distance": "/images/categories/tv.webp",
+    "dehumidifier-calculator": "/images/categories/dehumidifier.webp",
   };
 
   return (

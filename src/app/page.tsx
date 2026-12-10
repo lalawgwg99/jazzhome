@@ -138,7 +138,7 @@ export default function HomePage() {
                   href="/tools"
                   className="skm-btn inline-flex min-h-[48px] items-center gap-2 bg-[#111111] px-5 text-base font-semibold text-[#D4AF37] hover:bg-black"
                 >
-                  <span>開啟 6 支選購計算器</span>
+                  <span>開啟 7 支選購計算器</span>
                   <span>→</span>
                 </Link>
                 <Link
@@ -172,7 +172,7 @@ export default function HomePage() {
       {/* 品類入口：圖標＋名稱，連到各品類手帳 */}
       <section className="border-b border-black/[0.08] bg-[#FAF9F8]">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-          <div className="grid grid-cols-4 gap-2 sm:gap-6">
+          <div className="grid grid-cols-5 gap-2 sm:gap-6">
             {categories
               .filter((c) => c.slug !== "cleaning")
               .map((c, i) => (
@@ -187,7 +187,7 @@ export default function HomePage() {
                   alt={`${c.name}圖標`}
                   width={640}
                   height={640}
-                  className="anim-float h-[76px] w-[76px] object-cover sm:h-24 sm:w-24"
+                  className="anim-float h-[60px] w-[60px] object-cover sm:h-24 sm:w-24"
                   style={{ animationDelay: `${i * 0.7}s` }}
                 />
                 <span className="text-sm font-bold text-[#111111] transition-colors group-hover:text-[#A67C52] sm:text-base">

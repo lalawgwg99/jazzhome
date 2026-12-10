@@ -16,6 +16,8 @@ const SOURCES: Record<string, string> = {
     "來源：業界公斤數指引（1–2 人 7–9kg、3–4 人 10–12kg、5 人以上 13kg+）。",
   "tv-distance":
     "來源：THX 40° 劇院沉浸、SMPTE 30° 日常視野國際標準算式。",
+  "dehumidifier-calculator":
+    "來源：能源署坪數公式（坪數 × 3.3 × 0.24＝每日除濕公升數）、除濕機 2026 新制 EF 分級門檻（經濟部 112.11.24 公告）、財政部貨物稅退稅級距（未滿 9L 退 500、9–12L 退 900、12L 以上退 1,200，限 1–2 級新機）。除濕機沒有汰舊換新 $3,000 補助。",
 };
 
 export function ToolFooterNav({ currentSlug }: { currentSlug: string }) {
@@ -30,7 +32,7 @@ export function ToolFooterNav({ currentSlug }: { currentSlug: string }) {
           href="/tools"
           className="shrink-0 text-sm font-semibold text-[#8C6438] hover:text-[#A67C52] hover:underline"
         >
-          全部 6 支工具 →
+          全部 7 支工具 →
         </Link>
       </div>
       <div className="mt-2 divide-y divide-black/[0.08]">

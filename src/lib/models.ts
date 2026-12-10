@@ -1,4 +1,4 @@
-import { getAcTaxRefund, getFridgeTaxRefund, SCRAP_SUBSIDY } from "@/lib/site-data";
+import { getAcTaxRefund, getDehumidifierTaxRefund, getFridgeTaxRefund, SCRAP_SUBSIDY } from "@/lib/site-data";
 import type { AffiliatePlatform } from "@/lib/monetization";
 
 /**
@@ -1612,12 +1612,13 @@ export function recommendWasherModels(targetKg: number): { tier: ModelTier; mode
   return picks;
 }
 
-export type ModelCategory = "ac" | "fridge" | "washer";
+export type ModelCategory = "ac" | "fridge" | "washer" | "dehumidifier";
 
 export function getModelCategory(slug: string): ModelCategory | null {
   if (AC_MODELS.some((m) => m.slug === slug)) return "ac";
   if (FRIDGE_MODELS.some((m) => m.slug === slug)) return "fridge";
   if (WASHER_MODELS.some((m) => m.slug === slug)) return "washer";
+  if (DEHUMIDIFIER_MODELS.some((m) => m.slug === slug)) return "dehumidifier";
   return null;
 }
 
@@ -1627,4 +1628,289 @@ export function getFridgeBySlug(slug: string): FridgeModel | undefined {
 
 export function getWasherBySlug(slug: string): WasherModel | undefined {
   return WASHER_MODELS.find((m) => m.slug === slug);
+}
+
+// ---------------------------------------------------------------------------
+// 除濕機型號庫（2026-12-10 查證，~/workspace/jazzhome-models/dehumidifier-20261210.md）
+// EF／等級／年耗電皆對過能源署 ea03「除濕機115年新基準」開放資料 CSV。
+// 除濕機沒有住宅家電汰舊換新 $3,000 補助：TCO 只扣貨物稅退稅（1/2 級），3 級 0。
+// 2026 新制分級門檻（經濟部 112.11.24 公告，2026/01/01 生效）：
+//   6L 以下 1 級 ≥2.24；>6–9L ≥2.60；>9–12L ≥2.74；>12L ≥2.98。
+// ---------------------------------------------------------------------------
+
+export interface DehumidifierModel {
+  slug: string;
+  brandName: string;
+  series: string;
+  tier: ModelTier;
+  model: string;
+  litersPerDay: number;
+  ef: number;
+  efVerified: boolean;
+  energyGrade: number;
+  gradeNote?: string;
+  annualKwh: number;
+  annualKwhSource: "registered";
+  price: number;
+  priceNote: string;
+  channel: { platform: AffiliatePlatform; name: string; url: string; affiliateUrl?: string };
+  priceCheckedAt: string;
+  registrationNo?: string;
+  tankLiters: number | null;
+  warranty: string;
+  applicablePing: string;
+  pros: string[];
+  cons: string[];
+  bestFor: string;
+  sources: string;
+}
+
+export const DEHUMIDIFIER_MODELS: DehumidifierModel[] = [
+  {
+    slug: "panasonic-f-y12qs",
+    brandName: "國際牌",
+    series: "薄型一鍵除濕",
+    tier: "entry",
+    model: "F-Y12QS",
+    litersPerDay: 6,
+    ef: 2.29,
+    efVerified: true,
+    energyGrade: 1,
+    annualKwh: 59,
+    annualKwhSource: "registered",
+    price: 4990,
+    priceNote: "momo 獨家販售、限時折後價；促銷價 $5,190、市售價 $5,690；運費未註明",
+    channel: { platform: "momo", name: "momo 購物網", url: "https://www.momoshop.com.tw/goods/GoodsDetail.jsp?i_code=15724089" },
+    priceCheckedAt: "2026-12-04",
+    registrationNo: "HDN1-115-0068",
+    tankLiters: null,
+    warranty: "全機 3 年",
+    applicablePing: "8 坪（momo 商品頁）",
+    pros: ["6L 帶唯一 1 級、年耗電僅 59 度", "薄型化設計、一鍵除濕，放床邊不像機器"],
+    cons: ["水箱容量待核實（momo 頁只寫側拉水箱、未標容量）", "只有一鍵除濕，無定時、無乾衣模式"],
+    bestFor: "單人套房、一間臥室、想要 1 級省電的小除濕機的人",
+    sources: "能源署 ea03 開放資料 CSV（除濕機115年新基準）；ea03 已核准產品頁 HDN1-115-0068；momo 商品頁 2026-12-04 查價",
+  },
+  {
+    slug: "electrolux-ed1031wd",
+    brandName: "伊萊克斯",
+    series: "極適家居 300",
+    tier: "entry",
+    model: "ED1031WD",
+    litersPerDay: 10,
+    ef: 2.74,
+    efVerified: true,
+    energyGrade: 1,
+    annualKwh: 82,
+    annualKwhSource: "registered",
+    price: 7448,
+    priceNote: "蝦皮商城券後限時特賣價；另有 $7,911 報價（2026-12-01）；官網商城標價 $9,900",
+    channel: { platform: "shopee", name: "蝦皮商城（搜尋此型號）", url: "https://shopee.tw/search?keyword=ED1031WD" },
+    priceCheckedAt: "2026-12-05",
+    registrationNo: "HDN1-114-0390",
+    tankLiters: 4.8,
+    warranty: "主機 3 年、壓縮機 5 年（壓縮機 5 年待核實，僅一處來源）",
+    applicablePing: "13 坪（伊萊克斯台灣官網）",
+    pros: ["10L 帶 EF 2.74 剛好壓線拿新制 1 級", "前置濾網＋抗菌負離子，清淨除濕二合一"],
+    cons: ["同系列 ED1031WC 為新制 3 級、不可退稅，下單勿混用", "壓縮機 5 年僅一處來源，待官網核實"],
+    bestFor: "一間臥室、13 坪內、想兼顧清淨的人",
+    sources: "能源署 ea03 開放資料 CSV；ea03 已核准產品頁 HDN1-114-0390；伊萊克斯台灣官網；蝦皮商城 2026-12-05 查價",
+  },
+  {
+    slug: "sharp-dw-l10ft-w",
+    brandName: "夏普",
+    series: "空氣清淨除濕機",
+    tier: "entry",
+    model: "DW-L10FT-W",
+    litersPerDay: 10.5,
+    ef: 2.47,
+    efVerified: true,
+    energyGrade: 3,
+    gradeNote: "舊制 1 級／新制 3 級，不可退稅。賣場文案寫的「一級能效」是舊基準（舊制 >6–12L 一級門檻僅 2.40）；新制下 EF 2.47 落在 3 級（2.27–2.49），不可申請貨物稅退稅。",
+    annualKwh: 96,
+    annualKwhSource: "registered",
+    price: 12900,
+    priceNote: "蝦皮商城多家同價；2026-11 飛比價，部分賣場售罄，下單前確認在售",
+    channel: { platform: "shopee", name: "蝦皮商城（搜尋此型號）", url: "https://shopee.tw/search?keyword=DW-L10FT-W" },
+    priceCheckedAt: "2026-11",
+    tankLiters: 3,
+    warranty: "全機 3 年（台灣原廠公司貨、可官網登錄保固）",
+    applicablePing: "除濕約 13 坪；空氣清淨約 6 坪（原廠規格）",
+    pros: ["HEPA＋脫臭濾網，清淨除濕二合一", "空氣清淨分級另為第 4 級（CASR 2.80），與除濕等級無關"],
+    cons: ["新制 3 級不可退稅，淨價比同價 1–2 級機種貴 $1,200", "部分賣場售罄，在售通路需重查"],
+    bestFor: "想要一台兼顧清淨、能接受無退稅的人",
+    sources: "能源署 ea03 開放資料 CSV（EF 2.47、3 級、10.50L）；myfeel-tw 規格頁；酷澎商品頁；飛比 2026-11 查價",
+  },
+  {
+    slug: "lg-dd121mwe0",
+    brandName: "LG",
+    series: "PuriCare 雙變頻",
+    tier: "main",
+    model: "DD121MWE0",
+    litersPerDay: 12.2,
+    ef: 2.72,
+    efVerified: true,
+    energyGrade: 2,
+    annualKwh: 101,
+    annualKwhSource: "registered",
+    price: 12900,
+    priceNote: "蝦皮查價；另有 $13,900～$15,900 報價",
+    channel: { platform: "shopee", name: "蝦皮商城（搜尋此型號）", url: "https://shopee.tw/search?keyword=DD121MWE0" },
+    priceCheckedAt: "2026-11-12",
+    tankLiters: 5,
+    warranty: "全機 3 年、變頻壓縮機與馬達 10 年",
+    applicablePing: "LG 官方未標示（經驗法則約 12 坪，勿作官方數字）",
+    pros: ["雙變頻壓縮機，運轉安靜", "2 級仍可退稅 $1,200（12.2L 屬 ≥12L 級距）"],
+    cons: ["EF 2.72 剛好壓 2 級下限（2.72–2.97），非 1 級", "適用坪數官方未標示"],
+    bestFor: "12 坪左右客廳、重視安靜與長保固的人",
+    sources: "能源署 ea03 開放資料 CSV；蝦皮 2026-11-12 查價",
+  },
+  {
+    slug: "nwt-wdh-16en",
+    brandName: "威技",
+    series: "WiFi 智慧款",
+    tier: "main",
+    model: "WDH-16EN",
+    litersPerDay: 16,
+    ef: 2.98,
+    efVerified: true,
+    energyGrade: 1,
+    annualKwh: 121,
+    annualKwhSource: "registered",
+    price: 6990,
+    priceNote: "蝦皮商城威技官方旗艦館；2026-12-08 前後多來源同價",
+    channel: { platform: "shopee", name: "蝦皮商城（威技官方旗艦館，搜尋此型號）", url: "https://shopee.tw/search?keyword=WDH-16EN" },
+    priceCheckedAt: "2026-12-08",
+    tankLiters: 5.5,
+    warranty: "全機 3 年、壓縮機 10 年（待核實：威技官網查無此型號，保固以購買時保證書為準）",
+    applicablePing: "4–18 坪（賣場標示；規格欄另寫 16–19 坪）",
+    pros: ["16L 新制 1 級只要 $6,990，全庫最便宜的 16L 1 級機", "WiFi 智慧控制、可接管連續排水"],
+    cons: ["保固待核實（官網查無此型號）", "同賣場 WDH-16EF 為新制 3 級、不可退稅，下單勿誤選"],
+    bestFor: "預算優先、全家共用一台 16L 的人",
+    sources: "能源署 ea03 開放資料 CSV；TopCP 推薦文（ea03 逐台查核）；蝦皮商品頁 2026-12-08 前後查價",
+  },
+  {
+    slug: "philips-de3306-81",
+    brandName: "飛利浦",
+    series: "3000 系列高效抗敏",
+    tier: "main",
+    model: "DE3306/81",
+    litersPerDay: 16.5,
+    ef: 3.18,
+    efVerified: true,
+    energyGrade: 1,
+    annualKwh: 117,
+    annualKwhSource: "registered",
+    price: 8999,
+    priceNote: "蝦皮／momo／PChome 三通路同價；市售價 $9,990",
+    channel: { platform: "momo", name: "momo 購物網", url: "https://www.momoshop.com.tw/product/13848471" },
+    priceCheckedAt: "2026-12-09",
+    tankLiters: 4,
+    warranty: "2 年到府維修保固（momo／PChome 商品頁；非 3 年）",
+    applicablePing: "20 坪（飛利浦官網／蝦皮；PChome 規格欄寫 15–17 坪，兩說並存）",
+    pros: ["EF 3.18 為 8 台最高（與三菱並列前段）", "16.5L 大容量、年耗電僅 117 度"],
+    cons: ["保固只有 2 年，比多數同級機種短 1 年", "適用坪數兩說並存（官網 20 坪 vs PChome 15–17 坪）"],
+    bestFor: "同樣 16L 想更省電、要乾衣模式的人",
+    sources: "能源署 ea03 開放資料 CSV；台灣飛利浦家電官網；momo／PChome 商品頁 2026-12-09 查價",
+  },
+  {
+    slug: "haier-h18t",
+    brandName: "海爾",
+    series: "大水箱全家用",
+    tier: "flagship",
+    model: "H18T",
+    litersPerDay: 18,
+    ef: 2.98,
+    efVerified: true,
+    energyGrade: 1,
+    annualKwh: 136,
+    annualKwhSource: "registered",
+    price: 7990,
+    priceNote: "蝦皮商城海爾旗艦館／momo 促銷價同價；蝦皮直營另有 $8,878",
+    channel: { platform: "momo", name: "momo 購物網", url: "https://www.momoshop.com.tw/TP/TP0001439/goodsDetail/TP00014390006670" },
+    priceCheckedAt: "2026-12-06",
+    tankLiters: 7,
+    warranty: "全機 3 年（待核實：商品頁保固種類寫「供應商保固」非原廠，與蝦皮賣場「原廠保固」說法不一）",
+    applicablePing: "18–23 坪（原廠／賣場標示）",
+    pros: ["7L 水箱為 8 台最大，最少倒水", "18L 新制 1 級只要 $7,990"],
+    cons: ["保固待核實（供應商保固 vs 原廠保固說法不一）", "蝦皮賣場文案 EF 寫 2.99，與登錄值 2.98 差 0.01，以登錄值為準"],
+    bestFor: "不想常倒水、大坪數或常室內晾衣的人",
+    sources: "能源署 ea03 開放資料 CSV；TopCP 推薦文；蝦皮商城商品頁／momo 商品頁 2026-12-06 查價",
+  },
+  {
+    slug: "mitsubishi-mj-ev220kx-tw",
+    brandName: "三菱電機",
+    series: "日製變頻清淨除濕機",
+    tier: "flagship",
+    model: "MJ-EV220KX-TW",
+    litersPerDay: 22.5,
+    ef: 3.56,
+    efVerified: true,
+    energyGrade: 1,
+    annualKwh: 142,
+    annualKwhSource: "registered",
+    price: 25179,
+    priceNote: "蝦皮直營、廠商直送；2026-10-10 的 $23,994 已漲價，現行蝦皮區間 $25,110–$27,900",
+    channel: { platform: "pchome", name: "PChome 24h", url: "https://24h.pchome.com.tw/prod/DMBQ02-A900KESXM" },
+    priceCheckedAt: "2026-11-23",
+    tankLiters: 5.5,
+    warranty: "全機 3 年（待核實：蝦皮個別賣場規格欄誤寫「保固期限 12 個月」，7-11 寫 1 年，與原廠 3 年衝突）",
+    applicablePing: "除濕 14–28 坪（原廠規格；另有欄位寫 15–24 坪、個別賣場寫 35 坪，以原廠 14–28 坪為準）",
+    pros: ["EF 3.56 為 8 台最高，日製變頻", "22.5L 全庫最大容量"],
+    cons: ["價格全庫最高（$25,179 起）", "保固待核實（賣場 12 個月 vs 原廠 3 年說法衝突）"],
+    bestFor: "大坪數、每天室內晾衣、預算充足的人",
+    sources: "能源署 ea03 開放資料 CSV；PChome 24h 商品頁；蝦皮直營商品頁 2026-11-23 前後查價",
+  },
+];
+
+export interface DehumidifierTco {
+  price: number;
+  taxRefund: number;
+  netPrice: number;
+  annualKwh: number;
+  annualCost: number;
+  tenYearCost: number;
+  refundEligible: boolean;
+}
+
+export function computeDehumidifierTco(m: DehumidifierModel): DehumidifierTco {
+  const refundEligible = m.energyGrade === 1 || m.energyGrade === 2;
+  const taxRefund = refundEligible ? getDehumidifierTaxRefund(m.litersPerDay) : 0;
+  const netPrice = m.price - taxRefund;
+  const annualCost = Math.round(m.annualKwh * ELECTRICITY_RATE);
+  return {
+    price: m.price,
+    taxRefund,
+    netPrice,
+    annualKwh: m.annualKwh,
+    annualCost,
+    tenYearCost: netPrice + annualCost * 10,
+    refundEligible,
+  };
+}
+
+/** 依計算器建議公升數推薦：容量 ≥ 建議值且 ≤ 1.5 倍者入選，1 級優先再按淨價排序；無入選時 fallback 容量 ≥ 建議值 − 2L。最多回 3 台。 */
+export function recommendDehumidifierModels(suggestedLiters: number): DehumidifierModel[] {
+  if (suggestedLiters > 22.5) return [];
+  const rank = (list: DehumidifierModel[]) =>
+    [...list].sort((a, b) => {
+      const ag = a.energyGrade === 1 ? 0 : 1;
+      const bg = b.energyGrade === 1 ? 0 : 1;
+      if (ag !== bg) return ag - bg;
+      return computeDehumidifierTco(a).netPrice - computeDehumidifierTco(b).netPrice;
+    });
+  const pool = rank(
+    DEHUMIDIFIER_MODELS.filter(
+      (m) => m.litersPerDay >= suggestedLiters && m.litersPerDay <= suggestedLiters * 1.5,
+    ),
+  );
+  if (pool.length > 0) return pool.slice(0, 3);
+  const fallback = rank(
+    DEHUMIDIFIER_MODELS.filter((m) => m.litersPerDay >= suggestedLiters - 2),
+  );
+  return fallback.slice(0, 3);
+}
+
+export function getDehumidifierBySlug(slug: string): DehumidifierModel | undefined {
+  return DEHUMIDIFIER_MODELS.find((m) => m.slug === slug);
 }

@@ -1,9 +1,11 @@
 import Link from "next/link";
 import {
   AC_MODELS,
+  DEHUMIDIFIER_MODELS,
   FRIDGE_MODELS,
   WASHER_MODELS,
   computeTco,
+  computeDehumidifierTco,
   computeFridgeTco,
   computeWasherTco,
   MODEL_TIER_LABEL,
@@ -16,7 +18,7 @@ import { AffiliateDisclosure } from "@/components/AffiliateDisclosure";
 export const metadata = buildMetadata({
   title: "型號庫：冷氣、冰箱、洗衣機價格與總持有成本",
   description:
-    "54 台主力型號（冷氣 30、冰箱 12、洗衣機 12）：規格對能源署登錄、通路售價逐台查價、補助退稅後淨價與 10 年總持有成本一次算清，先算再買。",
+    "62 台主力型號（冷氣 30、冰箱 12、洗衣機 12、除濕機 8）：規格對能源署登錄、通路售價逐台查價、補助退稅後淨價與 10 年總持有成本一次算清，先算再買。",
   path: "/models",
   keywords: ["冷氣型號", "冰箱型號", "洗衣機型號", "家電補助", "總持有成本"],
 });
@@ -75,6 +77,7 @@ export default function ModelsIndexPage() {
   const acBrands = groupByBrand(AC_MODELS);
   const fridgeBrands = groupByBrand(FRIDGE_MODELS);
   const washerBrands = groupByBrand(WASHER_MODELS);
+  const dehumidifierBrands = groupByBrand(DEHUMIDIFIER_MODELS);
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
@@ -85,7 +88,7 @@ export default function ModelsIndexPage() {
         型號庫：先算總持有成本，再決定買哪台
       </h1>
       <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#444444]">
-        冷氣 30 台、冰箱 12 台、洗衣機 12 台，共 54 台現行主力型號。每台規格以經濟部能源署登錄或原廠型錄為準，售價逐台開通路商品頁查價，淨價把補助與退稅都算進去（洗衣機無補助，頁面明講）。還沒算規格的，先用
+        冷氣 30 台、冰箱 12 台、洗衣機 12 台、除濕機 8 台，共 62 台現行主力型號。每台規格以經濟部能源署登錄或原廠型錄為準，售價逐台開通路商品頁查價，淨價把補助與退稅都算進去（洗衣機無補助、除濕機只有貨物稅退稅無汰舊換新補助，頁面明講）。還沒算規格的，先用
         <Link href="/tools" className="font-semibold text-[#8C6438] underline">
           選購計算器
         </Link>
@@ -149,6 +152,29 @@ export default function ModelsIndexPage() {
                 sub={`${m.kg}kg · ${m.formFactor}${m.dryKg ? ` · 洗脫烘 ${m.dryKg}kg` : ""} · ${m.waterLabel} · ${m.channel.name}`}
                 netPrice={computeWasherTco(m).netPrice}
                 netLabel="入手總價"
+              />
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <h2 className="mt-16 text-[28px] font-bold text-[#111111]">除濕機 · 8 台</h2>
+      <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#666666]">
+        除濕機沒有住宅家電汰舊換新 $3,000 補助（該補助只涵蓋 1 級冷氣與冰箱），只有 1–2 級新機可申請貨物稅退稅 $500–$1,200；2026 新制分級下，舊制 1 級可能只剩 3 級、退稅歸零，買前先看等級是新制還是舊制。
+      </p>
+      {dehumidifierBrands.map((g) => (
+        <section key={g.name} className="mt-8 border-t border-black/[0.08] pt-6">
+          <h3 className="text-[22px] font-bold text-[#111111]">{g.name}</h3>
+          <div className="mt-1 divide-y divide-black/[0.08]">
+            {g.models.map((m) => (
+              <ModelRow
+                key={m.slug}
+                slug={m.slug}
+                tier={m.tier}
+                title={`${m.series} ${m.model}`}
+                sub={`${m.litersPerDay}L/日 · EF ${m.ef} · 新制 ${m.energyGrade} 級 · ${m.channel.name}`}
+                netPrice={computeDehumidifierTco(m).netPrice}
+                netLabel="退稅後淨價"
               />
             ))}
           </div>

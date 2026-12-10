@@ -1,6 +1,6 @@
 import { COMBINED_SUBSIDY_MAX, formatTwd } from "./site-data";
 
-export type CategorySlug = "air-conditioner" | "refrigerator" | "washing-machine" | "tv" | "cleaning";
+export type CategorySlug = "air-conditioner" | "refrigerator" | "washing-machine" | "tv" | "cleaning" | "dehumidifier";
 
 export interface CategoryTheme {
   primary: string;
@@ -111,6 +111,25 @@ export const categories: Category[] = [
     hubIntro:
       "掃地機器人先看吸力、拖地方式與基座，再看避障與越障：數字有來源、價格以通路為準，買前先對照自家地板與家具高度。",
     highlights: ["吸力 Pa 怎麼讀、不要只比數字", "拖地三種做法：拖布、滾筒、履帶", "基座自清潔與避障越障一次看懂"],
+    theme: {
+      primary: "#A67C52",
+      bgLight: "bg-[#FAF9F8]",
+      borderLight: "border-[#A67C52]/30",
+      badgeText: "text-[#8C6438]",
+      hoverGlow: "shadow-2xs",
+    },
+  },
+  {
+    slug: "dehumidifier",
+    iconImage: "/images/categories/dehumidifier.webp",
+    name: "除濕機",
+    shortName: "除濕機",
+    description: "坪數對公升數計算、2026 新制一級能效陷阱、貨物稅退稅一次算清",
+    icon: "💧",
+    keywords: ["除濕機推薦", "除濕機坪數", "除濕機退稅", "除濕機一級能效", "除濕機公升數", "除濕機 2026 新制"],
+    hubIntro:
+      "除濕機先算坪數要幾公升，再看 EF 值與 2026 新制分級：同一台機身，舊制 1 級放新制可能只剩 3 級、退稅直接歸零。容量、等級、退稅與年電費一次算清再買。",
+    highlights: ["坪數 × 3.3 × 0.24＝每日除濕公升數（能源署公式）", "2026 新制分級陷阱：舊 1 級可能變新制 3 級", "貨物稅退稅 $500–$1,200（限 1–2 級新機）"],
     theme: {
       primary: "#A67C52",
       bgLight: "bg-[#FAF9F8]",

@@ -2,17 +2,21 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   AC_MODELS,
+  DEHUMIDIFIER_MODELS,
   FRIDGE_MODELS,
   WASHER_MODELS,
   computeTco,
+  computeDehumidifierTco,
   computeFridgeTco,
   computeWasherTco,
   getModelBySlug,
+  getDehumidifierBySlug,
   getFridgeBySlug,
   getWasherBySlug,
   getModelCategory,
   MODEL_TIER_LABEL,
   type AcModel,
+  type DehumidifierModel,
   type FridgeModel,
   type WasherModel,
 } from "@/lib/models";
@@ -22,12 +26,12 @@ import { formatTwd } from "@/lib/site-data";
 import { buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 import { TcoBlock } from "@/components/models/TcoBlock";
-import { FridgeTcoBlock, WasherTcoBlock } from "@/components/models/CategoryTcoBlocks";
+import { DehumidifierTcoBlock, FridgeTcoBlock, WasherTcoBlock } from "@/components/models/CategoryTcoBlocks";
 import { BuyButton } from "@/components/models/BuyButton";
 import { AffiliateDisclosure } from "@/components/AffiliateDisclosure";
 
 export function generateStaticParams() {
-  return [...AC_MODELS, ...FRIDGE_MODELS, ...WASHER_MODELS].map((m) => ({ slug: m.slug }));
+  return [...AC_MODELS, ...FRIDGE_MODELS, ...WASHER_MODELS, ...DEHUMIDIFIER_MODELS].map((m) => ({ slug: m.slug }));
 }
 
 export async function generateMetadata({
@@ -65,6 +69,16 @@ export async function generateMetadata({
       description: `${m.brandName}${m.series} ${m.model}：${m.kg}kg ${m.formFactor}${m.dryKg ? `、洗脫烘 ${m.dryKg}kg` : ""}、${m.waterLabel}。通路售價 NT$ ${formatTwd(m.price)}，入手總價 NT$ ${formatTwd(tco.netPrice)}；洗衣機無政府補助，優缺點講白。`,
       path: `/models/${m.slug}`,
       keywords: [`${m.model} 價格`, `${m.brandName}${m.series} 評價`, `${m.kg}kg 洗衣機推薦`],
+    });
+  }
+  if (category === "dehumidifier") {
+    const m = getDehumidifierBySlug(slug)!;
+    const tco = computeDehumidifierTco(m);
+    return buildMetadata({
+      title: `${m.brandName} ${m.model} 價格、退稅與總持有成本`,
+      description: `${m.brandName}${m.series} ${m.model}：${m.litersPerDay}L/日、EF ${m.ef}、新制第 ${m.energyGrade} 級。通路售價 NT$ ${formatTwd(m.price)}，退稅後淨價 NT$ ${formatTwd(tco.netPrice)}；除濕機沒有汰舊換新 $3,000 補助，只有貨物稅退稅。`,
+      path: `/models/${m.slug}`,
+      keywords: [`${m.model} 價格`, `${m.brandName}${m.series} 評價`, `${m.model} 退稅`, `${m.litersPerDay}L 除濕機推薦`],
     });
   }
   return {};
@@ -139,7 +153,7 @@ function BuySection({
   );
 }
 
-function ToolLink({ category }: { category: "ac" | "fridge" | "washer" }) {
+function ToolLink({ category }: { category: "ac" | "fridge" | "washer" | "dehumidifier" }) {
   if (category === "ac") {
     return (
       <div className="mt-10 border-t border-black/[0.08] pt-6">
@@ -168,6 +182,20 @@ function ToolLink({ category }: { category: "ac" | "fridge" | "washer" }) {
             冰箱容量計算器
           </Link>
           依家庭人數與採買習慣算出建議公升數，容量不足的機種本站不推；下單前再量一次門寬與廚房散熱距離。
+        </p>
+      </div>
+    );
+  }
+  if (category === "dehumidifier") {
+    return (
+      <div className="mt-10 border-t border-black/[0.08] pt-6">
+        <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">還沒算公升數？</p>
+        <p className="mt-2 text-base leading-relaxed text-[#444444]">
+          先用
+          <Link href="/tools/dehumidifier-calculator" className="font-semibold text-[#8C6438] underline">
+            除濕機坪數計算器
+          </Link>
+          依房間坪數與潮濕環境算出建議公升數，容量不足的機種本站不推；買前先看等級是 2026 新制還是舊制，舊 1 級可能退不到稅。
         </p>
       </div>
     );
@@ -447,6 +475,76 @@ function WasherPage({ m }: { m: WasherModel }) {
   );
 }
 
+function DehumidifierPage({ m }: { m: DehumidifierModel }) {
+  const tco = computeDehumidifierTco(m);
+  const siblings = DEHUMIDIFIER_MODELS.filter((x) => x.brandName === m.brandName && x.slug !== m.slug).map((s) => ({
+    slug: s.slug,
+    label: `${MODEL_TIER_LABEL[s.tier]} · ${s.series} ${s.model}`,
+    netPrice: computeDehumidifierTco(s).netPrice,
+  }));
+  const jsonLd = productJsonLd(
+    `${m.brandName} ${m.series} ${m.model} ${m.litersPerDay}L/日 除濕機`,
+    `${m.litersPerDay}L/日、EF ${m.ef}、2026 新制第 ${m.energyGrade} 級、年耗電 ${m.annualKwh} 度`,
+    m.brandName,
+    m.price,
+    m.slug,
+  );
+  return (
+    <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+        型號庫 · 除濕機 · {m.brandName} · {MODEL_TIER_LABEL[m.tier]}帶
+      </p>
+      <h1 className="mt-2 font-serif text-[32px] font-bold leading-tight text-[#111111] sm:text-[40px]">
+        {m.brandName} {m.series} {m.model}
+      </h1>
+      <p className="mt-2 font-mono text-sm text-[#666666]">
+        {m.litersPerDay}L/日 · EF {m.ef} · 適用 {m.applicablePing}
+      </p>
+      <div className="mt-8 grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-12">
+        <div>
+          <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.14em] text-[#8C6438]">退稅後淨價</p>
+              <p className="font-mono text-[44px] font-bold leading-none text-[#111111]">NT$ {formatTwd(tco.netPrice)}</p>
+            </div>
+            <div>
+              <p className="text-xs font-semibold tracking-[0.14em] text-[#8C6438]">EF 值</p>
+              <p className="font-mono text-[28px] font-bold leading-none text-[#111111]">{m.ef}</p>
+            </div>
+            <div>
+              <p className="text-xs font-semibold tracking-[0.14em] text-[#8C6438]">除濕能力</p>
+              <p className="font-mono text-[28px] font-bold leading-none text-[#111111]">{m.litersPerDay} L/日</p>
+            </div>
+          </div>
+          <div className="mt-8">
+            <SpecRow label="能源效率級數（2026 新制）" value={`第 ${m.energyGrade} 級`} />
+            <SpecRow label="能源因數值 EF" value={`${m.ef} L/kWh（ea03 登錄值）`} />
+            <SpecRow label="額定除濕能力" value={`${m.litersPerDay} L/日`} />
+            <SpecRow label="年耗電量" value={`約 ${formatTwd(m.annualKwh)} 度（ea03 登錄值）`} />
+            {m.registrationNo ? <SpecRow label="能源署登錄" value={m.registrationNo} /> : null}
+            <SpecRow label="水箱容量" value={m.tankLiters != null ? `${m.tankLiters} L` : "待核實（商品頁未標示）"} />
+            <SpecRow label="保固" value={m.warranty} />
+            <SpecRow label="查價通路" value={`${m.channel.name} · ${m.priceCheckedAt} 查價`} />
+          </div>
+          {m.gradeNote ? <p className="mt-3 text-sm leading-relaxed text-[#7C2D12]">{m.gradeNote}</p> : null}
+          {m.priceNote ? <p className="mt-2 text-sm leading-relaxed text-[#666666]">價格備註：{m.priceNote}</p> : null}
+          <ProsCons pros={m.pros} cons={m.cons} bestFor={m.bestFor} />
+        </div>
+        <div>
+          <DehumidifierTcoBlock model={m} />
+          <BuySection slug={m.slug} name={`${m.brandName} ${m.model}`} platform={m.channel.platform} channelName={m.channel.name} url={m.channel.url} affiliateUrl={m.channel.affiliateUrl} price={m.price} />
+          <ToolLink category="dehumidifier" />
+          <Siblings items={siblings} />
+        </div>
+      </div>
+      <p className="mt-12 border-t border-black/[0.08] pt-4 text-xs leading-relaxed text-[#8E8E93]">
+        來源：{m.sources}。規格以能源署 ea03 登錄與原廠型錄為準，售價為查價日通路價，實際以通路頁面與商品保證書為準。
+      </p>
+    </main>
+  );
+}
+
 export default async function ModelPage({
   params,
 }: {
@@ -457,5 +555,6 @@ export default async function ModelPage({
   if (category === "ac") return <AcPage m={getModelBySlug(slug)!} />;
   if (category === "fridge") return <FridgePage m={getFridgeBySlug(slug)!} />;
   if (category === "washer") return <WasherPage m={getWasherBySlug(slug)!} />;
+  if (category === "dehumidifier") return <DehumidifierPage m={getDehumidifierBySlug(slug)!} />;
   notFound();
 }

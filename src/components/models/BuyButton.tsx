@@ -16,7 +16,7 @@ interface BuyButtonProps {
   rawUrl: string;
   affiliateUrl?: string;
   price: number;
-  source: "model-page" | "calculator" | "models-index" | "fridge-calculator" | "washer-calculator";
+  source: "model-page" | "calculator" | "models-index" | "fridge-calculator" | "washer-calculator" | "dehumidifier-calculator";
   compact?: boolean;
 }
 
