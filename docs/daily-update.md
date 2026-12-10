@@ -53,7 +53,7 @@
 - [x] 除濕機選購：坪數、公升數與冬天除濕 3 個判斷（2026-12-05 已發，slug: dehumidifier-capacity-winter-buying-guide；品類依設備屬性歸冷氣空調，隊列位置不變）
 - [x] 冰箱散熱留多少？左右後方預留尺寸與耗電關係（2026-12-06 已發，slug: refrigerator-ventilation-clearance-power-guide）
 - [x] 冰箱壓縮機變頻 vs 定頻：電費差多少、怎麼看標示（2026-12-10 已發，slug: refrigerator-inverter-vs-fixed-frequency-power-guide）
-- [ ] 冰箱異味 4 大來源與除臭拆解
+- [x] 冰箱異味 4 大來源與除臭拆解（2026-12-11 已發，slug: refrigerator-odor-sources-deodorizing-guide）
 
 ### 洗衣機
 - [x] 冬天厚被子洗不動？洗衣機公斤數挑錯的 3 個徵兆（2026-12-01 已發，slug: washing-machine-winter-blanket-capacity-signs）
