@@ -39,13 +39,7 @@ export function buildBuyUrl(platform: AffiliatePlatform, rawUrl: string): string
     : prefix + encodeURIComponent(rawUrl);
 }
 
-export const lineUrl =
-  process.env.NEXT_PUBLIC_LINE_URL ?? "https://line.me/R/ti/p/@jazzhome";
-
 export const monetization = {
-  lineConsultTitle: "現場條件不確定？直接傳照片諮詢",
-  lineConsultDesc:
-    "噸數、室外機散熱、洗洞與排水路徑，看型錄往往不夠。拍下現場格局或施工位置傳到 LINE，依真實條件為您評估。",
 
   affiliateDisclosure:
     "本站部分商品連結為聯盟行銷分潤連結。若您透過連結購買，我們可能獲得微薄分潤支持持續維護，絕不影響您的購買價格與客觀評測標準。",

@@ -4,8 +4,6 @@ import { useState} from "react";
 import { ModelRecommendations } from "@/components/models/ModelRecommendations";
 import { AcHeatDiagram } from "./diagrams";
 import Link from "next/link";
-import { LineCta} from "@/components/LineCta";
-import { lineUrl} from "@/lib/monetization";
 import {
 AC_FORMULA,
 AC_INSTALL_FEES,
@@ -101,13 +99,6 @@ navigator.clipboard.writeText(buildReportText()).then(() => {
 setCopied(true);
 setTimeout(() => setCopied(false), 2500);
 });
-};
-
-const handleCopyAndOpenLine = () => {
-navigator.clipboard?.writeText(buildReportText()).catch(() => {});
-setCopied(true);
-setTimeout(() => setCopied(false), 2500);
-window.open(lineUrl, "_blank", "noopener,noreferrer");
 };
 
 return (
@@ -406,15 +397,6 @@ NT$ {totalGovSavings.toLocaleString()}
 
 {/* Actions */}
 <div className="mt-6 space-y-2.5">
-<button
-type="button"
-onClick={handleCopyAndOpenLine}
-className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-md bg-[#D4AF37] px-4 py-3 text-sm font-extrabold text-[#111111] hover:bg-[#e0be4e]"
->
-<span>複製報告並開啟 LINE 免費審圖</span>
-<span>↗</span>
-</button>
-
 <Link
 href="/tools/ac-install-checklist"
 className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-md bg-white/10 px-4 py-3 text-sm font-semibold text-white hover:bg-white/15"
@@ -477,13 +459,6 @@ save3000.moeaea.gov.tw
 </p>
 </div>
 </div>
-
-{/* LINE Banner */}
-<LineCta
-variant="banner"
-title="不確定室外機散熱空間與洗洞位置？"
-description={`已為您試算需約 ${suggestedKw} kW（${calculatedTons} 噸）。把大樓陽台照片或格局圖傳到 LINE，幫您免費看室外機能不能裝、會不會產生額外施工加價。`}
-/>
 
 {/* Mobile Sticky Result Bar */}
 <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#A67C52]/40 bg-[#111111]/95 px-4 py-3 text-white backdrop-blur-md md:hidden">

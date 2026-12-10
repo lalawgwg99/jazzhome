@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
-import { LineCta } from "@/components/LineCta";
 import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import {
   AC_INSTALL_FEES,
@@ -137,7 +136,7 @@ export default function ChangelogPage() {
           ))}
         </section>
 
-        {/* Back to tools + LINE CTA */}
+        {/* Back to tools */}
         <div className="flex flex-wrap gap-3">
           <Link
             href="/tools/ac-install-checklist"
@@ -154,12 +153,6 @@ export default function ChangelogPage() {
             <span>→</span>
           </Link>
         </div>
-
-        <LineCta
-          variant="banner"
-          title="發現站內數字有誤，或想對照現場報價單？"
-          description="歡迎直接傳至官方 LINE 回報或附圖詢問；一經核實，我們會公開修正並記錄於此頁。"
-        />
       </div>
     </>
   );

@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
-import { LineCta } from "@/components/LineCta";
 import { ProductRecommendations } from "@/components/ProductRecommendations";
 import { VerifiedBadge } from "@/components/TrustPillars";
 import {
@@ -308,15 +307,6 @@ export default async function BlogPage({ params }: BlogPageProps) {
           article.affiliateProducts.some((p) => p.url) && (
             <ProductRecommendations products={article.affiliateProducts} />
           )}
-
-        {/* Contextual Line CTA */}
-        <div className="mt-12">
-          <LineCta
-            variant="banner"
-            title="看完專欄仍對自家空間條件不確定？"
-            description="冷氣噸數、冰箱門寬、陽台排水或電視距離，拍照傳到 LINE，由第一線技師為您免費提供專業評估。"
-          />
-        </div>
       </article>
     </>
   );

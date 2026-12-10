@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArticleCard } from "@/components/ArticleCard";
 import { JsonLd } from "@/components/JsonLd";
-import { LineCta } from "@/components/LineCta";
 import { AcBrandSelector } from "@/components/tools/AcBrandSelector";
 import { AcCalculator } from "@/components/tools/AcCalculator";
 import { RefrigeratorCalculator } from "@/components/tools/RefrigeratorCalculator";
@@ -212,15 +211,6 @@ export default async function TopicPage({ params }: TopicPageProps) {
             <p className="py-8 text-base text-[#777777]">專題文章持續整理中。</p>
           )}
         </section>
-
-        {/* LINE CTA */}
-        <div className="border-t border-black/[0.08] pt-8">
-          <LineCta
-            variant="banner"
-            title={`看完${category.name}專題仍有疑問？`}
-            description="空間格局特殊、尺寸對不起來或怕被施工加價？拍下現場照片傳至 LINE，由專業技師免費為您評估。"
-          />
-        </div>
       </div>
     </>
   );

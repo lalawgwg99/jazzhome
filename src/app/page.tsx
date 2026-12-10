@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
-import { LineCta } from "@/components/LineCta";
 import { HeroMiniCalculator } from "@/components/tools/HeroMiniCalculator";
 import { SubsidyCountdown } from "@/components/tools/SubsidyCountdown";
 import { getLatestArticles } from "@/lib/articles";
@@ -421,17 +420,6 @@ export default function HomePage() {
 
       {/* FAQ Section */}
       <FaqSection />
-
-      {/* LINE 導流（全站首頁只留這一處） */}
-      <section className="bg-[#FAF9F8] py-14 sm:py-16">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <LineCta
-            variant="banner"
-            title={monetization.lineConsultTitle}
-            description={monetization.lineConsultDesc}
-          />
-        </div>
-      </section>
     </>
   );
 }

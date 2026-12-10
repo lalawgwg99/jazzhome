@@ -1,6 +1,10 @@
 "use client";
 
-import { lineUrl, monetization } from "@/lib/monetization";
+// 恢復時在 monetization.ts 加回 lineUrl 後，把下面 BACKUP_LINE_URL 換成 lineUrl 引用。
+const BACKUP_LINE_URL = "https://line.me/R/ti/p/@jazzhome";
+const BACKUP_TITLE = "現場條件不確定？直接傳照片諮詢";
+const BACKUP_DESC =
+  "噸數、室外機散熱、洗洞與排水路徑，看型錄往往不夠。拍下現場格局或施工位置傳到 LINE，依真實條件為您評估。";
 
 interface LineCtaProps {
   variant?: "primary" | "compact" | "banner";
@@ -8,14 +12,14 @@ interface LineCtaProps {
   description?: string;
 }
 
-// LINE 官方帳號尚未定案（2026-12-08 榮德指示先移除所有 LINE 按鈕）。
+// LINE 官方帳號尚未定案：2026-12-08 榮德指示先移除所有 LINE 按鈕；2026-12-10 第二輪檢查後，全站 LINE 連結與按鈕已全部移除（見 goals/jazzhome/hidden_files/line-removal-backup-2026-12-10.md），本元件僅保留作恢復骨架，LINE_ENABLED=false 時回傳 null。
 // 定案後把 LINE_ENABLED 改回 true 即可全站恢復。
 const LINE_ENABLED = false;
 
 export function LineCta({
   variant = "primary",
-  title = monetization.lineConsultTitle,
-  description = monetization.lineConsultDesc,
+  title = BACKUP_TITLE,
+  description = BACKUP_DESC,
 }: LineCtaProps) {
   if (!LINE_ENABLED) return null;
   const handleClick = () => {
@@ -30,7 +34,7 @@ export function LineCta({
   if (variant === "compact") {
     return (
       <a
-        href={lineUrl}
+        href={BACKUP_LINE_URL}
         target="_blank"
         rel="noopener noreferrer"
         onClick={handleClick}
@@ -57,7 +61,7 @@ export function LineCta({
             </p>
           </div>
           <a
-            href={lineUrl}
+            href={BACKUP_LINE_URL}
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleClick}
@@ -83,7 +87,7 @@ export function LineCta({
       </p>
       <div className="mt-4">
         <a
-          href={lineUrl}
+          href={BACKUP_LINE_URL}
           target="_blank"
           rel="noopener noreferrer"
           onClick={handleClick}

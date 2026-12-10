@@ -3,8 +3,6 @@
 import { useState} from "react";
 import { FridgeRecommendations } from "@/components/models/CategoryRecommendations";
 import { FridgeDoorDiagram } from "./diagrams";
-import { LineCta} from "@/components/LineCta";
-import { lineUrl} from "@/lib/monetization";
 import {
 FRIDGE_FORMULA,
 SCRAP_SUBSIDY,
@@ -94,13 +92,6 @@ navigator.clipboard.writeText(buildReportText()).then(() => {
 setCopied(true);
 setTimeout(() => setCopied(false), 2500);
 });
-};
-
-const handleCopyAndLine = () => {
-navigator.clipboard?.writeText(buildReportText()).catch(() => {});
-setCopied(true);
-setTimeout(() => setCopied(false), 2500);
-window.open(lineUrl, "_blank", "noopener,noreferrer");
 };
 
 return (
@@ -363,14 +354,6 @@ NT$ {taxRefund.toLocaleString()}
 <div className="mt-6 space-y-2.5">
 <button
 type="button"
-onClick={handleCopyAndLine}
-className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-md bg-[#D4AF37] px-4 py-3 text-sm font-extrabold text-[#111111] hover:bg-[#e0be4e]"
->
-<span>複製報告並開啟 LINE 免費審門寬</span>
-<span>↗</span>
-</button>
-<button
-type="button"
 onClick={handleCopy}
 className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-md bg-white/10 px-4 py-3 text-sm font-semibold text-stone-100 hover:bg-white/15"
 >
@@ -392,12 +375,6 @@ className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 
 <strong className="text-[#111111]">多出 5~8 公分以上</strong>（老舊公寓樓梯轉角需多 10 公分），避免師傅到場進不去退貨！
 </p>
 </div>
-
-<LineCta
-variant="banner"
-title="廚房空間有限？不確定冰箱能不能順利進門？"
-description="拍下廚房預留位置與大門通道照片傳到 LINE，由專業師傅免費幫您核對尺寸、散熱與搬運動線。"
-/>
 
 {/* Mobile Sticky Result Bar */}
 <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#A67C52]/40 bg-[#111111]/95 px-4 py-3 text-white backdrop-blur-md md:hidden">

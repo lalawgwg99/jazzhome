@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AC_BRANDS, type BrandTier } from "@/lib/brands";
-import { lineUrl } from "@/lib/monetization";
 
 const COMPARISON_ROWS = [
   {
@@ -275,15 +274,6 @@ export function AcBrandSelector() {
                         >
                           試算此品牌建議噸數與補助 →
                         </Link>
-
-                        <a
-                          href={lineUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="skm-btn inline-flex min-h-[44px] items-center rounded-md bg-[#111111] px-4 py-2 text-sm font-semibold text-[#D4AF37] hover:bg-black"
-                        >
-                          LINE 諮詢 {brand.chineseName} 報價
-                        </a>
                       </div>
                     </div>
                   )}

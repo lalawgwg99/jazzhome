@@ -2,8 +2,6 @@
 
 import { useState} from "react";
 import { TvDistanceDiagram } from "./diagrams";
-import { LineCta} from "@/components/LineCta";
-import { lineUrl} from "@/lib/monetization";
 import { SITE_VERIFICATION} from "@/lib/site-data";
 
 const COMMON_TV_SIZES = [43, 50, 55, 65, 75, 85, 98];
@@ -56,13 +54,6 @@ navigator.clipboard.writeText(buildReportText()).then(() => {
 setCopied(true);
 setTimeout(() => setCopied(false), 2500);
 });
-};
-
-const handleCopyAndLine = () => {
-navigator.clipboard?.writeText(buildReportText()).catch(() => {});
-setCopied(true);
-setTimeout(() => setCopied(false), 2500);
-window.open(lineUrl, "_blank", "noopener,noreferrer");
 };
 
 return (
@@ -258,14 +249,6 @@ THX 4K 劇院沉浸距離（40° 視角）
 <div className="mt-6 space-y-2.5">
 <button
 type="button"
-onClick={handleCopyAndLine}
-className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-md bg-[#D4AF37] px-4 py-3 text-sm font-extrabold text-[#111111] hover:bg-[#e0be4e]"
->
-<span>複製報告並開啟 LINE 免費審客廳採光</span>
-<span>↗</span>
-</button>
-<button
-type="button"
 onClick={handleCopy}
 className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-md bg-white/10 px-4 py-3 text-sm font-semibold text-stone-100 hover:bg-white/15"
 >
@@ -278,12 +261,6 @@ className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 
 </p>
 </div>
 </div>
-
-<LineCta
-variant="banner"
-title="客廳採光強？猶豫 OLED 還是 Mini-LED？"
-description="大落地窗怕反光、還是暗室看電影要極致黑位？拍下客廳採光與格局傳到 LINE，為您精準分析面板與壁掛施工方案。"
-/>
 
 {/* Mobile Sticky Result Bar */}
 <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#A67C52]/40 bg-[#111111]/95 px-4 py-3 text-white backdrop-blur-md md:hidden">

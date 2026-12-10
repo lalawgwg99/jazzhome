@@ -2,8 +2,6 @@
 
 import { useState} from "react";
 import { AcInstallDiagram } from "./diagrams";
-import { LineCta} from "@/components/LineCta";
-import { lineUrl} from "@/lib/monetization";
 import {
 AC_INSTALL_FEES,
 COMBINED_SUBSIDY_MAX,
@@ -238,13 +236,6 @@ navigator.clipboard.writeText(buildQuoteText()).then(() => {
 setQuoteCopied(true);
 setTimeout(() => setQuoteCopied(false), 2500);
 });
-};
-
-const handleCopyQuoteAndLine = () => {
-navigator.clipboard?.writeText(buildQuoteText()).catch(() => {});
-setQuoteCopied(true);
-setTimeout(() => setQuoteCopied(false), 2500);
-window.open(lineUrl, "_blank", "noopener,noreferrer");
 };
 
 const handleResetQuote = () => {
@@ -695,14 +686,6 @@ NT$ {formatTwd(line.min)} ～ {formatTwd(line.max)}
 <div className="mt-6 space-y-2.5">
 <button
 type="button"
-onClick={handleCopyQuoteAndLine}
-className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-md bg-[#D4AF37] px-4 py-3 text-sm font-extrabold text-[#111111] hover:bg-[#e0be4e]"
->
-<span>複製報價明細並開啟 LINE 免費審單</span>
-<span>↗</span>
-</button>
-<button
-type="button"
 onClick={handleCopyQuote}
 className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-md bg-white/10 px-4 py-3 text-sm font-semibold text-stone-100 hover:bg-white/15"
 >
@@ -925,13 +908,6 @@ isChecked
 })}
 </div>
 </div>
-
-{/* LINE Banner CTA */}
-<LineCta
-variant="banner"
-title="師傅報價超出預期？把報價單傳來幫您看"
-description="銅管超長計價、室外機鐵架收費或特殊洗洞位置。若現場施工報價有疑慮，傳至 LINE 免費為您把關合理行情。"
-/>
 
 {/* Mobile Sticky Quote Result Bar */}
 <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#A67C52]/40 bg-[#111111]/95 px-4 py-3 text-white backdrop-blur-md md:hidden">
