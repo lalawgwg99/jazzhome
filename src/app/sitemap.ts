@@ -11,9 +11,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url;
 
   const staticPages: MetadataRoute.Sitemap = [
-    { url: `${base}/`, lastModified: new Date("2026-12-10"), changeFrequency: "weekly", priority: 1 },
-    { url: `${base}/tools`, lastModified: new Date("2026-12-10"), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${base}/changelog`, lastModified: new Date("2026-12-10"), changeFrequency: "weekly", priority: 0.6 },
+    { url: `${base}/`, lastModified: new Date("2026-12-12"), changeFrequency: "weekly", priority: 1 },
+    { url: `${base}/tools`, lastModified: new Date("2026-12-12"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/changelog`, lastModified: new Date("2026-12-12"), changeFrequency: "weekly", priority: 0.6 },
   ];
 
   const topicPages = categories.map((c) => ({
@@ -38,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const modelPages = [
-    { url: `${base}/models`, lastModified: new Date("2026-12-10"), changeFrequency: "weekly" as const, priority: 0.9 },
+    { url: `${base}/models`, lastModified: new Date("2026-12-12"), changeFrequency: "weekly" as const, priority: 0.9 },
     ...[...AC_MODELS, ...FRIDGE_MODELS, ...WASHER_MODELS, ...DEHUMIDIFIER_MODELS].map((m) => ({
       url: `${base}/models/${m.slug}`,
       lastModified: new Date(m.priceCheckedAt),
