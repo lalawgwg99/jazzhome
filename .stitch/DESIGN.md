@@ -48,3 +48,20 @@
 - **Decision Cards (3-Column Grid)**: Category pill + custom line icon + concise title + single pain-point question + explicit right-aligned action button (`開始試算 →`).
 - **Mobile Sticky Result Bar**: Fixed bottom Obsidian bar (`#111111/95`) on mobile viewports showing live calculated result + anchor button (`看報告 ↓`).
 - **Verification & Transparency Footer**: Official government authority cards (經濟部能源署、財政部賦稅署、標準檢驗局) with clickable verification date linking to `/changelog`.
+
+## 6. 手機端簡便操作鐵律（2026-12-10 榮德親自訂，全站適用，不可再犯）
+
+全文：`~/workspace/design-language/mobile-usability-checklist.md`。以後每次交件前逐項自檢，沒過不准交。
+
+1. **長頁必須有分類導覽**：超過 3 屏，頂端放 sticky 分類導覽（橫向滑動 chips），一點就跳到那一段；每段加 `scroll-margin-top` 防遮擋；滑到哪段亮哪顆。
+2. **一頁一焦點，核心操作放最前面**：最常用的操作（輸坪數、查結果）放首屏；次要內容放後面或收合。
+3. **觸控目標 ≥44px**；手機沒有 hover，靠 hover 才出現的東西是壞的。
+4. **390px 寬度鐵律**：一層 16px 邊距、內容寬 ≥84%（328px）；標題 ≥26px、正文 ≥14px、重點數字 ≥40px；橫向溢出 0，交件附 390px 截圖。
+5. **分區靠留白不靠框**：詳見少框 24 條 `~/workspace/design-language/ui-design-prompt-less-box.md`。
+6. **iPhone 先驗，每顆按鈕真的點過**：下載（iOS Safari 不吃 `<a download>`，改開新分頁長按儲存）、剪貼簿（clipboard 失敗要有 execCommand 備援）、彈窗被擋要有提示；出站前自己當第一次進來的 iPhone 使用者全部點過一遍。
+7. **改完程式當場 build 才算改**：改完立即 `npm run build`，檢查新 hash 含修復關鍵字，推送後 curl 正式站確認 hash 與內容都換了。
+8. **文案說人話、錯字零容忍**：重點第一句講清輸入什麼、算出什麼；出站前全文掃重複字、錯字、殘留舊文案。
+
+交件標準：390px 截圖＋桌機截圖各一，附逐項自檢結果（8 條哪條驗過、怎麼驗的）；任何一條沒過，修好重驗再交。
+
+> 註：§5 提到的 `LINE 免費審圖諮詢` pill CTA 已於 2026-12-10 全站移除（LINE 帳號未定），該描述已過時，恢復前以 `goals/jazzhome/hidden_files/line-removal-backup-2026-12-10.md` 為準。
