@@ -64,8 +64,8 @@
 ### 智慧電視
 - [x] 冬天客廳換電視：尺寸與距離的 3 個速算（2026-12-02 已發，slug: tv-winter-living-room-size-quick-calc）
 - [x] 電視尺寸升級：從 55 吋換 75 吋，客廳要先量哪 3 處（2026-12-08 已發，slug: tv-upgrade-55-to-75-measurements）
-- [ ] OLED vs QLED 2026 選購決策：客廳光線是關鍵
-- [ ] 電視壁掛 vs 電視櫃：安裝費用與安全檢查
+- [ ] OLED vs QLED 2026 選購決策：客廳光線是關鍵（與既有專欄 tv-oled-vs-qled 角度高度重複，2026-12-13 依撞題檢查跳過，待改角度再發）
+- [x] 電視壁掛 vs 電視櫃：安裝費用與安全檢查（2026-12-13 已發，slug: tv-wall-mount-vs-tv-stand-cabinet-guide）
 - [ ] 75 吋電視搬運實戰：電梯、樓梯、門寬 3 關
 
 ## 配圖規範（2026-12-04 榮德拍板全站推廣）
