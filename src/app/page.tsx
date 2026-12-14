@@ -125,12 +125,9 @@ export default function HomePage() {
 
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-base">
               <SubsidyCountdown />
-              <Link
-                href="/changelog"
-                className="font-mono text-xs text-[#777777] hover:text-[#A67C52] underline decoration-black/20 underline-offset-4"
-              >
-                全站數字核實於 {SITE_VERIFICATION.lastVerifiedDate} · 查看更正紀錄 ↗
-              </Link>
+              <span className="font-mono text-xs text-[#777777]">
+                全站數字核實於 {SITE_VERIFICATION.lastVerifiedDate}
+              </span>
             </div>
 
             <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
