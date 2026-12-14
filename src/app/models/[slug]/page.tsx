@@ -28,6 +28,7 @@ import { siteConfig } from "@/lib/site";
 import { TcoBlock } from "@/components/models/TcoBlock";
 import { DehumidifierTcoBlock, FridgeTcoBlock, WasherTcoBlock } from "@/components/models/CategoryTcoBlocks";
 import { BuyButton } from "@/components/models/BuyButton";
+import { PriceHistory } from "@/components/models/PriceHistory";
 import { AffiliateDisclosure } from "@/components/AffiliateDisclosure";
 
 export function generateStaticParams() {
@@ -323,6 +324,7 @@ function AcPage({ m }: { m: AcModel }) {
           <Siblings items={siblings} />
         </div>
       </div>
+      <PriceHistory slug={m.slug} currentPrice={m.price} />
       <p className="mt-12 border-t border-black/[0.08] pt-4 text-xs leading-relaxed text-[#8E8E93]">
         來源：{m.sources}。規格以能源署登錄與原廠型錄為準，售價為查價日通路價，實際以通路頁面與商品保證書為準。
       </p>
@@ -394,6 +396,7 @@ function FridgePage({ m }: { m: FridgeModel }) {
           <Siblings items={siblings} />
         </div>
       </div>
+      <PriceHistory slug={m.slug} currentPrice={m.price} />
       <p className="mt-12 border-t border-black/[0.08] pt-4 text-xs leading-relaxed text-[#8E8E93]">
         來源：{m.sources}。規格以能源署登錄與原廠型錄為準，售價為查價日通路價，實際以通路頁面與商品保證書為準。
       </p>
@@ -468,6 +471,7 @@ function WasherPage({ m }: { m: WasherModel }) {
           <Siblings items={siblings} />
         </div>
       </div>
+      <PriceHistory slug={m.slug} currentPrice={m.price} />
       <p className="mt-12 border-t border-black/[0.08] pt-4 text-xs leading-relaxed text-[#8E8E93]">
         來源：{m.sources}。規格以原廠型錄與能源署節能標章登錄為準，售價為查價日通路價，實際以通路頁面與商品保證書為準。
       </p>
@@ -538,6 +542,7 @@ function DehumidifierPage({ m }: { m: DehumidifierModel }) {
           <Siblings items={siblings} />
         </div>
       </div>
+      <PriceHistory slug={m.slug} currentPrice={m.price} />
       <p className="mt-12 border-t border-black/[0.08] pt-4 text-xs leading-relaxed text-[#8E8E93]">
         來源：{m.sources}。規格以能源署 ea03 登錄與原廠型錄為準，售價為查價日通路價，實際以通路頁面與商品保證書為準。
       </p>

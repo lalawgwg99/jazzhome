@@ -34,6 +34,16 @@ export const tools: Tool[] = [
     summary: "10大查核 × 現場加價行情表",
   },
   {
+    slug: "ac-install-cost-estimator",
+    name: "冷氣安裝加價預判器",
+    shortName: "安裝加價",
+    description: "輸入冷氣大小與現場條件（銅管長度、鐵架、洗洞、拆舊機），算出裝機當天師傅可能加收的總區間，逐項行情公開。",
+    category: "air-conditioner",
+    icon: "🧾",
+    badge: "防加價",
+    summary: "現場條件 × 安裝行情 = 加價總區間",
+  },
+  {
     slug: "ac-brand-matrix",
     name: "台灣十大冷氣品牌與型態選型庫",
     shortName: "品牌型態",

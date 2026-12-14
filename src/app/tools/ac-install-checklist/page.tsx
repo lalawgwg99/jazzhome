@@ -49,13 +49,19 @@ export default function AcInstallChecklistPage() {
           <AcInstallChecklist />
         </div>
 
-        <div className="mt-10 border-t border-black/[0.06] pt-6 flex flex-wrap gap-4 text-sm text-[#636366]">
+        <div className="mt-10 border-t border-black/[0.06] pt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm text-[#636366]">
           <span>延伸閱讀指南：</span>
           <Link
             href="/blog/ac-install-pitfalls"
             className="text-[#8C6438] font-semibold hover:text-[#A67C52] hover:underline"
           >
             冷氣安裝 10 大避坑指南：室外機、排水、管線與驗收清單 →
+          </Link>
+          <Link
+            href="/tools/ac-install-cost-estimator"
+            className="text-[#8C6438] font-semibold hover:text-[#A67C52] hover:underline"
+          >
+            安裝加價預判器：先算師傅會加多少 →
           </Link>
         </div>
         <ToolFooterNav currentSlug="ac-install-checklist" />
