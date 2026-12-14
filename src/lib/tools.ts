@@ -92,6 +92,16 @@ export const tools: Tool[] = [
     badge: "2026 新制",
     summary: "坪數 × 3.3 × 0.24 × 新制分級 × 退稅試算",
   },
+  {
+    slug: "repair-or-replace",
+    name: "家電修還是換決策器",
+    shortName: "修還是換",
+    description: "輸入家電種類、已使用年數、維修報價與同級新機價格，用維修費占比與參考使用年限評估傾向維修或更換。",
+    category: "air-conditioner",
+    icon: "🛠️",
+    badge: "新工具",
+    summary: "維修費占比 × 參考年限 = 修換傾向",
+  },
 ];
 
 export function getToolBySlug(slug: string): Tool | undefined {
