@@ -59,7 +59,7 @@
 - [x] 冬天厚被子洗不動？洗衣機公斤數挑錯的 3 個徵兆（2026-12-01 已發，slug: washing-machine-winter-blanket-capacity-signs）
 - [x] 洗脫烘烘不乾的 5 個原因：從裝機位置查起（2026-12-07 已發，slug: washer-dryer-not-drying-troubleshooting）
 - [x] 洗衣機脫水震動大？陽台地面與水平調整 3 招（2026-12-12 已發，slug: washing-machine-spin-vibration-leveling-guide）
-- [ ] 洗衣機陽台水電檢查：買之前先量這 4 個尺寸
+- [x] 洗衣機陽台水電檢查：買之前先量這 4 個尺寸（2026-12-15 已發，slug: washing-machine-balcony-measure-before-buying-guide；與既有陽台水電安裝指南分工，本文只談買前量測）
 
 ### 智慧電視
 - [x] 冬天客廳換電視：尺寸與距離的 3 個速算（2026-12-02 已發，slug: tv-winter-living-room-size-quick-calc）
