@@ -92,13 +92,13 @@ const FEE_MAP = Object.fromEntries(TAIWAN_EXTRA_FEES.map((f) => [f.id, f]));
 const STAGE_CONFIG = {
 before: {
 num: "01",
-name: "第一階段：簽約購機前確認（避開合約陷阱）",
+name: "第一階段：購買前確認",
 subtitle: "動工前白紙黑字寫明，防止到場坐地起價",
 badge: "購機前",
 },
 during: {
 num: "02",
-name: "第二階段：安裝當日施工監工（核心技術環節）",
+name: "第二階段：安裝當日施工確認",
 subtitle: "決定冷房效率、耐用度與漏水機率的關鍵",
 badge: "施工中",
 },
@@ -227,7 +227,7 @@ quoteLines.length > 0
 )
 .join("\n")
 : "• 目前皆在標準安裝範圍內（無額外加價項目）";
-return `\n${detailText}\n\n合理加價總計預估：NT$ ${formatTwd(totalMin)} ～ NT$ ${formatTwd(totalMax)}\n（${AC_INSTALL_FEES.pendingRetailNote}）`;
+return `\n${detailText}\n\n加價總計預估（僅供參考）：NT$ ${formatTwd(totalMin)} ～ NT$ ${formatTwd(totalMax)}\n（${AC_INSTALL_FEES.pendingRetailNote}）`;
 };
 
 const handleCopyQuote = () => {
@@ -619,7 +619,7 @@ className="scroll-mt-20 -mx-4 bg-[#111111] px-4 py-7 text-white sm:-mx-6 sm:px-6
 <span className="font-semibold text-[#D4AF37]">即時試算結果</span>
 </div>
 
-<p className="mt-5 text-sm text-stone-300">現場額外加價合理區間</p>
+<p className="mt-5 text-sm text-stone-300">現場額外加價估算區間（僅供參考）</p>
 <p className="mt-1 font-mono text-[40px] font-extrabold leading-tight tracking-tight text-[#D4AF37] sm:text-5xl">
 {totalMax === 0
 ? "NT$ 0"
@@ -629,7 +629,7 @@ className="scroll-mt-20 -mx-4 bg-[#111111] px-4 py-7 text-white sm:-mx-6 sm:px-6
 <p className="mt-3 text-sm font-medium text-emerald-300">
 ✓{" "}
 {totalMax === 0
-? "目前皆在標準安裝範圍內，無額外加價"
+? "目前在一般標準安裝範圍內（各通路內容可能不同）"
 : "符合台灣常態施工合理行情區間"}
 </p>
 
@@ -701,7 +701,7 @@ className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 
 <div className="flex-1">
 <div className="flex items-baseline justify-between gap-2">
 <p className="text-base font-bold text-[#111111]">
-施工監工與避坑進度
+施工檢核進度
 <span className="ml-2 text-sm font-normal text-[#777777]">
 （已查核 {checkedIds.size} / {CHECKLIST_ITEMS.length} 項）
 </span>
@@ -747,10 +747,10 @@ className="flex min-h-[56px] w-full items-center justify-between gap-3 py-4 text
 >
 <div>
 <p className="text-base font-bold text-[#111111]">
-💰 台灣冷氣標準安裝「完整 11 項加價行情一覽表」
+台灣冷氣安裝常見加價項目行情參考（11 項）
 </p>
 <p className="mt-0.5 text-sm text-[#777777]">
-含電源線延長、排水管延長等全品項行情（標準安裝含銅管 {AC_INSTALL_FEES.standardCopperPipeMeters} 米；{AC_INSTALL_FEES.pendingRetailNote}）
+含電源線延長、排水管延長等項目（一般標準安裝含銅管 {AC_INSTALL_FEES.standardCopperPipeMeters} 米；{AC_INSTALL_FEES.pendingRetailNote}）
 </p>
 </div>
 <span className="shrink-0 text-sm font-semibold text-[#A67C52]">
@@ -800,7 +800,7 @@ className="flex min-h-[56px] w-full items-center justify-between gap-3 py-4 text
 </div>
 
 <p className="mt-4 text-sm text-[#777777]">
-* 註：行情價依各地區、施工難度與樓層可能略有浮動，簽約前請務必請店家註明超長收費標準（{AC_INSTALL_FEES.pendingRetailNote}）。
+* 註：行情價依各地區、施工難度與樓層可能略有浮動，簽約前建議請店家註明超長收費標準（{AC_INSTALL_FEES.pendingRetailNote}）。
 </p>
 </div>
 )}
@@ -809,7 +809,7 @@ className="flex min-h-[56px] w-full items-center justify-between gap-3 py-4 text
 {/* Three-stage inspection checklist */}
 <div>
 <h2 className="text-[26px] font-bold leading-snug text-[#111111]">
-冷氣施工避坑三階段查核
+冷氣施工三階段檢核
 </h2>
 <p className="mt-1 text-base text-[#555555]">
 點擊方框標記查驗進度，施工現場逐一核對不當冤大頭。

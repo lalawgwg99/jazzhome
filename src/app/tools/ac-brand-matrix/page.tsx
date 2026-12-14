@@ -78,7 +78,7 @@ export default function AcBrandMatrixPage() {
             href="/tools/ac-install-checklist"
             className="text-[#8C6438] font-semibold hover:text-[#A67C52] hover:underline"
           >
-            冷氣安裝 10 大避坑與加價行情檢核表 →
+            冷氣安裝 10 大注意事項與加價行情檢核表 →
           </Link>
           <Link
             href="/blog/ac-brand-comparison-taiwan"

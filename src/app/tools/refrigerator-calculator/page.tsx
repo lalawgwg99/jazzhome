@@ -36,12 +36,12 @@ export default function RefrigeratorCalculatorPage() {
         </nav>
 
         <div className="mt-4 max-w-2xl">
-          <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">✦ 科學容量公式 · 門寬動線避坑</p>
+          <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">✦ 科學容量公式 · 門寬動線注意事項</p>
           <h1 className="mt-3 font-serif text-[32px] font-bold leading-tight text-[#111111] sm:text-[40px]">
             冰箱容量與格局試算器
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
-            依同住人口數、開伙採買頻率與廚房預留寬度，科學計算建議公升數（L），並提供最佳門型與進門搬運避坑指引。
+            依同住人口數、開伙採買頻率與廚房預留寬度，科學計算建議公升數（L），並提供最佳門型與進門搬運注意事項指引。
           </p>
         </div>
 

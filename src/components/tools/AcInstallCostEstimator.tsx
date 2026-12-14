@@ -225,7 +225,7 @@ const lines = [
 `冷氣大小：${acSize === "small"? "2.2–3.6kW（2分3分銅管）": "4.1kW 以上（2分4分/5分銅管）"}，銅管總長 ${copperMeters} 米（標準安裝含 ${AC_INSTALL_FEES.standardCopperPipeMeters} 米）`,
 ];
 if (items.length === 0) {
-lines.push("預估加價：NT$ 0（標準安裝範圍內，不應再有加價項目）");
+lines.push("預估加價：NT$ 0（在一般標準安裝範圍內；各通路標準安裝內容可能不同，實際以賣場說明為準）");
 } else {
 for (const i of items) {
 lines.push(`・${i.label}：${i.qtyText} × ${i.unitText} ＝ $${formatTwd(i.min)}–${formatTwd(i.max)}`);
@@ -233,7 +233,7 @@ lines.push(`・${i.label}：${i.qtyText} × ${i.unitText} ＝ $${formatTwd(i.min
 lines.push(`預估加價總區間：${rangeText}`);
 }
 lines.push(
-"提醒：銅管先扣標準 5 米、只算超出部分；廢四機回收免費，拆舊機工資不要被重複收；鐵架報價寫明材質。行情為市場訪價區間，實際以現場報價為準。",
+"提醒：一般標準安裝含銅管 5 米，超出部分另計；廢四機回收與拆舊機工資是不同項目；鐵架材質影響價格，建議事先確認。行情數字僅供參考，各賣場／通路報價不同，實際以現場報價為準。",
 );
 return lines.join("\n");
 };
@@ -292,7 +292,7 @@ selected? "bg-[#111111] text-white": "bg-[#F3EFE9] text-[#111111] hover:bg-[#EDE
 <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">步驟 02</span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">你家現場條件</h2>
 <p className="mt-2 text-base leading-relaxed text-[#555555]">
-標準安裝已含銅管 {AC_INSTALL_FEES.standardCopperPipeMeters} 米與基本施工。下面只勾標準以外會加錢的項目，沒有的就留 0 或「不用」。
+一般標準安裝含銅管 {AC_INSTALL_FEES.standardCopperPipeMeters} 米與基本施工。下面只勾標準以外會加錢的項目，沒有的就留 0 或「不用」。
 </p>
 <div className="mt-2 divide-y divide-black/[0.08]">
 <Stepper
@@ -339,22 +339,22 @@ selected? "bg-[#111111] text-[#D4AF37]": "bg-[#F3EFE9] text-[#111111] hover:bg-[
 </div>
 </div>
 
-{/* 紅線提醒 */}
+{/* 注意事項 */}
 <div className="mt-10 border-t border-black/[0.08] pt-8">
-<span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">師傅開口前先記住</span>
-<h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">三條紅線</h2>
+<span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">事先確認三件事</span>
+<h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">安裝前先確認</h2>
 <div className="mt-4 space-y-4">
 <p className="text-base leading-relaxed text-[#333333]">
-<strong className="text-[#7C2D12]">一、銅管先扣 5 米。</strong>
-標準安裝含銅管 {AC_INSTALL_FEES.standardCopperPipeMeters} 米，只能算超出的部分。師傅若拿總長全額計價，當場追問：「標準含的 5 米扣了嗎？」
+<strong className="text-[#7C2D12]">一、銅管長度怎麼算。</strong>
+一般標準安裝含銅管 {AC_INSTALL_FEES.standardCopperPipeMeters} 米，超出部分另計；各賣場／通路的標準安裝內容可能不同，建議購買時先確認包含的米數與超出單價。
 </p>
 <p className="text-base leading-relaxed text-[#333333]">
-<strong className="text-[#7C2D12]">二、回收免費，拆機工資是另一回事。</strong>
-廢四機回收本身不收費，拆舊機收的是工資。報價單若同時出現「回收費」又收「拆機費」，就是重複收費，要求刪一項。
+<strong className="text-[#7C2D12]">二、回收與拆機是不同項目。</strong>
+廢四機回收清運與拆舊機工資是兩件事，報價時建議逐項確認包含內容，避免理解不同造成誤會。
 </p>
 <p className="text-base leading-relaxed text-[#333333]">
 <strong className="text-[#7C2D12]">三、鐵架寫明材質。</strong>
-鍍鋅約 ${formatTwd(fee("bracket-galvanized").minPrice)}–{formatTwd(fee("bracket-galvanized").maxPrice)}、不鏽鋼約 ${formatTwd(fee("bracket-stainless").minPrice)}–{formatTwd(fee("bracket-stainless").maxPrice)}，差一倍。報價只寫「鐵架一組」不寫材質的，先講清楚再施工，免得用鍍鋅收不鏽鋼的錢。
+鍍鋅約 ${formatTwd(fee("bracket-galvanized").minPrice)}–{formatTwd(fee("bracket-galvanized").maxPrice)}、不鏽鋼約 ${formatTwd(fee("bracket-stainless").minPrice)}–{formatTwd(fee("bracket-stainless").maxPrice)}，價格不同。建議事先確認鐵架材質與報價，再安排施工。
 </p>
 </div>
 </div>
@@ -369,14 +369,14 @@ className="scroll-mt-20 -mx-4 bg-[#111111] px-4 py-7 text-white sm:-mx-6 sm:px-6
 <span className="font-semibold text-[#D4AF37]">預估安裝加價</span>
 </div>
 
-<p className="mt-5 text-sm text-stone-300">師傅到府可能加收的總區間</p>
+<p className="mt-5 text-sm text-stone-300">依所選條件估算的加價總區間（僅供參考）</p>
 <p className="mt-1 font-mono text-4xl font-extrabold tracking-tight text-[#D4AF37] sm:text-5xl">
 {rangeText}
 </p>
 
 {items.length === 0? (
 <p className="mt-4 text-sm leading-relaxed text-stone-300">
-你勾的條件都在標準安裝範圍內：含銅管 {AC_INSTALL_FEES.standardCopperPipeMeters} 米、基本配管與試機，不應再有加價項目。師傅若現場開口加錢，先請他逐項寫出來再對照行情表。
+你勾的條件在一般標準安裝範圍內：含銅管 {AC_INSTALL_FEES.standardCopperPipeMeters} 米、基本配管與試機。各賣場／通路的標準安裝內容可能不同，實際項目與費用以現場報價為準，建議事先逐項確認。
 </p>
 ): (
 <div className="mt-5 space-y-3 border-t border-white/10 pt-4">
@@ -397,7 +397,7 @@ ${formatTwd(i.min)}–{formatTwd(i.max)}
 )}
 
 <p className="mt-5 border-t border-white/10 pt-4 text-xs leading-relaxed text-stone-400">
-{AC_INSTALL_FEES.pendingRetailNote}。區間下限是行情低點、上限是高點，實際收費看地區與現場難度；超出上限很多的報價，先暫停施工、要求逐項報價單再決定。
+{AC_INSTALL_FEES.pendingRetailNote}。區間為市場行情的低點到高點，實際收費依地區、現場條件與各通路規定而不同。
 </p>
 
 <div className="mt-6">
@@ -406,7 +406,7 @@ type="button"
 onClick={handleCopy}
 className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-md bg-white/10 px-4 py-3 text-sm font-semibold text-stone-100 hover:bg-white/15"
 >
-{copied? "✓ 已複製加價預判報告": "📋 複製報告（裝機當天拿出來對）"}
+{copied? "✓ 已複製估算結果": "📋 複製估算結果"}
 </button>
 </div>
 </div>

@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: TopicPageProps) {
   if (!category) return {};
 
   return buildMetadata({
-    title: `${category.name}選購與避坑生活決策手帳`,
+    title: `${category.name}選購與注意事項生活決策手帳`,
     description: category.hubIntro,
     path: `/topics/${slug}`,
     keywords: category.keywords,
@@ -92,7 +92,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
                 <span>2026 品類選購總覽</span>
               </p>
               <h1 className="mt-2 font-serif text-[32px] font-bold leading-[1.3] text-[#111111] sm:text-[40px]">
-                {category.name}選購、規格與施工避坑手帳
+                {category.name}選購、規格與施工注意事項手帳
               </h1>
             </div>
           </div>
@@ -200,7 +200,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
               深度專欄
             </p>
             <h2 className="mt-1 font-serif text-[26px] font-bold text-[#111111]">
-              {category.name}深度專欄與避坑指南
+              {category.name}深度專欄與注意事項指南
             </h2>
           </div>
 

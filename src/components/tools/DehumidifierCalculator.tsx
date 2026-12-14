@@ -154,7 +154,7 @@ export function DehumidifierCalculator() {
               ))}
             </div>
             <p className="mt-3 text-sm leading-relaxed text-[#7C2D12]">
-              陷阱實例：夏普 DW-L10FT-W 賣場寫「一級能效」，那是舊基準；新制下 EF 2.47 落在 3 級，不可退稅。型號頁已明示，勿沿用賣場文案。
+              新舊制差異實例：夏普 DW-L10FT-W 部分通路標示「一級能效」，那是舊基準；新制下 EF 2.47 落在 3 級，不可退稅。型號頁已明示，勿沿用賣場文案。
             </p>
           </div>
         </div>

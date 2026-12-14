@@ -5,9 +5,9 @@ import { ToolFooterNav } from "@/components/ToolFooterNav";
 import { buildMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "冷氣安裝加價預判器：裝機當天會被加多少先算出來",
+  title: "冷氣安裝加價預判器：安裝費用先估算",
   description:
-    "輸入冷氣大小、銅管長度、鐵架、洗洞等現場條件，算出師傅到府可能加收的總區間。標準安裝含銅管 5 米，超出才計價，逐項行情公開。",
+    "輸入冷氣大小、銅管長度、鐵架、洗洞等現場條件，估算安裝加價區間。一般標準安裝含銅管 5 米，超出另計；行情僅供參考，各賣場／通路報價不同，實際以現場報價為準。",
   path: "/tools/ac-install-cost-estimator",
   keywords: ["冷氣安裝費用", "裝冷氣加價", "銅管超長費用", "冷氣安裝加價", "室外機鐵架費用", "冷氣洗洞費用"],
 });
@@ -41,7 +41,7 @@ export default function AcInstallCostEstimatorPage() {
             冷氣安裝加價預判器
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
-            輸入冷氣大小和你家現場條件，算出裝機當天師傅可能加收多少錢。機器價人人會比，安裝加價才是成交後才爆的雷——先算好，現場才有底。
+            輸入冷氣大小和現場條件，估算安裝可能產生的加價區間。行情數字僅供參考，各賣場／通路報價不同，實際以現場報價為準。
           </p>
         </div>
 
@@ -55,13 +55,13 @@ export default function AcInstallCostEstimatorPage() {
             href="/blog/ac-install-pitfalls"
             className="text-[#8C6438] font-semibold hover:text-[#A67C52] hover:underline"
           >
-            冷氣安裝 10 大避坑指南 →
+            冷氣安裝 10 大注意事項指南 →
           </Link>
           <Link
             href="/tools/ac-install-checklist"
             className="text-[#8C6438] font-semibold hover:text-[#A67C52] hover:underline"
           >
-            安裝施工檢核表（驗收逐項對）→
+            安裝施工檢核表 →
           </Link>
         </div>
         <ToolFooterNav currentSlug="ac-install-cost-estimator" />

@@ -170,7 +170,7 @@ export interface AcInstallFeeItem {
  */
 export const AC_INSTALL_FEES = {
   standardCopperPipeMeters: 5,
-  pendingRetailNote: "安裝行情為市場訪價區間，實際報價以現場估價為準",
+  pendingRetailNote: "市場常見區間、僅供參考，實際收費以購買通路的報價為準，建議購買前先確認標準安裝包含項目與自費項目計算方式",
   items: [
     {
       id: "copper-23",

@@ -1,15 +1,15 @@
 export const trustPillars = [
   {
-    title: "原廠型錄數據核實",
+    title: "原廠型錄數據",
     description:
       "拒絕照抄業配文。所有冷房 kW、CSPF 能效、公升數與視角距離，皆對照原廠技術手冊與能源署官方標章。",
     icon: "􀇺", // Apple SF Symbol representation / checkmark
     emoji: "✓",
   },
   {
-    title: "第一線施工避坑整理",
+    title: "施工注意事項整理",
     description:
-      "室外機散熱死角、排水坡度滲漏、銅管超長加價、洗洞避樑柱。將第一線爭議化為隨身檢核表，現場一對一勾選。",
+      "室外機散熱死角、排水坡度滲漏、銅管超長加價、洗洞避樑柱。整理成隨身檢核表，現場一對一勾選。",
     icon: "􀙥",
     emoji: "🔧",
   },
@@ -36,7 +36,7 @@ export const verificationLabels: Record<
   { label: string; bg: string; text: string; border: string }
 > = {
   "spec-verified": {
-    label: "原廠型錄核實",
+    label: "原廠型錄",
     bg: "bg-[#34C759]/10",
     text: "text-[#248A3D]",
     border: "border-[#34C759]/20",

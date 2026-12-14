@@ -206,7 +206,7 @@ export function HeroMiniCalculator() {
             href="/tools/refrigerator-calculator"
             className="skm-btn mt-4 flex min-h-[48px] w-full items-center justify-center gap-1.5 bg-[#F3EFE9] text-base font-semibold text-[#111111] hover:text-[#A67C52]"
           >
-            <span>展開廚房門寬與搬運動線避坑報告</span>
+            <span>展開廚房門寬與搬運動線注意事項報告</span>
             <span className="font-mono">→</span>
           </Link>
         </div>

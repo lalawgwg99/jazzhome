@@ -364,10 +364,10 @@ className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 
 {/* Clearance warning — open text */}
 <div className="border-t border-black/[0.08] pt-6">
 <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#B45309]">
-台灣搬運退貨第一名避坑提醒
+台灣搬運退貨第一名注意事項提醒
 </p>
 <p className="mt-2 max-w-3xl text-base leading-relaxed text-[#444444]">
-購買前請務必丈量「電梯大門淨寬」、「住家大門淨寬」與「廚房門淨寬」。通道淨寬需比冰箱機身寬度
+購買前建議丈量「電梯大門淨寬」、「住家大門淨寬」與「廚房門淨寬」。通道淨寬需比冰箱機身寬度
 <strong className="text-[#111111]">多出 5~8 公分以上</strong>（老舊公寓樓梯轉角需多 10 公分），避免師傅到場進不去退貨！
 </p>
 </div>

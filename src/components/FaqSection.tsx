@@ -6,10 +6,10 @@ export function FaqSection() {
     <section className="border-b border-black/[0.08] bg-white py-14 sm:py-16" aria-labelledby="faq-heading">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
-          ✦ 常見問答 · 選購與施工避坑
+          ✦ 常見問答 · 選購與施工注意事項
         </p>
         <h2 id="faq-heading" className="mt-3 font-serif text-[26px] font-bold text-[#111111] sm:text-[32px]">
-          台灣家電選購與施工避坑問答
+          台灣家電選購與施工注意事項問答
         </h2>
         <p className="mt-2 text-base leading-[1.8] text-[#555555]">
           精選 5 題最常卡關的規格與施工問題，細節直接進入對應工具頁試算

@@ -450,7 +450,7 @@ save3000.moeaea.gov.tw
 </p>
 <p className="mt-2 text-base leading-relaxed text-[#444444]">
 2.2kW (3-4坪)、2.8kW (4-5坪)、3.6kW (6-7坪)、4.1kW (7-8坪)、5.0kW
-(8-10坪)、6.3kW (10-12坪)、7.1kW (12-14坪)。若房間有頂樓或西曬，請務必依加成後的{" "}
+(8-10坪)、6.3kW (10-12坪)、7.1kW (12-14坪)。若房間有頂樓或西曬，建議依加成後的{" "}
 <strong className="text-[#111111]">{suggestedKw} kW</strong> 選購。
 </p>
 </div>

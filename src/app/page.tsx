@@ -16,7 +16,7 @@ import {
 } from "@/lib/site-data";
 
 export const metadata = buildMetadata({
-  title: "冷氣坪數噸數、安裝加價避坑、冰箱容量生活決策",
+  title: "冷氣坪數噸數、安裝加價估算、冰箱容量生活決策",
   description: siteConfig.description,
   keywords: [
     "冷氣推薦",
@@ -48,8 +48,8 @@ const TOOL_INDEX = [
   },
   {
     n: "02",
-    name: "冷氣安裝報價試算與避坑檢核",
-    hint: "銅管超長、鐵架、洗洞合理加價區間與 10 大監工清單",
+    name: "冷氣安裝報價試算與施工檢核",
+    hint: "銅管超長、鐵架、洗洞加價區間參考與施工檢核清單",
     slug: "ac-install-checklist",
   },
   {
@@ -312,20 +312,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 敢講真話：3 個我們常勸退客人的真相 */}
+      {/* 購買前先了解的 3 件事 */}
       <section className="border-b border-black/[0.08] bg-[#FAF9F8] py-12 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
             <div>
               <h2 className="font-serif text-[26px] font-bold text-[#111111] sm:text-[32px]">
-                賣場業務不會主動告訴你的 3 件事
+                購買前先了解的 3 件事
               </h2>
             </div>
             <Link
               href="/tools/ac-install-checklist"
               className="text-sm font-semibold text-[#8C6438] hover:text-[#A67C52] hover:underline"
             >
-              直接對照安裝加價報價試算器 ↗
+              安裝加價估算工具 ↗
             </Link>
           </div>
 
@@ -333,15 +333,15 @@ export default function HomePage() {
             {[
               {
                 n: "01",
-                tag: "報價單紅線",
-                title: "「標準安裝免費」常被現場加價 $8,000+",
-                desc: "忘扣標配 5 米銅管、不寫鐵架材質、把免費廢四機回收混成拆機費——簽約前先對過這 6 條紅線。",
+                tag: "報價單確認",
+                title: "「標準安裝」包含哪些項目，先確認",
+                desc: "標準安裝通常含 5 米銅管，鐵架材質、拆舊機與回收是不同項目；各通路內容與報價不同，購買前逐項確認。",
                 href: "/blog/ac-quote-redline-breakdown",
-                cta: "看報價單紅線拆解 →",
+                cta: "看報價單項目說明 →",
               },
               {
                 n: "02",
-                tag: "冷氣勸退",
+                tag: "冷氣選擇",
                 title: "陽台放得下，就別硬裝「一對多」冷氣",
                 desc: "共用室外機只要夏天一壞全屋停擺，遠端拉管超長加價與單開一房低頻效率都容易吃虧。",
                 href: "/blog/why-avoid-multi-split-ac",
@@ -349,11 +349,11 @@ export default function HomePage() {
               },
               {
                 n: "03",
-                tag: "洗衣機勸退",
+                tag: "洗衣機選擇",
                 title: "這 3 種陽台別買「洗脫烘一體」",
-                desc: "烘乾容量通常只有洗衣量 6 成，4 人家庭塞滿照洗保證烘不乾；先對照人數與 220V 電壓再下單。",
+                desc: "烘乾容量通常只有洗衣量 6 成，衣物量大時容易烘不乾；先對照人數與 220V 電壓再下單。",
                 href: "/blog/who-should-not-buy-washer-dryer",
-                cta: "看 3 大地雷與替代解 →",
+                cta: "看 3 種情況與替代方案 →",
               },
             ].map((item) => (
               <Link

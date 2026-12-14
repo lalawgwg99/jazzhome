@@ -7,7 +7,7 @@ import { buildMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "除濕機坪數與公升數試算器",
   description:
-    "依房間坪數與潮濕環境，用能源署公式算建議每日除濕公升數，再對 2026 新制能效分級與貨物稅退稅：幾坪用幾公升、舊 1 級陷阱一次看懂。",
+    "依房間坪數與潮濕環境，用能源署公式算建議每日除濕公升數，再對 2026 新制能效分級與貨物稅退稅：幾坪用幾公升、舊 1 級與新制差異一次看懂。",
   path: "/tools/dehumidifier-calculator",
   keywords: ["除濕機坪數", "除濕機公升數", "除濕機推薦", "除濕機退稅", "除濕機一級能效", "除濕機 2026 新制"],
 });
@@ -55,7 +55,7 @@ export default function DehumidifierCalculatorPage() {
             href="/blog/dehumidifier-buying-guide-2026"
             className="text-[#8C6438] font-semibold hover:text-[#A67C52] hover:underline"
           >
-            除濕機怎麼選：坪數對公升數、2026 新制一級陷阱、退稅一次算清 →
+            除濕機怎麼選：坪數對公升數、2026 新制分級差異、退稅一次算清 →
           </Link>
           <Link
             href="/models"

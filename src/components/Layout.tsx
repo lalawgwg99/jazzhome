@@ -130,7 +130,7 @@ export function Footer() {
               HOME365 台灣家電生活決策手帳
             </p>
             <p className="mt-0.5 text-xs text-[#777777]">
-              © {new Date().getFullYear()} Home365. 台灣家電選購與施工避坑決策手帳。
+              © {new Date().getFullYear()} Home365. 台灣家電選購與施工注意事項決策手帳。
             </p>
           </div>
         </div>

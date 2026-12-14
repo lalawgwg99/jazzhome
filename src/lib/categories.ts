@@ -29,12 +29,12 @@ export const categories: Category[] = [
     iconImage: "/images/categories/air-conditioner.webp",
     name: "冷氣空調",
     shortName: "冷氣",
-    description: "變頻冷氣選購、坪數噸數計算、施工避坑與 2026 節能補助退稅",
+    description: "變頻冷氣選購、坪數噸數計算、施工注意事項與 2026 節能補助退稅",
     icon: "❄️",
     keywords: ["變頻冷氣", "冷氣坪數", "冷氣推薦", "分離式冷氣", "冷氣噸數", "冷氣安裝", "冷氣補助2026"],
     hubIntro:
       "從坪數噸數計算、西曬頂樓加成，到室外機散熱與排水防漏，幫你選對冷氣噸數，吹得涼爽又極度省電。",
-    highlights: ["室內實坪 × 環境熱源加成", `2026 補助退稅最高 ${formatTwd(COMBINED_SUBSIDY_MAX)} 元`, "室外機散熱與加價避坑"],
+    highlights: ["室內實坪 × 環境熱源加成", `2026 補助退稅最高 ${formatTwd(COMBINED_SUBSIDY_MAX)} 元`, "室外機散熱與加價注意事項"],
     theme: {
       primary: "#A67C52",
       bgLight: "bg-[#FAF9F8]",
@@ -72,7 +72,7 @@ export const categories: Category[] = [
     keywords: ["洗衣機推薦", "滾筒洗衣機", "直立洗衣機", "洗脫烘一體", "熱泵乾衣機", "洗衣機容量"],
     hubIntro:
       "滾筒還是直立？洗脫烘還是獨立乾衣機？從洗淨力、衣物保護、用水量到陽台空間限制，一次搞懂洗衣機選購。",
-    highlights: ["同住人數與床包公斤數試算", "洗脫烘 vs 熱泵乾衣實務分析", "陽台排水與水電規格避坑"],
+    highlights: ["同住人數與床包公斤數試算", "洗脫烘 vs 熱泵乾衣實務分析", "陽台排水與水電規格注意事項"],
     theme: {
       primary: "#A67C52",
       bgLight: "bg-[#FAF9F8]",
@@ -124,12 +124,12 @@ export const categories: Category[] = [
     iconImage: "/images/categories/dehumidifier.webp",
     name: "除濕機",
     shortName: "除濕機",
-    description: "坪數對公升數計算、2026 新制一級能效陷阱、貨物稅退稅一次算清",
+    description: "坪數對公升數計算、2026 新制能效分級、貨物稅退稅一次算清",
     icon: "💧",
     keywords: ["除濕機推薦", "除濕機坪數", "除濕機退稅", "除濕機一級能效", "除濕機公升數", "除濕機 2026 新制"],
     hubIntro:
       "除濕機先算坪數要幾公升，再看 EF 值與 2026 新制分級：同一台機身，舊制 1 級放新制可能只剩 3 級、退稅直接歸零。容量、等級、退稅與年電費一次算清再買。",
-    highlights: ["坪數 × 3.3 × 0.24＝每日除濕公升數（能源署公式）", "2026 新制分級陷阱：舊 1 級可能變新制 3 級", "貨物稅退稅 $500–$1,200（限 1–2 級新機）"],
+    highlights: ["坪數 × 3.3 × 0.24＝每日除濕公升數（能源署公式）", "2026 新制分級：舊 1 級可能變新制 3 級", "貨物稅退稅 $500–$1,200（限 1–2 級新機）"],
     theme: {
       primary: "#A67C52",
       bgLight: "bg-[#FAF9F8]",
