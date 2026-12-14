@@ -12,7 +12,6 @@ import { siteConfig } from "@/lib/site";
 import { tools } from "@/lib/tools";
 import {
   COMBINED_SUBSIDY_MAX,
-  SITE_VERIFICATION,
   formatTwd,
 } from "@/lib/site-data";
 
@@ -106,11 +105,7 @@ export default function HomePage() {
       <section className="bg-[#FDFCF9]">
         <div className="mx-auto grid max-w-[1600px] lg:grid-cols-12">
           <div className="px-4 py-12 sm:px-6 lg:col-span-6 lg:self-center lg:py-20 lg:pl-16 lg:pr-10 xl:pl-24">
-            <p className="whitespace-nowrap font-mono text-[11px] font-semibold tracking-[0.1em] text-[#8C6438] sm:text-xs sm:tracking-[0.18em]">
-              ✦ 家電研究室 — 數字有來源 · 算式公開 · 錯了就認
-            </p>
-
-            <h1 className="mt-6 font-serif text-[54px] font-normal leading-[1.12] tracking-[0.01em] text-[#111111] lg:text-[88px]">
+            <h1 className="font-serif text-[54px] font-normal leading-[1.12] tracking-[0.01em] text-[#111111] lg:text-[88px]">
               買家電，
               <br />
               先算清楚。
@@ -119,15 +114,12 @@ export default function HomePage() {
             <div className="mt-8 h-[2px] w-16 bg-[#A67C52]" />
 
             <p className="mt-6 max-w-[520px] text-base leading-[1.9] text-[#555555]">
-              我們把台灣複雜的家電規格、補助規則與安裝行情，一條一條算給你看。汰舊換新＋退稅，合計最高領回
+              冷氣、冰箱、洗衣機、電視、除濕機選購試算。汰舊換新＋退稅，合計最高領回
               NT$ {formatTwd(COMBINED_SUBSIDY_MAX)}。
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-base">
               <SubsidyCountdown />
-              <span className="font-mono text-xs text-[#777777]">
-                全站數字核實於 {SITE_VERIFICATION.lastVerifiedDate}
-              </span>
             </div>
 
             <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
@@ -239,8 +231,7 @@ export default function HomePage() {
                     {featured.description}
                   </p>
                   <p className="mt-4 font-mono text-xs text-[#777777]">
-                    閱讀 {featured.readingMinutes} 分鐘 · 核實於{" "}
-                    {featured.verification?.lastVerified ?? featured.publishedAt}
+                    閱讀 {featured.readingMinutes} 分鐘
                   </p>
                   <p className="mt-4 text-base font-bold text-[#8C6438] group-hover:text-[#A67C52]">
                     繼續讀專欄 →
@@ -326,10 +317,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
             <div>
-              <p className="text-xs font-semibold tracking-[0.12em] text-[#8C6438]">
-                只說真話 · 買前先勸退
-              </p>
-              <h2 className="mt-1 font-serif text-[26px] font-bold text-[#111111] sm:text-[32px]">
+              <h2 className="font-serif text-[26px] font-bold text-[#111111] sm:text-[32px]">
                 賣場業務不會主動告訴你的 3 件事
               </h2>
             </div>

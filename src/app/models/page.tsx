@@ -137,7 +137,7 @@ export default function ModelsIndexPage() {
 
       <h2 className="mt-16 text-[28px] font-bold text-[#111111]">洗衣機 · 12 台</h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#666666]">
-        台灣洗衣機沒有 1–5 級能源分級，本站以省水標章與節能標章呈現；洗衣機不在政府補助與退稅範圍，價格為入手總價。
+        台灣洗衣機沒有 1–5 級能源分級，以省水標章與節能標章呈現；洗衣機不在政府補助與退稅範圍，價格為入手總價。
       </p>
       {washerBrands.map((g) => (
         <section key={g.name} className="mt-8 border-t border-black/[0.08] pt-6">

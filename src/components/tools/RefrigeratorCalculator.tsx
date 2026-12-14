@@ -6,7 +6,6 @@ import { FridgeDoorDiagram } from "./diagrams";
 import {
 FRIDGE_FORMULA,
 SCRAP_SUBSIDY,
-SITE_VERIFICATION,
 TAX_REFUND,
 formatTwd,
 getFridgeTaxRefund,
@@ -292,9 +291,6 @@ className="scroll-mt-20 -mx-4 bg-[#111111] px-4 py-7 text-white sm:-mx-6 sm:px-6
 >
 <div className="flex items-center justify-between gap-2 font-mono text-xs">
 <span className="font-semibold text-[#D4AF37]">即時容量試算結果</span>
-<span className="text-stone-400">
-{SITE_VERIFICATION.lastVerifiedDate} 核實
-</span>
 </div>
 
 <p className="mt-5 text-sm text-stone-300">建議總容量（公升）</p>

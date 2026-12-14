@@ -10,7 +10,7 @@ import {
   BoutiqueIcon,
 } from "@/components/Icons";
 import { buildMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
-import { SCRAP_SUBSIDY, SITE_VERIFICATION } from "@/lib/site-data";
+import { SCRAP_SUBSIDY } from "@/lib/site-data";
 
 export const metadata = buildMetadata({
   title: "家電選購與施工評估計算器手帳",
@@ -64,7 +64,7 @@ export default function ToolsPage() {
               買家電，先算清楚。先用計算器精準試算規格與 2026 政府節能補助，再用檢核表核對安裝加價行情，把預算精準花在刀口上。
             </p>
             <p className="mt-2 text-base leading-relaxed text-[#777777]">
-              資料更新 {SITE_VERIFICATION.lastVerifiedDate}。汰舊換新補助購買期限至 {SCRAP_SUBSIDY.purchaseDeadline}、申請至 {SCRAP_SUBSIDY.applyDeadline}，{SCRAP_SUBSIDY.quotaNote}，詳見{" "}
+              汰舊換新補助購買期限至 {SCRAP_SUBSIDY.purchaseDeadline}、申請至 {SCRAP_SUBSIDY.applyDeadline}，{SCRAP_SUBSIDY.quotaNote}，詳見{" "}
               <a href={SCRAP_SUBSIDY.officialUrl} target="_blank" rel="noreferrer" className="font-semibold text-[#8C6438] underline">{SCRAP_SUBSIDY.officialName}補助官網</a>。
             </p>
           </div>

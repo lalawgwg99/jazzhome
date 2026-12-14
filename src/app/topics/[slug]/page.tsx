@@ -145,7 +145,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
                 台灣 10 大冷氣品牌最新規格庫（分離式 vs 窗型）
               </h2>
               <p className="mt-1 text-base text-[#555555]">
-                大金、國際、日立、富士通、LG、禾聯、東元、聲寶、三菱重工、奇美 2025/2026 最新世代型錄核實
+                大金、國際、日立、富士通、LG、禾聯、東元、聲寶、三菱重工、奇美
               </p>
             </div>
 

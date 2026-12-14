@@ -164,7 +164,7 @@ function ToolLink({ category }: { category: "ac" | "fridge" | "washer" | "dehumi
           <Link href="/tools/ac-calculator" className="font-semibold text-[#8C6438] underline">
             冷氣坪數計算器
           </Link>
-          算出你的房間需要幾 kW，kW 不足的機種本站不推；安裝加價再用
+          算出你的房間需要幾 kW，kW 不足的機種不列入推薦；安裝加價再用
           <Link href="/tools/ac-install-checklist" className="font-semibold text-[#8C6438] underline">
             安裝檢核表
           </Link>
@@ -182,7 +182,7 @@ function ToolLink({ category }: { category: "ac" | "fridge" | "washer" | "dehumi
           <Link href="/tools/refrigerator-calculator" className="font-semibold text-[#8C6438] underline">
             冰箱容量計算器
           </Link>
-          依家庭人數與採買習慣算出建議公升數，容量不足的機種本站不推；下單前再量一次門寬與廚房散熱距離。
+          依家庭人數與採買習慣算出建議公升數，容量不足的機種不列入推薦；下單前再量一次門寬與廚房散熱距離。
         </p>
       </div>
     );
@@ -196,7 +196,7 @@ function ToolLink({ category }: { category: "ac" | "fridge" | "washer" | "dehumi
           <Link href="/tools/dehumidifier-calculator" className="font-semibold text-[#8C6438] underline">
             除濕機坪數計算器
           </Link>
-          依房間坪數與潮濕環境算出建議公升數，容量不足的機種本站不推；買前先看等級是 2026 新制還是舊制，舊 1 級可能退不到稅。
+          依房間坪數與潮濕環境算出建議公升數，容量不足的機種不列入推薦；買前先看等級是 2026 新制還是舊制，舊 1 級可能退不到稅。
         </p>
       </div>
     );
@@ -209,7 +209,7 @@ function ToolLink({ category }: { category: "ac" | "fridge" | "washer" | "dehumi
         <Link href="/tools/washing-machine-calculator" className="font-semibold text-[#8C6438] underline">
           洗衣機公斤數計算器
         </Link>
-        依家庭人數與被子厚度算出建議容量，容量不足的機種本站不推；下單前確認陽台水龍頭、電壓與排水孔。
+        依家庭人數與被子厚度算出建議容量，容量不足的機種不列入推薦；下單前確認陽台水龍頭、電壓與排水孔。
       </p>
     </div>
   );

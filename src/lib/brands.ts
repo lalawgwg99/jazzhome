@@ -47,7 +47,7 @@ export const AC_BRANDS: BrandInfo[] = [
     bestFor: "淺眠怕吵臥室、極度重視體感溫濕度與恆溫舒適度的家庭",
     marketPriceRange: "$28,000 ～ $72,000+",
     cspfRating: "1級能效 (CSPF 最高達 7.00+)",
-    verifiedDate: "2026年最新型錄核實",
+    verifiedDate: "2026 年型錄",
   },
   {
     id: "panasonic",
@@ -78,7 +78,7 @@ export const AC_BRANDS: BrandInfo[] = [
     bestFor: "重視省電電費、過敏兒家庭、重視全台售後維修極速便利者",
     marketPriceRange: "$23,000 ～ $68,000",
     cspfRating: "1級能效 (CSPF 最高 7.42 全台前段班)",
-    verifiedDate: "2026年最新型錄核實",
+    verifiedDate: "2026 年型錄",
   },
   {
     id: "hitachi",
@@ -107,7 +107,7 @@ export const AC_BRANDS: BrandInfo[] = [
     bestFor: "長輩最信賴品牌、重視鋁鰭片自動清潔、老舊窗型孔升級變頻一級者",
     marketPriceRange: "$24,500 ～ $68,000",
     cspfRating: "1級能效 (CSPF 最高 7.15)",
-    verifiedDate: "2026年最新型錄核實",
+    verifiedDate: "2026 年型錄",
   },
   {
     id: "mitsubishi_heavy",
@@ -131,7 +131,7 @@ export const AC_BRANDS: BrandInfo[] = [
     bestFor: "長型客餐廳、挑高大坪數客廳、追求快速均溫與超長壓縮機壽命者",
     marketPriceRange: "$28,500 ～ $75,000+",
     cspfRating: "1級能效 (CSPF 最高 7.20)",
-    verifiedDate: "2026年最新型錄核實",
+    verifiedDate: "2026 年型錄",
   },
   {
     id: "fujitsu",
@@ -154,7 +154,7 @@ export const AC_BRANDS: BrandInfo[] = [
     bestFor: "懶得手動爬梯拆洗濾網、極度重視全機保固年限的消費者",
     marketPriceRange: "$23,000 ～ $62,000",
     cspfRating: "1級能效 (CSPF 最高 6.85)",
-    verifiedDate: "2026年最新型錄核實",
+    verifiedDate: "2026 年型錄",
   },
   {
     id: "lg",
@@ -166,7 +166,7 @@ export const AC_BRANDS: BrandInfo[] = [
     tierColor: { bg: "bg-[#5856D6]/10", text: "text-[#5856D6]", border: "border-[#5856D6]/20" },
     logoText: "LG",
     origin: "泰國 / 韓國 (LG 雙迴轉壓縮機)",
-    warranty: { compressor: "10年", allParts: "7年", note: "LG 台灣官方保固政策：雙迴轉變頻壓縮機 10 年；全機 7 年（一般 3 年＋延長 4 年，適用產品購買日期 2019–2026 年）；主機板 7 年（2018 年（含）後上市機型，2017 年（含）前 3 年）；商用空調全機／壓縮機／主機板各 3 年。來源：LG 台灣保固政策頁與一對一空調頁（2026-12-08 核實）。" },
+    warranty: { compressor: "10年", allParts: "7年", note: "LG 台灣官方保固政策：雙迴轉變頻壓縮機 10 年；全機 7 年（一般 3 年＋延長 4 年，適用產品購買日期 2019–2026 年）；主機板 7 年（2018 年（含）後上市機型，2017 年（含）前 3 年）；商用空調全機／壓縮機／主機板各 3 年。來源：LG 台灣保固政策頁與一對一空調頁。" },
     typesSupported: "split",
     splitSeries: [
       { name: "DUALCOOL AI 2.0 (極智 / 極淨系列)", level: "頂級智慧", feature: "AI 氣流溫濕智控、AI 凍潔淨化、雙迴轉變頻壓縮機省電 70%、UVnano 紫外線殺菌、Plasmaster 800萬離子" },
@@ -178,7 +178,7 @@ export const AC_BRANDS: BrandInfo[] = [
     bestFor: "智慧家庭愛好者、重視裝潢外觀、習慣出門在外遠端開關冷氣者",
     marketPriceRange: "$24,000 ～ $56,000",
     cspfRating: "1級能效 (CSPF 最高 6.70)",
-    verifiedDate: "2026年最新型錄核實",
+    verifiedDate: "2026 年型錄",
   },
   {
     id: "heran",
@@ -207,7 +207,7 @@ export const AC_BRANDS: BrandInfo[] = [
     bestFor: "房東租屋套房、小資成家、老屋窗型更換、預算有限想拿滿 5,000 元補助者",
     marketPriceRange: "$14,000 ～ $39,000",
     cspfRating: "1級能效 (CSPF 最高 6.25)",
-    verifiedDate: "2026年最新型錄核實",
+    verifiedDate: "2026 年型錄",
   },
   {
     id: "teco",
@@ -235,7 +235,7 @@ export const AC_BRANDS: BrandInfo[] = [
     bestFor: "重視耐用度、老家更換、支持台灣本土重電製造品牌者",
     marketPriceRange: "$15,000 ～ $42,000",
     cspfRating: "1級能效 (CSPF 最高 6.35)",
-    verifiedDate: "2026年最新型錄核實",
+    verifiedDate: "2026 年型錄",
   },
   {
     id: "sampo",
@@ -261,7 +261,7 @@ export const AC_BRANDS: BrandInfo[] = [
     bestFor: "中小家庭換機、長輩房、預算 2 萬元左右追求耐用一級能效者",
     marketPriceRange: "$14,500 ～ $39,500",
     cspfRating: "1級能效 (CSPF 最高 6.20)",
-    verifiedDate: "2026年最新型錄核實",
+    verifiedDate: "2026 年型錄",
   },
   {
     id: "chimei",
@@ -290,7 +290,7 @@ export const AC_BRANDS: BrandInfo[] = [
     bestFor: "年輕首購族、重視冷氣機身外觀顏值、預算導向的一級能效分離式與窗型冷氣",
     marketPriceRange: "$15,000 ～ $38,000",
     cspfRating: "1級能效 (CSPF 最高 6.28)",
-    verifiedDate: "2026年最新型錄核實",
+    verifiedDate: "2026 年型錄",
   },
 ];
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState} from "react";
-import { AC_INSTALL_FEES, SITE_VERIFICATION, formatTwd} from "@/lib/site-data";
+import { AC_INSTALL_FEES, formatTwd} from "@/lib/site-data";
 
 type AcSize = "small" | "large";
 type Bracket = "none" | "galvanized" | "stainless";
@@ -367,7 +367,6 @@ className="scroll-mt-20 -mx-4 bg-[#111111] px-4 py-7 text-white sm:-mx-6 sm:px-6
 >
 <div className="flex items-center justify-between gap-2 font-mono text-xs">
 <span className="font-semibold text-[#D4AF37]">預估安裝加價</span>
-<span className="text-stone-400">{SITE_VERIFICATION.lastVerifiedDate} 行情核實</span>
 </div>
 
 <p className="mt-5 text-sm text-stone-300">師傅到府可能加收的總區間</p>
@@ -377,7 +376,7 @@ className="scroll-mt-20 -mx-4 bg-[#111111] px-4 py-7 text-white sm:-mx-6 sm:px-6
 
 {items.length === 0? (
 <p className="mt-4 text-sm leading-relaxed text-stone-300">
-你勾的條件都在標準安裝範圍內：含銅管 {AC_INSTALL_FEES.standardCopperPipeMeters} 米、基本配管與試機，不應再有加價項目。師傅若現場開口加錢，先請他逐項寫出來再對照本站行情表。
+你勾的條件都在標準安裝範圍內：含銅管 {AC_INSTALL_FEES.standardCopperPipeMeters} 米、基本配管與試機，不應再有加價項目。師傅若現場開口加錢，先請他逐項寫出來再對照行情表。
 </p>
 ): (
 <div className="mt-5 space-y-3 border-t border-white/10 pt-4">

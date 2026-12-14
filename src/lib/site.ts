@@ -1,8 +1,8 @@
 export const siteConfig = {
   name: "Home365 家電研究室",
-  tagline: "只說真話 · 實務核實 · 互動評估",
+  tagline: "買家電，先算清楚。",
   description:
-    "冷氣、冰箱、洗衣機、電視選購攻略。原廠型錄核實、第一線安裝實務、互動評估工具，解決資訊不對稱與安裝風險焦慮。",
+    "冷氣、冰箱、洗衣機、電視、除濕機選購計算器與型號庫：坪數噸數、補助退稅、安裝加價、總持有成本一次算清。",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://jazzhome.pages.dev",
   locale: "zh-TW",
   author: "Home365 家電研究室",

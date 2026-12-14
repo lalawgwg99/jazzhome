@@ -104,7 +104,7 @@ export function WasherTcoBlock({ model }: { model: WasherModel }) {
   const tco = computeWasherTco(model);
   return (
     <Shell
-      footnote={`洗衣機不在住宅家電汰舊換新補助與貨物稅退稅範圍內，本站不宣稱補助（通路「原廠登錄送」為原廠活動，非政府補助）；年電費僅計洗程、不含烘乾，為估算。售價為 ${model.priceCheckedAt} 查價，實際以通路頁面為準。`}
+      footnote={`洗衣機不在住宅家電汰舊換新補助與貨物稅退稅範圍內（通路「原廠登錄送」為原廠活動，非政府補助）；年電費僅計洗程、不含烘乾，為估算。售價為 ${model.priceCheckedAt} 查價，實際以通路頁面為準。`}
     >
       <Row
         label="通路售價"
@@ -144,7 +144,7 @@ export function DehumidifierTcoBlock({ model }: { model: DehumidifierModel }) {
     model.litersPerDay < 9 ? "未滿 9L 級距" : model.litersPerDay < 12 ? "9–12L 級距" : "12L 以上級距";
   return (
     <Shell
-      footnote={`除濕機沒有住宅家電汰舊換新 $3,000 補助（該補助只涵蓋 1 級冷氣與冰箱），本站不宣稱補助；貨物稅退稅限能源效率 1–2 級（新制）新機，須於發票次日起 6 個月內申請，政策至 2029/12/31。年電費為標示年耗電估算，實際依使用環境與電價級距而異。售價為 ${model.priceCheckedAt} 查價，實際以通路頁面為準。`}
+      footnote={`除濕機沒有住宅家電汰舊換新 $3,000 補助（該補助只涵蓋 1 級冷氣與冰箱）；貨物稅退稅限能源效率 1–2 級（新制）新機，須於發票次日起 6 個月內申請，政策至 2029/12/31。年電費為標示年耗電估算，實際依使用環境與電價級距而異。售價為 ${model.priceCheckedAt} 查價，實際以通路頁面為準。`}
     >
       <Row label="通路售價" sub="機器價，無安裝費" value={`NT$ ${formatTwd(tco.price)}`} />
       <Row label="汰舊換新補助" sub="除濕機不適用" value="—" />

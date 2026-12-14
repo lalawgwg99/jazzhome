@@ -9,7 +9,6 @@ AC_FORMULA,
 AC_INSTALL_FEES,
 COMBINED_SUBSIDY_MAX,
 SCRAP_SUBSIDY,
-SITE_VERIFICATION,
 TAX_REFUND,
 calculateAcCooling,
 formatTwd,
@@ -339,9 +338,6 @@ className="scroll-mt-20 -mx-4 bg-[#111111] px-4 py-7 text-white sm:-mx-6 sm:px-6
 >
 <div className="flex items-center justify-between gap-2 font-mono text-xs">
 <span className="font-semibold text-[#D4AF37]">即時冷房試算結果</span>
-<span className="text-stone-400">
-{SITE_VERIFICATION.lastVerifiedDate} 核實
-</span>
 </div>
 
 <div className="mt-5 flex items-end justify-between gap-3">
@@ -429,7 +425,7 @@ className="skm-btn flex min-h-[44px] w-full items-center justify-center gap-1.5 
 <div className="grid gap-10 sm:grid-cols-2 sm:gap-12">
 <div className="border-t border-black/[0.08] pt-6">
 <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#B45309]">
-補助期限提醒 · {SITE_VERIFICATION.lastVerifiedDate} 核實
+補助期限提醒
 </p>
 <p className="mt-2 text-base leading-relaxed text-[#444444]">
 汰舊換新 ${formatTwd(SCRAP_SUBSIDY.amount)} 購買與舊機回收須在{" "}

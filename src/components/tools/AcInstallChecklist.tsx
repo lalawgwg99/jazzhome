@@ -6,7 +6,6 @@ import {
 AC_INSTALL_FEES,
 COMBINED_SUBSIDY_MAX,
 SCRAP_SUBSIDY,
-SITE_VERIFICATION,
 TAX_REFUND,
 formatTwd,
 } from "@/lib/site-data";
@@ -228,7 +227,7 @@ quoteLines.length > 0
 )
 .join("\n")
 : "• 目前皆在標準安裝範圍內（無額外加價項目）";
-return `\n${detailText}\n\n合理加價總計預估：NT$ ${formatTwd(totalMin)} ～ NT$ ${formatTwd(totalMax)}\n（行情核實日：${SITE_VERIFICATION.lastVerifiedDate}；${AC_INSTALL_FEES.pendingRetailNote}）`;
+return `\n${detailText}\n\n合理加價總計預估：NT$ ${formatTwd(totalMin)} ～ NT$ ${formatTwd(totalMax)}\n（${AC_INSTALL_FEES.pendingRetailNote}）`;
 };
 
 const handleCopyQuote = () => {
@@ -618,9 +617,6 @@ className="scroll-mt-20 -mx-4 bg-[#111111] px-4 py-7 text-white sm:-mx-6 sm:px-6
 >
 <div className="flex items-center justify-between gap-2 font-mono text-xs">
 <span className="font-semibold text-[#D4AF37]">即時試算結果</span>
-<span className="text-stone-400">
-{SITE_VERIFICATION.lastVerifiedDate} 核實基準
-</span>
 </div>
 
 <p className="mt-5 text-sm text-stone-300">現場額外加價合理區間</p>

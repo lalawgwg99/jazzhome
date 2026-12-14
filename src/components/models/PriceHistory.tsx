@@ -59,7 +59,7 @@ export function PriceHistory({ slug, currentPrice }: { slug: string; currentPric
       </h2>
       <p className="mt-2 text-base leading-relaxed text-[#444444]">
         {accumulating ? (
-          <>價格歷史累積中——本站每日複查售價，資料從 {first.date} 開始存，滿 7 天後這裡會算近 30 天最低價給你對照真假降價。</>
+          <>價格歷史累積中（{first.date} 起），滿 7 天後顯示近 30 天最低價。</>
         ) : diffFromMin === 0 ? (
           <>
             現在 <strong className="font-mono text-[#111111]">NT$ {formatTwd(currentPrice)}</strong>，
@@ -117,7 +117,7 @@ export function PriceHistory({ slug, currentPrice }: { slug: string; currentPric
         </div>
       ) : null}
       <p className="mt-3 text-sm leading-relaxed text-[#666666]">
-        價格為本站每日查價的通路售價（含券後價，條件見上方價格備註），實際以通路頁面為準。虛線是近 30 天最低價。
+        通路售價（含券後價，條件見上方價格備註），實際以通路頁面為準。虛線是近 30 天最低價。
       </p>
     </section>
   );

@@ -2,7 +2,6 @@
 
 import { useState} from "react";
 import { TvDistanceDiagram } from "./diagrams";
-import { SITE_VERIFICATION} from "@/lib/site-data";
 
 const COMMON_TV_SIZES = [43, 50, 55, 65, 75, 85, 98];
 
@@ -187,9 +186,6 @@ className="scroll-mt-20 -mx-4 bg-[#111111] px-4 py-7 text-white sm:-mx-6 sm:px-6
 >
 <div className="flex items-center justify-between gap-2 font-mono text-xs">
 <span className="font-semibold text-[#D4AF37]">4K UHD 視角分析結果</span>
-<span className="text-stone-400">
-{SITE_VERIFICATION.lastVerifiedDate} 核實
-</span>
 </div>
 
 {mode === "size"? (
@@ -257,7 +253,7 @@ className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 
 </div>
 
 <p className="mt-4 border-t border-white/10 pt-3 text-xs leading-relaxed text-stone-400">
-算式公開：THX 40° 距離 ≈ 對角線 × 1.2、SMPTE 30° ≈ 對角線 × 1.6。
+THX 40° 距離 ≈ 對角線 × 1.2、SMPTE 30° ≈ 對角線 × 1.6。
 </p>
 </div>
 </div>

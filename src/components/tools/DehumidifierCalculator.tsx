@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { DehumidifierRecommendations } from "@/components/models/CategoryRecommendations";
 import {
-  SITE_VERIFICATION,
   TAX_REFUND,
   formatTwd,
   getDehumidifierTaxRefund,
@@ -167,7 +166,6 @@ export function DehumidifierCalculator() {
         >
           <div className="flex items-center justify-between gap-2 font-mono text-xs">
             <span className="font-semibold text-[#D4AF37]">即時公升數試算結果</span>
-            <span className="text-stone-400">{SITE_VERIFICATION.lastVerifiedDate} 核實</span>
           </div>
 
           <p className="mt-5 text-sm text-stone-300">建議每日除濕能力</p>

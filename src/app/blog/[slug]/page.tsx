@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductRecommendations } from "@/components/ProductRecommendations";
-import { VerifiedBadge } from "@/components/TrustPillars";
 import {
   AcIcon,
   RefrigeratorIcon,
@@ -139,11 +138,6 @@ export default async function BlogPage({ params }: BlogPageProps) {
             {article.description}
           </p>
 
-          {article.verification && (
-            <div className="mt-6">
-              <VerifiedBadge verification={article.verification} />
-            </div>
-          )}
         </header>
 
         {/* Article hero image */}
