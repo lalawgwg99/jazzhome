@@ -9,6 +9,7 @@ import { faqs } from "@/lib/faq";
 import { monetization } from "@/lib/monetization";
 import { buildFaqJsonLd, buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
+import { tools } from "@/lib/tools";
 import {
   COMBINED_SUBSIDY_MAX,
   SITE_VERIFICATION,
@@ -106,7 +107,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
-              <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+              <p className="whitespace-nowrap font-mono text-[11px] font-semibold tracking-[0.1em] text-[#8C6438] sm:text-xs sm:tracking-[0.18em]">
                 ✦ 家電研究室 — 數字有來源 · 算式公開 · 錯了就認
               </p>
 
@@ -138,11 +139,11 @@ export default function HomePage() {
                   href="/tools"
                   className="skm-btn inline-flex min-h-[48px] items-center gap-2 bg-[#111111] px-5 text-base font-semibold text-[#D4AF37] hover:bg-black"
                 >
-                  <span>開啟 7 支選購計算器</span>
+                  <span>開啟 {tools.length} 支選購計算器</span>
                   <span>→</span>
                 </Link>
                 <Link
-                  href="/tools/ac-install-checklist"
+                  href="/tools/ac-install-cost-estimator"
                   className="skm-btn inline-flex min-h-[48px] items-center gap-1.5 bg-[#F3EFE9] px-5 text-base font-semibold text-[#111111] hover:text-[#A67C52]"
                 >
                   <span>現場安裝加價試算</span>

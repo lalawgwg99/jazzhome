@@ -8,6 +8,8 @@ const SOURCES: Record<string, string> = {
     "來源：經濟部能源署汰舊換新補助、財政部貨物稅退稅、經濟部每坪 450 kcal/h 冷房基準（與站內 500 kcal/h 換算基準差異待核實）。",
   "ac-install-checklist":
     `來源：${SITE_VERIFICATION.lastVerifiedDate} 對台灣安裝市場行情核實（銅管、洗洞、鐵架、排水等加價區間；行情為市場訪價區間，實際報價以現場估價為準）。`,
+  "ac-install-cost-estimator":
+    `來源：${SITE_VERIFICATION.lastVerifiedDate} 對台灣安裝市場行情核實（銅管、洗洞、鐵架、排水等加價區間；標準安裝含銅管 5 米，超出才計價；行情為市場訪價區間，實際報價以現場估價為準）。`,
   "ac-brand-matrix":
     "來源：各品牌 2026 原廠型錄與官方保固公告；價格為未含安裝之市售區間。",
   "refrigerator-calculator":
@@ -32,7 +34,7 @@ export function ToolFooterNav({ currentSlug }: { currentSlug: string }) {
           href="/tools"
           className="shrink-0 text-sm font-semibold text-[#8C6438] hover:text-[#A67C52] hover:underline"
         >
-          全部 7 支工具 →
+          全部 {tools.length} 支工具 →
         </Link>
       </div>
       <div className="mt-2 divide-y divide-black/[0.08]">
