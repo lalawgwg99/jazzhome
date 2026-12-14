@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
-import { HeroMiniCalculator } from "@/components/tools/HeroMiniCalculator";
+import { HeroCalcStrip } from "@/components/tools/HeroCalcStrip";
 import { SubsidyCountdown } from "@/components/tools/SubsidyCountdown";
 import { getLatestArticles } from "@/lib/articles";
 import { categories } from "@/lib/categories";
@@ -102,72 +102,68 @@ export default function HomePage() {
     <>
       <JsonLd data={buildFaqJsonLd(faqs)} />
 
-      {/* Hero：編輯雜誌式雙欄 — 左襯線巨標＋補助倒數，右黑曜石即時試算儀表 */}
-      <section className="border-b border-black/[0.08] bg-[#FDFCF9] py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7">
-              <p className="whitespace-nowrap font-mono text-[11px] font-semibold tracking-[0.1em] text-[#8C6438] sm:text-xs sm:tracking-[0.18em]">
-                ✦ 家電研究室 — 數字有來源 · 算式公開 · 錯了就認
-              </p>
+      {/* Hero A 版「大標主角・編輯書頁」（榮德 2026-12-14 選定）：左文右圖，試算收成底部入口列 */}
+      <section className="bg-[#FDFCF9]">
+        <div className="mx-auto grid max-w-[1600px] lg:grid-cols-12">
+          <div className="px-4 py-12 sm:px-6 lg:col-span-6 lg:self-center lg:py-20 lg:pl-16 lg:pr-10 xl:pl-24">
+            <p className="whitespace-nowrap font-mono text-[11px] font-semibold tracking-[0.1em] text-[#8C6438] sm:text-xs sm:tracking-[0.18em]">
+              ✦ 家電研究室 — 數字有來源 · 算式公開 · 錯了就認
+            </p>
 
-              <h1 className="mt-5 font-serif text-[42px] font-bold leading-[1.15] tracking-[0.01em] text-[#111111] sm:text-[54px] md:text-[60px]">
-                買家電，
-                <br />
-                先算清楚。
-              </h1>
+            <h1 className="mt-6 font-serif text-[54px] font-normal leading-[1.12] tracking-[0.01em] text-[#111111] lg:text-[88px]">
+              買家電，
+              <br />
+              先算清楚。
+            </h1>
 
-              <div className="mt-6 h-[2px] w-16 bg-[#A67C52]" />
+            <div className="mt-8 h-[2px] w-16 bg-[#A67C52]" />
 
-              <p className="mt-5 max-w-[560px] text-base leading-[1.8] text-[#555555]">
-                我們把台灣複雜的家電規格、補助規則與安裝行情，一條一條算給你看。汰舊換新＋退稅，合計最高領回
-                NT$ {formatTwd(COMBINED_SUBSIDY_MAX)}。
-              </p>
+            <p className="mt-6 max-w-[520px] text-base leading-[1.9] text-[#555555]">
+              我們把台灣複雜的家電規格、補助規則與安裝行情，一條一條算給你看。汰舊換新＋退稅，合計最高領回
+              NT$ {formatTwd(COMBINED_SUBSIDY_MAX)}。
+            </p>
 
-              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-base">
-                <SubsidyCountdown />
-                <Link
-                  href="/changelog"
-                  className="font-mono text-xs text-[#777777] hover:text-[#A67C52] underline decoration-black/20 underline-offset-4"
-                >
-                  全站數字核實於 {SITE_VERIFICATION.lastVerifiedDate} · 查看更正紀錄 ↗
-                </Link>
-              </div>
-
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link
-                  href="/tools"
-                  className="skm-btn inline-flex min-h-[48px] items-center gap-2 bg-[#111111] px-5 text-base font-semibold text-[#D4AF37] hover:bg-black"
-                >
-                  <span>開啟 {tools.length} 支選購計算器</span>
-                  <span>→</span>
-                </Link>
-                <Link
-                  href="/tools/ac-install-cost-estimator"
-                  className="skm-btn inline-flex min-h-[48px] items-center gap-1.5 bg-[#F3EFE9] px-5 text-base font-semibold text-[#111111] hover:text-[#A67C52]"
-                >
-                  <span>現場安裝加價試算</span>
-                  <span>↗</span>
-                </Link>
-              </div>
+            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-base">
+              <SubsidyCountdown />
+              <Link
+                href="/changelog"
+                className="font-mono text-xs text-[#777777] hover:text-[#A67C52] underline decoration-black/20 underline-offset-4"
+              >
+                全站數字核實於 {SITE_VERIFICATION.lastVerifiedDate} · 查看更正紀錄 ↗
+              </Link>
             </div>
 
-            <div className="lg:col-span-5">
-              <HeroMiniCalculator />
+            <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
+              <Link
+                href="/tools"
+                className="skm-btn inline-flex min-h-[48px] items-center gap-2 bg-[#111111] px-5 text-base font-semibold text-[#D4AF37] hover:bg-black"
+              >
+                <span>開啟 {tools.length} 支選購計算器</span>
+                <span>→</span>
+              </Link>
+              <Link
+                href="/tools/ac-install-cost-estimator"
+                className="skm-btn inline-flex min-h-[48px] items-center gap-1.5 bg-[#F3EFE9] px-5 text-base font-semibold text-[#111111] hover:text-[#A67C52]"
+              >
+                <span>現場安裝加價試算</span>
+                <span>↗</span>
+              </Link>
             </div>
           </div>
 
-          <div className="anim-fade-up mt-10 overflow-hidden">
+          <div className="anim-fade-up relative lg:col-span-6 lg:min-h-[640px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/hero-living-room.webp"
               alt="客廳裡的冷氣、電視與冰箱，窗邊午後光線"
               width={1600}
               height={900}
-              className="anim-hero-drift w-full object-cover"
+              className="anim-hero-drift aspect-[16/9] w-full object-cover lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
             />
           </div>
         </div>
+
+        <HeroCalcStrip />
       </section>
 
       {/* 品類入口：圖標＋名稱，連到各品類手帳 */}
