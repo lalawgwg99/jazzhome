@@ -102,7 +102,7 @@ export default function HomePage() {
     <>
       <JsonLd data={buildFaqJsonLd(faqs)} />
 
-      {/* Hero A 版「大標主角・編輯書頁」（榮德 2026-12-14 選定）：左文右圖，試算收成底部入口列 */}
+      {/* Hero A 版「大標主角・編輯書頁」（2026-12-14 定版）：左文右圖，試算收成底部入口列 */}
       <section className="bg-[#FDFCF9]">
         <div className="mx-auto grid max-w-[1600px] lg:grid-cols-12">
           <div className="px-4 py-12 sm:px-6 lg:col-span-6 lg:self-center lg:py-20 lg:pl-16 lg:pr-10 xl:pl-24">

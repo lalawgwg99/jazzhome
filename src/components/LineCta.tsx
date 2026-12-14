@@ -12,7 +12,7 @@ interface LineCtaProps {
   description?: string;
 }
 
-// LINE 官方帳號尚未定案：2026-12-08 榮德指示先移除所有 LINE 按鈕；2026-12-10 第二輪檢查後，全站 LINE 連結與按鈕已全部移除（見 goals/jazzhome/hidden_files/line-removal-backup-2026-12-10.md），本元件僅保留作恢復骨架，LINE_ENABLED=false 時回傳 null。
+// LINE 官方帳號尚未定案：2026-12-08 指示先移除所有 LINE 按鈕；2026-12-10 第二輪檢查後，全站 LINE 連結與按鈕已全部移除（見 goals/jazzhome/hidden_files/line-removal-backup-2026-12-10.md），本元件僅保留作恢復骨架，LINE_ENABLED=false 時回傳 null。
 // 定案後把 LINE_ENABLED 改回 true 即可全站恢復。
 const LINE_ENABLED = false;
 
