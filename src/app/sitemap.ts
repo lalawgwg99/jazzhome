@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${base}/`, lastModified: new Date("2026-12-15"), changeFrequency: "weekly", priority: 1 },
     { url: `${base}/tools`, lastModified: new Date("2026-12-15"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/subsidy-2026`, lastModified: new Date("2026-12-15"), changeFrequency: "weekly", priority: 0.9 },
   ];
 
   const topicPages = categories.map((c) => ({

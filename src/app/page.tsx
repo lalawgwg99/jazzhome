@@ -120,6 +120,12 @@ export default function HomePage() {
 
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-base">
               <SubsidyCountdown />
+              <Link
+                href="/subsidy-2026"
+                className="inline-flex min-h-[44px] items-center font-semibold text-[#8C6438] underline decoration-[#A67C52]/50 underline-offset-4 hover:text-[#A67C52]"
+              >
+                補助怎麼領、剩幾天 →
+              </Link>
             </div>
 
             <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
