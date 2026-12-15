@@ -34,6 +34,7 @@ export default function ToolsPage() {
     "washing-machine-calculator": "/images/categories/washing-machine.webp",
     "tv-distance": "/images/categories/tv.webp",
     "dehumidifier-calculator": "/images/categories/dehumidifier.webp",
+    "air-purifier-calculator": "/images/categories/air-purifier.webp",
   };
 
   return (

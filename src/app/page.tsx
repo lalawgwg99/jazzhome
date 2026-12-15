@@ -36,6 +36,9 @@ const CATEGORY_SHORT: Record<string, string> = {
   refrigerator: "冰箱",
   "washing-machine": "洗衣機",
   tv: "電視",
+  dehumidifier: "除濕機",
+  "air-purifier": "清淨機",
+  cleaning: "智慧清潔",
 };
 
 // 決策工具索引（編號清單，點了進工具頁）
@@ -114,7 +117,7 @@ export default function HomePage() {
             <div className="mt-8 h-[2px] w-16 bg-[#A67C52]" />
 
             <p className="mt-6 max-w-[520px] text-base leading-[1.9] text-[#555555]">
-              冷氣、冰箱、洗衣機、電視、除濕機選購試算。汰舊換新＋退稅，合計最高領回
+              冷氣、冰箱、洗衣機、電視、除濕機、空氣清淨機選購試算。汰舊換新＋退稅，合計最高領回
               NT$ {formatTwd(COMBINED_SUBSIDY_MAX)}。
             </p>
 
@@ -164,7 +167,7 @@ export default function HomePage() {
       {/* 品類入口：圖標＋名稱，連到各品類手帳 */}
       <section className="border-b border-black/[0.08] bg-[#FAF9F8]">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-          <div className="grid grid-cols-5 gap-2 sm:gap-6">
+          <div className="grid grid-cols-3 gap-x-2 gap-y-6 sm:grid-cols-6 sm:gap-6">
             {categories
               .filter((c) => c.slug !== "cleaning")
               .map((c, i) => (

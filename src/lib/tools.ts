@@ -93,6 +93,16 @@ export const tools: Tool[] = [
     summary: "坪數 × 3.3 × 0.24 × 新制分級 × 退稅試算",
   },
   {
+    slug: "air-purifier-calculator",
+    name: "空氣清淨機坪數與 CADR 試算器",
+    shortName: "清淨機 CADR",
+    description: "依房間坪數與需求（一般／過敏／寵物），用換氣次數算建議 CADR 區間，再對濾網年成本與 5 年總持有成本。空氣清淨機無補助、無退稅。",
+    category: "air-purifier",
+    icon: "🌬️",
+    badge: "新品類",
+    summary: "坪數 × 換氣次數 × 濾網年成本",
+  },
+  {
     slug: "repair-or-replace",
     name: "家電修還是換決策器",
     shortName: "修還是換",

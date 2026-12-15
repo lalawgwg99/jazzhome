@@ -946,5 +946,53 @@
       "date": "2026-12-14",
       "price": 25110
     }
+  ],
+  "xiaomi-air-purifier-4-lite": [
+    {
+      "date": "2026-12-15",
+      "price": 4290
+    }
+  ],
+  "honeywell-hpa710wtwv1": [
+    {
+      "date": "2026-12-15",
+      "price": 6111
+    }
+  ],
+  "panasonic-f-p50lh": [
+    {
+      "date": "2026-12-15",
+      "price": 8710
+    }
+  ],
+  "lg-as601hwg0": [
+    {
+      "date": "2026-12-15",
+      "price": 6581
+    }
+  ],
+  "philips-ac3033-86": [
+    {
+      "date": "2026-12-15",
+      "price": 14990
+    }
+  ],
+  "coway-ap-1924a": [
+    {
+      "date": "2026-12-15",
+      "price": 12121
+    }
+  ],
+  "sharp-fp-s90t-h": [
+    {
+      "date": "2026-12-15",
+      "price": 17900
+    }
+  ],
+  "dyson-bp04": [
+    {
+      "date": "2026-12-15",
+      "price": 26888
+    }
   ]
 }

@@ -1,9 +1,12 @@
 import Link from "next/link";
 import {
+  recommendAirPurifierModels,
   recommendDehumidifierModels,
   recommendFridgeModels,
   recommendWasherModels,
+  computeAirPurifierTco,
   computeDehumidifierTco,
+  effectiveCadr,
   computeFridgeTco,
   computeWasherTco,
   MODEL_TIER_LABEL,
@@ -266,6 +269,92 @@ export function DehumidifierRecommendations({ liters }: { liters: number }) {
       <AffiliateDisclosure className="mt-2" />
       <p className="mt-1 text-xs leading-relaxed text-[#8E8E93]">
         推薦先過規格：容量不足的機種不推；同規格以新制 1 級優先、退稅後淨價最低者優先。除濕機沒有汰舊換新 $3,000 補助，售價為查價日通路價，退稅須符合當期辦法，不保證領得到。
+      </p>
+    </section>
+  );
+}
+
+export function AirPurifierRecommendations({ cadrLow, cadrHigh }: { cadrLow: number; cadrHigh: number }) {
+  const picks = recommendAirPurifierModels(cadrLow);
+  return (
+    <section className="border-t border-black/[0.08] pt-8">
+      <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+        算完下一步 · 符合規格的型號
+      </p>
+      <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
+        {picks.length === 0
+          ? `CADR ${cadrLow} m³/h 以上：型號庫覆蓋說明`
+          : `CADR ${cadrLow}–${cadrHigh} m³/h 規格，符合的有 ${picks.length} 台（先過規格，再看 5 年總成本）`}
+      </h2>
+      <Link href="/models" className="mt-1 inline-block text-sm font-semibold text-[#8C6438] underline">
+        看全部型號庫 →
+      </Link>
+
+      {picks.length === 0 ? (
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#444444]">
+          你算出的 CADR {cadrLow} m³/h 以上超出目前型號庫的覆蓋範圍（現以 CADR 199–639 m³/h 主流規格為主）。大坪數可考慮分區放兩台，或先看下方 8 台型號庫。
+        </p>
+      ) : (
+        <div className="mt-2 divide-y divide-black/[0.08]">
+          {picks.map((m) => {
+            const tco = computeAirPurifierTco(m);
+            const cadr = effectiveCadr(m);
+            return (
+              <div key={m.slug} className="py-6">
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="font-mono text-xs font-semibold tracking-[0.14em] text-[#8C6438]">
+                    {MODEL_TIER_LABEL[m.tier]}帶
+                  </span>
+                  <h3 className="text-xl font-bold text-[#111111]">
+                    {m.brandName} {m.series} {m.model}
+                  </h3>
+                  <span className="font-mono text-sm text-[#666666]">
+                    CADR {cadr} m³/h{m.casr != null ? ` · CASR ${m.casr} cmm` : ""} · 適用 {m.applicablePing}
+                  </span>
+                </div>
+                <p className="mt-2 text-base leading-relaxed text-[#333333]">
+                  <strong className="text-[#111111]">適合誰：</strong>
+                  {m.bestFor}
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-[#7C2D12]">
+                  老實說缺點：{m.cons[0]}
+                </p>
+                <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="font-mono text-[32px] font-bold leading-none text-[#111111]">
+                    NT$ {formatTwd(tco.fiveYearCost ?? tco.price)}
+                  </span>
+                  <span className="text-sm text-[#666666]">
+                    {tco.fiveYearCost != null
+                      ? `5 年總持有成本（售價 ${formatTwd(tco.price)} ＋ 濾網年成本 ${formatTwd(tco.filterAnnualCost ?? 0)} ＋ 年電費約 ${formatTwd(tco.annualElecCost)}）`
+                      : `售價（濾網年成本待核實，5 年總成本暫不估算；年電費約 ${formatTwd(tco.annualElecCost)}）`}
+                  </span>
+                </div>
+                <div className="mt-4 flex flex-wrap items-center gap-4">
+                  <BuyButton
+                    modelSlug={m.slug}
+                    modelName={`${m.brandName} ${m.model}`}
+                    platform={m.channel.platform}
+                    channelName={m.channel.name}
+                    rawUrl={m.channel.url}
+                    affiliateUrl={m.channel.affiliateUrl}
+                    price={m.price}
+                    source="air-purifier-calculator"
+                  />
+                  <Link
+                    href={`/models/${m.slug}`}
+                    className="inline-flex min-h-[44px] items-center text-base font-semibold text-[#8C6438] underline"
+                  >
+                    總持有成本試算 →
+                  </Link>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+      <AffiliateDisclosure className="mt-2" />
+      <p className="mt-1 text-xs leading-relaxed text-[#8E8E93]">
+        推薦先過規格：CADR 未達建議下限的機種不推；同規格以 5 年總持有成本低者優先（濾網年成本查不到者排後）。空氣清淨機不在補助與退稅範圍，售價為查價日通路價，各通路報價不同，實際以購買通路報價為準。
       </p>
     </section>
   );

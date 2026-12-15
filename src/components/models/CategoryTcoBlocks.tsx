@@ -1,8 +1,11 @@
 import {
+  computeAirPurifierTco,
   computeDehumidifierTco,
   computeFridgeTco,
   computeWasherTco,
   ELECTRICITY_RATE,
+  PURIFIER_HOURS_PER_DAY,
+  type AirPurifierModel,
   type DehumidifierModel,
   type FridgeModel,
   type WasherModel,
@@ -160,6 +163,33 @@ export function DehumidifierTcoBlock({ model }: { model: DehumidifierModel }) {
         value={`NT$ ${formatTwd(tco.annualCost)} / 年`}
       />
       <Row label="10 年總持有成本" sub="淨價＋10 年電費" value={`NT$ ${formatTwd(tco.tenYearCost)}`} />
+    </Shell>
+  );
+}
+
+export function AirPurifierTcoBlock({ model }: { model: AirPurifierModel }) {
+  const tco = computeAirPurifierTco(model);
+  return (
+    <Shell
+      footnote={`空氣清淨機不在住宅家電汰舊換新補助與貨物稅退稅範圍（補助只涵蓋 1 級冷氣與冰箱，退稅只涵蓋冰箱、冷暖氣機與除濕機）；年電費以標示耗電 ${model.watts}W（多為最高風速）× 每日 ${PURIFIER_HOURS_PER_DAY} 小時估算，實際自動／低速運轉通常較低。售價為 ${model.priceCheckedAt} 查價，實際以通路頁面為準。`}
+    >
+      <Row label="通路售價" sub="機器價，無安裝費" value={`NT$ ${formatTwd(tco.price)}`} />
+      <Row label="政府補助／退稅" sub="空氣清淨機不適用" value="—" />
+      <Row
+        label="濾網年成本"
+        sub={model.filterCycleNote}
+        value={tco.filterAnnualCost != null ? `NT$ ${formatTwd(tco.filterAnnualCost)} / 年` : "待核實"}
+      />
+      <Row
+        label="預估年電費"
+        sub={`標示耗電 ${model.watts}W × 每日 ${PURIFIER_HOURS_PER_DAY} 小時 ≈ 年耗電 ${formatTwd(tco.annualKwh)} 度 × ${ELECTRICITY_RATE} 元`}
+        value={`NT$ ${formatTwd(tco.annualElecCost)} / 年`}
+      />
+      {tco.fiveYearCost != null ? (
+        <Row label="5 年總持有成本" sub="售價＋5 年濾網＋5 年電費" value={`NT$ ${formatTwd(tco.fiveYearCost)}`} strong countValue={tco.fiveYearCost} />
+      ) : (
+        <Row label="5 年總持有成本" sub="濾網年成本待核實，暫不估算" value="待核實" strong />
+      )}
     </Shell>
   );
 }

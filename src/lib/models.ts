@@ -1612,13 +1612,14 @@ export function recommendWasherModels(targetKg: number): { tier: ModelTier; mode
   return picks;
 }
 
-export type ModelCategory = "ac" | "fridge" | "washer" | "dehumidifier";
+export type ModelCategory = "ac" | "fridge" | "washer" | "dehumidifier" | "air-purifier";
 
 export function getModelCategory(slug: string): ModelCategory | null {
   if (AC_MODELS.some((m) => m.slug === slug)) return "ac";
   if (FRIDGE_MODELS.some((m) => m.slug === slug)) return "fridge";
   if (WASHER_MODELS.some((m) => m.slug === slug)) return "washer";
   if (DEHUMIDIFIER_MODELS.some((m) => m.slug === slug)) return "dehumidifier";
+  if (AIR_PURIFIER_MODELS.some((m) => m.slug === slug)) return "air-purifier";
   return null;
 }
 
@@ -1913,4 +1914,307 @@ export function recommendDehumidifierModels(suggestedLiters: number): Dehumidifi
 
 export function getDehumidifierBySlug(slug: string): DehumidifierModel | undefined {
   return DEHUMIDIFIER_MODELS.find((m) => m.slug === slug);
+}
+
+// ---------------------------------------------------------------------------
+// 空氣清淨機型號庫（2026-12-15 查證）
+// 規格以品牌台灣官網／總代理官方頁為準，通路文案與官方不一致者不用。
+// 台灣法定指標為 CASR（cmm，CNS 16098）；CADR（m³/h）為品牌標示值，
+// 兩者測試方法不同，CASR × 60 僅為單位換算估計。
+// 空氣清淨機不在住宅家電汰舊換新補助與貨物稅退稅範圍：TCO 不扣補助退稅，
+// 計售價＋濾網年成本＋年電費，5 年總持有。
+// 年電費假設：標示耗電（多為最高風速）× 每日 12 小時 × 365 天 × 4.5 元/度，
+// 實際自動／低速運轉通常較低，頁面明示。
+// ---------------------------------------------------------------------------
+
+export const PURIFIER_HOURS_PER_DAY = 12;
+
+export interface AirPurifierModel {
+  slug: string;
+  brandName: string;
+  series: string;
+  tier: ModelTier;
+  model: string;
+  cadr: number | null; // m³/h 官方標示；null＝官方未標示
+  casr: number | null; // cmm 官方／登錄標示；null＝查不到
+  applicablePing: string;
+  watts: number; // 標示耗電（多為最高風速／額定）
+  wattsNote: string;
+  noiseDb: string;
+  filterType: string;
+  filterCycleNote: string;
+  filterAnnualCost: number | null; // 濾網價 ÷ 更換年數；null＝售價或週期查不到
+  filterNote: string;
+  price: number;
+  priceNote: string;
+  channel: { platform: AffiliatePlatform; name: string; url: string; affiliateUrl?: string };
+  priceCheckedAt: string;
+  warranty: string;
+  pros: string[];
+  cons: string[];
+  bestFor: string;
+  sources: string;
+}
+
+export const AIR_PURIFIER_MODELS: AirPurifierModel[] = [
+  {
+    slug: "xiaomi-air-purifier-4-lite",
+    brandName: "小米",
+    series: "空氣淨化器 4 Lite",
+    tier: "entry",
+    model: "AC-M17-SC",
+    cadr: 360,
+    casr: null,
+    applicablePing: "有效覆蓋 25–43 m²（約 7–13 坪，官方標示）",
+    watts: 33,
+    wattsNote: "額定／最大 33W",
+    noiseDb: "夜間模式 33.4 dB(A)，最大 ≤61 dB(A)",
+    filterType: "三合一複合濾網（主要濾網＋高效濾網＋活性碳；官方 FAQ 稱抗菌塗層 E12，非 H13）",
+    filterCycleNote: "官方建議 6–12 個月（同一 FAQ 另有 3–6 個月說法，依使用環境）",
+    filterAnnualCost: 795,
+    filterNote: "小米官方旗艦店濾網 $795（原價 $895），以 12 個月計年成本 $795；若 6 個月更換，年成本約 $1,590",
+    price: 4290,
+    priceNote: "蝦皮直營（聯強國際貨）$4,290（2026-12-15 查，非券後價）；小米官方旗艦店查無整機販售頁；各通路報價不同，實際以通路為準",
+    channel: { platform: "shopee", name: "蝦皮直營", url: "https://shopee.tw/product/116309859/24160789239", affiliateUrl: "https://shopee.tw/product/116309859/24160789239" },
+    priceCheckedAt: "2026-12-15",
+    warranty: "原廠保固 12 個月（蝦皮直營頁標示）",
+    pros: ["CADR 360 m³/h、售價 $4,290，為 8 台入手價最低", "濾網官方售價 $795，更換成本低"],
+    cons: ["官方旗艦店無整機頁，整機為蝦皮直營聯強貨，下單前確認保固方式", "濾網官方未標 H13（E12 抗菌塗層），勿與 H13 機種直接比較"],
+    bestFor: "預算優先、臥室或小客廳先求有感淨化的人",
+    sources: "小米台灣官網 FAQ 與產品規格頁；蝦皮直營商品頁 2026-12-15 查價",
+  },
+  {
+    slug: "honeywell-hpa710wtwv1",
+    brandName: "Honeywell",
+    series: "抗敏負離子（小敏）",
+    tier: "entry",
+    model: "HPA710WTWV1",
+    cadr: 199,
+    casr: 3.4,
+    applicablePing: "5–10 坪（總代理官方標示）",
+    watts: 23,
+    wattsNote: "23W（未分檔位）",
+    noiseDb: "36–58 dBA",
+    filterType: "可水洗前置濾網＋True HEPA（HRF-Q710V1，官方稱超越 H13 級）＋顆粒活性碳（HRF-L710）",
+    filterCycleNote: "HEPA 與活性碳官方建議均約 12 個月更換",
+    filterAnnualCost: 2310,
+    filterNote: "總代理恆隆行線上購物 HEPA 與活性碳各 $1,155（原價各 $1,500），兩片一年合計 $2,310",
+    price: 6111,
+    priceNote: "總代理恆隆行官方商城單機價 $6,111（原價 $17,900，2026-12-15 查）；蝦皮恆隆行官方旗艦館多規格區間 $7,999–$9,399，官方商城單機價較低故連官方商城；各通路報價不同，實際以通路為準",
+    channel: { platform: "official", name: "恆隆行官方商城", url: "https://shop.hengstyle.com/SalePage/Index/8168011" },
+    priceCheckedAt: "2026-12-15",
+    warranty: "全機 2 年、馬達 5 年（總代理官方規格）",
+    pros: ["CASR 3.40 cmm 有能源署登錄（第 2 級），規格可查證", "全機 2 年、馬達 5 年保固，8 台中保固較長"],
+    cons: ["CADR 199 m³/h 為 8 台最低，依本站算式約對應 5 坪一般情境", "濾網兩片一年合計 $2,310，年成本相對售價偏高"],
+    bestFor: "臥室、書房等小空間，想要官方登錄規格與長保固的人",
+    sources: "總代理恆隆行官方商城規格與售價；能源署 ea03 已核准產品頁（CASR 3.40、第 2 級）2026-12-15 查",
+  },
+  {
+    slug: "panasonic-f-p50lh",
+    brandName: "國際牌",
+    series: "nanoe™ X",
+    tier: "main",
+    model: "F-P50LH",
+    cadr: 288,
+    casr: 4.8,
+    applicablePing: "基準 10 坪，適用 6–13 坪（官方標示）",
+    watts: 22,
+    wattsNote: "強／中／弱 22／13／6W",
+    noiseDb: "強／中／弱 48／42／23 dBA",
+    filterType: "圓筒一體式 HEPA 高密度濾網＋活性碳脫臭濾網（F-ZMUS50W；官方規格頁未標 HEPA 等級）",
+    filterCycleNote: "2 年更換",
+    filterAnnualCost: 1075,
+    filterNote: "台灣松下官方購物商城濾網會員優惠價 $2,150 ÷ 2 年 ＝ 年成本約 $1,075",
+    price: 8710,
+    priceNote: "蝦皮直營 $8,710（2026-12-08 查，頁面標示券後價入口、實際券後金額未確認）；蝦皮查無 Panasonic 官方旗艦館整機頁；各通路報價不同，實際以通路為準",
+    channel: { platform: "shopee", name: "蝦皮直營", url: "https://shopee.tw/product/116309859/18354075931", affiliateUrl: "https://shopee.tw/product/116309859/18354075931" },
+    priceCheckedAt: "2026-12-08",
+    warranty: "全機 1 年（通路規格與蝦皮直營頁標示；官方規格頁未列保固）",
+    pros: ["弱段噪音 23 dBA、耗電 6W，臥室夜間運轉安靜省電", "濾網 2 年更換，年成本約 $1,075"],
+    cons: ["保固僅 1 年", "官方未標 HEPA 等級，通路文案的 H13 說法未經官方證實"],
+    bestFor: "臥室或中小型客廳，重視夜間安靜與低耗電的人",
+    sources: "Panasonic 台灣官網規格頁；台灣松下官方購物商城濾網價；蝦皮直營商品頁 2026-12-08 查價",
+  },
+  {
+    slug: "lg-as601hwg0",
+    brandName: "LG",
+    series: "PuriCare 超淨化大白",
+    tier: "main",
+    model: "AS601HWG0",
+    cadr: 480,
+    casr: 8.5,
+    applicablePing: "18 坪（LG 台灣官網標示；以 CNS 公式 CASR 8.5 × 5.19 換算約 13.3 坪）",
+    watts: 41,
+    wattsNote: "額定功耗 41W",
+    noiseDb: "高／低 53／25 dB",
+    filterType: "毛髮濾網＋HEPA H13＋活性碳（官方濾網 ADQ30041401）",
+    filterCycleNote: "LG 台灣官方未標示更換週期，依機身更換提醒燈號",
+    filterAnnualCost: null,
+    filterNote: "官方濾網售價 $1,780（LG 台灣官網）；官方未標更換週期，年成本待核實、不估算",
+    price: 6581,
+    priceNote: "蝦皮 LG 旗艦館限時特賣價 $6,581（原價 $13,900，2026-12-15 查；同頁多規格區間 $6,581–$16,380，下單前確認選的是整機特賣規格）；各通路報價不同，實際以通路為準",
+    channel: { platform: "shopee", name: "蝦皮商城（LG 旗艦館）", url: "https://shopee.tw/product/108078562/22967886079", affiliateUrl: "https://shopee.tw/product/108078562/22967886079" },
+    priceCheckedAt: "2026-12-15",
+    warranty: "全機 2 年、馬達 2 年（蝦皮 LG 旗艦館標示）",
+    pros: ["CADR 480 m³/h、CASR 8.5 cmm，特賣價 $6,581 的規格價格比高", "低段噪音 25 dB"],
+    cons: ["官方未標濾網更換週期，年成本無法事先算準", "官網適用 18 坪與 CNS 公式換算約 13.3 坪有落差，購買前以 CADR／CASR 對照坪數"],
+    bestFor: "客廳約 13 坪內、想用中階預算買大 CADR 的人",
+    sources: "LG 台灣官網規格與濾網售價；蝦皮 LG 旗艦館 2026-12-15 查價",
+  },
+  {
+    slug: "philips-ac3033-86",
+    brandName: "飛利浦",
+    series: "抗敏奈米級",
+    tier: "main",
+    model: "AC3033/86",
+    cadr: 460,
+    casr: null,
+    applicablePing: "19–22 坪（官方標示）",
+    watts: 55,
+    wattsNote: "55W",
+    noiseDb: "15–66 dB(A)",
+    filterType: "前置濾網＋NanoProtect HEPA＋活性碳複合濾網 FY3430/30（官方未標 HEPA 等級）",
+    filterCycleNote: "約 36 個月（3 年，視污染程度）",
+    filterAnnualCost: 1330,
+    filterNote: "台灣飛利浦家電官網濾網 $3,990（原價 $5,590）÷ 3 年 ＝ 年成本約 $1,330",
+    price: 14990,
+    priceNote: "參考售價 $14,990（2026-12-15 查）；蝦皮 Philips 飛利浦家電旗艦館多規格區間 $9,912–$15,990（原價 $18,990），下單前確認規格選項；各通路報價不同，實際以通路為準",
+    channel: { platform: "shopee", name: "蝦皮商城（Philips 飛利浦家電旗艦館）", url: "https://shopee.tw/product/647705152/17903172357", affiliateUrl: "https://shopee.tw/product/647705152/17903172357" },
+    priceCheckedAt: "2026-12-15",
+    warranty: "全球 2 年（旗艦館標 24 個月）",
+    pros: ["濾網約 3 年更換，年成本約 $1,330", "最低噪音標示 15 dB(A)"],
+    cons: ["最高風速噪音 66 dB(A) 為 8 台最高標示", "部分通路文案寫 CADR 520 m³/h 與官方 460 不一致，以官方為準"],
+    bestFor: "大客廳、想拉長濾網更換間隔的人",
+    sources: "台灣飛利浦家電官網規格與濾網售價；蝦皮 Philips 旗艦館 2026-12-15 查價",
+  },
+  {
+    slug: "coway-ap-1924a",
+    brandName: "Coway",
+    series: "龍捲高效疾風",
+    tier: "flagship",
+    model: "AP-1924A",
+    cadr: 639,
+    casr: 10.51,
+    applicablePing: "15–25 坪（官方標示）",
+    watts: 61,
+    wattsNote: "額定 61.0W，待機 1.00W",
+    noiseDb: "靜音模式 21 dB（台灣官方標示）；最大噪音台灣官方資料查不到",
+    filterType: "三合一複合濾網（Green HEPA H13＋前置＋除臭／活性碳層）",
+    filterCycleNote: "12 個月更換",
+    filterAnnualCost: 2980,
+    filterNote: "Coway 台灣官方商店 Green HEPA 三合一一年份濾網 $2,980，年成本 $2,980",
+    price: 12121,
+    priceNote: "蝦皮 Coway 台灣官方商店 $12,121（原價 $15,800，含送小坪數清淨機，2026-12-01 查）；各通路報價不同，實際以通路為準",
+    channel: { platform: "shopee", name: "蝦皮商城（Coway 台灣官方商店）", url: "https://shopee.tw/product/58337056/40125111720", affiliateUrl: "https://shopee.tw/product/58337056/40125111720" },
+    priceCheckedAt: "2026-12-01",
+    warranty: "1 年（官方商店標示 12 個月原廠保固）",
+    pros: ["粉塵 CADR 639 m³/h、CASR 10.51 cmm，為 8 台標示最高", "靜音模式 21 dB"],
+    cons: ["濾網一年 $2,980，年成本為 8 台前段", "保固僅 1 年；最大噪音台灣官方未標示"],
+    bestFor: "大坪數客廳、養寵物需要高換氣次數的人",
+    sources: "Coway 台灣官方商店與官方規格頁；蝦皮官方商店 2026-12-01 查價",
+  },
+  {
+    slug: "sharp-fp-s90t-h",
+    brandName: "夏普",
+    series: "Purefit 淨大方 AIoT",
+    tier: "flagship",
+    model: "FP-S90T-H",
+    cadr: 609,
+    casr: 10.16,
+    applicablePing: "約 27 坪（官方標示，推薦房間約 89 m²）",
+    watts: 56.4,
+    wattsNote: "強／中／靜音 56.4／18.0／5.3W",
+    noiseDb: "強／中／靜音 53／41／24 dBA",
+    filterType: "雙向吸入 3+3 濾網；集塵 HEPA FZ-G75H2E（官方稱等同 H13 規格）＋蜂巢狀活性碳脫臭濾網 FZ-S70D2E",
+    filterCycleNote: "HEPA 與活性碳官方標示壽命均 10 年（視使用環境可能提早）",
+    filterAnnualCost: null,
+    filterNote: "Sharp 台灣官方商城查不到濾網售價，年成本待核實、不估算；官方壽命 10 年為集塵除臭能力減半的時間點，實際更換時機依環境而異",
+    price: 17900,
+    priceNote: "蝦皮 SHARP 夏普旗艦館檀木黑參考價 $17,900（2026-12-15 查；同頁多規格區間 $16,900–$28,900，原價 $28,900，下單前確認規格選項）；各通路報價不同，實際以通路為準",
+    channel: { platform: "shopee", name: "蝦皮商城（SHARP 夏普旗艦館）", url: "https://shopee.tw/product/509679117/25205709286", affiliateUrl: "https://shopee.tw/product/509679117/25205709286" },
+    priceCheckedAt: "2026-12-15",
+    warranty: "1 年（旗艦館標 12 個月原廠保固）",
+    pros: ["CADR 約 609 m³/h、CASR 10.16 cmm，大坪數規格", "濾網官方壽命標示 10 年，更換頻率低"],
+    cons: ["官方濾網售價查不到，長期成本無法事先算準", "保固僅 1 年"],
+    bestFor: "大客廳、想減少濾網更換次數的人",
+    sources: "夏普台灣官網 Purefit 規格頁；蝦皮 SHARP 旗艦館 2026-12-15 查價",
+  },
+  {
+    slug: "dyson-bp04",
+    brandName: "Dyson",
+    series: "Purifier Big+Quiet Formaldehyde",
+    tier: "flagship",
+    model: "BP04",
+    cadr: null,
+    casr: null,
+    applicablePing: "高達 30 坪（官方以 CFD 模型模擬宣稱，非 CADR 換算）",
+    watts: 50,
+    wattsNote: "最小風速 20W／最大風速 50W（總代理規格）",
+    noiseDb: "轉速 2 最大 39.8 dB(A)、轉速 10 最大 56 dB(A)；轉速 1 官方未公布",
+    filterType: "HEPA H13＋富鉀碳濾網＋催化濾網，全機密封",
+    filterCycleNote: "HEPA H13 長達 5 年；富鉀碳長達 2 年；催化濾網官方稱無需更換",
+    filterAnnualCost: 3200,
+    filterNote: "Dyson 台灣商城原價 HEPA $6,000 ÷ 5 年 ＋ 富鉀碳 $4,000 ÷ 2 年 ＝ 年成本約 $3,200（活動特價浮動，以原價計）",
+    price: 26888,
+    priceNote: "Dyson 台灣商城特價 $26,888（原價 $37,900，2026-12-15 查）；蝦皮 dyson 恆隆行官方旗艦館限時特賣 $27,900，官方商城較低故連官方商城；各通路報價不同，實際以通路為準",
+    channel: { platform: "official", name: "Dyson 台灣商城", url: "https://shop.dyson.tw/promotions/dyson-purifier-big-quiet-formaldehyde" },
+    priceCheckedAt: "2026-12-15",
+    warranty: "2 年（旗艦館標 24 個月原廠保固）",
+    pros: ["全機密封＋HEPA H13，甲醛催化濾網官方稱無需更換", "轉速 2 噪音 39.8 dB(A)，大風量下相對安靜"],
+    cons: ["官方未標示 CADR／CASR，無法用本站算式對照坪數，30 坪為模擬宣稱值", "售價與濾網年成本均為 8 台最高"],
+    bestFor: "預算充足、重視密封與甲醛處理，且接受官方未標 CADR 的人",
+    sources: "Dyson 台灣商城與總代理恆隆行規格；蝦皮 dyson 官方旗艦館 2026-12-15 查價",
+  },
+];
+
+export interface AirPurifierTco {
+  price: number;
+  filterAnnualCost: number | null;
+  annualKwh: number;
+  annualElecCost: number;
+  fiveYearCost: number | null; // 濾網年成本查不到時不估算
+}
+
+export function computeAirPurifierTco(m: AirPurifierModel): AirPurifierTco {
+  const annualKwh = Math.round((m.watts / 1000) * PURIFIER_HOURS_PER_DAY * 365);
+  const annualElecCost = Math.round(annualKwh * ELECTRICITY_RATE);
+  const fiveYearCost =
+    m.filterAnnualCost != null
+      ? m.price + (m.filterAnnualCost + annualElecCost) * 5
+      : null;
+  return { price: m.price, filterAnnualCost: m.filterAnnualCost, annualKwh, annualElecCost, fiveYearCost };
+}
+
+/** 有效 CADR：官方 CADR 優先；只有 CASR 時以 CASR × 60 單位換算估計；兩者皆無回 null。 */
+export function effectiveCadr(m: AirPurifierModel): number | null {
+  if (m.cadr != null) return m.cadr;
+  if (m.casr != null) return Math.round(m.casr * 60);
+  return null;
+}
+
+/** 依計算器建議 CADR 下限推薦：CADR 達下限者入選，5 年總持有成本低者優先（查不到濾網成本者排後），最多 3 台。 */
+export function recommendAirPurifierModels(cadrLow: number): AirPurifierModel[] {
+  const pool = AIR_PURIFIER_MODELS.filter((m) => {
+    const c = effectiveCadr(m);
+    return c != null && c >= cadrLow;
+  });
+  const rank = (list: AirPurifierModel[]) =>
+    [...list].sort((a, b) => {
+      const ta = computeAirPurifierTco(a).fiveYearCost;
+      const tb = computeAirPurifierTco(b).fiveYearCost;
+      if (ta != null && tb != null) return ta - tb;
+      if (ta != null) return -1;
+      if (tb != null) return 1;
+      return a.price - b.price;
+    });
+  if (pool.length > 0) return rank(pool).slice(0, 3);
+  const fallback = AIR_PURIFIER_MODELS.filter((m) => {
+    const c = effectiveCadr(m);
+    return c != null && c >= cadrLow * 0.75;
+  });
+  return rank(fallback).slice(0, 3);
+}
+
+export function getAirPurifierBySlug(slug: string): AirPurifierModel | undefined {
+  return AIR_PURIFIER_MODELS.find((m) => m.slug === slug);
 }

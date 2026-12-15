@@ -1,4 +1,4 @@
-export type AffiliatePlatform = "momo" | "pchome" | "shopee" | "coupang" | "dreame";
+export type AffiliatePlatform = "momo" | "pchome" | "shopee" | "coupang" | "dreame" | "official";
 
 export interface AffiliateProduct {
   name: string;
@@ -17,6 +17,7 @@ export const affiliatePlatforms: Record<
   shopee: { name: "蝦皮商城", tagBg: "bg-[#EE4D2D]/10", tagText: "text-[#EE4D2D]" },
   coupang: { name: "酷澎", tagBg: "bg-[#4285F4]/10", tagText: "text-[#4285F4]" },
   dreame: { name: "Dreame 追覓", tagBg: "bg-[#111111]/10", tagText: "text-[#111111]" },
+  official: { name: "官方商城", tagBg: "bg-[#A67C52]/10", tagText: "text-[#8C6438]" },
 };
 
 export const affiliateLinks = {
@@ -25,6 +26,7 @@ export const affiliateLinks = {
   shopee: process.env.NEXT_PUBLIC_AFFILIATE_SHOPEE ?? "",
   coupang: process.env.NEXT_PUBLIC_AFFILIATE_COUPANG ?? "",
   dreame: process.env.NEXT_PUBLIC_AFFILIATE_DREAME ?? "",
+  official: "",
 } as const;
 
 /**

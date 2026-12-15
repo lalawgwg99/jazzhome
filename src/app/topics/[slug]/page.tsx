@@ -8,6 +8,7 @@ import { RefrigeratorCalculator } from "@/components/tools/RefrigeratorCalculato
 import { WashingMachineCalculator } from "@/components/tools/WashingMachineCalculator";
 import { TvDistanceCalculator } from "@/components/tools/TvDistanceCalculator";
 import { DehumidifierCalculator } from "@/components/tools/DehumidifierCalculator";
+import { AirPurifierCalculator } from "@/components/tools/AirPurifierCalculator";
 import {
   AcIcon,
   RefrigeratorIcon,
@@ -88,7 +89,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
             />
             <div>
               <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
-                {category.slug !== "cleaning" && category.slug !== "dehumidifier" && <CategoryIconComp size={16} className="text-[#A67C52]" />}
+                {category.slug !== "cleaning" && category.slug !== "dehumidifier" && category.slug !== "air-purifier" && <CategoryIconComp size={16} className="text-[#A67C52]" />}
                 <span>2026 品類選購總覽</span>
               </p>
               <h1 className="mt-2 font-serif text-[32px] font-bold leading-[1.3] text-[#111111] sm:text-[40px]">
@@ -122,6 +123,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
                 {category.slug === "washing-machine" && "洗衣機公斤數與洗脫烘決策"}
                 {category.slug === "tv" && "電視觀賞距離與黃金吋數試算"}
                 {category.slug === "dehumidifier" && "除濕機坪數與公升數試算"}
+                {category.slug === "air-purifier" && "空氣清淨機坪數與 CADR 試算"}
               </h2>
             </div>
           </div>
@@ -131,6 +133,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
           {category.slug === "washing-machine" && <WashingMachineCalculator />}
           {category.slug === "tv" && <TvDistanceCalculator />}
           {category.slug === "dehumidifier" && <DehumidifierCalculator />}
+          {category.slug === "air-purifier" && <AirPurifierCalculator />}
         </section>
         )}
 

@@ -1,6 +1,6 @@
 import { COMBINED_SUBSIDY_MAX, formatTwd } from "./site-data";
 
-export type CategorySlug = "air-conditioner" | "refrigerator" | "washing-machine" | "tv" | "cleaning" | "dehumidifier";
+export type CategorySlug = "air-conditioner" | "refrigerator" | "washing-machine" | "tv" | "cleaning" | "dehumidifier" | "air-purifier";
 
 export interface CategoryTheme {
   primary: string;
@@ -138,7 +138,27 @@ export const categories: Category[] = [
       hoverGlow: "shadow-2xs",
     },
   },
+  {
+    slug: "air-purifier",
+    iconImage: "/images/categories/air-purifier.webp",
+    name: "空氣清淨機",
+    shortName: "清淨機",
+    description: "坪數對 CADR 計算、濾網更換成本、噪音與擺放一次算清",
+    icon: "🌬️",
+    keywords: ["空氣清淨機推薦", "空氣清淨機坪數", "CADR", "空氣清淨機濾網", "HEPA 清淨機", "寵物空氣清淨機"],
+    hubIntro:
+      "空氣清淨機先算坪數需要多少 CADR，再看濾網幾年換一次、換一次多少錢：售價只是入手價，濾網與電費才是每年固定支出。空氣清淨機不在汰舊換新補助與貨物稅退稅範圍，預算不要把補助算進去。",
+    highlights: ["坪數 × 換氣次數＝建議 CADR（算式公開）", "濾網年成本先算：濾網價 ÷ 更換年數", "無補助、無退稅，5 年總持有成本一次算清"],
+    theme: {
+      primary: "#A67C52",
+      bgLight: "bg-[#FAF9F8]",
+      borderLight: "border-[#A67C52]/30",
+      badgeText: "text-[#8C6438]",
+      hoverGlow: "shadow-2xs",
+    },
+  },
 ];
+
 
 export function getCategoryBySlug(slug: string): Category | undefined {
   return categories.find((c) => c.slug === slug);
