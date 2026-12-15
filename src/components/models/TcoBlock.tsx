@@ -1,6 +1,7 @@
 import { computeTco, ELECTRICITY_RATE, type AcModel } from "@/lib/models";
 import { formatTwd } from "@/lib/site-data";
 import { CountUp } from "./CountUp";
+import { TcoProportionBar } from "@/components/PlainCharts";
 
 function Row({
   label,
@@ -40,7 +41,10 @@ export function TcoBlock({ model }: { model: AcModel }) {
   return (
     <div className="anim-fade-up -mx-4 bg-[#111111] px-4 py-6 text-white sm:-mx-6 sm:px-6 lg:mx-0 lg:px-8">
       <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#D4AF37]">
-        總持有成本 · 先算清楚再買
+        買下去之後，總共要花多少
+      </p>
+      <p className="mt-2 text-sm leading-relaxed text-white/60">
+        「總持有成本」就是：扣掉補助退稅後實際付的錢，加上往後 10 年的電費。買價便宜但耗電的機器，幾年下來不一定划算。
       </p>
       <div className="mt-2">
         <Row
@@ -71,24 +75,27 @@ export function TcoBlock({ model }: { model: AcModel }) {
           sub={gradePending ? "級數待核實，暫不計入" : model.kw >= 3.6 ? "3.6kW 以上級距" : "未滿 3.6kW 級距"}
           value={tco.taxRefund > 0 ? `− NT$ ${formatTwd(tco.taxRefund)}` : "—"}
         />
-        <Row label="補助後淨價" value={`NT$ ${formatTwd(tco.netPrice)}`} strong countValue={tco.netPrice} />
+        <Row label="補助後實際付的錢" value={`NT$ ${formatTwd(tco.netPrice)}`} strong countValue={tco.netPrice} />
         <Row
           label="預估年電費"
           sub={
             tco.annualKwh != null
-              ? `年耗電約 ${formatTwd(tco.annualKwh)} 度 × ${ELECTRICITY_RATE} 元${model.annualKwhSource === "estimate" ? "（估算）" : ""}`
+              ? `一年約用 ${formatTwd(tco.annualKwh)} 度電${tco.annualCost != null ? `，平均每月電費約 NT$ ${formatTwd(Math.round(tco.annualCost / 12))}` : ""}${model.annualKwhSource === "estimate" ? "（估算）" : ""}`
               : "CSPF 待核實，暫無法試算"
           }
           value={tco.annualCost != null ? `NT$ ${formatTwd(tco.annualCost)} / 年` : "待核實"}
         />
         {tco.tenYearCost != null ? (
           <Row
-            label="10 年總持有成本"
-            sub="淨價＋10 年電費"
+            label="10 年總共花多少"
+            sub="實際付的錢＋10 年電費"
             value={`NT$ ${formatTwd(tco.tenYearCost)}`}
           />
         ) : null}
       </div>
+      {tco.annualCost != null ? (
+        <TcoProportionBar netPrice={tco.netPrice} annualCost={tco.annualCost} years={10} />
+      ) : null}
       <p className="mt-4 text-xs leading-relaxed text-white/50">
         補助與退稅須符合當期辦法（汰舊換新購買與舊機回收至 2026/12/31，經費用罄可能提前截止，不保證領得到）；年電費為估算，實際依使用時數與電價級距而異。售價為 {model.priceCheckedAt} 查價，實際以通路頁面為準。
       </p>

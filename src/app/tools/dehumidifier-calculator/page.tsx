@@ -41,7 +41,7 @@ export default function DehumidifierCalculatorPage() {
             除濕機坪數與公升數試算器
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
-            依房間坪數與潮濕環境，用能源署公式算出每日需要的除濕公升數，再對照 2026 新制能效分級門檻與貨物稅退稅級距：容量買對、等級看新制、退稅不要算錯。
+            房間幾坪、潮不潮濕，算出除濕機要買每天幾公升的。2026 年能效分級換新制，等級看新制，退稅才不會算錯。
           </p>
         </div>
 

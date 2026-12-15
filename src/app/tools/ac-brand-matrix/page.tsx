@@ -55,7 +55,7 @@ export default function AcBrandMatrixPage() {
             台灣十大冷氣品牌與型態選型檢索
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
-            匯整大金、國際牌、日立、富士通、LG、禾聯、東元、聲寶、三菱重工、奇美等 10 大品牌主力系列、產地保固、CSPF 能效與分離式 vs 窗型冷氣全方位對照。價格為未含安裝之市售區間，依 kW 與機型而定。
+            10 個冷氣品牌攤開來比：分離式還是窗型、保固幾年、省不省電（CSPF 數字越高越省電）。價格是不含安裝的市售區間，看大小和機型。
           </p>
           <p className="mt-2 text-sm leading-relaxed text-[#777777]">
             提醒：三菱重工（MHI）與三菱電機（ME）為不同品牌，品牌庫收錄三菱重工；選購時請以型號與保固卡上的品牌全名為準，勿混淆。

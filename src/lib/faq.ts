@@ -17,35 +17,33 @@ export interface FaqItem {
 /** 畫面與 FAQPage JSON-LD 必須使用同一份文字；首頁精簡為 5 題短答，細節導向對應工具頁。 */
 export const faqs: FaqItem[] = [
   {
-    question: "2026 年買節能冷氣與冰箱，最高可以領多少政府補助與退稅？",
-    answer: `一級能效冷氣與冰箱最高可領 NT$ ${formatTwd(COMBINED_SUBSIDY_MAX)} 元（汰舊換新補助 $${formatTwd(SCRAP_SUBSIDY.amount)}，${SCRAP_SUBSIDY.conditionShort}＋貨物稅退稅最高 $${formatTwd(TAX_REFUND.maxAmount)}；冷氣 ≥${TAX_REFUND.ac.thresholdKw}kW 退 $${formatTwd(TAX_REFUND.ac.highAmount)}、<${TAX_REFUND.ac.thresholdKw}kW 退 $${formatTwd(TAX_REFUND.ac.lowAmount)}；冰箱 <${TAX_REFUND.fridge.smallMaxLiters}L 退 $${formatTwd(TAX_REFUND.fridge.smallAmount)}、${TAX_REFUND.fridge.smallMaxLiters}~${TAX_REFUND.fridge.largeMinLiters - 1}L 退 $${formatTwd(TAX_REFUND.fridge.midAmount)}、≥${TAX_REFUND.fridge.largeMinLiters}L 退 $${formatTwd(TAX_REFUND.fridge.largeAmount)}）。汰舊補助購買與回收須於 ${SCRAP_SUBSIDY.purchaseDeadline} 前完成、申請至 ${SCRAP_SUBSIDY.applyDeadline}（${SCRAP_SUBSIDY.quotaNote}）；貨物稅退稅須於購後 ${TAX_REFUND.applyWindowMonths} 個月內申請，政策延長至 ${TAX_REFUND.policyDeadline}。`,
+    question: "2026 年換節能冷氣、冰箱，最多能領回多少錢？",
+    answer: `最多 NT$ ${formatTwd(COMBINED_SUBSIDY_MAX)} 元，兩筆分開領：汰舊換新補助 $${formatTwd(SCRAP_SUBSIDY.amount)}（買 1 級新機、舊機要回收）＋貨物稅退稅最高 $${formatTwd(TAX_REFUND.maxAmount)}。退稅看大小：冷氣 ${TAX_REFUND.ac.thresholdKw}kW 以上退 $${formatTwd(TAX_REFUND.ac.highAmount)}、未滿退 $${formatTwd(TAX_REFUND.ac.lowAmount)}；冰箱 ${TAX_REFUND.fridge.largeMinLiters} 公升以上退 $${formatTwd(TAX_REFUND.fridge.largeAmount)}、${TAX_REFUND.fridge.smallMaxLiters}–${TAX_REFUND.fridge.largeMinLiters - 1} 公升退 $${formatTwd(TAX_REFUND.fridge.midAmount)}、未滿 ${TAX_REFUND.fridge.smallMaxLiters} 公升退 $${formatTwd(TAX_REFUND.fridge.smallAmount)}。補助要在 ${SCRAP_SUBSIDY.purchaseDeadline} 前買好並完成舊機回收，${SCRAP_SUBSIDY.applyDeadline} 前申請，${SCRAP_SUBSIDY.quotaNote}；退稅買後 ${TAX_REFUND.applyWindowMonths} 個月內申請即可，政策到 ${TAX_REFUND.policyDeadline}。`,
     toolHref: "/tools/ac-calculator",
-    toolLabel: "試算冷氣與補助金額 →",
+    toolLabel: "算我家能領多少 →",
   },
   {
-    question: "冷氣冷房能力（kW）與坪數怎麼算？西曬或頂樓要加成多少？",
-    answer: `無熱源標準室內每坪基準約 ${AC_FORMULA.baseKwPerPing} kW（約 ${AC_FORMULA.baseKcalPerPing} kcal/h），市售慣用約 ${AC_FORMULA.kwPerTaiwanTon} kW ≈ 1 噸。頂樓或西曬各 +${AC_FORMULA.heatFactors.topFloor * 100}%、開放格局或挑高超過 3.2 米各 +${AC_FORMULA.heatFactors.openSpace * 100}%，多項熱源合計上限 +${AC_FORMULA.maxHeatPercent}%；選購一律以額定 kW 為準。`,
+    question: "幾坪要買多大的冷氣？西曬、頂樓要買大一點嗎？",
+    answer: `一般房間每坪約需要 ${AC_FORMULA.baseKwPerPing} kW（kW 是冷氣大小的單位，數字越大吹的坪數越多）。頂樓、西曬各加 ${AC_FORMULA.heatFactors.topFloor * 100}%，挑高或開放式空間各加 ${AC_FORMULA.heatFactors.openSpace * 100}%，全部加起來最多加 ${AC_FORMULA.maxHeatPercent}%。舉例：5 坪西曬房，5 × ${AC_FORMULA.baseKwPerPing} × 1.2 ≈ 3.5 kW，挑 3.5–3.6 kW 的機種剛好。買的時候看額定 kW，不要只看「幾噸」的俗稱。`,
     toolHref: "/tools/ac-calculator",
-    toolLabel: "開啟冷氣坪數計算器 →",
+    toolLabel: "算我家要買多大 →",
   },
   {
-    question: "冷氣安裝當天，最常見的現場額外加價項目有哪些？",
-    answer: `標準安裝通常僅含 ${AC_INSTALL_FEES.standardCopperPipeMeters} 米銅管。常見加價行情：超長銅管 2分3分 $300~$450/米、2分4分/5分 $450~$600/米；鐵架鍍鋅 $1,000~$1,500、不鏽鋼 $2,500~$3,500；RC 洗洞 $800~$1,500/洞；排水泵浦 $1,500~$2,500；拆舊機 $1,500~$3,500/次；外牆危險施工 $1,000~$4,000/次（施工前請索取明細並確認抽真空滿 15 分鐘）。`,
+    question: "裝冷氣那天，哪些項目最常被另外收錢？",
+    answer: `標準安裝通常只含 ${AC_INSTALL_FEES.standardCopperPipeMeters} 米銅管。最常另外收錢的是：銅管超長（每米約 $300–$600，看管徑）、鐵架（鍍鋅 $1,000–$1,500、不鏽鋼 $2,500–$3,500）、洗洞（$800–$1,500）、拆舊機（$1,500–$3,500）、排水泵浦（$1,500–$2,500）。各通路報價不同，買之前先問清楚標準安裝含什麼、超出怎麼算，裝機當天比較不會有爭議。`,
     toolHref: "/tools/ac-install-checklist",
-    toolLabel: "查看完整安裝加價與檢核表 →",
+    toolLabel: "看加收項目與行情 →",
   },
   {
-    question: "購買多門或對開冰箱前，進門通道淨寬要預留多少才不會退貨？",
-    answer:
-      "下單前必量三大關卡：電梯門與內部對角線、住家大門框（扣把手）、廚房門與走道轉角。所有通道淨寬至少須大於冰箱最小寬／深 5~8 公分（老舊公寓樓梯轉角預留 10~15 公分）。",
+    question: "買大冰箱之前，門要多寬才搬得進去？",
+    answer: "先量三個地方：電梯門、家裡大門、廚房門和轉角。每一處的寬度都要比冰箱最窄的那一邊再多 5–8 公分，老公寓樓梯轉角最好多留 10–15 公分。量好再下單，省得送到門口才發現進不去。",
     toolHref: "/tools/refrigerator-calculator",
-    toolLabel: "開啟冰箱容量與門寬試算 →",
+    toolLabel: "算冰箱大小與門寬 →",
   },
   {
     question: "客廳沙發到電視牆 2.5~3 公尺，買 65 吋還是 75 吋電視？",
-    answer:
-      "依 THX 40° 沉浸視角（對角線 × 1.2）與 SMPTE 30° 日常視角（× 1.6），2.4 公尺約適合 65 吋；若淨距離達 2.8~3.2 公尺，建議直上 75 吋或 85 吋，4K 細膩度近看無顆粒感。",
+    answer: "距離 2.4 公尺左右，65 吋剛好；2.8–3.2 公尺可以直接買 75 吋。4K 畫面細，坐近一點看也不會有顆粒感，所以不用怕買太大，怕的是買太小、字幕看不清。",
     toolHref: "/tools/tv-distance",
-    toolLabel: "開啟電視距離計算器 →",
+    toolLabel: "算我家適合幾吋 →",
   },
 ];

@@ -330,7 +330,7 @@ function AcPage({ m }: { m: AcModel }) {
           </div>
           <div className="mt-8">
             <SpecRow label="能源效率級數" value={m.energyGrade ? `第 ${m.energyGrade} 級` : "待核實"} />
-            <SpecRow label="CSPF" value={m.cspf != null ? `${m.cspf}${m.cspfVerified ? "" : "（待明細複核）"}` : "待核實"} />
+            <SpecRow label="CSPF 省電指標（越高越省電）" value={m.cspf != null ? `${m.cspf}${m.cspfVerified ? "" : "（待明細複核）"}` : "待核實"} />
             <SpecRow label="額定冷房能力" value={`${m.kw} kW`} />
             {m.heatingKw ? <SpecRow label="額定暖房能力" value={`${m.heatingKw} kW`} /> : null}
             <SpecRow
@@ -551,7 +551,7 @@ function DehumidifierPage({ m }: { m: DehumidifierModel }) {
           </div>
           <div className="mt-8">
             <SpecRow label="能源效率級數（2026 新制）" value={`第 ${m.energyGrade} 級`} />
-            <SpecRow label="能源因數值 EF" value={`${m.ef} L/kWh（ea03 登錄值）`} />
+            <SpecRow label="EF 省電指標（越高越省電）" value={`${m.ef} L/kWh（ea03 登錄值）`} />
             <SpecRow label="額定除濕能力" value={`${m.litersPerDay} L/日`} />
             <SpecRow label="年耗電量" value={`約 ${formatTwd(m.annualKwh)} 度（ea03 登錄值）`} />
             {m.registrationNo ? <SpecRow label="能源署登錄" value={m.registrationNo} /> : null}
@@ -630,8 +630,8 @@ function AirPurifierPage({ m }: { m: AirPurifierModel }) {
             </div>
           </div>
           <div className="mt-8">
-            <SpecRow label="CADR（官方標示）" value={m.cadr != null ? `${m.cadr} m³/h` : "官方未標示"} />
-            <SpecRow label="CASR（潔淨空氣提供率）" value={m.casr != null ? `${m.casr} cmm` : "查不到官方標示"} />
+            <SpecRow label="CADR 淨化強度（越大越強）" value={m.cadr != null ? `${m.cadr} m³/h` : "官方未標示"} />
+            <SpecRow label="CASR 台灣法定指標（越大越強）" value={m.casr != null ? `${m.casr} cmm` : "查不到官方標示"} />
             <SpecRow label="適用坪數（官方標示）" value={m.applicablePing} />
             <SpecRow label="耗電" value={`${m.watts}W（${m.wattsNote}）`} />
             <SpecRow label="噪音" value={m.noiseDb} />

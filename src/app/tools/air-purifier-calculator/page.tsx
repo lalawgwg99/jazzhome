@@ -41,7 +41,7 @@ export default function AirPurifierCalculatorPage() {
             空氣清淨機坪數與 CADR 試算器
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
-            輸入房間坪數與需求情境，算出建議 CADR 區間：先對規格，再比濾網年成本與 5 年總持有成本。空氣清淨機不在汰舊換新補助與貨物稅退稅範圍。
+            房間幾坪、家裡有沒有人過敏或養寵物，算出清淨機要多強（CADR 是每小時能處理多少空氣，數字越大越強），再算濾網每年花多少。清淨機沒有補助也沒有退稅。
           </p>
         </div>
 

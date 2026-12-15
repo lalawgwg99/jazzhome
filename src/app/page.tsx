@@ -46,37 +46,37 @@ const TOOL_INDEX = [
   {
     n: "01",
     name: "冷氣坪數與噸數計算器",
-    hint: "實坪／長寬換算、西曬頂樓加成與 2026 補助試算",
+    hint: "幾坪該買多大，西曬頂樓怎麼加，補助能領多少",
     slug: "ac-calculator",
   },
   {
     n: "02",
-    name: "冷氣安裝報價試算與施工檢核",
-    hint: "銅管超長、鐵架、洗洞加價區間參考與施工檢核清單",
+    name: "冷氣安裝檢核表",
+    hint: "裝機常被多收的項目，行情先看，施工當天逐項對",
     slug: "ac-install-checklist",
   },
   {
     n: "03",
-    name: "十大冷氣品牌選型庫",
-    hint: "大金、國際、日立、三菱重工等 10 品牌分離式／窗型對照",
+    name: "十大冷氣品牌對照",
+    hint: "10 個品牌攤開比：型式、保固、省不省電",
     slug: "ac-brand-matrix",
   },
   {
     n: "04",
-    name: "冰箱容量與門寬試算器",
-    hint: "人口數、好市多囤貨公升數與貨物稅退稅試算",
+    name: "冰箱要買幾公升",
+    hint: "人數與囤貨量換算公升數，門寬先量好",
     slug: "refrigerator-calculator",
   },
   {
     n: "05",
-    name: "洗衣機容量與洗脫烘決策器",
-    hint: "洗被單公斤數評估、滾筒洗脫烘 vs 直立變頻決策",
+    name: "洗衣機要買幾公斤",
+    hint: "人數與被單換算公斤數，直立式還是洗脫烘",
     slug: "washing-machine-calculator",
   },
   {
     n: "06",
-    name: "電視觀看距離與 4K 吋數計算器",
-    hint: "THX 40° 沉浸視角與 SMPTE 30° 日常距離精準換算",
+    name: "電視要買幾吋",
+    hint: "量沙發到電視牆的距離，算適合的吋數",
     slug: "tv-distance",
   },
 ];
@@ -117,8 +117,8 @@ export default function HomePage() {
             <div className="mt-8 h-[2px] w-16 bg-[#A67C52]" />
 
             <p className="mt-6 max-w-[520px] text-base leading-[1.9] text-[#555555]">
-              冷氣、冰箱、洗衣機、電視、除濕機、空氣清淨機選購試算。汰舊換新＋退稅，合計最高領回
-              NT$ {formatTwd(COMBINED_SUBSIDY_MAX)}。
+              買冷氣怕買錯大小、裝機被多收錢？先在這裡算一遍。換 1 級冷氣或冰箱，補助加退稅最高領回
+              NT$ {formatTwd(COMBINED_SUBSIDY_MAX)}，期限到 12/31。
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-base">
@@ -136,14 +136,14 @@ export default function HomePage() {
                 href="/tools"
                 className="skm-btn inline-flex min-h-[48px] items-center gap-2 bg-[#111111] px-5 text-base font-semibold text-[#D4AF37] hover:bg-black"
               >
-                <span>開啟 {tools.length} 支選購計算器</span>
+                <span>看全部 {tools.length} 支計算器</span>
                 <span>→</span>
               </Link>
               <Link
                 href="/tools/ac-install-cost-estimator"
                 className="skm-btn inline-flex min-h-[48px] items-center gap-1.5 bg-[#F3EFE9] px-5 text-base font-semibold text-[#111111] hover:text-[#A67C52]"
               >
-                <span>現場安裝加價試算</span>
+                <span>先估安裝會多收多少</span>
                 <span>↗</span>
               </Link>
             </div>
@@ -188,7 +188,7 @@ export default function HomePage() {
                 <span className="text-sm font-bold text-[#111111] transition-colors group-hover:text-[#A67C52] sm:text-base">
                   {c.shortName}
                 </span>
-                <span className="hidden text-xs text-[#777777] sm:block">選購手帳 →</span>
+                <span className="hidden text-xs text-[#777777] sm:block">怎麼挑 →</span>
               </Link>
             ))}
           </div>
@@ -207,7 +207,7 @@ export default function HomePage() {
             <span className="text-sm font-bold text-[#111111]">
               智慧清潔 · 掃地機器人選購指南
             </span>
-            <span className="text-xs text-[#777777]">吸力、拖地、基座一次看懂 →</span>
+            <span className="text-xs text-[#777777]">吸力、拖地、基座怎麼挑 →</span>
           </Link>
         </div>
       </section>
@@ -231,7 +231,7 @@ export default function HomePage() {
                     />
                   )}
                   <p className="text-xs font-semibold tracking-[0.12em] text-[#8C6438]">
-                    本期專欄 · {CATEGORY_SHORT[featured.category] ?? "家電"}
+                    最新專欄 · {CATEGORY_SHORT[featured.category] ?? "家電"}
                   </p>
                   <h2 className="mt-3 font-serif text-[26px] font-bold leading-[1.4] text-[#111111] group-hover:text-[#A67C52] sm:text-[30px] transition-colors">
                     {featured.title}
@@ -243,7 +243,7 @@ export default function HomePage() {
                     閱讀 {featured.readingMinutes} 分鐘
                   </p>
                   <p className="mt-4 text-base font-bold text-[#8C6438] group-hover:text-[#A67C52]">
-                    繼續讀專欄 →
+                    讀這篇 →
                   </p>
                 </Link>
               )}
@@ -283,7 +283,7 @@ export default function HomePage() {
             <div className="border-t border-black/[0.08] py-10 sm:py-12 lg:col-span-5 lg:border-t-0 lg:pl-10">
               <div className="flex items-baseline justify-between">
                 <p className="text-xs font-semibold tracking-[0.12em] text-[#777777]">
-                  決策工具索引
+                  計算器
                 </p>
                 <Link
                   href="/tools"
@@ -344,7 +344,7 @@ export default function HomePage() {
                 n: "01",
                 tag: "報價單確認",
                 title: "「標準安裝」包含哪些項目，先確認",
-                desc: "標準安裝通常含 5 米銅管，鐵架材質、拆舊機與回收是不同項目；各通路內容與報價不同，購買前逐項確認。",
+                desc: "標準安裝通常只含 5 米銅管。鐵架、拆舊機、回收都是另外算的，各通路內容不同，買之前逐項問清楚。",
                 href: "/blog/ac-quote-redline-breakdown",
                 cta: "看報價單項目說明 →",
               },
@@ -352,7 +352,7 @@ export default function HomePage() {
                 n: "02",
                 tag: "冷氣選擇",
                 title: "陽台放得下，就別硬裝「一對多」冷氣",
-                desc: "共用室外機只要夏天一壞全屋停擺，遠端拉管超長加價與單開一房低頻效率都容易吃虧。",
+                desc: "一台室外機管全屋，夏天一壞全家沒冷氣。拉管太長還會被多收錢，陽台放得下就分開裝。",
                 href: "/blog/why-avoid-multi-split-ac",
                 cta: "看一對一 vs 一對多拆解 →",
               },
@@ -360,7 +360,7 @@ export default function HomePage() {
                 n: "03",
                 tag: "洗衣機選擇",
                 title: "這 3 種陽台別買「洗脫烘一體」",
-                desc: "烘乾容量通常只有洗衣量 6 成，衣物量大時容易烘不乾；先對照人數與 220V 電壓再下單。",
+                desc: "烘乾容量通常只有洗衣量的六成，衣服多就烘不乾。先看人數、陽台和電壓，再決定買不買。",
                 href: "/blog/who-should-not-buy-washer-dryer",
                 cta: "看 3 種情況與替代方案 →",
               },
@@ -397,13 +397,13 @@ export default function HomePage() {
       <section className="border-b border-black/[0.08] bg-[#FAF9F8]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 py-5">
           <p className="text-sm leading-relaxed tracking-[0.02em] text-[#666666]">
-            <span className="font-semibold text-[#111111]">冷氣品牌索引</span> —{" "}
+            <span className="font-semibold text-[#111111]">冷氣品牌</span> —{" "}
             {BRAND_INDEX.join(" · ")}
             <Link
               href="/tools/ac-brand-matrix"
               className="ml-3 font-semibold text-[#8C6438] hover:text-[#A67C52] hover:underline whitespace-nowrap"
             >
-              開啟 10 大品牌規格庫 ↗
+              看 10 個品牌怎麼比 ↗
             </Link>
           </p>
         </div>

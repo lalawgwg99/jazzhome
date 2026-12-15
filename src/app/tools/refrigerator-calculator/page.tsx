@@ -41,7 +41,7 @@ export default function RefrigeratorCalculatorPage() {
             冰箱容量與格局試算器
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
-            依同住人口數、開伙採買頻率與廚房預留寬度，科學計算建議公升數（L），並提供最佳門型與進門搬運注意事項指引。
+            幾個人住、常不常囤貨、廚房留了多寬，算出冰箱要買幾公升，也提醒你搬進門要注意什麼。
           </p>
         </div>
 

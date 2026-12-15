@@ -41,7 +41,7 @@ export default function AcInstallChecklistPage() {
             冷氣安裝施工與加價檢核表
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
-            涵蓋銅管超長、洗洞、室外機鐵架等常見加價項目行情參考，以及施工前、中、後的檢核清單。行情僅供參考，各賣場／通路報價不同，實際以現場報價為準。
+            裝冷氣常被另外收錢的項目都在這裡：銅管太長、洗洞、鐵架，行情大概多少先看，施工當天逐項對。各通路報價不同，實際以現場報價為準。
           </p>
         </div>
 

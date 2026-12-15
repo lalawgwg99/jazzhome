@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { BrandCompareChart } from "@/components/PlainCharts";
 import { ProductRecommendations } from "@/components/ProductRecommendations";
 import {
   AcIcon,
@@ -177,7 +178,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
         {/* Table of Contents Quick Nav */}
         <div className="my-8">
           <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#777777]">
-            章節目錄導讀
+            這篇講什麼
           </p>
           <div className="mt-2 border-t border-black/[0.08]">
             {article.sections.map((section, idx) => (
@@ -240,6 +241,10 @@ export default async function BlogPage({ params }: BlogPageProps) {
                     </tbody>
                   </table>
                 </div>
+              )}
+
+              {article.slug === "daikin-hitachi-panasonic-36kw-compare" && idx === 0 && (
+                <BrandCompareChart />
               )}
 
               {/* Callout rendering — color block, full-bleed on mobile */}

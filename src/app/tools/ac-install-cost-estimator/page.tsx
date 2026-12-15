@@ -41,7 +41,7 @@ export default function AcInstallCostEstimatorPage() {
             冷氣安裝加價預判器
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
-            輸入冷氣大小和現場條件，估算安裝可能產生的加價區間。行情數字僅供參考，各賣場／通路報價不同，實際以現場報價為準。
+            把你家現場條件填進去，先估裝機那天大概會被多收多少。行情僅供參考，各通路報價不同，實際以現場報價為準。
           </p>
         </div>
 

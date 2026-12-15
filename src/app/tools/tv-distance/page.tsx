@@ -41,7 +41,7 @@ export default function TvDistancePage() {
             電視觀看距離與尺寸計算器
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
-            依客廳沙發淨距離科學試算黃金吋數，提供 4K 劇院沉浸感（40° 視角）與日常通用（30° 視角）精確對照。
+            量一下沙發到電視牆幾公尺，算出買幾吋剛好。想看電影有包圍感可以買大一點，日常看新聞買剛好就好。
           </p>
         </div>
 

@@ -7,6 +7,7 @@ import {
   formatTwd,
 } from "@/lib/site-data";
 import { CountdownDays } from "./CountdownDays";
+import { SubsidyFlow } from "@/components/PlainCharts";
 
 export const metadata = buildMetadata({
   title: "2026 冷氣冰箱汰舊換新只到 12/31：3,000 元補助 + 貨物稅退稅怎麼領、剩幾天",
@@ -27,27 +28,27 @@ const CALC_LINKS = [
   {
     href: "/tools/ac-calculator",
     name: "冷氣坪數與噸數計算器",
-    hint: "先算幾坪該買幾 kW，含補助試算",
+    hint: "幾坪該買多大，順便算能領多少",
   },
   {
     href: "/tools/refrigerator-calculator",
     name: "冰箱容量與門寬試算器",
-    hint: "公升數、進門通道與退稅級距",
+    hint: "要買幾公升、門寬夠不夠、能退多少",
   },
   {
     href: "/models",
-    name: "型號庫：1 級機售價與總持有成本",
-    hint: "售價扣補助退稅後的淨價對照",
+    name: "型號庫：70 台價格攤開比",
+    hint: "每台扣掉補助退稅後，實際付多少",
   },
   {
     href: "/tools/ac-install-cost-estimator",
-    name: "安裝加價預判器",
-    hint: "銅管、鐵架、洗洞等現場加價區間估算",
+    name: "安裝會多收多少，先估",
+    hint: "銅管、鐵架、洗洞，裝機那天大概多付多少",
   },
   {
     href: "/blog/ac-quote-redline-breakdown",
     name: "報價單怎麼看：常見加價項目與確認重點",
-    hint: "下單前先確認標準安裝包含項目",
+    hint: "下單前先問清楚標準安裝含什麼",
   },
 ];
 
@@ -58,39 +59,49 @@ export default function Subsidy2026Page() {
       <section className="bg-[#FDFCF9]">
         <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:py-16">
           <h1 className="max-w-[900px] font-serif text-[30px] font-normal leading-[1.35] text-[#111111] lg:text-[44px]">
-            2026 冷氣冰箱汰舊換新只到 12/31：3,000 元補助 + 貨物稅退稅怎麼領、剩幾天
+            2026 汰舊換新補助只到 12/31：能領多少、怎麼領、剩幾天
           </h1>
           <div className="mt-6 h-[2px] w-16 bg-[#A67C52]" />
           <p className="mt-6 max-w-[760px] text-base leading-[1.9] text-[#555555]">
-            換購能源效率 1 級冷氣或冰箱，每台汰舊換新補助 NT${" "}
-            {formatTwd(SCRAP_SUBSIDY.amount)}，再加財政部貨物稅退稅最高 NT${" "}
-            {formatTwd(TAX_REFUND.maxAmount)}，合計最高 NT${" "}
-            {formatTwd(COMBINED_SUBSIDY_MAX)}。購買與舊機回收須在{" "}
-            {SCRAP_SUBSIDY.purchaseDeadline} 前完成，補助申請至{" "}
-            {SCRAP_SUBSIDY.applyDeadline}；{SCRAP_SUBSIDY.quotaNote}。
+            換 1 級冷氣或冰箱，每台補助 NT$ {formatTwd(SCRAP_SUBSIDY.amount)}，再加貨物稅退稅最高 NT${" "}
+            {formatTwd(TAX_REFUND.maxAmount)}，兩筆加起來最高領回 NT${" "}
+            {formatTwd(COMBINED_SUBSIDY_MAX)}。記住兩個日子：{SCRAP_SUBSIDY.purchaseDeadline}{" "}
+            前要買好、舊機也要回收完；申請最晚 {SCRAP_SUBSIDY.applyDeadline}，{SCRAP_SUBSIDY.quotaNote}。
           </p>
           <div className="mt-8">
             <CountdownDays />
           </div>
           <p className="mt-4 max-w-[760px] text-sm leading-[1.9] text-[#777777]">
-            額度狀態：截至 2026-12-15 查證，{SCRAP_SUBSIDY.officialName}
-            補助專站仍在受理期間、未見經費用罄公告；額度還夠，但不保證一定領得到，實際以能源署公告為準，年底安裝與回收排程較滿，建議提早確認。
+            截至 2026-12-15 查證，補助還在受理、沒看到經費用完的公告。額度還夠，但不保證一定領得到，實際以能源署公告為準。年底安裝和回收都排得滿，想換就早點訂。
           </p>
           <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
             <Link
               href="/tools/ac-calculator"
               className="skm-btn inline-flex min-h-[48px] items-center gap-2 bg-[#111111] px-5 text-base font-semibold text-[#D4AF37] hover:bg-black"
             >
-              <span>先算冷氣噸數與補助</span>
+              <span>先算我家要買多大</span>
               <span>→</span>
             </Link>
             <Link
               href="/blog/ac-2026-subsidies-and-tax-refund"
               className="skm-btn inline-flex min-h-[48px] items-center gap-1.5 bg-[#F3EFE9] px-5 text-base font-semibold text-[#111111] hover:text-[#A67C52]"
             >
-              <span>申請教學全文</span>
+              <span>申請步驟看全文</span>
               <span>↗</span>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 申請流程圖：四步看懂 */}
+      <section className="border-t border-black/[0.08] bg-white">
+        <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:py-16">
+          <h2 className="font-serif text-[26px] text-[#111111]">怎麼領：四步就好</h2>
+          <p className="mt-3 max-w-[760px] text-base leading-[1.9] text-[#555555]">
+            最容易漏掉的是第二步的回收聯單——舊機被載走之後才想起來，就補不回來了。
+          </p>
+          <div className="mt-8">
+            <SubsidyFlow />
           </div>
         </div>
       </section>
@@ -99,32 +110,28 @@ export default function Subsidy2026Page() {
       <section className="border-t border-black/[0.08] bg-[#FAF9F8]">
         <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:py-16">
           <div>
-            <h2 className="font-serif text-[26px] text-[#111111]">申請條件</h2>
+            <h2 className="font-serif text-[26px] text-[#111111]">誰可以領</h2>
             <ul className="mt-5 space-y-3 text-base leading-[1.9] text-[#555555]">
               <li>
-                汰舊換新補助 NT$ {formatTwd(SCRAP_SUBSIDY.amount)}／台：新機須為能源效率
-                1 級冷氣或冰箱，且須回收一台舊機（{SCRAP_SUBSIDY.conditionShort}）。
+                補助 NT$ {formatTwd(SCRAP_SUBSIDY.amount)}／台：新機要是能源效率 1 級的冷氣或冰箱，舊機要回收（{SCRAP_SUBSIDY.conditionShort}）。
               </li>
               <li>
-                購買發票日期與舊機回收日期都須在 {SCRAP_SUBSIDY.purchaseDeadline}{" "}
-                前；申請送件至 {SCRAP_SUBSIDY.applyDeadline}，{SCRAP_SUBSIDY.quotaNote}。
+                發票日期和舊機回收日期都要在 {SCRAP_SUBSIDY.purchaseDeadline} 前；申請最晚 {SCRAP_SUBSIDY.applyDeadline} 送出，{SCRAP_SUBSIDY.quotaNote}。
               </li>
               <li>
-                貨物稅退稅：購買 1 級或 2 級冷氣、冰箱即可申請，不需舊機；購買日起{" "}
-                {TAX_REFUND.applyWindowMonths} 個月內向國稅局申請，政策至{" "}
-                {TAX_REFUND.policyDeadline}。
+                貨物稅退稅不用舊機：買 1 級或 2 級冷氣、冰箱就能申請，買後 {TAX_REFUND.applyWindowMonths} 個月內向國稅局送件，政策到 {TAX_REFUND.policyDeadline}。
               </li>
-              <li>兩筆可同時申請、分別送件：補助向能源署專站，退稅向財政部稅務入口網。</li>
+              <li>兩筆可以同時申請，但要分開送：補助向能源署專站，退稅向財政部稅務入口網。</li>
             </ul>
           </div>
           <div>
-            <h2 className="font-serif text-[26px] text-[#111111]">文件與回收聯單</h2>
+            <h2 className="font-serif text-[26px] text-[#111111]">要準備哪些文件</h2>
             <ul className="mt-5 space-y-3 text-base leading-[1.9] text-[#555555]">
               <li>
-                統一發票：品名或備註須載明完整品牌與型號（冷氣含室內外機型號），只寫「家電一批」會被退件。
+                發票：品名或備註要寫完整品牌和型號（冷氣含室內外機型號），只寫「家電一批」會被退件。
               </li>
               <li>
-                廢四機回收聯單第三聯（消費者留存聯）：舊機回收當場向回收人員索取，回收地址與日期須與新機安裝一致。
+                回收聯單第三聯：舊機回收當場跟回收人員拿，自己留好。回收地址和日期要跟新機安裝一致。
               </li>
               <li>保證書或保固卡（蓋經銷商或安裝店章）、機身序號標籤拍照。</li>
               <li>申請人身分證、存摺封面、最近一期電費單（電號與裝機地址相符）。</li>
@@ -133,7 +140,7 @@ export default function Subsidy2026Page() {
               href="/blog/ac-2026-subsidies-and-tax-refund"
               className="mt-5 inline-flex min-h-[44px] items-center text-base font-semibold text-[#8C6438] hover:text-[#A67C52]"
             >
-              文件清單與線上申請步驟全文 →
+              文件清單和申請步驟看全文 →
             </Link>
           </div>
         </div>
@@ -142,10 +149,9 @@ export default function Subsidy2026Page() {
       {/* 退稅級距表 */}
       <section className="border-t border-black/[0.08] bg-white">
         <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:py-16">
-          <h2 className="font-serif text-[26px] text-[#111111]">合併試算：退稅級距</h2>
+          <h2 className="font-serif text-[26px] text-[#111111]">能領多少：對照表</h2>
           <p className="mt-4 max-w-[760px] text-base leading-[1.9] text-[#555555]">
-            退稅金額依冷房能力與冰箱容量分級，1 級機再加汰舊換新補助 NT${" "}
-            {formatTwd(SCRAP_SUBSIDY.amount)}，就是合計可領回的金額。
+            退稅金額看機器大小。買 1 級再加補助 NT$ {formatTwd(SCRAP_SUBSIDY.amount)}，就是你能領回的總數。
           </p>
           <div className="mt-6 overflow-x-auto">
             <table className="w-full min-w-[560px] border-collapse text-left text-base text-[#333333]">
@@ -153,7 +159,7 @@ export default function Subsidy2026Page() {
                 <tr className="border-b-2 border-[#111111]">
                   <th className="py-3 pr-4 font-semibold">品項</th>
                   <th className="py-3 pr-4 font-semibold">貨物稅退稅</th>
-                  <th className="py-3 font-semibold">加汰舊換新補助後合計</th>
+                  <th className="py-3 font-semibold">加上補助，總共領回</th>
                 </tr>
               </thead>
               <tbody>
@@ -188,7 +194,7 @@ export default function Subsidy2026Page() {
             </table>
           </div>
           <p className="mt-4 text-sm leading-[1.9] text-[#777777]">
-            合計金額以新機為 1 級且完成舊機回收為前提；2 級機僅可申請退稅。補助與退稅規定以
+            表格裡的總數以買 1 級、舊機有回收為前提；買 2 級只能申請退稅。規定以
             {SCRAP_SUBSIDY.officialName}、{TAX_REFUND.officialName}公告為準。
           </p>
         </div>
@@ -197,7 +203,7 @@ export default function Subsidy2026Page() {
       {/* 試算與選購入口 */}
       <section className="border-t border-black/[0.08] bg-[#FAF9F8]">
         <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:py-16">
-          <h2 className="font-serif text-[26px] text-[#111111]">下單前先算這幾件事</h2>
+          <h2 className="font-serif text-[26px] text-[#111111]">下單前，先算這幾件事</h2>
           <div className="mt-6 grid gap-x-10 lg:grid-cols-2">
             {CALC_LINKS.map((item) => (
               <Link
@@ -216,7 +222,7 @@ export default function Subsidy2026Page() {
             ))}
           </div>
           <p className="mt-8 max-w-[760px] text-base leading-[1.9] text-[#555555]">
-            換新機之後每月電費差多少，可用{" "}
+            換新機之後每月電費差多少，可以用{" "}
             <a
               href="https://taicalc.com/tools/electricity-calculator?utm_source=home365&utm_medium=referral&utm_campaign=subsidy2026"
               target="_blank"
@@ -225,7 +231,7 @@ export default function Subsidy2026Page() {
             >
               TaiCalc 電費試算
             </a>{" "}
-            估算累進電價下的實際電費，再對照型號庫的年耗電量。
+            算你家電費級距下的實際金額，再對照型號庫的年耗電量。
           </p>
           <p className="mt-6 text-sm leading-[1.9] text-[#777777]">
             官方申請入口：

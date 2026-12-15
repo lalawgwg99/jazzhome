@@ -369,7 +369,7 @@ className="scroll-mt-20 -mx-4 bg-[#111111] px-4 py-7 text-white sm:-mx-6 sm:px-6
 <span className="font-semibold text-[#D4AF37]">預估安裝加價</span>
 </div>
 
-<p className="mt-5 text-sm text-stone-300">依所選條件估算的加價總區間（僅供參考）</p>
+<p className="mt-5 text-sm text-stone-300">裝機那天，大概要多付這麼多（僅供參考）</p>
 <p className="mt-1 font-mono text-4xl font-extrabold tracking-tight text-[#D4AF37] sm:text-5xl">
 {rangeText}
 </p>
@@ -391,6 +391,12 @@ ${formatTwd(i.min)}–{formatTwd(i.max)}
 <p className="mt-0.5 font-mono text-xs text-stone-400">
 {i.qtyText} × {i.unitText}
 </p>
+<span className="mt-1.5 block h-2 bg-white/10">
+<span
+className="block h-full bg-[#D4AF37]"
+style={{ width: `${Math.max(6, (i.max / Math.max(...items.map((x) => x.max))) * 100)}%` }}
+/>
+</span>
 </div>
 ))}
 </div>

@@ -42,7 +42,7 @@ export default function AcCalculatorPage() {
             冷氣坪數與噸數計算器
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
-            依台灣建築實務（1 坪 ≈ {AC_FORMULA.baseKwPerPing} kW 冷房能力）精確估算，並依頂樓、西曬、挑高開放格局自動加成安全餘裕。
+            輸入房間幾坪、會不會西曬或頂樓，算出該買多大的冷氣。一般房間每坪約需要 {AC_FORMULA.baseKwPerPing} kW，熱源越多要買越大。
           </p>
         </div>
 

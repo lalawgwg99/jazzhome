@@ -18,9 +18,9 @@ import { buildMetadata } from "@/lib/seo";
 import { AffiliateDisclosure } from "@/components/AffiliateDisclosure";
 
 export const metadata = buildMetadata({
-  title: "型號庫：冷氣、冰箱、洗衣機、除濕機、空氣清淨機價格與總持有成本",
+  title: "型號庫：70 台家電價格與往後幾年總花費",
   description:
-    "70 台主力型號（冷氣 30、冰箱 12、洗衣機 12、除濕機 8、空氣清淨機 8）：規格對能源署登錄與原廠標示、通路售價逐台查價、補助退稅後淨價與總持有成本一次算清，先算再買。",
+    "冷氣 30 台、冰箱 12 台、洗衣機 12 台、除濕機 8 台、空氣清淨機 8 台，每台售價逐台查、補助退稅扣掉後實際付多少、往後幾年電費多少，攤開來比。",
   path: "/models",
   keywords: ["冷氣型號", "冰箱型號", "洗衣機型號", "除濕機型號", "空氣清淨機型號", "家電補助", "總持有成本"],
 });
@@ -85,17 +85,17 @@ export default function ModelsIndexPage() {
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
       <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
-        型號庫 · 規格對能源署登錄 · 售價逐台查價
+        規格對官方登錄 · 售價逐台查
       </p>
       <h1 className="mt-2 font-serif text-[32px] font-bold leading-tight text-[#111111] sm:text-[40px]">
-        型號庫：先算總持有成本，再決定買哪台
+        型號庫：70 台攤開來比
       </h1>
       <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#444444]">
-        冷氣 30 台、冰箱 12 台、洗衣機 12 台、除濕機 8 台、空氣清淨機 8 台，共 70 台現行主力型號。每台規格以經濟部能源署登錄或原廠型錄為準，售價逐台開通路商品頁查價，淨價把補助與退稅都算進去（洗衣機與空氣清淨機無補助退稅、除濕機只有貨物稅退稅無汰舊換新補助，頁面明講）。還沒算規格的，先用
+        冷氣 30 台、冰箱 12 台、洗衣機 12 台、除濕機 8 台、空氣清淨機 8 台。右邊的金額是扣掉補助退稅後、你實際要付的錢（洗衣機和清淨機沒有補助退稅；除濕機只有退稅、沒有汰舊換新補助）。還不知道該買多大的，先用
         <Link href="/tools" className="font-semibold text-[#8C6438] underline">
-          選購計算器
+          計算器
         </Link>
-        算出你需要的規格再回來挑。
+        算出大小再回來挑。
       </p>
 
       <h2 className="mt-14 text-[28px] font-bold text-[#111111]">冷氣 · 30 台</h2>
@@ -111,7 +111,7 @@ export default function ModelsIndexPage() {
                 title={`${m.series} ${m.indoorModel}`}
                 sub={`${m.kw} kW · CSPF ${m.cspf ?? "待核實"}${m.energyGrade ? ` · ${m.energyGrade} 級` : " · 級數待核實"} · ${m.channel.name}`}
                 netPrice={computeTco(m).netPrice}
-                netLabel="補助後淨價"
+                netLabel="補助後實際付"
               />
             ))}
           </div>
@@ -131,7 +131,7 @@ export default function ModelsIndexPage() {
                 title={`${m.series} ${m.model}`}
                 sub={`${m.liters}L · ${m.doorType}${m.energyGrade ? ` · ${m.energyGrade} 級` : " · 級數待核實"} · ${m.channel.name}`}
                 netPrice={computeFridgeTco(m).netPrice}
-                netLabel="補助後淨價"
+                netLabel="補助後實際付"
               />
             ))}
           </div>

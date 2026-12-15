@@ -49,7 +49,7 @@ function Shell({ children, footnote }: { children: React.ReactNode; footnote: st
   return (
     <div className="-mx-4 bg-[#111111] px-4 py-6 text-white sm:-mx-6 sm:px-6 lg:mx-0 lg:px-8">
       <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#D4AF37]">
-        總持有成本 · 先算清楚再買
+        買下去之後，總共要花多少
       </p>
       <div className="mt-2">{children}</div>
       <p className="mt-4 text-xs leading-relaxed text-white/50">{footnote}</p>
@@ -86,7 +86,7 @@ export function FridgeTcoBlock({ model }: { model: FridgeModel }) {
         sub={tco.taxRefund > 0 ? refundTier : "3 級以上不適用"}
         value={tco.taxRefund > 0 ? `− NT$ ${formatTwd(tco.taxRefund)}` : "—"}
       />
-      <Row label="補助後淨價" value={`NT$ ${formatTwd(tco.netPrice)}`} strong countValue={tco.netPrice} />
+      <Row label="補助後實際付的錢" value={`NT$ ${formatTwd(tco.netPrice)}`} strong countValue={tco.netPrice} />
       <Row
         label="預估年電費"
         sub={
@@ -97,7 +97,7 @@ export function FridgeTcoBlock({ model }: { model: FridgeModel }) {
         value={tco.yearlyPowerCost != null ? `NT$ ${formatTwd(tco.yearlyPowerCost)} / 年` : "待核實"}
       />
       {tco.tenYearTotal != null ? (
-        <Row label="10 年總持有成本" sub="淨價＋10 年電費" value={`NT$ ${formatTwd(tco.tenYearTotal)}`} />
+        <Row label="10 年總共花多少" sub="實際付的錢＋10 年電費" value={`NT$ ${formatTwd(tco.tenYearTotal)}`} />
       ) : null}
     </Shell>
   );
@@ -135,7 +135,7 @@ export function WasherTcoBlock({ model }: { model: WasherModel }) {
         value={tco.yearlyPowerCost != null ? `NT$ ${formatTwd(tco.yearlyPowerCost)} / 年` : "待核實"}
       />
       {tco.tenYearTotal != null ? (
-        <Row label="10 年總持有成本" sub="入手總價＋10 年洗程電費（不含烘乾與水費）" value={`NT$ ${formatTwd(tco.tenYearTotal)}`} />
+        <Row label="10 年總共花多少" sub="入手總價＋10 年洗程電費（不含烘乾與水費）" value={`NT$ ${formatTwd(tco.tenYearTotal)}`} />
       ) : null}
     </Shell>
   );
@@ -156,13 +156,13 @@ export function DehumidifierTcoBlock({ model }: { model: DehumidifierModel }) {
         sub={tco.refundEligible ? `${refundTier} · 新制 ${model.energyGrade} 級適用` : "新制 3 級不適用"}
         value={tco.taxRefund > 0 ? `− NT$ ${formatTwd(tco.taxRefund)}` : "—"}
       />
-      <Row label="退稅後淨價" value={`NT$ ${formatTwd(tco.netPrice)}`} strong countValue={tco.netPrice} />
+      <Row label="退稅後實際付的錢" value={`NT$ ${formatTwd(tco.netPrice)}`} strong countValue={tco.netPrice} />
       <Row
         label="預估年電費"
         sub={`標示年耗電約 ${formatTwd(model.annualKwh)} 度 × ${ELECTRICITY_RATE} 元`}
         value={`NT$ ${formatTwd(tco.annualCost)} / 年`}
       />
-      <Row label="10 年總持有成本" sub="淨價＋10 年電費" value={`NT$ ${formatTwd(tco.tenYearCost)}`} />
+      <Row label="10 年總共花多少" sub="實際付的錢＋10 年電費" value={`NT$ ${formatTwd(tco.tenYearCost)}`} />
     </Shell>
   );
 }

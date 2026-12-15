@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Home365 家電研究室",
   tagline: "買家電，先算清楚。",
   description:
-    "冷氣、冰箱、洗衣機、電視、除濕機選購計算器與型號庫：坪數噸數、補助退稅、安裝加價、總持有成本一次算清。",
+    "買冷氣、冰箱、洗衣機、電視、除濕機、空氣清淨機之前，先算坪數、補助、安裝加價和往後幾年的電費，算清楚再下單。",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://jazzhome.pages.dev",
   locale: "zh-TW",
   author: "Home365 家電研究室",

@@ -41,7 +41,7 @@ export default function WashingMachineCalculatorPage() {
             洗衣機容量與選型決策器
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
-            依同住人口數、換洗被單頻率與陽台曬衣環境，試算建議最低洗衣公斤數（kg），並提供滾筒洗脫烘 vs 直立變頻客觀決策。
+            幾個人洗、常不常洗被單、陽台通不通風，算出要買幾公斤，再看直立式和洗脫烘哪種適合你家。
           </p>
         </div>
 

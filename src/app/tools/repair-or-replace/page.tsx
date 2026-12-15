@@ -40,7 +40,7 @@ export default function RepairOrReplacePage() {
             家電修還是換決策器
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
-            家電故障時，把已使用年數、維修報價和同級新機價格放在一起算，看看這次維修大概划不划算。結果是參考，實際狀況仍以你的使用情形與報價為準。
+            家電壞了先別急著換新的。把用了幾年、修理要多少錢、新機多少錢填進去，看這次修理划不划算。
           </p>
         </div>
 

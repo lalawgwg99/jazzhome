@@ -13,9 +13,9 @@ import { buildMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
 import { SCRAP_SUBSIDY } from "@/lib/site-data";
 
 export const metadata = buildMetadata({
-  title: "家電選購與施工評估計算器手帳",
+  title: "家電計算器：買之前先算一遍",
   description:
-    "冷氣坪數噸數試算、10大施工檢核表、電視觀看距離、冰箱容量公升數、洗衣機公斤數選型決策器。免登入，解決選購家電不知怎麼挑的焦慮。",
+    "冷氣幾坪買多大、安裝會多收多少、冰箱幾公升、洗衣機幾公斤、電視幾吋，填數字就出結果，不用登入。",
   path: "/tools",
   keywords: ["家電計算器", "冷氣坪數計算", "電視距離計算", "冰箱容量試算", "洗衣機公斤數", "施工檢核表"],
 });
@@ -54,15 +54,15 @@ export default function ToolsPage() {
 
           <div className="mt-4 max-w-3xl">
             <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
-              ✦ 2026 全站選購計算器
+              買家電，先算清楚
             </p>
 
             <h1 className="mt-3 font-serif text-[32px] font-bold leading-[1.3] text-[#111111] sm:text-[40px]">
-              家電選購與施工評估計算器
+              買家電前，先算一遍
             </h1>
 
             <p className="mt-3 text-base leading-relaxed text-[#555555]">
-              買家電，先算清楚。先用計算器精準試算規格與 2026 政府節能補助，再用檢核表核對安裝加價行情，把預算精準花在刀口上。
+              不知道該買多大、會被多收多少、補助能領多少？挑一支計算器，填你家的數字，答案就出來了。
             </p>
             <p className="mt-2 text-base leading-relaxed text-[#777777]">
               汰舊換新補助購買期限至 {SCRAP_SUBSIDY.purchaseDeadline}、申請至 {SCRAP_SUBSIDY.applyDeadline}，{SCRAP_SUBSIDY.quotaNote}，詳見{" "}
@@ -100,7 +100,7 @@ export default function ToolsPage() {
                   {tool.description}
                 </p>
                 <p className="mt-2.5 text-base font-bold text-[#8C6438] transition-colors group-hover:text-[#A67C52]">
-                  開啟試算 →
+                  開始算 →
                 </p>
               </div>
             </Link>
