@@ -204,7 +204,7 @@ export const AC_MODELS: AcModel[] = [
     slug: "panasonic-cs-vx36fa2",
     brandId: "panasonic",
     brandName: "國際牌",
-    series: "VX 極致旗艦",
+    series: "VX 系列",
     tier: "flagship",
     indoorModel: "CS-VX36FA2",
     outdoorModel: "CU-UX36FHA2",
@@ -299,7 +299,7 @@ export const AC_MODELS: AcModel[] = [
     registrationNo: "ACN1-113-2315",
     pros: ["CSPF 8.08，年耗電約 529 度，省電第一梯隊", "內建雲端模組，凍結洗淨"],
     cons: ["通路券後價波動大，定價 $55,980"],
-    bestFor: "極致省電＋智慧控制都要的人",
+    bestFor: "在意省電和智慧控制的人",
     sources: "能源署登錄 ACN1-113-2315；PChome／蝦皮直營商品頁 2026-12-09 查價",
   },
   {
@@ -604,7 +604,7 @@ export const AC_MODELS: AcModel[] = [
     registrationNo: "ACN1-113-0327",
     pros: ["CSPF 6.75 台系品牌中最高", "高效沼氣防護 2.0，排水管硫化氫腐蝕對策"],
     cons: ["通路價差逾 $10,000，要比價"],
-    bestFor: "台系省電首選",
+    bestFor: "想買台系品牌、在意省電的人",
     sources: "能源署登錄 ACN1-113-0327；蝦皮直營商品頁 2026-12-09 查價",
   },
   {
