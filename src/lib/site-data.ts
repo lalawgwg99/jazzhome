@@ -5,7 +5,7 @@
  */
 
 export const SITE_VERIFICATION = {
-  lastVerifiedDate: "2026-12-14",
+  lastVerifiedDate: "2026-12-16",
   sourcesSummary: "經濟部能源署、財政部、各品牌官方保固頁",
 } as const;
 
@@ -176,9 +176,9 @@ export const AC_INSTALL_FEES = {
       id: "copper-23",
       item: "銅管超出 5 米（2分3分管）",
       spec: "小台冷氣（2.2～3.6kW）用的管徑，標準安裝含 5 米，超過才算",
-      price: "約 $300 ～ $450 / 米",
+      price: "約 $300 ～ $500 / 米",
       minPrice: 300,
-      maxPrice: 450,
+      maxPrice: 500,
       unit: "米",
     },
     {
