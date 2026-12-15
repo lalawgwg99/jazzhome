@@ -64,7 +64,7 @@ export function AcBrandSelector() {
           {[
             { id: "all" as const, label: "全部（10大品牌）" },
             { id: "split" as const, label: "分離式（10品牌）" },
-            { id: "window" as const, label: "窗型冷氣（5大品牌）" },
+            { id: "window" as const, label: "窗型冷氣（6 大品牌）" },
           ].map((opt) => (
             <button
               key={opt.id}

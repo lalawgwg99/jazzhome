@@ -29,7 +29,7 @@ export const metadata = buildMetadata({
 export default function AcBrandMatrixPage() {
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: "首頁", path: "/" },
-    { name: "試算工具總覽", path: "/tools" },
+    { name: "計算器", path: "/tools" },
     { name: "10 個冷氣品牌怎麼比", path: "/tools/ac-brand-matrix" },
   ]);
 
@@ -43,7 +43,7 @@ export default function AcBrandMatrixPage() {
           </Link>
           <span>/</span>
           <Link href="/tools" className="inline-flex min-h-[44px] items-center hover:text-[#A67C52] transition-colors">
-            試算工具總覽
+            計算器
           </Link>
           <span>/</span>
           <span className="text-[#111111] font-semibold">冷氣品牌怎麼比</span>

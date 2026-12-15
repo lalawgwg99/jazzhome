@@ -60,7 +60,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
 
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: "首頁", path: "/" },
-    { name: `${category.name}怎麼選`, path: `/topics/${slug}` },
+    { name: `${category.shortName}怎麼選`, path: `/topics/${slug}` },
   ]);
 
   return (
@@ -75,7 +75,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
               首頁
             </Link>
             <span>/</span>
-            <span className="text-[#111111] font-semibold">{category.name}怎麼選</span>
+            <span className="text-[#111111] font-semibold">{category.shortName}怎麼選</span>
           </nav>
 
           <div className="mt-5 flex items-start gap-4 sm:gap-6">

@@ -6,6 +6,9 @@ import {
   DehumidifierSizeChart,
   InstallQuoteChart,
   InverterFixedChart,
+  HeatingCostChart,
+  FridgeInverterChart,
+  WasherDryerCapacityChart,
 } from "@/components/PlainCharts";
 import { ProductRecommendations } from "@/components/ProductRecommendations";
 import {
@@ -93,7 +96,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: "首頁", path: "/" },
-    { name: category.name, path: `/topics/${category.slug}` },
+    { name: category.shortName, path: `/topics/${category.slug}` },
     { name: article.title, path: `/blog/${slug}` },
   ]);
 
@@ -112,7 +115,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
             href={`/topics/${category.slug}`}
             className="hover:text-[#111111] transition-colors"
           >
-            {category.name}
+            {category.shortName}
           </Link>
           <span>/</span>
           <span className="text-[#111111] font-semibold truncate max-w-[200px] sm:max-w-none">
@@ -125,7 +128,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#777777]">
             <span className="flex items-center gap-1.5 font-semibold tracking-[0.12em] text-[#8C6438]">
               <CategoryIconComp size={14} className="text-[#A67C52]" />
-              <span>{category.name}研究</span>
+              <span>{category.shortName}</span>
             </span>
             <span>·</span>
             <time dateTime={article.publishedAt}>{article.publishedAt}</time>
@@ -262,6 +265,18 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
               {article.slug === "dehumidifier-buying-guide-2026" && idx === 0 && (
                 <DehumidifierSizeChart />
+              )}
+
+              {article.slug === "ac-winter-heating-cost-calculation" && idx === 0 && (
+                <HeatingCostChart />
+              )}
+
+              {article.slug === "refrigerator-inverter-vs-fixed-frequency-power-guide" && idx === 0 && (
+                <FridgeInverterChart />
+              )}
+
+              {article.slug === "washer-dryer-not-drying-troubleshooting" && idx === 0 && (
+                <WasherDryerCapacityChart />
               )}
 
               {/* Callout rendering — color block, full-bleed on mobile */}

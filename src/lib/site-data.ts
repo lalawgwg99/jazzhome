@@ -174,8 +174,8 @@ export const AC_INSTALL_FEES = {
   items: [
     {
       id: "copper-23",
-      item: "超出標準銅管 (2分3分)",
-      spec: "適用 2.2kW ~ 3.6kW，標準安裝含 5 米",
+      item: "銅管超出 5 米（2分3分管）",
+      spec: "小台冷氣（2.2～3.6kW）用的管徑，標準安裝含 5 米，超過才算",
       price: "約 $300 ～ $450 / 米",
       minPrice: 300,
       maxPrice: 450,
@@ -183,8 +183,8 @@ export const AC_INSTALL_FEES = {
     },
     {
       id: "copper-245",
-      item: "超出標準銅管 (2分4分/5分)",
-      spec: "適用 4.1kW ~ 7.1kW+",
+      item: "銅管超出 5 米（2分4分／5分管）",
+      spec: "大台冷氣（4.1kW 以上）用的管徑，超過 5 米才算",
       price: "約 $450 ～ $600 / 米",
       minPrice: 450,
       maxPrice: 600,
@@ -192,8 +192,8 @@ export const AC_INSTALL_FEES = {
     },
     {
       id: "bracket-galvanized",
-      item: "室外機安裝架 (鍍鋅 A 架)",
-      spec: "標準 A 架",
+      item: "室外機鐵架（鍍鋅）",
+      spec: "室外機沒地方放、要掛在外牆時用",
       price: "約 $1,000 ～ $1,500 / 組",
       minPrice: 1000,
       maxPrice: 1500,
@@ -201,8 +201,8 @@ export const AC_INSTALL_FEES = {
     },
     {
       id: "bracket-stainless",
-      item: "室外機安裝架 (不鏽鋼)",
-      spec: "豪華懸臂架，耐用不易鏽",
+      item: "室外機鐵架（不鏽鋼）",
+      spec: "比較不易生鏽，價格比鍍鋅高",
       price: "約 $2,500 ～ $3,500 / 組",
       minPrice: 2500,
       maxPrice: 3500,
@@ -210,8 +210,8 @@ export const AC_INSTALL_FEES = {
     },
     {
       id: "rc-drilling",
-      item: "RC 鋼筋水泥洗洞",
-      spec: "厚度 15~20cm 內",
+      item: "牆壁洗洞",
+      spec: "在鋼筋水泥牆鑽孔讓管線通過，牆厚 15～20cm 內",
       price: "約 $800 ～ $1,500 / 洞",
       minPrice: 800,
       maxPrice: 1500,
@@ -219,8 +219,8 @@ export const AC_INSTALL_FEES = {
     },
     {
       id: "drain-pump",
-      item: "加裝微電腦排水泵浦",
-      spec: "含電源線與排水軟管",
+      item: "排水泵浦",
+      spec: "排水沒辦法自然往下流時，把水打出去的小馬達",
       price: "約 $1,500 ～ $2,500 / 台",
       minPrice: 1500,
       maxPrice: 2500,
@@ -229,7 +229,7 @@ export const AC_INSTALL_FEES = {
     {
       id: "power-cable",
       item: "電源線延長",
-      spec: "視線徑粗細而定",
+      spec: "插座離冷氣太遠要拉線，價格看線材粗細",
       price: "約 $80 ～ $150 / 米",
       minPrice: 80,
       maxPrice: 150,
@@ -238,7 +238,7 @@ export const AC_INSTALL_FEES = {
     {
       id: "drain-pipe",
       item: "排水管延長",
-      spec: "軟管",
+      spec: "排水軟管要拉比較長時計算",
       price: "約 $50 ～ $100 / 米",
       minPrice: 50,
       maxPrice: 100,
@@ -246,8 +246,8 @@ export const AC_INSTALL_FEES = {
     },
     {
       id: "pipe-trunking",
-      item: "化妝管槽 (管路飾蓋)",
-      spec: "保護管線、美觀防風化",
+      item: "化妝管槽（管線外蓋）",
+      spec: "把外露管線包起來，比較好看也防曬",
       price: "約 $500 ～ $1,000 / 米",
       minPrice: 500,
       maxPrice: 1000,
@@ -256,7 +256,7 @@ export const AC_INSTALL_FEES = {
     {
       id: "remove-old-ac",
       item: "拆舊機",
-      spec: "舊分離式拆除工資，非回收費",
+      spec: "把舊冷氣拆下來的工資，和回收是兩回事",
       price: "約 $1,500 ～ $3,500 / 次",
       minPrice: 1500,
       maxPrice: 3500,
@@ -264,8 +264,8 @@ export const AC_INSTALL_FEES = {
     },
     {
       id: "hazard-install",
-      item: "外牆危險施工費",
-      spec: "外牆無站立點/需吊掛",
+      item: "外牆施工費",
+      spec: "外牆沒地方站、需要吊掛施工時計算",
       price: "約 $1,000 ～ $4,000 / 次",
       minPrice: 1000,
       maxPrice: 4000,

@@ -389,7 +389,7 @@ NT$ {totalGovSavings.toLocaleString()}
 <div className="flex items-baseline justify-between gap-2 border-t border-white/10 pt-3">
 <span className="text-stone-300">銅管要多粗（超出標準長度時，每米這樣算）</span>
 <span className="text-right font-mono font-semibold text-[#D4AF37]">
-{matchedCopperFee.item.replace("超出標準銅管 ", "")}（{matchedCopperFee.price}）
+{matchedCopperFee.item.replace("銅管超出 5 米", "銅管超出")}（{matchedCopperFee.price}）
 </span>
 </div>
 </div>

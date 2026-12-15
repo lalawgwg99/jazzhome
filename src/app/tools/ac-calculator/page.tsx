@@ -16,7 +16,7 @@ export const metadata = buildMetadata({
 export default function AcCalculatorPage() {
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: "首頁", path: "/" },
-    { name: "選購計算器總覽", path: "/tools" },
+    { name: "計算器", path: "/tools" },
     { name: "冷氣坪數與噸數計算器", path: "/tools/ac-calculator" },
   ]);
 
@@ -30,7 +30,7 @@ export default function AcCalculatorPage() {
           </Link>
           <span>/</span>
           <Link href="/tools" className="hover:text-[#A67C52] transition-colors">
-            選購計算器總覽
+            計算器
           </Link>
           <span>/</span>
           <span className="text-[#111111] font-semibold">冷氣坪數與噸數</span>

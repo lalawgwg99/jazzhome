@@ -97,7 +97,7 @@ export function FridgeRecommendations({ liters }: { liters: number }) {
       )}
       <AffiliateDisclosure className="mt-2" />
       <p className="mt-1 text-xs leading-relaxed text-[#8E8E93]">
-        推薦先過規格：容量不足的機種不推；同預算帶以補助後淨價最低者優先（1 級優先）。售價為查價日通路價，補助與退稅須符合當期辦法，不保證領得到。
+        怎麼挑的：容量不夠的先排除；同樣大小裡，扣掉補助退稅後入手最便宜的排前面（1 級優先）。售價是查價那天的價格，各通路不同，實際以購買通路報價為準；補助退稅要符合規定，不保證領得到。
       </p>
     </section>
   );
@@ -184,7 +184,7 @@ export function WasherRecommendations({ kg }: { kg: number }) {
       )}
       <AffiliateDisclosure className="mt-2" />
       <p className="mt-1 text-xs leading-relaxed text-[#8E8E93]">
-        推薦先過規格：公斤數不足的機種不推；同預算帶以入手總價最低者優先。洗衣機不在補助與退稅範圍，售價為查價日通路價。
+        怎麼挑的：公斤數不夠的先排除；同樣大小裡入手總價最低的排前面。洗衣機沒有補助也沒有退稅，售價是查價那天的價格，各通路不同，實際以購買通路報價為準。
       </p>
     </section>
   );
@@ -268,7 +268,7 @@ export function DehumidifierRecommendations({ liters }: { liters: number }) {
       )}
       <AffiliateDisclosure className="mt-2" />
       <p className="mt-1 text-xs leading-relaxed text-[#8E8E93]">
-        推薦先過規格：容量不足的機種不推；同規格以新制 1 級優先、退稅後淨價最低者優先。除濕機沒有汰舊換新 $3,000 補助，售價為查價日通路價，退稅須符合當期辦法，不保證領得到。
+        怎麼挑的：容量不夠的先排除；同樣大小裡新制 1 級優先，再比扣掉退稅後的入手價。除濕機沒有汰舊換新 $3,000 補助，售價是查價那天的價格，各通路不同，實際以購買通路報價為準；退稅要符合規定，不保證領得到。
       </p>
     </section>
   );
@@ -354,7 +354,7 @@ export function AirPurifierRecommendations({ cadrLow, cadrHigh }: { cadrLow: num
       )}
       <AffiliateDisclosure className="mt-2" />
       <p className="mt-1 text-xs leading-relaxed text-[#8E8E93]">
-        推薦先過規格：CADR 未達建議下限的機種不推；同規格以 5 年總持有成本低者優先（濾網年成本查不到者排後）。空氣清淨機不在補助與退稅範圍，售價為查價日通路價，各通路報價不同，實際以購買通路報價為準。
+        怎麼挑的：強度（CADR）不夠的先排除；同樣大小裡，用 5 年總花費低的排前面（濾網成本查不到的排後面）。空氣清淨機沒有補助也沒有退稅，售價是查價那天的價格，各通路不同，實際以購買通路報價為準。
       </p>
     </section>
   );

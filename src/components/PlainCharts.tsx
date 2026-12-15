@@ -335,3 +335,111 @@ export function DehumidifierSizeChart() {
     </figure>
   );
 }
+
+/* ---------- 冷氣暖氣 vs 電暖器（數字讀暖氣專欄試算例） ---------- */
+
+export function HeatingCostChart() {
+  return (
+    <figure className="my-6 border-y border-black/[0.08] py-6">
+      <p className="font-serif text-xl font-bold text-[#111111]">
+        一眼看懂：暖一小時，冷氣和電暖器差多少錢
+      </p>
+      <p className="mt-1.5 text-sm leading-[1.8] text-[#777777]">
+        本篇試算例：同樣輸出 3.6kW 熱量，冷氣暖房 COP 4（用 1 度電搬進約 4 度熱量），電價用台電非夏月每度 3.13 元。實際金額看你家電價落在哪一級、天氣多冷。
+      </p>
+      <div className="mt-6">
+        <BarGroup
+          title="一小時電費"
+          hint="越短越省"
+          unit="元/小時"
+          values={[
+            { label: "冷氣開暖氣", value: 2.8 },
+            { label: "電阻式電暖器", value: 11.3 },
+          ]}
+          format={(v) => v.toFixed(1)}
+        />
+      </div>
+      <figcaption className="mt-5 text-sm leading-[1.8] text-[#555555]">
+        這個試算例冷氣暖氣約 2.8 元／小時、電暖器約 11.3 元／小時。寒流很冷又潮濕時，冷氣暖房能力會下降、還會暫停除霜，差距會縮小。
+      </figcaption>
+    </figure>
+  );
+}
+
+/* ---------- 冰箱變頻 vs 定頻年耗電（數字讀冰箱變頻專欄標示例） ---------- */
+
+export function FridgeInverterChart() {
+  return (
+    <figure className="my-6 border-y border-black/[0.08] py-6">
+      <p className="font-serif text-xl font-bold text-[#111111]">
+        一眼看懂：同樣大小冰箱，一年用電差多少
+      </p>
+      <p className="mt-1.5 text-sm leading-[1.8] text-[#777777]">
+        本篇標示例：同為約 410 公升，1 級機年耗電 276 度、4 級機 360 度（能源署登錄標示值）。買之前看標示的「年耗電量」，不要只看幾級。
+      </p>
+      <div className="mt-6">
+        <BarGroup
+          title="一年用電"
+          hint="越短越省"
+          unit="度/年"
+          values={[
+            { label: "1 級機", value: 276 },
+            { label: "4 級機", value: 360 },
+          ]}
+          format={(v) => formatTwd(v)}
+        />
+      </div>
+      <figcaption className="mt-5 text-sm leading-[1.8] text-[#555555]">
+        一年差 84 度，約 263～356 元；用 10 年約差 2,630～3,560 元。實際電費看你家電價落在哪一級。
+      </figcaption>
+    </figure>
+  );
+}
+
+/* ---------- 洗脫烘洗衣 vs 烘衣容量（數字讀烘不乾專欄官方標示例） ---------- */
+
+export function WasherDryerCapacityChart() {
+  const rows = [
+    { label: "洗衣 12 公斤", wash: 12, dry: 6 },
+    { label: "洗衣 17 公斤", wash: 17, dry: 10 },
+    { label: "洗衣 11 公斤", wash: 11, dry: 8 },
+  ];
+  const max = 17;
+  return (
+    <figure className="my-6 border-y border-black/[0.08] py-6">
+      <p className="font-serif text-xl font-bold text-[#111111]">
+        一眼看懂：能洗幾公斤，不等於能烘幾公斤
+      </p>
+      <p className="mt-1.5 text-sm leading-[1.8] text-[#777777]">
+        官方標示例：深色是能烘的公斤數，淺色是能洗的公斤數。照洗衣量塞滿烘，熱風穿不透，就容易烘不乾。
+      </p>
+      <div className="mt-6 space-y-3">
+        {rows.map((r) => (
+          <div
+            key={r.label}
+            className="grid grid-cols-[128px_1fr_auto] items-center gap-2.5 sm:grid-cols-[170px_1fr_auto] sm:gap-3"
+          >
+            <span className="text-sm font-semibold text-[#333333]">{r.label}</span>
+            <span className="relative block h-7 bg-[#F3EFE9]">
+              <span
+                className="absolute top-0 block h-full bg-[#E4DCCF]"
+                style={{ width: `${(r.wash / max) * 100}%` }}
+              />
+              <span
+                className="absolute top-0 block h-full bg-[#A67C52]"
+                style={{ width: `${(r.dry / max) * 100}%` }}
+              />
+            </span>
+            <span className="font-mono text-sm font-bold text-[#111111]">
+              烘 {r.dry}
+              <span className="ml-0.5 text-xs font-normal text-[#777777]">公斤</span>
+            </span>
+          </div>
+        ))}
+      </div>
+      <figcaption className="mt-5 text-sm leading-[1.8] text-[#555555]">
+        烘乾上限約是洗衣上限的 50%～73%，毛毯、大件行程還會再降。買之前先看烘乾公斤數夠不夠你家用。
+      </figcaption>
+    </figure>
+  );
+}

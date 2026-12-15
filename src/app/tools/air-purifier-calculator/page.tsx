@@ -15,7 +15,7 @@ export const metadata = buildMetadata({
 export default function AirPurifierCalculatorPage() {
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: "首頁", path: "/" },
-    { name: "選購計算器總覽", path: "/tools" },
+    { name: "計算器", path: "/tools" },
     { name: "空氣清淨機坪數與 CADR 試算器", path: "/tools/air-purifier-calculator" },
   ]);
 
@@ -29,7 +29,7 @@ export default function AirPurifierCalculatorPage() {
           </Link>
           <span>/</span>
           <Link href="/tools" className="hover:text-[#A67C52] transition-colors">
-            選購計算器總覽
+            計算器
           </Link>
           <span>/</span>
           <span className="text-[#111111] font-semibold">清淨機 CADR 試算</span>

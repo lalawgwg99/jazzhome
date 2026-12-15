@@ -102,7 +102,7 @@ export function ModelRecommendations({ suggestedKw }: { suggestedKw: number }) {
       )}
       <AffiliateDisclosure className="mt-4" />
       <p className="mt-1 text-xs leading-relaxed text-[#8E8E93]">
-        推薦先過規格：額定 kW 不足的機種不推；同級以補助後淨價排序，分潤不影響入選。售價為查價日通路價，實際以通路頁面為準。
+        怎麼挑的：大小（kW）不夠的先排除；同樣大小裡，扣掉補助退稅後入手最便宜的排前面。售價是查價那天的價格，各通路不同，實際以購買通路報價為準。
       </p>
     </div>
   );

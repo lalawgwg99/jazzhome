@@ -15,7 +15,7 @@ export const metadata = buildMetadata({
 export default function AcInstallChecklistPage() {
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: "首頁", path: "/" },
-    { name: "選購計算器總覽", path: "/tools" },
+    { name: "計算器", path: "/tools" },
     { name: "冷氣安裝施工檢核表", path: "/tools/ac-install-checklist" },
   ]);
 
@@ -29,7 +29,7 @@ export default function AcInstallChecklistPage() {
           </Link>
           <span>/</span>
           <Link href="/tools" className="hover:text-[#A67C52] transition-colors">
-            選購計算器總覽
+            計算器
           </Link>
           <span>/</span>
           <span className="text-[#111111] font-semibold">冷氣安裝檢核</span>

@@ -15,7 +15,7 @@ export const metadata = buildMetadata({
 export default function TvDistancePage() {
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: "首頁", path: "/" },
-    { name: "選購計算器總覽", path: "/tools" },
+    { name: "計算器", path: "/tools" },
     { name: "電視觀看距離計算器", path: "/tools/tv-distance" },
   ]);
 
@@ -29,7 +29,7 @@ export default function TvDistancePage() {
           </Link>
           <span>/</span>
           <Link href="/tools" className="hover:text-[#A67C52] transition-colors">
-            選購計算器總覽
+            計算器
           </Link>
           <span>/</span>
           <span className="text-[#111111] font-semibold">電視觀看距離</span>

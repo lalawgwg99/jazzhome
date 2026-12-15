@@ -49,7 +49,7 @@ export default function ToolsPage() {
               首頁
             </Link>
             <span>/</span>
-            <span className="text-[#111111] font-semibold">選購計算器總覽</span>
+            <span className="text-[#111111] font-semibold">計算器</span>
           </nav>
 
           <div className="mt-4 max-w-3xl">
