@@ -6,29 +6,29 @@ import { AC_BRANDS, type BrandTier } from "@/lib/brands";
 
 const COMPARISON_ROWS = [
   {
-    item: "室內運轉噪音",
-    split: "極度安靜 (約 19 ～ 26 dB，壓縮機在外牆)",
-    window: "壓縮機在同機身，稍有運轉聲 (約 38 ～ 48 dB)",
+    item: "室內吵不吵（dB 是聲音大小，數字越小越安靜）",
+    split: "比較安靜（約 19～26 dB，壓縮機在室外）",
+    window: "壓縮機就在同一台裡，聲音比較明顯（約 38～48 dB）",
   },
   {
-    item: "省電能效 CSPF",
-    split: "最高 (CSPF 達 6.5 ～ 7.42 一級能效)",
-    window: "變頻一級約 CSPF 5.0 ～ 6.0，定頻較耗電",
+    item: "省不省電（CSPF 是省電成績，數字越高越省電）",
+    split: "分離式通常比較省電（CSPF 可到 6.5～7.42，1 級能效）",
+    window: "變頻 1 級約 CSPF 5.0～6.0；定頻是開開停停那種，比較耗電",
   },
   {
-    item: "施工與安裝要求",
-    split: "需室外機陽台平台、洗洞、拉銅管與抽真空",
-    window: "只要有窗型冷氣孔，塞入固定封板即可",
+    item: "安裝麻不麻煩",
+    split: "要有放室外機的地方，還要洗洞、拉銅管、抽真空",
+    window: "只要牆上有窗型冷氣的洞，塞進去固定好就可以",
   },
   {
-    item: "故障與漏水風險",
-    split: "排水管需確保下坡斜度，否則室內滲水",
-    window: "冷凝水直接流向戶外，機體結構極為耐操",
+    item: "以後容易出什麼問題",
+    split: "排水管沒斜好，室內可能會漏水",
+    window: "水直接往外流，構造簡單、比較耐用",
   },
   {
-    item: "推薦適用空間",
-    split: "新成屋、臥室睡眠空間、客餐廳、大樓住宅",
-    window: "老公寓無外機平台、租屋套房、舊窗型孔無痛換新",
+    item: "適合哪種房子",
+    split: "新房子、臥室、客餐廳、大樓",
+    window: "老公寓沒地方放室外機、租屋套房、原本就有窗型洞的房間",
   },
 ];
 
@@ -51,13 +51,13 @@ export function AcBrandSelector() {
       {/* Type decision + filters — open layout */}
       <div>
         <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
-          型態選購決策
+          先選型態
         </span>
         <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
           分離式 vs 窗型冷氣：你家適合哪種？
         </h2>
         <p className="mt-2 max-w-2xl text-base leading-relaxed text-[#555555]">
-          分離式極度靜音且能效最高；窗型冷氣結構耐用、免拉長銅管，適合老屋已有窗型孔或大樓無外機平台空間。
+          分離式比較安靜也比較省電；窗型不用拉長銅管，適合老屋已有窗型洞、或大樓沒地方放室外機的房子。
         </p>
 
         <div className="mt-5 flex flex-wrap gap-2">
@@ -84,14 +84,14 @@ export function AcBrandSelector() {
         {/* Tier Filter */}
         <div className="mt-6 border-t border-black/[0.08] pt-5">
           <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
-            品牌級距
+            品牌分組（級距就是依價格和定位分的那幾組）
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {[
-              { id: "all", label: "全部級距" },
-              { id: "flagship_japan", label: "日系一線頂級（大金/國際/日立/三菱重工/富士通）" },
-              { id: "smart_korean", label: "韓系美型智慧（LG）" },
-              { id: "value_taiwan", label: "台灣國民超值（禾聯/東元/聲寶/奇美）" },
+              { id: "all", label: "全部品牌" },
+              { id: "flagship_japan", label: "日系品牌（大金/國際/日立/三菱重工/富士通）" },
+              { id: "smart_korean", label: "韓系品牌（LG）" },
+              { id: "value_taiwan", label: "台灣品牌（禾聯/東元/聲寶/奇美）" },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -114,14 +114,14 @@ export function AcBrandSelector() {
       <div>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#777777]">
-            共篩選出 {filteredBrands.length} 個台灣主流品牌
+            符合條件的有 {filteredBrands.length} 個品牌
           </p>
-          <span className="text-sm text-[#777777]">點擊品牌列展開系列型號與優缺點</span>
+          <span className="text-sm text-[#777777]">點品牌那一列，看系列和優缺點</span>
         </div>
 
         {filteredBrands.length === 0 ? (
           <p className="mt-8 text-base text-[#555555]">
-            這個篩選組合目前沒有品牌，換個型態或級距看看。
+            這個組合目前沒有品牌，換個型態或分組看看。
           </p>
         ) : (
           <div className="mt-2 divide-y divide-black/[0.08] border-t border-black/[0.08]">
@@ -156,7 +156,7 @@ export function AcBrandSelector() {
 
                     <div className="shrink-0 text-right">
                       <span className="block font-mono text-sm font-bold text-[#A67C52]">
-                        {brand.marketPriceRange}
+                        參考價 {brand.marketPriceRange}
                       </span>
                       <span className="mt-0.5 block text-xs text-[#777777]">
                         全機 {brand.warranty.allParts}・壓縮機 {brand.warranty.compressor}
@@ -173,13 +173,13 @@ export function AcBrandSelector() {
                       {/* Types + CSPF */}
                       <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
                         <p>
-                          <span className="font-semibold text-[#111111]">提供型態：</span>
+                          <span className="font-semibold text-[#111111]">有賣哪種：</span>
                           <span className="text-[#555555]">
                             {brand.typesSupported === "both"
-                              ? "分離式冷氣 · 窗型冷氣"
+                              ? "分離式和窗型都有"
                               : brand.typesSupported === "split"
-                              ? "僅分離式機種"
-                              : "僅窗型機種"}
+                              ? "只有分離式"
+                              : "只有窗型"}
                           </span>
                         </p>
                         <span className="font-mono text-sm text-[#777777]">
@@ -190,7 +190,7 @@ export function AcBrandSelector() {
                       {/* Warranty */}
                       <div>
                         <p className="text-base font-bold text-[#111111]">
-                          保固年限（2026 年購買）：全機 {brand.warranty.allParts}・壓縮機 {brand.warranty.compressor}
+                          保固幾年（2026 年買的話）：全機 {brand.warranty.allParts}・壓縮機 {brand.warranty.compressor}（壓縮機是負責變冷的主要零件）
                         </p>
                         <p className="mt-1 text-sm leading-relaxed text-[#555555]">
                           {brand.warranty.note}
@@ -200,7 +200,7 @@ export function AcBrandSelector() {
                       {/* Split series — rows */}
                       <div>
                         <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
-                          分離式主力系列
+                          分離式主要系列
                         </p>
                         <div className="mt-2 divide-y divide-black/[0.08]">
                           {brand.splitSeries.map((s, idx) => (
@@ -224,7 +224,7 @@ export function AcBrandSelector() {
                       {brand.windowSeries && (
                         <div>
                           <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
-                            窗型冷氣主力系列
+                            窗型主要系列
                           </p>
                           <div className="mt-2 divide-y divide-black/[0.08]">
                             {brand.windowSeries.map((w, idx) => (
@@ -245,7 +245,7 @@ export function AcBrandSelector() {
                       <div className="grid gap-8 border-t border-black/[0.08] pt-5 sm:grid-cols-2">
                         <div>
                           <p className="text-base font-bold text-[#047857]">
-                            ✓ 核心優點
+                            ✓ 優點
                           </p>
                           <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-[#065F46]">
                             {brand.pros.map((p, idx) => (
@@ -256,7 +256,7 @@ export function AcBrandSelector() {
 
                         <div>
                           <p className="text-base font-bold text-[#B45309]">
-                            ⚠️ 購買注意點
+                            ⚠️ 買之前要知道
                           </p>
                           <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-[#92400E]">
                             {brand.cons.map((c, idx) => (
@@ -272,7 +272,7 @@ export function AcBrandSelector() {
                           href="/tools/ac-calculator"
                           className="inline-flex min-h-[44px] items-center font-bold text-[#111111] transition-colors hover:text-[#A67C52]"
                         >
-                          試算此品牌建議噸數與補助 →
+                          算我家要買多大台、能領多少補助 →
                         </Link>
                       </div>
                     </div>
@@ -287,13 +287,13 @@ export function AcBrandSelector() {
       {/* Split vs Window comparison */}
       <div className="border-t border-black/[0.08] pt-10">
         <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
-          深入解析
+          慢慢看這裡
         </span>
         <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
-          分離式 vs 窗型冷氣 完整實務對照
+          分離式和窗型，一項一項比
         </h2>
         <p className="mt-2 text-base text-[#555555]">
-          從運轉噪音、省電 CSPF、安裝難度到老屋孔洞限制全盤比較
+          比聲音、省電、安裝麻不麻煩，還有老屋的洞能不能用。
         </p>
 
         {/* Desktop table */}
@@ -301,8 +301,8 @@ export function AcBrandSelector() {
           <thead>
             <tr className="border-b border-black/[0.12] font-bold text-[#111111]">
               <th className="py-3 pr-4 whitespace-nowrap">比較項目</th>
-              <th className="py-3 pr-4 text-[#A67C52]">分離式冷氣 (一對一 / 一對多)</th>
-              <th className="py-3 text-[#111111]">窗型冷氣 (變頻 / 定頻)</th>
+              <th className="py-3 pr-4 text-[#A67C52]">分離式（一台室外機配一台或多台室內機）</th>
+              <th className="py-3 text-[#111111]">窗型（變頻會自己調強弱、比較省電；定頻是開開停停）</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-black/[0.08] text-[#444444]">

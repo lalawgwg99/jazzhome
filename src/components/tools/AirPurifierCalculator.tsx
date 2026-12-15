@@ -8,9 +8,9 @@ type Scenario = "normal" | "allergy" | "pet";
 // 目標換氣次數 ACH：一般 4.8 為 AHAM 建議房間大小基準（AHAM 引述美國 EPA 建議）；
 // 過敏／寵物無官方 ACH 原文，為本站加嚴假設，頁面明示。
 const SCENARIO_OPTIONS: { id: Scenario; label: string; desc: string; achLow: number; achHigh: number }[] = [
-  { id: "normal", label: "一般日常", desc: "日常灰塵、PM2.5，門窗多半關閉使用", achLow: 4.0, achHigh: 4.8 },
-  { id: "allergy", label: "過敏族群", desc: "塵蟎、花粉敏感，想把換氣次數拉高（本站加嚴假設）", achLow: 5.0, achHigh: 6.0 },
-  { id: "pet", label: "養寵物", desc: "貓狗毛屑與異味，換氣次數再加嚴（本站加嚴假設）", achLow: 6.0, achHigh: 7.0 },
+  { id: "normal", label: "一般日常", desc: "日常灰塵和 PM2.5（空氣裡很細的髒東西），門窗多半關著用", achLow: 4.0, achHigh: 4.8 },
+  { id: "allergy", label: "過敏族群", desc: "對塵蟎、花粉敏感，想把空氣換得勤一點（拉高是本站建議，不是官方規定）", achLow: 5.0, achHigh: 6.0 },
+  { id: "pet", label: "養寵物", desc: "貓狗毛屑和異味多，空氣要換得更勤（拉高是本站建議，不是官方規定）", achLow: 6.0, achHigh: 7.0 },
 ];
 
 const CEILING_M = 2.7; // 樓高假設（本站假設，非官方數字）
@@ -35,7 +35,7 @@ export function AirPurifierCalculator() {
   const cnsCadr = round10(ping * 38);
 
   const buildReportText = () => {
-    return `\n房間坪數：${ping} 坪（室內實際使用面積，開放式空間合併計算）\n需求情境：${opt.label}（目標換氣次數每小時 ${opt.achLow}–${opt.achHigh} 次）\n算式：${ping} 坪 × 3.3058 m²/坪 × 樓高 ${CEILING_M}m × 換氣次數 ＝ 建議 CADR\n建議 CADR：約 ${cadrLow}–${cadrHigh} m³/h（換算 CASR 約 ${casrLow}–${casrHigh} cmm）\n對照：CNS 16098 適用面積公式（面積 m² ＝ CASR × 5.19）反推，${ping} 坪約需 CADR ${cnsCadr} m³/h。\n提醒：各品牌適用坪數的計算條件不同，本試算採 CNS 16098 與 AHAM 換氣基準，結果會比部分品牌標示嚴格；CADR／CASR 標示多為最高風速數值，日常低速淨化量較低。空氣清淨機不在住宅家電汰舊換新補助與貨物稅退稅範圍。`;
+    return `\n房間坪數：${ping} 坪（實際能用的面積，開放式空間一起算）\n家裡是什麼情況：${opt.label}（每小時把房間空氣處理 ${opt.achLow}–${opt.achHigh} 遍）\n怎麼算的：${ping} 坪 × 3.3058（1 坪等於幾平方公尺）× 樓高 ${CEILING_M} 公尺 × 每小時換氣次數 ＝ 建議 CADR（每小時能處理多少空氣，數字越大越強）\n建議買這麼強：約 ${cadrLow}–${cadrHigh} m³/h（換成台灣標章單位 CASR，約 ${casrLow}–${casrHigh} cmm）\n對照：用台灣 CNS 公式算，${ping} 坪大約需要 CADR ${cnsCadr} m³/h。\n提醒：各品牌寫的適用坪數算法不同，這個算法會比有些品牌寫的嚴格一點；標的數字多半是開最強風速時的值，日常開低速處理量比較少。空氣清淨機沒有補助也沒有退稅。`;
   };
 
   const handleCopy = () => {
@@ -57,7 +57,7 @@ export function AirPurifierCalculator() {
                   步驟 01
                 </span>
                 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
-                  房間坪數
+                  房間有幾坪
                 </h2>
               </div>
               <span className="shrink-0 font-mono text-lg font-bold text-[#8C6438]">
@@ -80,7 +80,7 @@ export function AirPurifierCalculator() {
                 value={ping}
                 onChange={(e) => setPing(Number(e.target.value))}
                 className="h-2 w-full accent-[#A67C52]"
-                aria-label="房間坪數"
+                aria-label="房間有幾坪"
               />
               <button
                 type="button"
@@ -92,7 +92,7 @@ export function AirPurifierCalculator() {
               </button>
             </div>
             <p className="mt-2 text-sm leading-relaxed text-[#666666]">
-              2–30 坪，指室內實際使用面積，不是權狀坪數；開放式客餐廳、打通的空間合併計算。30 坪以上建議分區放兩台。
+              2–30 坪，指房間實際能用的面積，不是權狀上寫的坪數；開放式客餐廳、打通的空間一起算。30 坪以上建議分區放兩台，一台顧一區。
             </p>
           </div>
 
@@ -102,7 +102,7 @@ export function AirPurifierCalculator() {
               步驟 02
             </span>
             <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
-              需求情境
+              家裡是什麼情況
             </h2>
             <div className="mt-4 grid gap-2.5 sm:grid-cols-3">
               {SCENARIO_OPTIONS.map((o) => {
@@ -130,7 +130,7 @@ export function AirPurifierCalculator() {
               })}
             </div>
             <p className="mt-3 text-sm leading-relaxed text-[#666666]">
-              一般情境的換氣次數上限 4.8 次/小時，來自美國 AHAM 建議房間大小的計算基準（AHAM 引述美國 EPA 建議）；過敏與寵物情境沒有官方換氣次數規定，5–7 次/小時是本站的加嚴假設，不是官方數字。
+              一般情況每小時換氣 4.8 次這個上限，是美國 AHAM 算適用房間大小用的基準（AHAM 引用美國 EPA 的建議）；過敏和養寵物沒有官方規定要換幾次，5–7 次是本站建議拉高一點，不是官方數字。換氣次數就是一小時把房間空氣處理幾遍。
             </p>
           </div>
 
@@ -140,27 +140,27 @@ export function AirPurifierCalculator() {
               算式公開
             </span>
             <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
-              CADR 怎麼算出來的
+              這個數字怎麼算出來的
             </h2>
             <p className="mt-2 text-base leading-relaxed text-[#555555]">
-              建議 CADR（m³/h）＝ 坪數 × 3.3058（m²/坪）× 樓高 {CEILING_M}m（本站假設，挑高空間請自行放大）× 目標換氣次數。台灣法定指標是 CASR（潔淨空氣提供率，單位 cmm）：CNS 16098 第 6.8 節的適用面積公式為「適用面積（m²）＝ CASR × 5.19」，反推每坪約需 38 m³/h，與 AHAM 2/3 法則換算的每坪約 40 m³/h 接近。
+              建議的 CADR（每小時能處理多少乾淨空氣，單位 m³/h，數字越大越強）＝坪數 × 3.3058（1 坪等於幾平方公尺）× 樓高 {CEILING_M} 公尺（本站先這樣估，挑高的房子要再放大）× 每小時換氣次數。台灣標章用的是 CASR（跟 CADR 是同一件事，只是單位不同，用 cmm）：CNS 16098 規定「適用面積（平方公尺）＝ CASR × 5.19」，換算下來每坪大約需要 38 m³/h，跟美國 AHAM 的算法（每坪約 40 m³/h）很接近。
             </p>
             <div className="mt-4 divide-y divide-black/[0.08] border-t border-black/[0.08]">
               <div className="flex min-h-[48px] items-baseline justify-between gap-4 py-3">
-                <span className="text-base text-[#333333]">CNS 16098 公式反推</span>
+                <span className="text-base text-[#333333]">用台灣 CNS 公式算</span>
                 <span className="font-mono text-base font-bold text-[#111111]">每坪約 38 m³/h</span>
               </div>
               <div className="flex min-h-[48px] items-baseline justify-between gap-4 py-3">
-                <span className="text-base text-[#333333]">AHAM 2/3 法則換算</span>
+                <span className="text-base text-[#333333]">用美國 AHAM 算法算</span>
                 <span className="font-mono text-base font-bold text-[#111111]">每坪約 40 m³/h</span>
               </div>
               <div className="flex min-h-[48px] items-baseline justify-between gap-4 py-3">
-                <span className="text-base text-[#333333]">品牌標示適用坪數上限</span>
+                <span className="text-base text-[#333333]">品牌寫的適用坪數，換算下來多半是</span>
                 <span className="font-mono text-base font-bold text-[#111111]">多為每坪 21–28 m³/h</span>
               </div>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-[#666666]">
-              各品牌適用坪數的計算條件不同，本頁採 CNS 16098 與 AHAM 的換氣基準，結果會比部分品牌標示嚴格，購買前請對照型號的 CASR／CADR 標示。CADR 與 CASR 測試方法不同，CADR ÷ 60 換 CASR 只是單位換算估計；標示值多為最高風速數值，日常低速、靜音模式的實際淨化量較低。本算式只處理顆粒物（粉塵、PM2.5 類），甲醛與異味屬氣體污染，靠活性碳等濾材，CADR 大不代表除味效果。
+              各品牌寫的適用坪數，算法都不一樣。這頁用 CNS 和 AHAM 的算法，算出來會比有些品牌寫的嚴格一點，買之前對照型號標的 CASR／CADR 數字。CADR 除以 60 換 CASR 只是單位換算的估計，兩邊測法不同；標的數字多半是開最強風速時的值，日常開低速或靜音，實際處理量會比較少。這個算法只算粉塵、PM2.5 這類看不見的小顆粒；甲醛和異味是氣體，要靠活性碳濾網，CADR 大不代表除味效果好。
             </p>
           </div>
         </div>
@@ -171,10 +171,10 @@ export function AirPurifierCalculator() {
           className="scroll-mt-20 -mx-4 bg-[#111111] px-4 py-7 text-white sm:-mx-6 sm:px-6 sm:py-8 lg:sticky lg:top-24 lg:col-span-5 lg:mx-0 lg:px-8"
         >
           <div className="flex items-center justify-between gap-2 font-mono text-xs">
-            <span className="font-semibold text-[#D4AF37]">即時 CADR 試算結果</span>
+            <span className="font-semibold text-[#D4AF37]">算好了</span>
           </div>
 
-          <p className="mt-5 text-sm text-stone-300">建議 CADR 區間</p>
+          <p className="mt-5 text-sm text-stone-300">建議買這麼強的（CADR 是每小時能處理多少空氣，數字越大越強）</p>
           <p className="mt-1 font-mono text-5xl font-extrabold tracking-tight text-[#D4AF37]">
             {cadrLow}–{cadrHigh}{" "}
             <span className="font-sans text-base font-normal text-stone-300">m³/h</span>
@@ -182,26 +182,29 @@ export function AirPurifierCalculator() {
 
           <div className="mt-4 space-y-2 font-mono text-sm">
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-stone-300">換算 CASR</span>
+              <span className="text-stone-300">換成台灣標章的單位（CASR）</span>
               <span className="font-bold text-white">
                 約 {casrLow}–{casrHigh} cmm
               </span>
             </div>
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-stone-300">CNS 公式對照（{ping} 坪）</span>
+              <span className="text-stone-300">用台灣公式算，{ping} 坪大約要</span>
               <span className="font-bold text-white">約 {cnsCadr} m³/h</span>
             </div>
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-stone-300">情境</span>
+              <span className="text-stone-300">你選的情況</span>
               <span className="font-bold text-[#D4AF37]">
                 {opt.label} · 換氣 {opt.achLow}–{opt.achHigh} 次/小時
               </span>
             </div>
+            <p className="text-sm text-stone-400">
+              換算下來，每坪大約需要 {Math.round(cadrLow / ping)}–{Math.round(cadrHigh / ping)} m³/h。
+            </p>
           </div>
 
           <div className="mt-6 border-t border-white/10 pt-4 text-sm">
             <p className="text-xs leading-relaxed text-stone-400">
-              空氣清淨機不在住宅家電汰舊換新補助與貨物稅退稅範圍（補助只涵蓋 1 級冷氣與冰箱，退稅只涵蓋冰箱、冷暖氣機與除濕機），預算不要把補助算進去。買前先算濾網年成本：濾網售價 ÷ 更換年數，才是每年固定支出。
+              空氣清淨機沒有汰舊換新補助，也沒有退稅（補助只有 1 級冷氣和冰箱，退稅只有冰箱、冷暖氣機和除濕機），預算不要把補助算進去。買之前先算濾網每年要花多少：濾網價格除以能用幾年，就是每年固定要花的錢；把機身價加上幾年的濾網錢，才是總共要花的錢（總持有成本就是這個意思）。
             </p>
           </div>
 

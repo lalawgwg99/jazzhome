@@ -3,7 +3,6 @@ import {
   computeDehumidifierTco,
   computeFridgeTco,
   computeWasherTco,
-  ELECTRICITY_RATE,
   PURIFIER_HOURS_PER_DAY,
   type AirPurifierModel,
   type DehumidifierModel,
@@ -12,6 +11,7 @@ import {
 } from "@/lib/models";
 import { formatTwd } from "@/lib/site-data";
 import { CountUp } from "./CountUp";
+import { TcoProportionBar } from "@/components/PlainCharts";
 
 function Row({
   label,
@@ -45,14 +45,60 @@ function Row({
   );
 }
 
-function Shell({ children, footnote }: { children: React.ReactNode; footnote: string }) {
+function Shell({ children, footnote, intro }: { children: React.ReactNode; footnote: string; intro: string }) {
   return (
     <div className="-mx-4 bg-[#111111] px-4 py-6 text-white sm:-mx-6 sm:px-6 lg:mx-0 lg:px-8">
       <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#D4AF37]">
         買下去之後，總共要花多少
       </p>
+      <p className="mt-2 text-sm leading-relaxed text-white/60">{intro}</p>
       <div className="mt-2">{children}</div>
       <p className="mt-4 text-xs leading-relaxed text-white/50">{footnote}</p>
+    </div>
+  );
+}
+
+/** 空氣清淨機 5 年三段比例條：售價＋5 年濾網＋5 年電費（色票與冷氣比例條一致） */
+function PurifierProportionBar({
+  price,
+  filterAnnualCost,
+  annualElecCost,
+}: {
+  price: number;
+  filterAnnualCost: number;
+  annualElecCost: number;
+}) {
+  const filterTotal = filterAnnualCost * 5;
+  const elecTotal = annualElecCost * 5;
+  const total = price + filterTotal + elecTotal;
+  if (total <= 0) return null;
+  const pricePct = Math.round((price / total) * 100);
+  const filterPct = Math.round((filterTotal / total) * 100);
+  const elecPct = 100 - pricePct - filterPct;
+  const segments = [
+    { label: "售價", amount: price, pct: pricePct, bar: "bg-[#D4AF37]", width: (price / total) * 100 },
+    { label: "5 年濾網", amount: filterTotal, pct: filterPct, bar: "bg-[#A67C52]", width: (filterTotal / total) * 100 },
+    { label: "5 年電費", amount: elecTotal, pct: elecPct, bar: "bg-white/25", width: (elecTotal / total) * 100 },
+  ];
+  return (
+    <div className="mt-5">
+      <div
+        className="flex h-8 w-full overflow-hidden"
+        role="img"
+        aria-label={`5 年總花費中，售價佔 ${pricePct}%，濾網佔 ${filterPct}%，電費佔 ${elecPct}%`}
+      >
+        {segments.map((s) => (
+          <span key={s.label} className={`block h-full ${s.bar}`} style={{ width: `${s.width}%` }} />
+        ))}
+      </div>
+      <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-white/70">
+        {segments.map((s) => (
+          <span key={s.label}>
+            <span className={`mr-1.5 inline-block h-2.5 w-2.5 ${s.bar}`} />
+            {s.label} NT$ {formatTwd(s.amount)}（{s.pct}%）
+          </span>
+        ))}
+      </div>
     </div>
   );
 }
@@ -63,6 +109,7 @@ export function FridgeTcoBlock({ model }: { model: FridgeModel }) {
     model.liters < 200 ? "未滿 200L 級距" : model.liters < 400 ? "200–399L 級距" : "400L 以上級距";
   return (
     <Shell
+      intro="「總持有成本」就是：扣掉補助退稅後實際付的錢，加上往後 10 年的電費。冰箱整天插著電，耗電多少，10 年下來差很多。"
       footnote={`補助與退稅須符合當期辦法（汰舊換新購買與舊機回收至 2026/12/31，經費用罄可能提前截止，不保證領得到）；年電費為估算，實際依使用環境與電價級距而異。售價為 ${model.priceCheckedAt} 查價，實際以通路頁面為準。`}
     >
       <Row
@@ -91,13 +138,16 @@ export function FridgeTcoBlock({ model }: { model: FridgeModel }) {
         label="預估年電費"
         sub={
           model.annualKwh != null
-            ? `年耗電約 ${formatTwd(model.annualKwh)} 度 × ${ELECTRICITY_RATE} 元${model.annualKwhVerified ? "" : "（待核實）"}`
-            : "年耗電登錄明細待核實，暫無法試算"
+            ? `一年約用 ${formatTwd(model.annualKwh)} 度電${tco.yearlyPowerCost != null ? `，平均每月電費約 NT$ ${formatTwd(Math.round(tco.yearlyPowerCost / 12))}` : ""}${model.annualKwhVerified ? "" : "（待核實）"}`
+            : "一年用多少電還在核實，暫時算不出電費"
         }
         value={tco.yearlyPowerCost != null ? `NT$ ${formatTwd(tco.yearlyPowerCost)} / 年` : "待核實"}
       />
       {tco.tenYearTotal != null ? (
         <Row label="10 年總共花多少" sub="實際付的錢＋10 年電費" value={`NT$ ${formatTwd(tco.tenYearTotal)}`} />
+      ) : null}
+      {tco.yearlyPowerCost != null ? (
+        <TcoProportionBar netPrice={tco.netPrice} annualCost={tco.yearlyPowerCost} years={10} />
       ) : null}
     </Shell>
   );
@@ -107,6 +157,7 @@ export function WasherTcoBlock({ model }: { model: WasherModel }) {
   const tco = computeWasherTco(model);
   return (
     <Shell
+      intro="洗衣機沒有政府補助，入手總價就是售價加上安裝。往後 10 年的電費只算洗衣服的，烘乾和水費不算在內。"
       footnote={`洗衣機不在住宅家電汰舊換新補助與貨物稅退稅範圍內（通路「原廠登錄送」為原廠活動，非政府補助）；年電費僅計洗程、不含烘乾，為估算。售價為 ${model.priceCheckedAt} 查價，實際以通路頁面為準。`}
     >
       <Row
@@ -129,13 +180,19 @@ export function WasherTcoBlock({ model }: { model: WasherModel }) {
         label="預估年電費（洗程）"
         sub={
           model.annualKwh != null
-            ? `年耗電約 ${model.annualKwh} 度 × ${ELECTRICITY_RATE} 元${model.annualKwhNote ? `（${model.annualKwhNote}）` : ""}`
-            : "無官方耗電數據，暫無法試算"
+            ? `一年洗衣服約用 ${model.annualKwh} 度電${tco.yearlyPowerCost != null ? `，平均每月電費約 NT$ ${formatTwd(Math.round(tco.yearlyPowerCost / 12))}` : ""}，只計洗程${model.annualKwhNote ? `（${model.annualKwhNote}）` : ""}`
+            : "官方沒有公布耗電數字，暫時算不出電費"
         }
         value={tco.yearlyPowerCost != null ? `NT$ ${formatTwd(tco.yearlyPowerCost)} / 年` : "待核實"}
       />
       {tco.tenYearTotal != null ? (
         <Row label="10 年總共花多少" sub="入手總價＋10 年洗程電費（不含烘乾與水費）" value={`NT$ ${formatTwd(tco.tenYearTotal)}`} />
+      ) : null}
+      {tco.yearlyPowerCost != null ? (
+        <>
+          <TcoProportionBar netPrice={tco.netPrice} annualCost={tco.yearlyPowerCost} years={10} netLabel="入手總價" />
+          <p className="mt-2 text-sm text-white/50">比例條裡的電費只計洗程，烘乾和水費另外算。</p>
+        </>
       ) : null}
     </Shell>
   );
@@ -147,6 +204,7 @@ export function DehumidifierTcoBlock({ model }: { model: DehumidifierModel }) {
     model.litersPerDay < 9 ? "未滿 9L 級距" : model.litersPerDay < 12 ? "9–12L 級距" : "12L 以上級距";
   return (
     <Shell
+      intro="除濕機沒有 3,000 元補助，只有退稅。退稅後實際付的錢，加上往後 10 年的電費，就是總共要花的錢。"
       footnote={`除濕機沒有住宅家電汰舊換新 $3,000 補助（該補助只涵蓋 1 級冷氣與冰箱）；貨物稅退稅限能源效率 1–2 級（新制）新機，須於發票次日起 6 個月內申請，政策至 2029/12/31。年電費為標示年耗電估算，實際依使用環境與電價級距而異。售價為 ${model.priceCheckedAt} 查價，實際以通路頁面為準。`}
     >
       <Row label="通路售價" sub="機器價，無安裝費" value={`NT$ ${formatTwd(tco.price)}`} />
@@ -159,10 +217,11 @@ export function DehumidifierTcoBlock({ model }: { model: DehumidifierModel }) {
       <Row label="退稅後實際付的錢" value={`NT$ ${formatTwd(tco.netPrice)}`} strong countValue={tco.netPrice} />
       <Row
         label="預估年電費"
-        sub={`標示年耗電約 ${formatTwd(model.annualKwh)} 度 × ${ELECTRICITY_RATE} 元`}
+        sub={`一年約用 ${formatTwd(model.annualKwh)} 度電，平均每月電費約 NT$ ${formatTwd(Math.round(tco.annualCost / 12))}`}
         value={`NT$ ${formatTwd(tco.annualCost)} / 年`}
       />
       <Row label="10 年總共花多少" sub="實際付的錢＋10 年電費" value={`NT$ ${formatTwd(tco.tenYearCost)}`} />
+      <TcoProportionBar netPrice={tco.netPrice} annualCost={tco.annualCost} years={10} netLabel="退稅後實際付的錢" />
     </Shell>
   );
 }
@@ -171,25 +230,33 @@ export function AirPurifierTcoBlock({ model }: { model: AirPurifierModel }) {
   const tco = computeAirPurifierTco(model);
   return (
     <Shell
+      intro="清淨機沒有補助也沒有退稅。售價只是第一筆，濾網要定期換、電費每個月付，5 年加起來才是總共要花的錢。"
       footnote={`空氣清淨機不在住宅家電汰舊換新補助與貨物稅退稅範圍（補助只涵蓋 1 級冷氣與冰箱，退稅只涵蓋冰箱、冷暖氣機與除濕機）；年電費以標示耗電 ${model.watts}W（多為最高風速）× 每日 ${PURIFIER_HOURS_PER_DAY} 小時估算，實際自動／低速運轉通常較低。售價為 ${model.priceCheckedAt} 查價，實際以通路頁面為準。`}
     >
       <Row label="通路售價" sub="機器價，無安裝費" value={`NT$ ${formatTwd(tco.price)}`} />
       <Row label="政府補助／退稅" sub="空氣清淨機不適用" value="—" />
       <Row
-        label="濾網年成本"
-        sub={model.filterCycleNote}
+        label="濾網每年攤多少"
+        sub={
+          tco.filterAnnualCost != null
+            ? `${model.filterCycleNote}；攤下來平均每月約 NT$ ${formatTwd(Math.round(tco.filterAnnualCost / 12))}`
+            : model.filterCycleNote
+        }
         value={tco.filterAnnualCost != null ? `NT$ ${formatTwd(tco.filterAnnualCost)} / 年` : "待核實"}
       />
       <Row
         label="預估年電費"
-        sub={`標示耗電 ${model.watts}W × 每日 ${PURIFIER_HOURS_PER_DAY} 小時 ≈ 年耗電 ${formatTwd(tco.annualKwh)} 度 × ${ELECTRICITY_RATE} 元`}
+        sub={`標示耗電 ${model.watts}W，每天開 ${PURIFIER_HOURS_PER_DAY} 小時，一年約用 ${formatTwd(tco.annualKwh)} 度電，平均每月電費約 NT$ ${formatTwd(Math.round(tco.annualElecCost / 12))}`}
         value={`NT$ ${formatTwd(tco.annualElecCost)} / 年`}
       />
       {tco.fiveYearCost != null ? (
-        <Row label="5 年總持有成本" sub="售價＋5 年濾網＋5 年電費" value={`NT$ ${formatTwd(tco.fiveYearCost)}`} strong countValue={tco.fiveYearCost} />
+        <Row label="5 年總共花多少" sub="售價＋5 年濾網＋5 年電費" value={`NT$ ${formatTwd(tco.fiveYearCost)}`} strong countValue={tco.fiveYearCost} />
       ) : (
-        <Row label="5 年總持有成本" sub="濾網年成本待核實，暫不估算" value="待核實" strong />
+        <Row label="5 年總共花多少" sub="濾網每年多少還在核實，暫時不估算" value="待核實" strong />
       )}
+      {tco.filterAnnualCost != null ? (
+        <PurifierProportionBar price={tco.price} filterAnnualCost={tco.filterAnnualCost} annualElecCost={tco.annualElecCost} />
+      ) : null}
     </Shell>
   );
 }

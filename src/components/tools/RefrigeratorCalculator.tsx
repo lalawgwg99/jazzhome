@@ -42,27 +42,27 @@ const freezLiters = Math.round(recommendedLiters * freezerRatio);
 const fridgeLiters = recommendedLiters - freezLiters;
 
 // Door layout recommendation logic
-let doorType = "日系五門 / 六門變頻冰箱 (窄身大容量)";
-let doorDesc = "兼顧獨立蔬果室、獨立製冰與大冷凍，完全不混味且省電。";
+let doorType = "日系五門或六門（機身窄、容量大）";
+let doorDesc = "冷藏、蔬果、製冰、冷凍分開，味道比較不會混在一起，也比較省電。";
 let brandRecommendations =
 "Panasonic 國際牌 / Hitachi 日立 / Mitsubishi 三菱電機 (日本原裝)";
 
 if (recommendedLiters < 250) {
-doorType = "雙門 / 三門小冰箱 (150~250L)";
+doorType = "雙門或三門小冰箱（150～250 公升）";
 doorDesc =
-"單身或外食為主，冷凍獨立雙門即可，不必買 500L 級五門／六門大冰箱。";
+"一個人住或多半外食，買冷凍分開的雙門就夠，不用買到 500 公升的大冰箱。";
 brandRecommendations = "Panasonic / 日立 / 三菱電機 小容量雙門";
 } else if (kitchenWidth === "narrow_60") {
-doorType = "日系 60cm 窄身五門 / 三門款式";
+doorType = "日系 60 公分窄身五門或三門";
 doorDesc =
-"專為台灣都會小廚房設計，寬度僅 60 公分卻有 400L~500L 大容量。";
+"寬度只有 60 公分，容量卻有 400～500 公升，適合廚房不大的房子。";
 brandRecommendations = "Panasonic 鋼板五門 / 日立窄身多門 / 三菱小六門";
 } else if (
 kitchenWidth === "wide_80" &&
 (cookingHabit === "costco_heavy" || recommendedLiters >= 580)
 ) {
-doorType = "法式十字四門 / 美式對開大容量";
-doorDesc = "橫向超大寬幅，好市多大披薩、整隻烤雞、大湯鍋直接平放。";
+doorType = "法式十字四門或美式對開（大容量）";
+doorDesc = "寬度大，好市多的大披薩、整隻烤雞、大湯鍋可以直接平放進去。";
 brandRecommendations = "LG 敲敲門四門 / Samsung 雙循環對開 / 惠而浦大冷凍";
 }
 
@@ -75,7 +75,7 @@ supermarket: "全聯/傳統市場常備生鮮，每週煮 2~4 次",
 costco_heavy: "好市多 Costco 大採購、大量冷凍生鮮肉品囤貨",
 };
 
-return `\n同住人數：${persons} 人\n採買生活習慣：${habitMap[cookingHabit]}\n廚房預留寬度：${
+return `\n家裡人數：${persons} 人\n平常怎麼買菜：${habitMap[cookingHabit]}\n廚房留給冰箱多寬：${
 kitchenWidth === "narrow_60"
 ? "窄身小廚房 (<65cm)"
 : kitchenWidth === "standard_68"
@@ -83,7 +83,7 @@ kitchenWidth === "narrow_60"
 : kitchenWidth === "mid_75"
 ? "寬敞空間 (75~80cm)"
 : "寬敞空間 (>80cm)"
-}\n建議總容量：約 ${recommendedLiters} 公升 (冷藏約 ${fridgeLiters}L / 冷凍約 ${freezLiters}L)\n推薦門型格局：${doorType}\n推薦品牌方向：${brandRecommendations}\n2026 貨物稅退稅：最高退 NT$ ${taxRefund} 元\n進門動線提醒：電梯門、大門與廚房門淨寬需大於機身寬度 5~8cm 以上。`;
+}\n建議買這麼大：約 ${recommendedLiters} 公升 (冷藏約 ${fridgeLiters}L / 冷凍約 ${freezLiters}L)\n建議買哪種門型：${doorType}\n可以先看這幾家：${brandRecommendations}\n買這台可以退多少稅（貨物稅退稅）：最高退 NT$ ${taxRefund} 元\n搬進門提醒：電梯門、大門和廚房門要比冰箱本身寬 5～8 公分以上。`;
 };
 
 const handleCopy = () => {
@@ -107,7 +107,7 @@ return (
 步驟 01
 </span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
-同住家庭人數
+家裡幾個人住
 </h2>
 </div>
 <span className="shrink-0 font-mono text-lg font-bold text-[#8C6438]">
@@ -139,7 +139,7 @@ persons === num
 步驟 02
 </span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
-台灣家庭採買囤貨習慣
+平常怎麼買菜、囤不囤貨
 </h2>
 <div className="mt-4 grid gap-2.5 sm:grid-cols-3">
 {[
@@ -191,7 +191,7 @@ selected? "text-stone-300": "text-[#666666]"
 步驟 03
 </span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
-廚房預留寬度（含兩側散熱）
+廚房留給冰箱多寬（兩邊要留散熱空間）
 </h2>
 <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
 {[
@@ -290,10 +290,10 @@ id="fridge-result-card"
 className="scroll-mt-20 -mx-4 bg-[#111111] px-4 py-7 text-white sm:-mx-6 sm:px-6 sm:py-8 lg:sticky lg:top-24 lg:col-span-5 lg:mx-0 lg:px-8"
 >
 <div className="flex items-center justify-between gap-2 font-mono text-xs">
-<span className="font-semibold text-[#D4AF37]">即時容量試算結果</span>
+<span className="font-semibold text-[#D4AF37]">算好了</span>
 </div>
 
-<p className="mt-5 text-sm text-stone-300">建議總容量（公升）</p>
+<p className="mt-5 text-sm text-stone-300">建議買這麼大（公升是容量單位，數字越大裝越多）</p>
 <p className="mt-1 font-mono text-5xl font-extrabold tracking-tight text-[#D4AF37]">
 {recommendedLiters}{" "}
 <span className="font-sans text-base font-normal text-stone-300">
@@ -303,18 +303,21 @@ L（公升）
 
 <div className="mt-4 space-y-2 font-mono text-sm">
 <div className="flex items-baseline justify-between gap-2">
-<span className="text-stone-300">冷藏</span>
+<span className="text-stone-300">冷藏（放青菜、飲料那層）</span>
 <span className="font-bold text-white">約 {fridgeLiters} L</span>
 </div>
 <div className="flex items-baseline justify-between gap-2">
-<span className="text-stone-300">大冷凍（{Math.round(freezerRatio * 100)}%）</span>
+<span className="text-stone-300">冷凍（放肉品和冷凍食品，占 {Math.round(freezerRatio * 100)}%）</span>
 <span className="font-bold text-[#D4AF37]">約 {freezLiters} L</span>
 </div>
+<p className="text-sm text-stone-400">
+平均一個人約 {Math.round(recommendedLiters / persons)} 公升，冷凍占多少是看你囤不囤貨決定的。
+</p>
 </div>
 
 <div className="mt-6 space-y-3 border-t border-white/10 pt-4 text-sm">
 <div>
-<p className="text-xs text-stone-400">推薦門型格局</p>
+<p className="text-xs text-stone-400">建議買哪種門型</p>
 <p className="mt-0.5 text-base font-bold text-white">{doorType}</p>
 <p className="mt-1 text-sm leading-relaxed text-stone-300">
 {doorDesc}
@@ -323,24 +326,25 @@ L（公升）
 
 <div className="border-t border-white/10 pt-3">
 <div className="flex items-baseline justify-between gap-2">
-<span className="text-stone-300">2026 貨物稅退稅</span>
+<span className="text-stone-300">買這台可以退多少稅（貨物稅退稅）</span>
 <span className="font-mono text-lg font-extrabold text-[#D4AF37]">
 NT$ {taxRefund.toLocaleString()}
 </span>
 </div>
 <p className="mt-1 text-xs text-stone-400">
+退稅看容量分段（級距就是分段，越大台退越多）：
 {recommendedLiters < TAX_REFUND.fridge.smallMaxLiters
 ? `< ${TAX_REFUND.fridge.smallMaxLiters}L 退稅 ${formatTwd(TAX_REFUND.fridge.smallAmount)} 元`
 : recommendedLiters >= TAX_REFUND.fridge.largeMinLiters
 ? `≥ ${TAX_REFUND.fridge.largeMinLiters}L 退稅 ${formatTwd(TAX_REFUND.fridge.largeAmount)} 元`
 : `${TAX_REFUND.fridge.smallMaxLiters}~${TAX_REFUND.fridge.largeMinLiters - 1}L 退稅 ${formatTwd(TAX_REFUND.fridge.midAmount)} 元`}
-；1 級能效＋舊機回收可再領汰舊換新 ${formatTwd(SCRAP_SUBSIDY.amount)}（購買至{" "}
+。如果買 1 級能效、舊冰箱有回收，還可以再領汰舊換新補助 ${formatTwd(SCRAP_SUBSIDY.amount)}（買新機和回收舊機要在{" "}
 {SCRAP_SUBSIDY.purchaseDeadline}）。
 </p>
 </div>
 
 <div className="border-t border-white/10 pt-3">
-<p className="text-xs text-stone-400">推薦台灣主流品牌方向</p>
+<p className="text-xs text-stone-400">可以先看這幾家（各通路價格不同，實際以通路為準）</p>
 <p className="mt-1 text-sm font-medium text-stone-200">
 {brandRecommendations}
 </p>
@@ -364,11 +368,11 @@ className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 
 {/* Clearance warning — open text */}
 <div className="border-t border-black/[0.08] pt-6">
 <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#B45309]">
-台灣搬運退貨第一名注意事項提醒
+買之前先量門，搬不進去最麻煩
 </p>
 <p className="mt-2 max-w-3xl text-base leading-relaxed text-[#444444]">
-購買前建議丈量「電梯大門淨寬」、「住家大門淨寬」與「廚房門淨寬」。通道淨寬需比冰箱機身寬度
-<strong className="text-[#111111]">多出 5~8 公分以上</strong>（老舊公寓樓梯轉角需多 10 公分），避免師傅到場進不去退貨！
+買之前先量電梯門、家裡大門和廚房門實際能過的寬度。通道要比冰箱本身
+<strong className="text-[#111111]">寬 5～8 公分以上</strong>（老公寓樓梯轉角要寬 10 公分），不然師傅到了才發現進不去，還要退貨。
 </p>
 </div>
 

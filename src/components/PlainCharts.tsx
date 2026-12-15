@@ -1,4 +1,4 @@
-import { formatTwd } from "@/lib/site-data";
+import { AC_INSTALL_FEES, formatTwd } from "@/lib/site-data";
 
 /**
  * 程式繪製的白話圖表（HTML/CSS 長條與步驟圖，文字不經 AI 生成）。
@@ -172,5 +172,166 @@ export function TcoProportionBar({
         </span>
       </div>
     </div>
+  );
+}
+
+/* ---------- 冷氣安裝報價行情區間（數字讀安裝報價專欄既有核實值） ---------- */
+
+function feeRange(id: string) {
+  const fee = AC_INSTALL_FEES.items.find((f) => f.id === id);
+  return fee ? { min: fee.minPrice, max: fee.maxPrice } : { min: 0, max: 0 };
+}
+
+export function InstallQuoteChart() {
+  const copper = feeRange("copper-245");
+  const rows = [
+    { label: "超長銅管（多 5 米）", min: copper.min * 5, max: copper.max * 5 },
+    { label: "鐵架（鍍鋅）", ...feeRange("bracket-galvanized") },
+    { label: "鐵架（不鏽鋼）", ...feeRange("bracket-stainless") },
+    { label: "牆壁洗洞（1 洞）", ...feeRange("rc-drilling") },
+    { label: "排水泵浦（1 台）", ...feeRange("drain-pump") },
+    { label: "拆舊機（1 次）", ...feeRange("remove-old-ac") },
+  ];
+  const scale = Math.max(...rows.map((r) => r.max));
+  return (
+    <figure className="my-6 border-y border-black/[0.08] py-6">
+      <p className="font-serif text-xl font-bold text-[#111111]">
+        一眼看懂：哪些項目另外算錢、大概多少
+      </p>
+      <p className="mt-1.5 text-sm leading-[1.8] text-[#777777]">
+        標準安裝通常含 5 米銅管，超過的部分和下面這些項目另外計費。長條是市場常見區間（本站安裝行情，專欄核實日 2026-12-15），僅供參考；各通路報價不同，實際以購買通路報價為準，購買前先確認標準安裝包含項目與自費計算方式。
+      </p>
+      <div className="mt-6 space-y-3">
+        {rows.map((r) => (
+          <div
+            key={r.label}
+            className="grid grid-cols-[128px_1fr_auto] items-center gap-2.5 sm:grid-cols-[170px_1fr_auto] sm:gap-3"
+          >
+            <span className="text-sm font-semibold text-[#333333]">{r.label}</span>
+            <span className="relative block h-7 bg-[#F3EFE9]">
+              <span
+                className="absolute top-0 block h-full bg-[#A67C52]"
+                style={{
+                  left: `${(r.min / scale) * 100}%`,
+                  width: `${Math.max(4, ((r.max - r.min) / scale) * 100)}%`,
+                }}
+              />
+            </span>
+            <span className="font-mono text-sm font-bold text-[#111111]">
+              {formatTwd(r.min)}–{formatTwd(r.max)}
+              <span className="ml-0.5 text-xs font-normal text-[#777777]">元</span>
+            </span>
+          </div>
+        ))}
+      </div>
+      <figcaption className="mt-5 text-sm leading-[1.8] text-[#555555]">
+        超長銅管以多出 5 米、2分4分／5分管徑試算（每米約 450–600 元）。先量自家管線多長、要不要鐵架和洗洞，就能先抓出大概要另外準備多少錢。
+      </figcaption>
+    </figure>
+  );
+}
+
+/* ---------- 變頻 vs 定頻電費（數字讀變頻專欄試算例） ---------- */
+
+export function InverterFixedChart() {
+  return (
+    <figure className="my-6 border-y border-black/[0.08] py-6">
+      <p className="font-serif text-xl font-bold text-[#111111]">
+        一眼看懂：每天開 8 小時，電費差多少
+      </p>
+      <p className="mt-1.5 text-sm leading-[1.8] text-[#777777]">
+        本篇試算例：5 坪房間、3.6kW 冷氣、每天開 8 小時、每度電 4.5 元。深色那條比較省。實際電費看你家開多久、電價落在哪一級。
+      </p>
+      <div className="mt-6 grid gap-8 lg:grid-cols-2">
+        <BarGroup
+          title="一個月電費"
+          hint="越短越省"
+          unit="元/月"
+          values={[
+            { label: "1 級變頻", value: 378 },
+            { label: "舊定頻", value: 1148 },
+          ]}
+          format={(v) => formatTwd(v)}
+        />
+        <BarGroup
+          title="一天用多少電"
+          hint="越短越省"
+          unit="度/天"
+          values={[
+            { label: "1 級變頻", value: 2.8 },
+            { label: "舊定頻", value: 8.5 },
+          ]}
+          format={(v) => v.toFixed(1)}
+        />
+      </div>
+      <figcaption className="mt-5 text-sm leading-[1.8] text-[#555555]">
+        這個試算例每月差約 770 元，夏天開 4 個月約差 3,080 元。開越久、房間越大，差距通常越大。
+      </figcaption>
+    </figure>
+  );
+}
+
+/* ---------- 除濕機坪數對公升數與年電費（數字讀除濕機專欄既有核實值） ---------- */
+
+export function DehumidifierSizeChart() {
+  const sizes = [
+    { label: "5 坪", value: 4 },
+    { label: "10 坪", value: 8 },
+    { label: "15 坪", value: 12 },
+    { label: "20 坪", value: 16 },
+  ];
+  const max = Math.max(...sizes.map((s) => s.value));
+  return (
+    <figure className="my-6 border-y border-black/[0.08] py-6">
+      <p className="font-serif text-xl font-bold text-[#111111]">
+        一眼看懂：幾坪買幾公升、一年電費多少
+      </p>
+      <p className="mt-1.5 text-sm leading-[1.8] text-[#777777]">
+        公升數照能源署公式算（坪數 × 3.3 × 0.24）；住一樓、頂樓或常室內晾衣，再加大 2–4L。年電費是本篇用標示年耗電、每度 4.5 元換算的例子，售價各通路不同，實際以購買通路報價為準。
+      </p>
+      <div className="mt-6 grid gap-8 lg:grid-cols-2">
+        <div>
+          <p className="text-base font-bold text-[#111111]">
+            房間大小對公升數
+            <span className="ml-2 text-sm font-normal text-[#777777]">先抓這個數字</span>
+          </p>
+          <div className="mt-3 space-y-2.5">
+            {sizes.map((s) => (
+              <div
+                key={s.label}
+                className="grid grid-cols-[92px_1fr_auto] items-center gap-2.5 sm:grid-cols-[130px_1fr_auto] sm:gap-3"
+              >
+                <span className="text-sm font-semibold text-[#333333]">{s.label}</span>
+                <span className="block h-7 bg-[#F3EFE9]">
+                  <span
+                    className="block h-full bg-[#A67C52]"
+                    style={{ width: `${Math.max(8, (s.value / max) * 100)}%` }}
+                  />
+                </span>
+                <span className="font-mono text-sm font-bold text-[#111111]">
+                  約 {s.value}
+                  <span className="ml-0.5 text-xs font-normal text-[#777777]">L/日</span>
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <BarGroup
+          title="一年電費（本篇對照機種）"
+          hint="越短越省"
+          unit="元/年"
+          values={[
+            { label: "6L 機種", value: 266 },
+            { label: "10L 機種", value: 369 },
+            { label: "16L 機種", value: 545 },
+            { label: "22.5L 機種", value: 639 },
+          ]}
+          format={(v) => formatTwd(v)}
+        />
+      </div>
+      <figcaption className="mt-5 text-sm leading-[1.8] text-[#555555]">
+        買大一級，一年電費多約一兩百元；容量買太小，機器一直轉也拉不下濕度。先照坪數抓公升數，再看 EF（每度電抽幾公升水，越大越省電）和退稅等級。
+      </figcaption>
+    </figure>
   );
 }

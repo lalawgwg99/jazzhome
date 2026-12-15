@@ -45,8 +45,8 @@ const sizeResult = calculateSizes(distance);
 
 const buildReportText = () =>
 mode === "size"
-? `\n電視尺寸：${tvSize} 吋 (螢幕寬約 ${distResult.widthCm} cm)\nTHX 4K 劇院沉浸距離：${distResult.cinema} 公尺\nSMPTE 日常舒適距離：${distResult.everyday} 公尺\n選購建議：客廳沙發淨距離約 ${distResult.cinema}～${distResult.everyday} 米為最佳觀看範圍。`
-: `\n沙發觀看距離：${distance} 公尺\n推薦電視尺寸：${sizeResult.recommendedSize} 吋\n4K 沉浸視野：${sizeResult.cinemaInches} 吋（日常視角：${sizeResult.everydayInches} 吋）\n選購建議：只要客廳淨距達 ${distance} 米，推薦直上 ${sizeResult.recommendedSize} 吋 4K 電視享受絕佳畫質。`;
+? `\n電視大小：${tvSize} 吋 (電視本身寬約 ${distResult.widthCm} cm)\n看電影大畫面，要坐：${distResult.cinema} 公尺\n日常看電視舒服的距離：${distResult.everyday} 公尺\n建議：沙發到電視牆大約 ${distResult.cinema}～${distResult.everyday} 公尺，坐起來剛好。`
+: `\n沙發到電視牆：${distance} 公尺\n推薦電視大小：${sizeResult.recommendedSize} 吋\n看電影大畫面算出來是：${sizeResult.cinemaInches} 吋（日常看電視算出來是：${sizeResult.everydayInches} 吋）\n建議：沙發距離有 ${distance} 公尺的話，買 ${sizeResult.recommendedSize} 吋剛好，不會太小看不清字幕，也不會大到要轉頭。`;
 
 const handleCopy = () => {
 navigator.clipboard.writeText(buildReportText()).then(() => {
@@ -67,7 +67,7 @@ return (
 步驟 01
 </span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
-選擇計算方式
+你想算哪一個
 </h2>
 <div className="mt-4 flex gap-2">
 <button
@@ -79,7 +79,7 @@ mode === "size"
 : "bg-[#F3EFE9] text-[#555555] hover:bg-[#EDE6DC] hover:text-[#111111]"
 }`}
 >
-已知電視尺寸（算距離）
+我知道要買幾吋，算坐多遠
 </button>
 <button
 type="button"
@@ -90,7 +90,7 @@ mode === "distance"
 : "bg-[#F3EFE9] text-[#555555] hover:bg-[#EDE6DC] hover:text-[#111111]"
 }`}
 >
-已知客廳深度（算吋數）
+我知道沙發多遠，算買幾吋
 </button>
 </div>
 </div>
@@ -106,7 +106,7 @@ mode === "distance"
 <div>
 <div className="mt-1 flex items-end justify-between gap-2">
 <h2 className="text-[26px] font-bold leading-snug text-[#111111]">
-選擇預計購買電視吋數
+想買幾吋的電視
 </h2>
 <span className="shrink-0 font-mono text-lg font-bold text-[#8C6438]">
 {tvSize} 吋
@@ -131,9 +131,9 @@ tvSize === s
 </div>
 
 <p className="mt-5 border-t border-black/[0.08] pt-3 text-sm leading-relaxed text-[#555555]">
-📏 {tvSize} 吋電視的螢幕本體寬度約為{" "}
+📏 {tvSize} 吋電視本身大約寬{" "}
 <strong className="text-[#111111]">{distResult.widthCm} 公分</strong>
-，購買前請確認電視櫃或壁掛牆面寬度與電梯門寬。
+，買之前先確認電視櫃或牆面放不放得下，電梯門進不進得去。
 </p>
 </div>
 ): (
@@ -143,7 +143,7 @@ tvSize === s
 htmlFor="distance-slider"
 className="text-[26px] font-bold leading-snug text-[#111111]"
 >
-沙發至電視牆「淨距離」
+沙發到電視牆有多遠
 </label>
 <span className="shrink-0 font-mono text-[28px] font-extrabold leading-none text-[#A67C52]">
 {distance}{" "}
@@ -172,7 +172,7 @@ className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-[#EAE1DB] acc
 </div>
 
 <p className="mt-5 border-t border-black/[0.08] pt-3 text-sm leading-relaxed text-[#555555]">
-✦ 丈量技巧：請將客廳總寬度扣除「沙發背枕深度（約 80~90cm）」與「電視櫃深度（約 40~50cm）」，才是真實觀看距離。
+✦ 量法：客廳總寬扣掉沙發深度（約 80～90 公分）和電視櫃深度（約 40～50 公分），剩下的才是你眼睛到電視的距離。
 </p>
 </div>
 )}
@@ -185,13 +185,13 @@ id="tv-result-card"
 className="scroll-mt-20 -mx-4 bg-[#111111] px-4 py-7 text-white sm:-mx-6 sm:px-6 sm:py-8 lg:sticky lg:top-24 lg:col-span-5 lg:mx-0 lg:px-8"
 >
 <div className="flex items-center justify-between gap-2 font-mono text-xs">
-<span className="font-semibold text-[#D4AF37]">4K UHD 視角分析結果</span>
+<span className="font-semibold text-[#D4AF37]">算好了（4K 是畫質規格，畫面比較細）</span>
 </div>
 
 {mode === "size"? (
 <>
 <p className="mt-5 text-sm text-stone-300">
-THX 4K 劇院沉浸距離（40° 視角）
+看電影那種大畫面，要坐這麼遠（THX 40°，畫面占視野比較大）
 </p>
 <p className="mt-1 font-mono text-5xl font-extrabold tracking-tight text-[#D4AF37]">
 {distResult.cinema}{" "}
@@ -202,13 +202,13 @@ THX 4K 劇院沉浸距離（40° 視角）
 
 <div className="mt-6 space-y-3 border-t border-white/10 pt-4 text-sm">
 <div className="flex items-baseline justify-between gap-2">
-<span className="text-stone-300">SMPTE 日常舒適距離 (30°)</span>
+<span className="text-stone-300">日常看電視舒服的距離（SMPTE 30°）</span>
 <span className="font-mono text-lg font-bold text-white">
 {distResult.everyday} 公尺
 </span>
 </div>
 <div className="flex items-baseline justify-between gap-2 border-t border-white/10 pt-3">
-<span className="text-stone-300">螢幕本體寬度參考</span>
+<span className="text-stone-300">電視本身有多寬</span>
 <span className="font-mono font-bold text-[#D4AF37]">
 約 {distResult.widthCm} cm
 </span>
@@ -217,7 +217,7 @@ THX 4K 劇院沉浸距離（40° 視角）
 </>
 ): (
 <>
-<p className="mt-5 text-sm text-stone-300">市售最推薦黃金尺寸</p>
+<p className="mt-5 text-sm text-stone-300">建議買這個尺寸</p>
 <p className="mt-1 font-mono text-5xl font-extrabold tracking-tight text-[#D4AF37]">
 {sizeResult.recommendedSize}{" "}
 <span className="font-sans text-base font-normal text-stone-300">
@@ -227,13 +227,13 @@ THX 4K 劇院沉浸距離（40° 視角）
 
 <div className="mt-6 space-y-3 border-t border-white/10 pt-4 text-sm">
 <div className="flex items-baseline justify-between gap-2">
-<span className="text-stone-300">THX 40° 劇院沉浸理論值</span>
+<span className="text-stone-300">看電影大畫面，算出來是</span>
 <span className="font-mono font-bold text-white">
 {sizeResult.cinemaInches} 吋
 </span>
 </div>
 <div className="flex items-baseline justify-between gap-2 border-t border-white/10 pt-3">
-<span className="text-stone-300">SMPTE 30° 日常視角理論值</span>
+<span className="text-stone-300">日常看電視，算出來是</span>
 <span className="font-mono font-bold text-stone-200">
 {sizeResult.everydayInches} 吋
 </span>
@@ -241,6 +241,12 @@ THX 4K 劇院沉浸距離（40° 視角）
 </div>
 </>
 )}
+
+<p className="mt-4 text-sm leading-relaxed text-stone-300">
+{mode === "size"
+? `兩個距離差 ${(distResult.everyday - distResult.cinema).toFixed(1)} 公尺，沙發坐在這段範圍裡都可以，看電影坐近一點、看新聞坐遠一點。`
+: `兩個算法差 ${sizeResult.cinemaInches - sizeResult.everydayInches} 吋，常看電影選大一點那邊，常看新聞和綜藝選小一點也夠。`}
+</p>
 
 <div className="mt-6 space-y-2.5">
 <button
@@ -253,7 +259,7 @@ className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 
 </div>
 
 <p className="mt-4 border-t border-white/10 pt-3 text-xs leading-relaxed text-stone-400">
-THX 40° 距離 ≈ 對角線 × 1.2、SMPTE 30° ≈ 對角線 × 1.6。
+算法：看電影的距離大約是螢幕對角線的 1.2 倍，日常距離大約 1.6 倍。對角線就是螢幕斜斜量過去的長度，吋數指的就是它。
 </p>
 </div>
 </div>

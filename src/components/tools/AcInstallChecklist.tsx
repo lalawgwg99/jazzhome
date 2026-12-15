@@ -21,66 +21,66 @@ const CHECKLIST_ITEMS: CheckItem[] = [
 // Phase 1: Before
 {
 id: "tonnage_verified",
-label: "1. 坪數與冷房 kW 已含熱源加成計算",
-detail: "頂樓、西曬、挑高空間與客餐廳連通已核算，確認原廠型錄額定能力足夠，避免下午吹不涼。",
+label: "1. 冷氣大小算好了嗎（頂樓西曬有算進去）",
+detail: "頂樓、西曬、挑高、客餐廳連通這些會讓房間比較熱的情況都算進去了，買的大小夠，下午才不會吹不涼。",
 stage: "before",
 },
 {
 id: "outdoor_space",
-label: "2. 室外機通風與大樓管委會位置確認",
-detail: "左右留 20~30cm、後方進風 15cm，前方無格柵阻擋；符合社區大樓室外機統一吊掛規定。",
+label: "2. 室外機放哪裡，先跟管委會確認",
+detail: "左右留 20~30 公分、後面留 15 公分讓它進風，前面不要有格柵擋住；放的位置要符合大樓管委會的規定。",
 stage: "before",
 },
 {
 id: "extra_fee_sheet",
-label: "3. 施工廠商超長加價明細表已索取確認",
-detail: "確認銅管超出 5 米單價、洗洞費、室外機鐵架費用，避免施工當天現場漫天要價。",
+label: "3. 先拿到加價明細表",
+detail: "銅管超過 5 米每米多少錢、洗洞多少、鐵架多少，先寫清楚。買之前先問清楚標準安裝含什麼、超出怎麼算，裝機當天比較不會有爭議。",
 stage: "before",
 },
 {
 id: "power_supply",
-label: "4. 冷氣專用迴路（220V）與接地線核實",
-detail: "確認電箱內有獨立無熔絲開關（NFB），未與微波爐、電熱水器共用迴路。",
+label: "4. 冷氣有自己的電路（220V）和接地線",
+detail: "電箱裡要有一個專門給冷氣的開關（NFB 就是那個開關），不要跟微波爐、電熱水器共用同一條電路。",
 stage: "before",
 },
 
 // Phase 2: During
 {
 id: "vacuum_done",
-label: "5. 真空泵抽真空達 15～20 分鐘並測漏",
-detail: "R32/R410A 新冷媒嚴禁以冷媒排空取代抽真空，需靜置 5 分鐘確認指針無回升。",
+label: "5. 抽真空抽滿 15～20 分鐘，再檢查有沒有漏",
+detail: "這一步是把銅管裡的空氣抽掉，不能用冷媒沖一沖代替（R32、R410A 是冷媒的種類）。抽完等 5 分鐘，看指針有沒有往回跑，沒跑才表示沒漏。",
 stage: "during",
 },
 {
 id: "flaring_lock",
-label: "6. 銅管喇叭口擴管平整與扭力鎖附",
-detail: "喇叭口無毛刺與裂痕，使用扭力扳手依原廠標準磅數鎖緊，防止慢速漏冷媒。",
+label: "6. 銅管接頭做平、鎖緊",
+detail: "銅管接頭（喇叭口）要平整、沒有裂痕，用扭力扳手照原廠規定的力道鎖緊，冷媒才不會慢慢漏掉。",
 stage: "during",
 },
 {
 id: "drain_slope",
-label: "7. 排水管斜度確保（至少 1/100 下坡）",
-detail: "冷凝水順重力自然排出，無凹陷積水彎，無法自然洩水處評估加裝排水器。",
+label: "7. 排水管要有往下的斜度",
+detail: "冷氣滴下來的水要能自己流出去（斜度至少 1/100），管子不要凹下去積水；流不出去的地方，才需要另外裝排水泵浦。",
 stage: "during",
 },
 
 // Phase 3: After
 {
 id: "water_test",
-label: "8. 室內機集水盤注水防漏實測",
-detail: "師傅完工時倒入 500cc~1000cc 清水，親眼確認室外排水順暢、機體及牆面無滲漏。",
+label: "8. 倒水試排水有沒有漏",
+detail: "裝完請師傅倒 500～1000cc 清水進去，你親眼看水有沒有順利流到室外、機器和牆面有沒有滲水。",
 stage: "after",
 },
 {
 id: "run_30min",
-label: "9. 強力冷房運轉 30 分鐘與出風溫差",
-detail: "進出風口溫差應達 8°C~10°C 以上，測試擺葉上下左右、定時與靜音模式正常。",
+label: "9. 開最強冷風跑 30 分鐘，看夠不夠冷",
+detail: "吹出來的風要比吸進去的風冷 8～10°C 以上；順便試擺葉、定時和靜音模式是不是都正常。",
 stage: "after",
 },
 {
 id: "subsidy_docs",
-label: "10. 發票打上詳細型號 + 廢四機回收單第三聯",
-detail: `發票打齊室內外機型號以利申請補助，舊機回收索取『廢四機聯單第三聯』，符合條件最高可省 ${formatTwd(COMBINED_SUBSIDY_MAX)} 元（汰舊 $${formatTwd(SCRAP_SUBSIDY.amount)}＋退稅 $${formatTwd(TAX_REFUND.maxAmount)}）。`,
+label: "10. 發票要寫型號，回收單第三聯要拿到",
+detail: `發票要寫清楚室內機和室外機的型號，申請補助才不會被退件；舊機回收要拿『廢四機聯單第三聯』。符合條件的話，最高可以領回 ${formatTwd(COMBINED_SUBSIDY_MAX)} 元（汰舊換新補助 $${formatTwd(SCRAP_SUBSIDY.amount)}＋退稅 $${formatTwd(TAX_REFUND.maxAmount)}）。`,
 stage: "after",
 },
 ];
@@ -93,19 +93,19 @@ const STAGE_CONFIG = {
 before: {
 num: "01",
 name: "第一階段：購買前確認",
-subtitle: "動工前白紙黑字寫明，防止到場坐地起價",
+subtitle: "裝之前先寫清楚，裝機當天比較不會有爭議",
 badge: "購機前",
 },
 during: {
 num: "02",
 name: "第二階段：安裝當日施工確認",
-subtitle: "決定冷房效率、耐用度與漏水機率的關鍵",
+subtitle: "施工當天看這幾步，做不好以後容易漏水或不冷",
 badge: "施工中",
 },
 after: {
 num: "03",
-name: "第三階段：完工交機防漏與補助單據（售後保固必做）",
-subtitle: `確保保固合規與最高 $${formatTwd(COMBINED_SUBSIDY_MAX)} 政府補助退稅`,
+name: "第三階段：裝完檢查＋補助單據",
+subtitle: `裝完先試排水和冷度，單據收好才能申請補助，最高 $${formatTwd(COMBINED_SUBSIDY_MAX)} 元`,
 badge: "驗收與補助",
 },
 };
@@ -226,8 +226,8 @@ quoteLines.length > 0
 `• ${l.label}（${l.qtyText}）：$${formatTwd(l.min)} ～ $${formatTwd(l.max)}`
 )
 .join("\n")
-: "• 目前皆在標準安裝範圍內（無額外加價項目）";
-return `\n${detailText}\n\n加價總計預估（僅供參考）：NT$ ${formatTwd(totalMin)} ～ NT$ ${formatTwd(totalMax)}\n（${AC_INSTALL_FEES.pendingRetailNote}）`;
+: "• 目前都在標準安裝範圍內，沒有另外加價的項目";
+return `\n${detailText}\n\n大概要多收的總額（僅供參考）：NT$ ${formatTwd(totalMin)} ～ NT$ ${formatTwd(totalMax)}\n（${AC_INSTALL_FEES.pendingRetailNote}）`;
 };
 
 const handleCopyQuote = () => {
@@ -296,10 +296,10 @@ return (
 步驟 01
 </span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
-冷媒銅管管徑等級
+銅管要多粗
 </h2>
 </div>
-<span className="shrink-0 text-sm text-[#777777]">冷媒系統規格</span>
+<span className="shrink-0 text-sm text-[#777777]">看冷氣大小選</span>
 </div>
 
 <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
@@ -307,13 +307,13 @@ return (
 {
 id: "copper-23" as const,
 title: "2分3分銅管",
-sub: "適用 2.2 ~ 3.6 kW（小坪數／臥室）",
+sub: "冷氣 2.2～3.6 kW 用這種（小坪數、臥室）",
 price: FEE_MAP["copper-23"].price,
 },
 {
 id: "copper-245" as const,
 title: "2分4分 / 5分銅管",
-sub: "適用 4.1 ~ 7.1 kW+（客廳／大空間）",
+sub: "冷氣 4.1 kW 以上用這種（客廳、大空間）",
 price: FEE_MAP["copper-245"].price,
 },
 ].map((opt) => {
@@ -361,11 +361,11 @@ selected? "text-[#D4AF37]": "text-[#8C6438]"
 步驟 02
 </span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
-室內外機銅管總長度
+銅管一共要多長
 </h2>
 </div>
 <span className="shrink-0 text-sm text-[#777777]">
-原廠標配通常含 {AC_INSTALL_FEES.standardCopperPipeMeters} 米
+標準安裝通常含 {AC_INSTALL_FEES.standardCopperPipeMeters} 米
 </span>
 </div>
 
@@ -392,7 +392,7 @@ className="h-2 flex-1 cursor-pointer appearance-none rounded-lg bg-[#EAE1DB] acc
 </div>
 
 <p className="mt-4 border-t border-black/[0.08] pt-3 text-sm leading-relaxed text-[#555555]">
-ⓘ 標準安裝通常包含 {AC_INSTALL_FEES.standardCopperPipeMeters} 米原廠認證保溫冷媒銅管與控制線，超出 {AC_INSTALL_FEES.standardCopperPipeMeters} 米之長度才需計費。
+ⓘ 標準安裝通常含 {AC_INSTALL_FEES.standardCopperPipeMeters} 米銅管和控制線，超過 {AC_INSTALL_FEES.standardCopperPipeMeters} 米的部分才另外算錢。各通路標準安裝含的內容可能不同，買之前先確認。
 </p>
 </div>
 
@@ -404,10 +404,10 @@ className="h-2 flex-1 cursor-pointer appearance-none rounded-lg bg-[#EAE1DB] acc
 步驟 03
 </span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
-室外機固定支撐架
+室外機要不要裝鐵架
 </h2>
 </div>
-<span className="shrink-0 text-sm text-[#777777]">耐重與防蝕安全規範</span>
+<span className="shrink-0 text-sm text-[#777777]">放地面不用，掛牆上才要</span>
 </div>
 
 <div className="mt-4 grid gap-2.5 sm:grid-cols-3">
@@ -415,19 +415,19 @@ className="h-2 flex-1 cursor-pointer appearance-none rounded-lg bg-[#EAE1DB] acc
 {
 id: "none" as const,
 label: "已有平台 / 落地",
-sub: "無須加購鐵架",
+sub: "不用另外買鐵架",
 price: "$0",
 },
 {
 id: "bracket-galvanized" as const,
 label: "鍍鋅 A 架",
-sub: "一般大樓標準架",
+sub: "一般常用這種",
 price: FEE_MAP["bracket-galvanized"].price,
 },
 {
 id: "bracket-stainless" as const,
 label: "不鏽鋼架",
-sub: "耐蝕豪華懸臂架",
+sub: "比較不容易生鏽",
 price: FEE_MAP["bracket-stainless"].price,
 },
 ].map((opt) => {
@@ -472,9 +472,9 @@ selected? "text-[#D4AF37]": "text-[#8C6438]"
 步驟 04
 </span>
 <p className="mt-1 text-lg font-bold text-[#111111]">
-RC 鋼筋水泥洗洞
+洗洞（穿鋼筋水泥牆）
 </p>
-<p className="text-sm text-[#555555]">厚度 15~20cm 內牆面</p>
+<p className="text-sm text-[#555555]">要穿過鋼筋水泥牆才需要，牆厚 15~20 公分內</p>
 <div className="mt-3 flex items-center justify-between gap-2">
 <span className="font-mono text-sm font-bold text-[#8C6438]">
 {FEE_MAP["rc-drilling"].price}
@@ -508,9 +508,9 @@ aria-label="增加洗洞數"
 步驟 05
 </span>
 <p className="mt-1 text-lg font-bold text-[#111111]">
-室外修飾管槽（米）
+管線外蓋（化妝管槽，幾米）
 </p>
-<p className="text-sm text-[#555555]">保護管線、美觀防風化</p>
+<p className="text-sm text-[#555555]">把外露管線包起來，好看也保護管線</p>
 <div className="mt-3 flex items-center justify-between gap-2">
 <span className="font-mono text-sm font-bold text-[#8C6438]">
 {FEE_MAP["pipe-trunking"].price}
@@ -554,22 +554,22 @@ aria-label="增加管槽米數"
 {
 checked: needDrainPump,
 onChange: setNeedDrainPump,
-label: "微電腦排水泵浦",
-desc: "樑柱無法鑽孔或重力排水無法達到斜度時使用",
+label: "排水泵浦（水流不出去時用）",
+desc: "排水管沒辦法往下斜、水流不出去時才要裝",
 price: FEE_MAP["drain-pump"].price,
 },
 {
 checked: needRemoveOldAc,
 onChange: setNeedRemoveOldAc,
 label: "拆舊分離式冷氣",
-desc: "舊分離式拆除工資，非政府廢四機免費回收清運",
+desc: "這是拆的工錢，跟免費回收清運是兩件事",
 price: FEE_MAP["remove-old-ac"].price,
 },
 {
 checked: needHazardWork,
 onChange: setNeedHazardWork,
-label: "外牆無立足點高空危險施工費",
-desc: "無陽台護欄外牆，需繫安全繩或吊掛作業",
+label: "外牆危險施工",
+desc: "外面沒有地方站，要吊掛作業才會收這筆",
 price: FEE_MAP["hazard-install"].price,
 },
 ].map((item) => (
@@ -616,10 +616,10 @@ id="install-quote-result"
 className="scroll-mt-20 -mx-4 bg-[#111111] px-4 py-7 text-white sm:-mx-6 sm:px-6 sm:py-8 lg:sticky lg:top-24 lg:col-span-5 lg:mx-0 lg:px-8"
 >
 <div className="flex items-center justify-between gap-2 font-mono text-xs">
-<span className="font-semibold text-[#D4AF37]">即時試算結果</span>
+<span className="font-semibold text-[#D4AF37]">算好了</span>
 </div>
 
-<p className="mt-5 text-sm text-stone-300">現場額外加價估算區間（僅供參考）</p>
+<p className="mt-5 text-sm text-stone-300">裝機當天大概會多收這麼多（行情僅供參考）</p>
 <p className="mt-1 font-mono text-[40px] font-extrabold leading-tight tracking-tight text-[#D4AF37] sm:text-5xl">
 {totalMax === 0
 ? "NT$ 0"
@@ -629,18 +629,23 @@ className="scroll-mt-20 -mx-4 bg-[#111111] px-4 py-7 text-white sm:-mx-6 sm:px-6
 <p className="mt-3 text-sm font-medium text-emerald-300">
 ✓{" "}
 {totalMax === 0
-? "目前在一般標準安裝範圍內（各通路內容可能不同）"
-: "符合台灣常態施工合理行情區間"}
+? "你勾的都在一般標準安裝範圍內，不用另外加錢（各通路含的內容可能不同，買之前先確認）"
+: "這是照你上面勾的項目、用市場常見行情算出來的區間"}
 </p>
+{totalMax > 0 && (
+<p className="mt-2 text-sm leading-relaxed text-stone-300">
+區間的上限比下限多 NT$ {formatTwd(totalMax - totalMin)}，實際落在哪一端，看現場情況和各通路報價。這筆是裝機當天一次性的費用，不是每個月收。
+</p>
+)}
 
 {/* Itemized Extra Fees */}
 <div className="mt-6 border-t border-white/10 pt-4">
 <p className="mb-3 font-mono text-xs text-stone-400">
-費用明細清單（超出標準安裝項目）
+多收的項目，一項一項列在這裡
 </p>
 {quoteLines.length === 0? (
 <p className="text-sm text-stone-400">
-尚未勾選任何超長或特殊施工項目。
+你還沒勾任何要另外收錢的項目，所以是 0 元。
 </p>
 ): (
 <div className="space-y-3">
@@ -665,16 +670,16 @@ NT$ {formatTwd(line.min)} ～ {formatTwd(line.max)}
 {/* Standard Included ($0) Reference */}
 <div className="mt-5 space-y-2 border-t border-white/10 pt-4 text-xs text-stone-400">
 <div className="flex items-center justify-between gap-2">
-<span>標配 {AC_INSTALL_FEES.standardCopperPipeMeters} 米銅管與控制線</span>
-<span>含於標準安裝 ($0)</span>
+<span>標準安裝有含的 {AC_INSTALL_FEES.standardCopperPipeMeters} 米銅管和控制線</span>
+<span>不另外收錢</span>
 </div>
 <div className="flex items-center justify-between gap-2">
-<span>室內外機基本定位固定</span>
-<span>含於標準安裝 ($0)</span>
+<span>把室內機、室外機固定好</span>
+<span>不另外收錢</span>
 </div>
 <div className="flex items-center justify-between gap-2">
-<span>真空泵抽真空與基本試運轉</span>
-<span>含於標準安裝 ($0)</span>
+<span>抽真空、開機試吹</span>
+<span>不另外收錢</span>
 </div>
 </div>
 
@@ -690,7 +695,7 @@ className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 
 </div>
 
 <p className="mt-4 text-xs leading-relaxed text-stone-400">
-ⓘ 報價區間依台灣第一線市場行情整理（{AC_INSTALL_FEES.pendingRetailNote}），實際費用以師傅現場勘查書面報價單為準。
+ⓘ 這是市場常見行情整理（{AC_INSTALL_FEES.pendingRetailNote}）。實際多少，以師傅現場看過、寫下來的報價為準。各通路報價不同，買之前先問清楚標準安裝含什麼、超出怎麼算。
 </p>
 </div>
 </div>
@@ -701,9 +706,9 @@ className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 
 <div className="flex-1">
 <div className="flex items-baseline justify-between gap-2">
 <p className="text-base font-bold text-[#111111]">
-施工檢核進度
+檢查進度
 <span className="ml-2 text-sm font-normal text-[#777777]">
-（已查核 {checkedIds.size} / {CHECKLIST_ITEMS.length} 項）
+（已勾 {checkedIds.size} / {CHECKLIST_ITEMS.length} 項）
 </span>
 </p>
 <span className="font-mono text-2xl font-extrabold text-[#A67C52]">
@@ -747,10 +752,10 @@ className="flex min-h-[56px] w-full items-center justify-between gap-3 py-4 text
 >
 <div>
 <p className="text-base font-bold text-[#111111]">
-台灣冷氣安裝常見加價項目行情參考（11 項）
+常被另外收錢的 11 個項目，行情大概多少
 </p>
 <p className="mt-0.5 text-sm text-[#777777]">
-含電源線延長、排水管延長等項目（一般標準安裝含銅管 {AC_INSTALL_FEES.standardCopperPipeMeters} 米；{AC_INSTALL_FEES.pendingRetailNote}）
+電源線延長、排水管延長這些都在裡面（一般標準安裝含銅管 {AC_INSTALL_FEES.standardCopperPipeMeters} 米；{AC_INSTALL_FEES.pendingRetailNote}）
 </p>
 </div>
 <span className="shrink-0 text-sm font-semibold text-[#A67C52]">
@@ -766,7 +771,7 @@ className="flex min-h-[56px] w-full items-center justify-between gap-3 py-4 text
 <tr className="border-b border-black/[0.12] font-bold text-[#111111]">
 <th className="py-3 pr-4 whitespace-nowrap">加價項目</th>
 <th className="py-3 pr-4">規格說明</th>
-<th className="py-3 whitespace-nowrap">台灣常態行情 (新台幣)</th>
+<th className="py-3 whitespace-nowrap">市場常見行情（新台幣）</th>
 </tr>
 </thead>
 <tbody className="divide-y divide-black/[0.08] text-[#444444]">
@@ -800,7 +805,7 @@ className="flex min-h-[56px] w-full items-center justify-between gap-3 py-4 text
 </div>
 
 <p className="mt-4 text-sm text-[#777777]">
-* 註：行情價依各地區、施工難度與樓層可能略有浮動，簽約前建議請店家註明超長收費標準（{AC_INSTALL_FEES.pendingRetailNote}）。
+* 行情會看地區、施工難度和樓層有點不同，僅供參考。買之前先請店家寫清楚超出怎麼算（{AC_INSTALL_FEES.pendingRetailNote}）。
 </p>
 </div>
 )}
@@ -809,10 +814,10 @@ className="flex min-h-[56px] w-full items-center justify-between gap-3 py-4 text
 {/* Three-stage inspection checklist */}
 <div>
 <h2 className="text-[26px] font-bold leading-snug text-[#111111]">
-冷氣施工三階段檢核
+裝冷氣前、中、後，逐項打勾
 </h2>
 <p className="mt-1 text-base text-[#555555]">
-點擊方框標記查驗進度，施工現場逐一核對不當冤大頭。
+裝機當天照著看，做完一項勾一項。
 </p>
 
 <div className="mt-8 space-y-12">
@@ -909,7 +914,7 @@ isChecked
 <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#A67C52]/40 bg-[#111111]/95 px-4 py-3 text-white backdrop-blur-md md:hidden">
 <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
 <div className="min-w-0">
-<p className="font-mono text-xs text-stone-400">預估現場加價區間</p>
+<p className="font-mono text-xs text-stone-400">裝機大概多收多少</p>
 <p className="truncate font-mono text-base font-bold text-[#D4AF37]">
 {totalMax === 0
 ? "NT$ 0（標準安裝）"

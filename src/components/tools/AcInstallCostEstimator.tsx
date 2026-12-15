@@ -225,15 +225,15 @@ const lines = [
 `冷氣大小：${acSize === "small"? "2.2–3.6kW（2分3分銅管）": "4.1kW 以上（2分4分/5分銅管）"}，銅管總長 ${copperMeters} 米（標準安裝含 ${AC_INSTALL_FEES.standardCopperPipeMeters} 米）`,
 ];
 if (items.length === 0) {
-lines.push("預估加價：NT$ 0（在一般標準安裝範圍內；各通路標準安裝內容可能不同，實際以賣場說明為準）");
+lines.push("大概要多收：NT$ 0（都在一般標準安裝範圍內；各通路含的內容可能不同，實際以購買通路說明為準）");
 } else {
 for (const i of items) {
 lines.push(`・${i.label}：${i.qtyText} × ${i.unitText} ＝ $${formatTwd(i.min)}–${formatTwd(i.max)}`);
 }
-lines.push(`預估加價總區間：${rangeText}`);
+lines.push(`大概要多收的總額：${rangeText}`);
 }
 lines.push(
-"提醒：一般標準安裝含銅管 5 米，超出部分另計；廢四機回收與拆舊機工資是不同項目；鐵架材質影響價格，建議事先確認。行情數字僅供參考，各賣場／通路報價不同，實際以現場報價為準。",
+"提醒：一般標準安裝含銅管 5 米，超過另外算；回收清運和拆舊機工錢是兩件事；鐵架用哪種材質，價格不一樣，先確認。行情僅供參考，各通路報價不同，實際以現場報價為準。",
 );
 return lines.join("\n");
 };
@@ -266,7 +266,7 @@ return (
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">你的冷氣多大台</h2>
 <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
 {[
-{ id: "small" as AcSize, label: "2.2–3.6kW", desc: `約 1–1.3 噸，銅管 2分3分，超出每米約 $${formatTwd(fee("copper-23").minPrice)}–${formatTwd(fee("copper-23").maxPrice)}`},
+{ id: "small" as AcSize, label: "2.2–3.6kW", desc: `約 1–1.3 噸（噸是賣場說冷氣大小的另一種單位），銅管 2分3分，超出每米約 $${formatTwd(fee("copper-23").minPrice)}–${formatTwd(fee("copper-23").maxPrice)}`},
 { id: "large" as AcSize, label: "4.1kW 以上", desc: `約 1.5 噸以上，銅管 2分4分/5分，超出每米約 $${formatTwd(fee("copper-245").minPrice)}–${formatTwd(fee("copper-245").maxPrice)}`},
 ].map((opt) => {
 const selected = acSize === opt.id;
@@ -306,7 +306,7 @@ onChange={setCopperMeters}
 />
 <div className="py-3">
 <p className="text-base font-bold text-[#111111]">室外機鐵架</p>
-<p className="mt-0.5 text-sm leading-snug text-[#666666]">放陽台地面不用；掛外牆才要，材質價差一倍</p>
+<p className="mt-0.5 text-sm leading-snug text-[#666666]">放陽台地面不用；掛外牆才要，不鏽鋼比較貴、也比較不容易生鏽</p>
 <div className="mt-3 grid grid-cols-3 gap-2.5">
 {[
 { id: "none" as Bracket, label: "不用"},
@@ -329,11 +329,11 @@ selected? "bg-[#111111] text-[#D4AF37]": "bg-[#F3EFE9] text-[#111111] hover:bg-[
 })}
 </div>
 </div>
-<Stepper label="RC 牆洗洞" desc="銅管要穿鋼筋水泥牆才需要，一般磚牆多半含在標準安裝" value={drilling} unit="洞" min={0} max={5} onChange={setDrilling} />
+<Stepper label="洗洞（穿鋼筋水泥牆）" desc="銅管要穿鋼筋水泥牆才需要，一般磚牆多半含在標準安裝裡" value={drilling} unit="洞" min={0} max={5} onChange={setDrilling} />
 <Toggle label="排水泵浦" desc="排水管無法自然往下流、要往上打水才需要" value={drainPump} onChange={setDrainPump} />
 <Stepper label="電源線延長" desc="插座離室內機太遠、要拉線的長度" value={powerCable} unit="米" min={0} max={30} onChange={setPowerCable} />
 <Stepper label="排水管延長" desc="排水要拉到陽台排水孔的額外長度" value={drainPipe} unit="米" min={0} max={30} onChange={setDrainPipe} />
-<Stepper label="化妝管槽" desc="把外露管線包起來的飾蓋，要美觀才加" value={trunking} unit="米" min={0} max={30} onChange={setTrunking} />
+<Stepper label="化妝管槽（管線外蓋）" desc="把外露管線包起來，好看也保護管線，要美觀才加" value={trunking} unit="米" min={0} max={30} onChange={setTrunking} />
 <Toggle label="拆舊機" desc="有舊分離式要先拆下來（回收免費，拆的工資另計）" value={removeOld} onChange={setRemoveOld} />
 <Toggle label="外牆危險施工" desc="室外機掛外牆、沒有站立點要吊掛作業" value={hazard} onChange={setHazard} />
 </div>
@@ -346,15 +346,15 @@ selected? "bg-[#111111] text-[#D4AF37]": "bg-[#F3EFE9] text-[#111111] hover:bg-[
 <div className="mt-4 space-y-4">
 <p className="text-base leading-relaxed text-[#333333]">
 <strong className="text-[#7C2D12]">一、銅管長度怎麼算。</strong>
-一般標準安裝含銅管 {AC_INSTALL_FEES.standardCopperPipeMeters} 米，超出部分另計；各賣場／通路的標準安裝內容可能不同，建議購買時先確認包含的米數與超出單價。
+一般標準安裝含銅管 {AC_INSTALL_FEES.standardCopperPipeMeters} 米，超過的部分另外算。各通路標準安裝含的內容可能不同，買之前先問清楚含幾米、超出每米多少錢，裝機當天比較不會有爭議。
 </p>
 <p className="text-base leading-relaxed text-[#333333]">
 <strong className="text-[#7C2D12]">二、回收與拆機是不同項目。</strong>
-廢四機回收清運與拆舊機工資是兩件事，報價時建議逐項確認包含內容，避免理解不同造成誤會。
+舊機回收清運是免費的，拆舊機的工錢是另外一筆，兩件事不要混在一起。報價時一項一項確認含什麼。
 </p>
 <p className="text-base leading-relaxed text-[#333333]">
 <strong className="text-[#7C2D12]">三、鐵架寫明材質。</strong>
-鍍鋅約 ${formatTwd(fee("bracket-galvanized").minPrice)}–{formatTwd(fee("bracket-galvanized").maxPrice)}、不鏽鋼約 ${formatTwd(fee("bracket-stainless").minPrice)}–{formatTwd(fee("bracket-stainless").maxPrice)}，價格不同。建議事先確認鐵架材質與報價，再安排施工。
+鍍鋅約 ${formatTwd(fee("bracket-galvanized").minPrice)}–{formatTwd(fee("bracket-galvanized").maxPrice)}、不鏽鋼約 ${formatTwd(fee("bracket-stainless").minPrice)}–{formatTwd(fee("bracket-stainless").maxPrice)}，不鏽鋼比較貴、也比較不容易生鏽。先確認要用哪種材質、多少錢，再約施工。
 </p>
 </div>
 </div>
@@ -366,13 +366,18 @@ id="install-cost-result"
 className="scroll-mt-20 -mx-4 bg-[#111111] px-4 py-7 text-white sm:-mx-6 sm:px-6 sm:py-8 lg:sticky lg:top-24 lg:col-span-5 lg:mx-0 lg:px-8"
 >
 <div className="flex items-center justify-between gap-2 font-mono text-xs">
-<span className="font-semibold text-[#D4AF37]">預估安裝加價</span>
+<span className="font-semibold text-[#D4AF37]">裝機大概多收多少</span>
 </div>
 
 <p className="mt-5 text-sm text-stone-300">裝機那天，大概要多付這麼多（僅供參考）</p>
 <p className="mt-1 font-mono text-4xl font-extrabold tracking-tight text-[#D4AF37] sm:text-5xl">
 {rangeText}
 </p>
+{items.length > 0 && (
+<p className="mt-3 text-sm leading-relaxed text-stone-300">
+區間的上限比下限多 NT$ {formatTwd(totalMax - totalMin)}，實際落在哪一端，看現場情況和各通路報價。這筆是裝機當天一次性的費用，不是每個月收。
+</p>
+)}
 
 {items.length === 0? (
 <p className="mt-4 text-sm leading-relaxed text-stone-300">
@@ -403,7 +408,7 @@ style={{ width: `${Math.max(6, (i.max / Math.max(...items.map((x) => x.max))) * 
 )}
 
 <p className="mt-5 border-t border-white/10 pt-4 text-xs leading-relaxed text-stone-400">
-{AC_INSTALL_FEES.pendingRetailNote}。區間為市場行情的低點到高點，實際收費依地區、現場條件與各通路規定而不同。
+{AC_INSTALL_FEES.pendingRetailNote}。左邊是行情低的那端、右邊是高的那端，僅供參考。實際收多少，看地區、現場情況和各通路規定，買之前先問清楚標準安裝含什麼、超出怎麼算。
 </p>
 
 <div className="mt-6">
@@ -422,7 +427,7 @@ className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 
 <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#A67C52]/40 bg-[#111111]/95 px-4 py-3 text-white backdrop-blur-md md:hidden">
 <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
 <div className="min-w-0">
-<p className="font-mono text-xs text-stone-400">預估安裝加價</p>
+<p className="font-mono text-xs text-stone-400">裝機大概多收多少</p>
 <p className="truncate font-mono text-base font-bold text-[#D4AF37]">{rangeText}</p>
 </div>
 <a

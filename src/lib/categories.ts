@@ -29,12 +29,12 @@ export const categories: Category[] = [
     iconImage: "/images/categories/air-conditioner.webp",
     name: "冷氣空調",
     shortName: "冷氣",
-    description: "幾坪買多大、西曬頂樓怎麼加、安裝會被多收什麼錢、2026 補助能領多少",
+    description: "幾坪買多大、西曬頂樓要買大一點、安裝可能另外收什麼錢、2026 補助能領多少",
     icon: "❄️",
     keywords: ["變頻冷氣", "冷氣坪數", "冷氣推薦", "分離式冷氣", "冷氣噸數", "冷氣安裝", "冷氣補助2026"],
     hubIntro:
-      "買冷氣最怕兩件事：買太小吹不涼、裝機那天被加收一堆錢。這裡先算你家幾坪該買多大，再把安裝常加收的項目和補助一次看清楚。",
-    highlights: ["幾坪買多大，西曬頂樓先加成", `2026 補助加退稅最高領回 ${formatTwd(COMBINED_SUBSIDY_MAX)} 元`, "安裝常加收的項目先看行情"],
+      "買冷氣最怕兩件事：買太小吹不涼、裝機那天才發現要另外付一堆錢。這裡先算你家幾坪該買多大，再把安裝可能另外收的項目和補助一次看清楚。",
+    highlights: ["幾坪買多大，西曬、頂樓要買大一點", `2026 補助加退稅最高領回 ${formatTwd(COMBINED_SUBSIDY_MAX)} 元`, "安裝可能另外收的項目，行情僅供參考"],
     theme: {
       primary: "#A67C52",
       bgLight: "bg-[#FAF9F8]",
@@ -86,12 +86,12 @@ export const categories: Category[] = [
     iconImage: "/images/categories/tv.webp",
     name: "智慧電視",
     shortName: "電視",
-    description: "沙發離牆幾公尺買幾吋、壁掛還是放櫃子、面板差在哪",
+    description: "沙發離牆幾公尺買幾吋、壁掛還是放櫃子、面板是什麼",
     icon: "📺",
     keywords: ["電視推薦", "65吋電視", "75吋電視", "OLED電視", "Mini-LED", "電視觀看距離"],
     hubIntro:
       "電視買太大頭暈、太小字幕看不清。先量沙發到電視牆的距離算吋數，再決定壁掛還是放電視櫃，面板最後挑。",
-    highlights: ["沙發距離換算電視吋數", "客廳亮不亮，決定面板怎麼挑", "壁掛前先確認牆面和防傾倒"],
+    highlights: ["沙發距離換算電視吋數", "客廳亮不亮，決定面板（螢幕種類）怎麼挑", "壁掛前先確認牆面和防傾倒"],
     theme: {
       primary: "#A67C52",
       bgLight: "bg-[#FAF9F8]",
@@ -105,12 +105,12 @@ export const categories: Category[] = [
     iconImage: "/images/categories/cleaning.webp",
     name: "智慧清潔",
     shortName: "清潔",
-    description: "掃地機器人選購、吸力與拖地方式、基座與避障一次看懂",
+    description: "掃地機器人怎麼選：吸力夠不夠、怎麼拖地、基座要不要自己清",
     icon: "🧹",
     keywords: ["掃地機器人推薦", "掃地機器人吸力", "Dreame 追覓", "掃拖機器人", "洗地機"],
     hubIntro:
-      "掃地機器人先看吸力夠不夠、怎麼拖地、基座要不要自己清，再看會不會卡在家具下面。買之前先量沙發和床底高度。",
-    highlights: ["吸力 Pa 怎麼讀、不要只比數字", "拖地三種做法：拖布、滾筒、履帶", "基座自清潔與避障越障一次看懂"],
+      "掃地機器人先看吸力夠不夠（Pa 是吸力單位，數字越大吸力越強）、怎麼拖地、基座（充電和清洗的底座）要不要自己清，再看會不會卡在家具下面。買之前先量沙發和床底高度。",
+    highlights: ["吸力（Pa）數字越大越強，不要只比數字", "拖地三種做法：拖布、滾筒、履帶", "基座能不能自己洗拖布、會不會卡住"],
     theme: {
       primary: "#A67C52",
       bgLight: "bg-[#FAF9F8]",

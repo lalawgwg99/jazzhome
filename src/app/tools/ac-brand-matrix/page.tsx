@@ -5,9 +5,9 @@ import { ToolFooterNav } from "@/components/ToolFooterNav";
 import { buildMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "台灣十大冷氣品牌與型態選型庫（分離式 vs 窗型全覽）",
+  title: "台灣 10 個冷氣品牌怎麼比（分離式和窗型）",
   description:
-    "大金、國際牌、日立、富士通、LG、禾聯、東元、聲寶、三菱重工、奇美 10 大冷氣品牌分離式與窗型機種優缺點、CSPF 能效與價格定位深度對照。",
+    "大金、國際牌、日立、富士通、LG、禾聯、東元、聲寶、三菱重工、奇美，10 個品牌攤開來比：分離式還是窗型、保固幾年、省不省電、價格大概多少。",
   path: "/tools/ac-brand-matrix",
   keywords: [
     "冷氣品牌比較",
@@ -29,8 +29,8 @@ export const metadata = buildMetadata({
 export default function AcBrandMatrixPage() {
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: "首頁", path: "/" },
-    { name: "選購計算器總覽", path: "/tools" },
-    { name: "十大冷氣品牌與型態選型庫", path: "/tools/ac-brand-matrix" },
+    { name: "試算工具總覽", path: "/tools" },
+    { name: "10 個冷氣品牌怎麼比", path: "/tools/ac-brand-matrix" },
   ]);
 
   return (
@@ -38,27 +38,27 @@ export default function AcBrandMatrixPage() {
       <JsonLd data={breadcrumb} />
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
         <nav className="flex items-center gap-1.5 text-sm text-[#777777]">
-          <Link href="/" className="hover:text-[#A67C52] transition-colors">
+          <Link href="/" className="inline-flex min-h-[44px] items-center hover:text-[#A67C52] transition-colors">
             首頁
           </Link>
           <span>/</span>
-          <Link href="/tools" className="hover:text-[#A67C52] transition-colors">
-            選購計算器總覽
+          <Link href="/tools" className="inline-flex min-h-[44px] items-center hover:text-[#A67C52] transition-colors">
+            試算工具總覽
           </Link>
           <span>/</span>
-          <span className="text-[#111111] font-semibold">冷氣品牌與型態庫</span>
+          <span className="text-[#111111] font-semibold">冷氣品牌怎麼比</span>
         </nav>
 
         <div className="mt-4 max-w-3xl">
-          <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">✦ 10 大主流品牌 · 分離式與窗型規格速查</p>
+          <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">10 個品牌 · 分離式和窗型一次比</p>
           <h1 className="mt-3 font-serif text-[32px] font-bold leading-tight text-[#111111] sm:text-[40px]">
-            台灣十大冷氣品牌與型態選型檢索
+            台灣 10 個冷氣品牌，攤開來比
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
-            10 個冷氣品牌攤開來比：分離式還是窗型、保固幾年、省不省電（CSPF 數字越高越省電）。價格是不含安裝的市售區間，看大小和機型。
+            先看你要分離式（室內機加室外機兩台）還是窗型（一台裝在窗邊），再比保固幾年、省不省電（CSPF 是省電程度，數字越高越省電）。價格是不含安裝的常見區間，僅供參考，實際以購買通路報價為準。
           </p>
           <p className="mt-2 text-sm leading-relaxed text-[#777777]">
-            提醒：三菱重工（MHI）與三菱電機（ME）為不同品牌，品牌庫收錄三菱重工；選購時請以型號與保固卡上的品牌全名為準，勿混淆。
+            注意：三菱重工和三菱電機是兩家不同的公司，這裡收的是三菱重工。買的時候看型號和保固卡上的品牌全名，別買錯。
           </p>
         </div>
 
@@ -67,24 +67,24 @@ export default function AcBrandMatrixPage() {
         </div>
 
         <div className="mt-12 border-t border-black/[0.06] pt-6 flex flex-wrap gap-4 text-base text-[#555555]">
-          <span className="font-semibold text-[#111111]">搭配工具與專欄：</span>
+          <span className="font-semibold text-[#111111]">接著看：</span>
           <Link
             href="/tools/ac-calculator"
-            className="text-[#8C6438] font-semibold hover:text-[#A67C52] hover:underline"
+            className="inline-flex min-h-[44px] items-center text-[#8C6438] font-semibold hover:text-[#A67C52] hover:underline"
           >
-            冷氣坪數與噸數計算器（含 2026 補助試算） →
+            你家幾坪，冷氣要買多大（含 2026 補助試算） →
           </Link>
           <Link
             href="/tools/ac-install-checklist"
-            className="text-[#8C6438] font-semibold hover:text-[#A67C52] hover:underline"
+            className="inline-flex min-h-[44px] items-center text-[#8C6438] font-semibold hover:text-[#A67C52] hover:underline"
           >
-            冷氣安裝 10 大注意事項與加價行情檢核表 →
+            安裝會另外收什麼錢：10 項先檢查 →
           </Link>
           <Link
             href="/blog/ac-brand-comparison-taiwan"
-            className="text-[#8C6438] font-semibold hover:text-[#A67C52] hover:underline"
+            className="inline-flex min-h-[44px] items-center text-[#8C6438] font-semibold hover:text-[#A67C52] hover:underline"
           >
-            五大旗艦品牌深度專欄評比 →
+            5 個常見品牌怎麼比 →
           </Link>
         </div>
         <ToolFooterNav currentSlug="ac-brand-matrix" />

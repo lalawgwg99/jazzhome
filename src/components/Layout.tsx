@@ -6,11 +6,11 @@ import { SCRAP_SUBSIDY, TAX_REFUND, formatTwd } from "@/lib/site-data";
 import { BrandLogo } from "@/components/Icons";
 
 const NAV_ITEMS = [
-  { href: "/topics/air-conditioner", label: "冷氣空調" },
-  { href: "/topics/refrigerator", label: "電冰箱" },
+  { href: "/topics/air-conditioner", label: "冷氣" },
+  { href: "/topics/refrigerator", label: "冰箱" },
   { href: "/topics/washing-machine", label: "洗衣機" },
-  { href: "/topics/tv", label: "智慧電視" },
-  { href: "/tools", label: "選購計算器" },
+  { href: "/topics/tv", label: "電視" },
+  { href: "/tools", label: "計算器" },
   { href: "/models", label: "型號庫" },
 ];
 
@@ -31,7 +31,7 @@ export function Header() {
               HOME365
             </span>
             <span className="text-xs font-medium tracking-wider text-[#A67C52] uppercase mt-0.5">
-              台灣家電生活決策手帳
+              買家電，先算清楚
             </span>
           </div>
         </Link>
@@ -93,29 +93,29 @@ export function Footer() {
           <div className="flex items-center gap-2">
             <span className="text-[#A67C52] text-sm">✦</span>
             <p className="font-mono text-xs font-bold text-[#111111] tracking-wider">
-              官方依據 · 主管機關法規來源
+              數字從哪裡來
             </p>
           </div>
           <p className="mt-1 text-base text-[#555555]">
-            全站冷房算式、CSPF 能效等級與補助金額，均對照中華民國主管機關當年度最新法規與官方公告：
+            站上的算式、省電分數（CSPF，數字越高越省電）和補助金額，都是對照政府公告與官方規定寫的：
           </p>
 
           <div className="mt-6 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
             <div className="border-t border-black/[0.08] pt-4">
               <p className="font-bold text-[#111111]">{SCRAP_SUBSIDY.officialName}</p>
-              <p className="text-[#555555] mt-1 font-sans">住宅家電汰舊換新節能補助 ${formatTwd(SCRAP_SUBSIDY.amount)} 元</p>
+              <p className="text-[#555555] mt-1 font-sans">換 1 級冷氣、冰箱，舊機回收，補助 ${formatTwd(SCRAP_SUBSIDY.amount)} 元</p>
             </div>
             <div className="border-t border-black/[0.08] pt-4">
               <p className="font-bold text-[#111111]">{TAX_REFUND.officialName}</p>
-              <p className="text-[#555555] mt-1 font-sans">貨物稅條例第11條之1節能電器退稅 (${formatTwd(TAX_REFUND.minAmount)}~${formatTwd(TAX_REFUND.maxAmount)}，依機種與級距而定)</p>
+              <p className="text-[#555555] mt-1 font-sans">買節能電器可以退貨物稅（${formatTwd(TAX_REFUND.minAmount)}~${formatTwd(TAX_REFUND.maxAmount)}，看機種和大小分段）</p>
             </div>
             <div className="border-t border-black/[0.08] pt-4">
               <p className="font-bold text-[#111111]">經濟部標準檢驗局</p>
-              <p className="text-[#555555] mt-1 font-sans">CNS 14409 冷氣機 CSPF 能源效率等級標準</p>
+              <p className="text-[#555555] mt-1 font-sans">冷氣省電分數（CSPF）的國家標準 CNS 14409</p>
             </div>
             <div className="border-t border-black/[0.08] pt-4">
-              <p className="font-bold text-[#111111]">各大品牌 2026 原廠手冊</p>
-              <p className="text-[#555555] mt-1 font-sans">大金、國際、日立、三菱等最新型錄規格</p>
+              <p className="font-bold text-[#111111]">各品牌 2026 年型錄</p>
+              <p className="text-[#555555] mt-1 font-sans">大金、國際牌、日立、三菱等品牌的規格數字</p>
             </div>
           </div>
         </div>
@@ -127,29 +127,29 @@ export function Footer() {
           <BrandLogo size={28} />
           <div>
             <p className="font-extrabold text-[#111111] text-base tracking-wider uppercase font-sans">
-              HOME365 台灣家電生活決策手帳
+              HOME365 買家電，先算清楚
             </p>
             <p className="mt-0.5 text-xs text-[#777777]">
-              © {new Date().getFullYear()} Home365. 台灣家電選購與施工注意事項決策手帳。
+              © {new Date().getFullYear()} Home365. 買家電之前，先把大小、電費和補助算清楚。
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap gap-4 text-sm">
           <Link href="/tools" className="hover:text-[#111111] transition-colors">
-            選購計算器
+            計算器
           </Link>
           <Link href="/topics/air-conditioner" className="hover:text-[#111111] transition-colors">
-            冷氣空調
+            冷氣
           </Link>
           <Link href="/topics/refrigerator" className="hover:text-[#111111] transition-colors">
-            電冰箱
+            冰箱
           </Link>
           <Link href="/topics/washing-machine" className="hover:text-[#111111] transition-colors">
             洗衣機
           </Link>
           <Link href="/topics/tv" className="hover:text-[#111111] transition-colors">
-            智慧電視
+            電視
           </Link>
         </div>
       </div>

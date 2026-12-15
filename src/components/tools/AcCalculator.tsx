@@ -66,14 +66,14 @@ const totalGovSavings = scrapSubsidy + taxRefund;
 const yearlyPowerSavings =
 Math.round((120 * 8 * (suggestedKw * 0.38) * 4.5) / 100) * 100;
 
-// 對應銅管規格（直接讀 site-data.ts）
+// 銅管要多粗（超出標準長度時，每米這樣算）（直接讀 site-data.ts）
 const matchedCopperFee =
 suggestedKw <= 3.6? AC_INSTALL_FEES.items[0]: AC_INSTALL_FEES.items[1];
 
 const heatPercent = Math.round((multiplier - 1) * 100);
 
 const buildReportText = () =>
-`\n房間實坪：${currentPing} 坪\n環境熱源條件：${
+`\n房間坪數：${currentPing} 坪\n房間熱不熱的條件：${
 [
 isTopFloor && `頂樓/鐵皮(+${AC_FORMULA.heatFactors.topFloor * 100}%)`,
 isWestFacing &&
@@ -86,12 +86,12 @@ hasHeavyHeat &&
 `多人/電器熱源(+${AC_FORMULA.heatFactors.heavyHeat * 100}%)`,
 ]
 .filter(Boolean)
-.join("、") || "一般標準室內"
-}\n建議冷房能力：${calculatedKw} kW（約 ${calculatedTons} 台灣噸）\n推薦市售規格：${suggestedKw} kW 機種\n適用銅管參考：${matchedCopperFee.item}（${matchedCopperFee.price}）\n2026 預估政府補助退稅：NT$ ${totalGovSavings.toLocaleString()} 元（${
+.join("、") || "一般房間，沒有特別熱"
+}\n房間實際需要的大小：${calculatedKw} kW（約 ${calculatedTons} 噸，噸是賣場常用的說法）\n建議買的大小：${suggestedKw} kW 機種\n銅管超出標準長度時怎麼算：${matchedCopperFee.item}（${matchedCopperFee.price}）\n買新機可以領回（補助＋退稅）：NT$ ${totalGovSavings.toLocaleString()} 元（${
 hasOldAcToScrap
-? `汰舊換新 $${formatTwd(SCRAP_SUBSIDY.amount)} + `
-: "無舊機回收，僅"
-}貨物稅退稅 $${taxRefund}；汰舊補助購買期限至 ${SCRAP_SUBSIDY.purchaseDeadline}）\n預估年省電費：約 NT$ ${yearlyPowerSavings.toLocaleString()} 元 / 夏季（夏季 120 天 x 每天 8 小時 x 電價 4.5 元估算）`;
+? `汰舊換新補助 $${formatTwd(SCRAP_SUBSIDY.amount)} + `
+: "沒有舊機回收，只有"
+}貨物稅退稅 $${taxRefund}；汰舊補助購買期限至 ${SCRAP_SUBSIDY.purchaseDeadline}）\n跟舊定頻機比，一個夏天大約省電費：約 NT$ ${yearlyPowerSavings.toLocaleString()} 元 / 夏季（用夏天 120 天、每天開 8 小時、電價每度 4.5 元估的）`;
 
 const handleCopy = () => {
 navigator.clipboard.writeText(buildReportText()).then(() => {
@@ -114,7 +114,7 @@ return (
 步驟 01
 </span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
-室內實際坪數丈量
+房間有幾坪？
 </h2>
 </div>
 
@@ -248,7 +248,7 @@ className="mt-1.5 min-h-[48px] w-full rounded-md border border-black/[0.15] bg-w
 步驟 02
 </span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
-台灣建築環境熱源加成
+房間會不會特別熱？
 </h2>
 </div>
 <span className="shrink-0 font-mono text-sm font-semibold text-[#8C6438]">
@@ -259,31 +259,31 @@ className="mt-1.5 min-h-[48px] w-full rounded-md border border-black/[0.15] bg-w
 <div className="mt-2 divide-y divide-black/[0.08]">
 <ToggleRow
 label="頂樓加蓋 / 頂樓無遮蔽戶"
-desc="天花板全日受烈日曝曬蓄熱 (+20%)"
+desc="住頂樓，屋頂整天曬太陽，房間比較熱，要買大一點 (+20%)"
 checked={isTopFloor}
 onChange={setIsTopFloor}
 />
 <ToggleRow
 label="嚴重西曬 / 大面積落地玻璃窗"
-desc="午後陽光直射房間，熱輻射累積快速 (+20%)"
+desc="下午太陽直接曬進來，房間熱得快，要買大一點 (+20%)"
 checked={isWestFacing}
 onChange={setIsWestFacing}
 />
 <ToggleRow
 label="客餐廳連通 / 開放式廚房格局"
-desc="無隔間冷氣易擴散至走廊，並受瓦斯爐熱源影響 (+15%)"
+desc="沒有隔間，冷氣會跑到走廊和廚房，範圍比較大 (+15%)"
 checked={isOpenSpace}
 onChange={setIsOpenSpace}
 />
 <ToggleRow
 label="室內挑高 (> 3.2 米)"
-desc="空間體積立方米較大，需要更大冷房循環量 (+15%)"
+desc="天花板比較高，要冷的空氣比較多 (+15%)"
 checked={hasHighCeiling}
 onChange={setHasHighCeiling}
 />
 <ToggleRow
 label="常備多台電腦/伺服器/多人聚會"
-desc="電器散熱量大或常駐 4 人以上 (+10%)"
+desc="電腦多、或常常有 4 個人以上在房間裡 (+10%)"
 checked={hasHeavyHeat}
 onChange={setHasHeavyHeat}
 />
@@ -298,7 +298,7 @@ onChange={setHasHeavyHeat}
 步驟 03
 </span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
-舊機回收與 2026 汰舊換新資格
+有舊冷氣要回收嗎？
 </h2>
 
 <label
@@ -316,10 +316,10 @@ className="mt-1 h-5 w-5 shrink-0 rounded accent-[#A67C52]"
 />
 <div>
 <p className="text-base font-bold text-[#111111]">
-我有舊冷氣需回收報廢（領廢四機聯單第三聯）
+我有舊冷氣要回收（記得拿廢四機聯單第三聯，就是申請補助要用的那張紙）
 </p>
 <p className="text-sm text-[#555555]">
-加領經濟部汰舊換新 ${formatTwd(SCRAP_SUBSIDY.amount)}，合計最高 $
+可以多領經濟部汰舊換新補助 ${formatTwd(SCRAP_SUBSIDY.amount)}，合計最高 $
 {formatTwd(COMBINED_SUBSIDY_MAX)}
 </p>
 </div>
@@ -337,12 +337,12 @@ id="ac-result-card"
 className="scroll-mt-20 -mx-4 bg-[#111111] px-4 py-7 text-white sm:-mx-6 sm:px-6 sm:py-8 lg:sticky lg:top-24 lg:col-span-5 lg:mx-0 lg:px-8"
 >
 <div className="flex items-center justify-between gap-2 font-mono text-xs">
-<span className="font-semibold text-[#D4AF37]">即時冷房試算結果</span>
+<span className="font-semibold text-[#D4AF37]">算好了，建議買這麼大</span>
 </div>
 
 <div className="mt-5 flex items-end justify-between gap-3">
 <div>
-<p className="text-sm text-stone-300">推薦市售對應機種</p>
+<p className="text-sm text-stone-300">建議買的冷氣大小（kW 是冷氣大小的單位，數字越大吹的坪數越多）</p>
 <p className="mt-1 font-mono text-5xl font-extrabold tracking-tight text-[#D4AF37]">
 {suggestedKw}{" "}
 <span className="font-sans text-base font-normal text-stone-300">
@@ -351,7 +351,7 @@ kW
 </p>
 </div>
 <div className="text-right">
-<p className="text-xs text-stone-400">精確需求 / 台灣噸數</p>
+<p className="text-xs text-stone-400">房間實際需要的大小（噸是賣場常用的另一種說法）</p>
 <p className="mt-1 whitespace-nowrap font-mono text-base font-bold text-white">
 {calculatedKw} kW · 約 {calculatedTons} 噸
 </p>
@@ -359,32 +359,35 @@ kW
 </div>
 
 <p className="mt-3 text-sm font-medium text-emerald-300">
-✓ 建議選 CSPF 1 級能效變頻機種
+✓ 選 1 級能效的變頻機種比較省電（CSPF 是省電成績，數字越高越省電）
 </p>
 
 {/* Key Financial & Pipe Spec Breakdown */}
 <div className="mt-6 space-y-3 border-t border-white/10 pt-4 text-sm">
 <div className="flex items-baseline justify-between gap-2">
-<span className="text-stone-300">2026 政府補助＋退稅</span>
+<span className="text-stone-300">買新機可以領回多少（補助＋退稅）</span>
 <span className="font-mono text-lg font-extrabold text-[#D4AF37]">
 NT$ {totalGovSavings.toLocaleString()}
 </span>
 </div>
 <p className="text-xs text-stone-400">
 {hasOldAcToScrap
-? `汰舊換新 $${formatTwd(SCRAP_SUBSIDY.amount)} ＋ 貨物稅退稅 $${formatTwd(taxRefund)}`
+? `汰舊換新補助 $${formatTwd(SCRAP_SUBSIDY.amount)} ＋ 貨物稅退稅 $${formatTwd(taxRefund)}`
 : `僅貨物稅退稅 $${formatTwd(taxRefund)}（勾選舊機回收可多領 $${formatTwd(SCRAP_SUBSIDY.amount)}）`}
 </p>
 
 <div className="flex items-baseline justify-between gap-2 border-t border-white/10 pt-3">
-<span className="text-stone-300">預估夏季年省電費</span>
+<span className="text-stone-300">跟舊定頻機比，一個夏天大約省多少電費</span>
 <span className="font-mono font-bold text-white">
 約 NT$ {yearlyPowerSavings.toLocaleString()} / 年
 </span>
 </div>
+<p className="text-sm text-stone-400">
+夏天每個月平均約省 NT$ {Math.round(yearlyPowerSavings / 4).toLocaleString()}（用一個夏天 120 天、每天開 8 小時估的，實際看你怎麼開）
+</p>
 
 <div className="flex items-baseline justify-between gap-2 border-t border-white/10 pt-3">
-<span className="text-stone-300">對應銅管規格</span>
+<span className="text-stone-300">銅管要多粗（超出標準長度時，每米這樣算）</span>
 <span className="text-right font-mono font-semibold text-[#D4AF37]">
 {matchedCopperFee.item.replace("超出標準銅管 ", "")}（{matchedCopperFee.price}）
 </span>
@@ -397,7 +400,7 @@ NT$ {totalGovSavings.toLocaleString()}
 href="/tools/ac-install-checklist"
 className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-md bg-white/10 px-4 py-3 text-sm font-semibold text-white hover:bg-white/15"
 >
-<span>下一步：試算 {suggestedKw} kW 安裝加價</span>
+<span>下一步：算裝這台大概會多收多少</span>
 <span>→</span>
 </Link>
 
@@ -406,14 +409,14 @@ type="button"
 onClick={handleCopy}
 className="skm-btn flex min-h-[44px] w-full items-center justify-center gap-1.5 px-4 py-2 text-sm font-semibold text-stone-300 hover:text-white"
 >
-{copied? "✓ 已複製試算報告至剪貼簿": "📋 僅複製試算報告文字"}
+{copied? "✓ 已複製這份試算結果": "📋 複製這份試算結果"}
 </button>
 </div>
 
 <p className="mt-4 border-t border-white/10 pt-3 text-xs leading-relaxed text-stone-400">
-⚠️ 汰舊換新 ${formatTwd(SCRAP_SUBSIDY.amount)} 購買與回收須於{" "}
+⚠️ 補助要留意時間：汰舊換新補助 ${formatTwd(SCRAP_SUBSIDY.amount)} 買新機和回收舊機都要在{" "}
 <strong className="text-stone-200">{SCRAP_SUBSIDY.purchaseDeadline}</strong>{" "}
-前完成、申請至 {SCRAP_SUBSIDY.applyDeadline}（{SCRAP_SUBSIDY.quotaNote}）；貨物稅退稅延長至{" "}
+前完成，申請到 {SCRAP_SUBSIDY.applyDeadline}（{SCRAP_SUBSIDY.quotaNote}）；貨物稅退稅到{" "}
 {TAX_REFUND.policyDeadline}。
 </p>
 </div>
@@ -425,12 +428,12 @@ className="skm-btn flex min-h-[44px] w-full items-center justify-center gap-1.5 
 <div className="grid gap-10 sm:grid-cols-2 sm:gap-12">
 <div className="border-t border-black/[0.08] pt-6">
 <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#B45309]">
-補助期限提醒
+補助什麼時候截止
 </p>
 <p className="mt-2 text-base leading-relaxed text-[#444444]">
-汰舊換新 ${formatTwd(SCRAP_SUBSIDY.amount)} 購買與舊機回收須在{" "}
-<strong className="text-[#111111]">{SCRAP_SUBSIDY.purchaseDeadline}</strong> 前完成，申請至{" "}
-<strong className="text-[#111111]">{SCRAP_SUBSIDY.applyDeadline}</strong>（{SCRAP_SUBSIDY.cnaNote}）。申請請至
+汰舊換新補助 ${formatTwd(SCRAP_SUBSIDY.amount)} 買新機和回收舊機都要在{" "}
+<strong className="text-[#111111]">{SCRAP_SUBSIDY.purchaseDeadline}</strong> 前完成，申請到{" "}
+<strong className="text-[#111111]">{SCRAP_SUBSIDY.applyDeadline}</strong>（{SCRAP_SUBSIDY.cnaNote}）。要申請的話，到
 {SCRAP_SUBSIDY.officialName}官網{" "}
 <a
 href={SCRAP_SUBSIDY.officialUrl}
@@ -446,12 +449,12 @@ save3000.moeaea.gov.tw
 
 <div className="border-t border-black/[0.08] pt-6">
 <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
-台灣市售主力級距參考
+常見冷氣大小對照（級距就是賣場賣的那幾種固定大小）
 </p>
 <p className="mt-2 text-base leading-relaxed text-[#444444]">
 2.2kW (3-4坪)、2.8kW (4-5坪)、3.6kW (6-7坪)、4.1kW (7-8坪)、5.0kW
-(8-10坪)、6.3kW (10-12坪)、7.1kW (12-14坪)。若房間有頂樓或西曬，建議依加成後的{" "}
-<strong className="text-[#111111]">{suggestedKw} kW</strong> 選購。
+(8-10坪)、6.3kW (10-12坪)、7.1kW (12-14坪)。如果房間在頂樓或會西曬，不要只看坪數，照上面算出的{" "}
+<strong className="text-[#111111]">{suggestedKw} kW</strong> 買。
 </p>
 </div>
 </div>

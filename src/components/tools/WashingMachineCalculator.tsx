@@ -26,21 +26,21 @@ const isDrumRecommended =
 balconySun === "humid" || fabricCare === "delicate" || familyMembers <= 4;
 
 const decisionTitle = isDrumRecommended
-? "滾筒洗衣機（或洗脫烘一體／熱泵乾衣組合）"
-: "直立式變頻洗衣機（大容量高 CP）";
+? "滾筒式（可以選洗脫烘一體，或另外配一台乾衣機）"
+: "直立式變頻（容量大、價格通常比較親切）";
 
 const decisionDesc = isDrumRecommended
-? "摔打式洗滌省水 50% 且極致保護衣物不打結，搭配溫水加熱洗滌去皮脂油垢；若陽台潮濕無日照，洗脫烘能徹底解決曬衣困擾。"
-: "洗程快速（約 35~45 分鐘），可隨時掀蓋加衣，大水流沖刷適合日常運動服與泥沙清潔，性價比極高。";
+? "滾筒是把衣服舉起來再摔下去洗，用水大約省 50%，衣服比較不會打結；有溫水洗，皮脂油垢比較洗得掉。陽台潮濕曬不乾的話，洗脫烘洗完直接烘乾。"
+: "洗得快（約 35～45 分鐘），洗到一半可以掀蓋加衣服；水流大，運動服和沾泥沙的衣服洗得乾淨。";
 
 const buildReportText = () =>
-`\n同住人數：${familyMembers} 人\n床包清洗需求：${
+`\n家裡人數：${familyMembers} 人\n要不要在家洗被單：${
 beddingType === "light"
 ? "單人被單/薄涼被"
 : beddingType === "double"
 ? "一般雙人床包組"
 : "雙人加大厚被/冬被"
-}\n建議洗衣容量：${recommendedKg} kg 以上\n推薦機型：${decisionTitle}\n${decisionDesc}\n安裝提醒：確認陽台水龍頭距離、110V/220V 電壓與排水孔暢通。`;
+}\n至少買這麼大：${recommendedKg} kg 以上\n建議買哪一種：${decisionTitle}\n${decisionDesc}\n安裝提醒：先確認陽台水龍頭多遠、插座是 110V 還是 220V、排水孔通不通。`;
 
 const handleCopy = () => {
 navigator.clipboard.writeText(buildReportText()).then(() => {
@@ -63,7 +63,7 @@ return (
 步驟 01
 </span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
-同住家庭人數
+家裡幾個人洗衣服
 </h2>
 </div>
 <span className="shrink-0 font-mono text-lg font-bold text-[#8C6438]">
@@ -95,7 +95,7 @@ familyMembers === num
 步驟 02
 </span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
-被單與床包清洗需求
+要不要在家洗被單
 </h2>
 <div className="mt-4 grid gap-2.5 sm:grid-cols-3">
 {[
@@ -149,7 +149,7 @@ selected? "text-stone-300": "text-[#666666]"
 步驟 03
 </span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
-陽台通風與曬衣環境
+陽台曬不曬得乾
 </h2>
 <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
 {[
@@ -196,7 +196,7 @@ selected? "text-stone-300": "text-[#666666]"
 步驟 04
 </span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
-衣物材質與護衣需求
+衣服要不要特別保護
 </h2>
 <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
 {[
@@ -208,7 +208,7 @@ desc: "追求洗程快速、洗淨力強即可",
 {
 id: "delicate" as const,
 label: "襯衫、針織、高階衣物",
-desc: "極需溫水洗淨、防打結與防變形功能",
+desc: "需要溫水洗、比較不會打結和變形",
 },
 ].map((care) => {
 const selected = fabricCare === care.id;
@@ -244,10 +244,10 @@ id="washer-result-card"
 className="scroll-mt-20 -mx-4 bg-[#111111] px-4 py-7 text-white sm:-mx-6 sm:px-6 sm:py-8 lg:sticky lg:top-24 lg:col-span-5 lg:mx-0 lg:px-8"
 >
 <div className="flex items-center justify-between gap-2 font-mono text-xs">
-<span className="font-semibold text-[#D4AF37]">即時洗量試算結果</span>
+<span className="font-semibold text-[#D4AF37]">算好了</span>
 </div>
 
-<p className="mt-5 text-sm text-stone-300">建議最低洗衣容量</p>
+<p className="mt-5 text-sm text-stone-300">至少買這麼大（公斤是能洗多重的乾衣服）</p>
 <p className="mt-1 font-mono text-5xl font-extrabold tracking-tight text-[#D4AF37]">
 {recommendedKg}{" "}
 <span className="font-sans text-base font-normal text-stone-300">
@@ -255,11 +255,11 @@ kg 以上
 </span>
 </p>
 <p className="mt-2 text-sm text-stone-300">
-符合 {familyMembers} 人家庭連續 2~3 天換洗衣物與床包清洗之安全餘裕。
+{familyMembers} 個人家，累積 2～3 天的衣服加床包，一次洗得完，還留一點餘裕。平均一個人約 {(recommendedKg / familyMembers).toFixed(1)} 公斤。
 </p>
 
 <div className="mt-6 border-t border-white/10 pt-4">
-<p className="text-xs text-stone-400">推薦機型型態</p>
+<p className="text-xs text-stone-400">建議買哪一種</p>
 <p className="mt-1 text-base font-bold text-white">
 {decisionTitle}
 </p>
@@ -286,18 +286,18 @@ className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 
 <div className="grid gap-10 sm:grid-cols-2 sm:gap-12">
 <div className="border-t border-black/[0.08] pt-6">
 <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
-洗脫烘容量提醒
+洗脫烘能烘多少，先知道
 </p>
 <p className="mt-2 text-base leading-relaxed text-[#444444]">
-洗脫烘一體的烘乾容量約為洗衣量的 6 成，厚被、鋪棉寢具一次烘不乾，請分批或送洗。
+洗脫烘一體機，能烘的量大約只有能洗的 6 成。以建議的 {recommendedKg} 公斤來算，能烘大約 {Math.round(recommendedKg * 0.6)} 公斤。厚被、鋪棉寢具一次烘不乾，要分批烘，或送洗。
 </p>
 </div>
 <div className="border-t border-black/[0.08] pt-6">
 <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
-陽台水電安裝提醒
+陽台水電先確認
 </p>
 <p className="mt-2 text-base leading-relaxed text-[#444444]">
-歐美熱泵乾衣機多為 220V 專用插座；落水孔建議換裝「防溢泡沫落水接頭」防止大排水溢流。
+歐美熱泵乾衣機多半要用 220V 專用插座（電壓比較高的那種插座，買之前先確認家裡有沒有）；排水孔建議換防溢泡沫的接頭，排水量大時比較不會溢出來。
 </p>
 </div>
 </div>

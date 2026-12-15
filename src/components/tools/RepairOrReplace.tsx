@@ -23,18 +23,18 @@ const APPLIANCES: Appliance[] = [
     name: "冷氣",
     lifeMin: 10,
     lifeMax: 12,
-    subsidyNote: "新機若為 1 級能效，可能符合汰舊換新補助與貨物稅退稅，扣除後再比會更接近實際支出。",
+    subsidyNote: "買 1 級能效的新機，可能有汰舊換新補助和退稅可以領。先扣掉再比，比較接近你真的要花的錢。",
     subsidyHref: "/tools/ac-calculator",
-    subsidyLabel: "用冷氣計算器試算補助 →",
+    subsidyLabel: "算冷氣補助能領多少 →",
   },
   {
     id: "fridge",
     name: "冰箱",
     lifeMin: 10,
     lifeMax: 15,
-    subsidyNote: "新機若為 1 級能效，可能符合汰舊換新補助與貨物稅退稅，扣除後再比會更接近實際支出。",
+    subsidyNote: "買 1 級能效的新機，可能有汰舊換新補助和退稅可以領。先扣掉再比，比較接近你真的要花的錢。",
     subsidyHref: "/tools/refrigerator-calculator",
-    subsidyLabel: "用冰箱試算器看容量與補助 →",
+    subsidyLabel: "算冰箱要買多大、能領多少 →",
   },
   { id: "washer", name: "洗衣機", lifeMin: 8, lifeMax: 10 },
   { id: "tv", name: "電視", lifeMin: 7, lifeMax: 10 },
@@ -43,9 +43,9 @@ const APPLIANCES: Appliance[] = [
     name: "除濕機",
     lifeMin: 5,
     lifeMax: 8,
-    subsidyNote: "新機若為 1–2 級能效，可能符合貨物稅退稅（除濕機無汰舊換新補助），扣除後再比會更接近實際支出。",
+    subsidyNote: "買 1–2 級能效的新機，可能有退稅可以領（除濕機沒有汰舊換新補助）。先扣掉再比，比較接近你真的要花的錢。",
     subsidyHref: "/tools/dehumidifier-calculator",
-    subsidyLabel: "用除濕機試算器看退稅 →",
+    subsidyLabel: "算除濕機退稅能領多少 →",
   },
 ];
 
@@ -118,7 +118,7 @@ export function RepairOrReplace() {
     // 加權分數：年齡占比一半、維修費占比一半（維修費達新機價 50% 時該項為 1）
     const score = 0.5 * ageRatio + 0.5 * (repairRatio / 0.5);
     const verdict =
-      score < 0.45 ? "傾向維修" : score <= 0.75 ? "兩者皆可、看狀況" : "傾向更換";
+      score < 0.45 ? "偏向先修，比較划算" : score <= 0.75 ? "修或換都可以，看你狀況" : "偏向換新機";
     const remainMin = Math.max(appliance.lifeMin - years, 0);
     const remainMax = Math.max(appliance.lifeMax - years, 0);
     const extendYears = Math.max(lifeMid - years, 1);
@@ -142,10 +142,10 @@ export function RepairOrReplace() {
     <div className="grid gap-10 lg:grid-cols-12">
       <div className="lg:col-span-7">
         <div className="py-3">
-          <p className="text-base font-bold text-[#111111]">家電種類</p>
+          <p className="text-base font-bold text-[#111111]">哪一種家電壞了</p>
           <p className="mt-0.5 text-sm leading-snug text-[#666666]">
-            一般使用年限參考：{appliance.name}約 {appliance.lifeMin}–{appliance.lifeMax}{" "}
-            年（經驗參考區間，實際依使用狀況而不同）。
+            一般來說，{appliance.name}大約能用 {appliance.lifeMin}–{appliance.lifeMax}{" "}
+            年。這是經驗值，你家用得勤不勤、環境潮不潮濕，都會影響。
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {APPLIANCES.map((a) => (
@@ -162,15 +162,15 @@ export function RepairOrReplace() {
 
         <div className="flex items-center justify-between gap-3 border-t border-black/[0.06] py-3">
           <div className="min-w-0">
-            <p className="text-base font-bold text-[#111111]">已使用年數</p>
-            <p className="mt-0.5 text-sm leading-snug text-[#666666]">從購買或安裝起算的大概年數即可。</p>
+            <p className="text-base font-bold text-[#111111]">用了幾年了</p>
+            <p className="mt-0.5 text-sm leading-snug text-[#666666]">從買來或裝好那天算起，大概幾年就可以。</p>
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() => setYears(Math.max(0, years - 1))}
               className="skm-btn flex h-11 w-11 items-center justify-center rounded-md bg-[#F3EFE9] text-xl font-bold text-[#111111] hover:bg-[#EDE6DC]"
-              aria-label="減少已使用年數"
+              aria-label="減少年數"
             >
               −
             </button>
@@ -181,7 +181,7 @@ export function RepairOrReplace() {
               type="button"
               onClick={() => setYears(Math.min(20, years + 1))}
               className="skm-btn flex h-11 w-11 items-center justify-center rounded-md bg-[#F3EFE9] text-xl font-bold text-[#111111] hover:bg-[#EDE6DC]"
-              aria-label="增加已使用年數"
+              aria-label="增加年數"
             >
               ＋
             </button>
@@ -190,8 +190,8 @@ export function RepairOrReplace() {
 
         <div className="border-t border-black/[0.06]">
           <MoneyInput
-            label="維修報價"
-            desc="預設 6,000 元只是範例，請改成你拿到的實際報價；各家報價不同，實際以報價為準。"
+            label="修理要多少錢"
+            desc="先放 6,000 元當例子，改成你拿到的實際報價。各家報價不同，實際以報價為準。"
             value={repairCost}
             onChange={setRepairCost}
           />
@@ -199,47 +199,47 @@ export function RepairOrReplace() {
 
         <div className="border-t border-black/[0.06]">
           <MoneyInput
-            label="同級新機價格"
-            desc="預設 35,000 元只是範例，請改成你考慮的新機售價；各通路售價不同，實際以通路為準。"
+            label="買一台差不多的新機要多少"
+            desc="先放 35,000 元當例子，改成你考慮的新機價格。各通路價格不同，實際以通路為準。"
             value={newPrice}
             onChange={setNewPrice}
           />
         </div>
 
         <p className="mt-4 text-sm leading-relaxed text-[#666666]">
-          算式公開：分數＝0.5×（已用年數÷參考壽命中點）＋0.5×（維修費÷新機價÷50%）。
-          分數低於 0.45 傾向維修、0.45–0.75 兩者皆可、高於 0.75
-          傾向更換。這是把兩個比例放在一起看的參考，不是唯一判斷方式；故障部位、安全疑慮與耗電差異也值得一起考慮。
+          怎麼算的：把「用了幾年」和「修理費占新機價多少」各占一半，合成一個分數（公式：0.5×（已用年數÷一般壽命的中間值）＋0.5×（修理費÷新機價÷50%））。
+          分數低於 0.45 偏向修、0.45–0.75 修或換都可以、高於 0.75
+          偏向換新。這只是參考，壞的是哪個零件、有沒有安全問題、新機省多少電，也要一起想。
         </p>
       </div>
 
       <div className="lg:col-span-5">
         <div className="bg-[#111111] p-6 text-[#FAF9F8] sm:p-8">
-          <p className="text-sm text-[#D4AF37]">綜合分數 {result.score.toFixed(2)}</p>
+          <p className="text-sm text-[#D4AF37]">分數 {result.score.toFixed(2)}（越低越偏向修，越高越偏向換新）</p>
           <p className="mt-2 font-serif text-[36px] font-bold leading-tight sm:text-[44px]">
             {result.verdict}
           </p>
           <div className="mt-6 space-y-3 text-base leading-relaxed">
             <p>
-              維修費占新機價{" "}
+              修理費是新機價的{" "}
               <span className="font-mono font-bold text-[#D4AF37]">
                 {(result.repairRatio * 100).toFixed(0)}%
               </span>
               （NT$ {formatTwd(repairCost)} ÷ NT$ {formatTwd(newPrice)}）
             </p>
             <p>
-              已用 {years} 年，約為參考壽命（{appliance.lifeMin}–{appliance.lifeMax} 年）的{" "}
+              用了 {years} 年，大約是一般壽命（{appliance.lifeMin}–{appliance.lifeMax} 年）的{" "}
               <span className="font-mono font-bold text-[#D4AF37]">
                 {(result.ageRatio * 100).toFixed(0)}%
               </span>
-              ；剩餘參考年限約 {result.remainMin}–{result.remainMax} 年
+              ；照這個算法，大概還能用 {result.remainMin}–{result.remainMax} 年
             </p>
             <p>
-              若維修後延用約 {result.extendYears.toFixed(1)} 年，每延用一年成本約{" "}
+              如果修好後再用約 {result.extendYears.toFixed(1)} 年，平均一年花{" "}
               <span className="font-mono font-bold text-[#D4AF37]">
                 NT$ {formatTwd(Math.round(result.costPerExtendYear))}
               </span>
-              ；換新機以參考壽命攤算，每年約 NT$ {formatTwd(Math.round(result.newCostPerYear))}。
+              ；換新機的話，把價格攤到一般壽命裡，平均一年約 NT$ {formatTwd(Math.round(result.newCostPerYear))}。攤到每個月，修好繼續用大約 NT$ {formatTwd(Math.round(result.costPerExtendYear / 12))}，換新大約 NT$ {formatTwd(Math.round(result.newCostPerYear / 12))}。
             </p>
           </div>
           {appliance.subsidyNote && (
@@ -252,7 +252,7 @@ export function RepairOrReplace() {
           )}
         </div>
         <p className="mt-4 text-sm leading-relaxed text-[#666666]">
-          年限為一般經驗參考，各品牌與使用環境差異不小；維修與新機價格請以你拿到的實際報價為準。
+          能用幾年是一般經驗值，每個品牌、每個家庭差很多；修理費和新機價，以你拿到的實際報價為準，各通路價格不同。
         </p>
       </div>
     </div>

@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: TopicPageProps) {
   if (!category) return {};
 
   return buildMetadata({
-    title: `${category.name}選購與注意事項生活決策手帳`,
+    title: `${category.name}怎麼選：規格、安裝與注意事項`,
     description: category.hubIntro,
     path: `/topics/${slug}`,
     keywords: category.keywords,
@@ -60,7 +60,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
 
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: "首頁", path: "/" },
-    { name: `${category.name}專題`, path: `/topics/${slug}` },
+    { name: `${category.name}怎麼選`, path: `/topics/${slug}` },
   ]);
 
   return (
@@ -71,11 +71,11 @@ export default async function TopicPage({ params }: TopicPageProps) {
       <section className="border-b border-black/[0.08] bg-[#FAF9F8] py-10 sm:py-14">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <nav className="flex items-center gap-1.5 font-mono text-xs text-[#777777]">
-            <Link href="/" className="hover:text-[#111111] transition-colors">
+            <Link href="/" className="inline-flex min-h-[44px] items-center hover:text-[#111111] transition-colors">
               首頁
             </Link>
             <span>/</span>
-            <span className="text-[#111111] font-semibold">{category.name}選品手帳</span>
+            <span className="text-[#111111] font-semibold">{category.name}怎麼選</span>
           </nav>
 
           <div className="mt-5 flex items-start gap-4 sm:gap-6">
@@ -90,10 +90,10 @@ export default async function TopicPage({ params }: TopicPageProps) {
             <div>
               <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
                 {category.slug !== "cleaning" && category.slug !== "dehumidifier" && category.slug !== "air-purifier" && <CategoryIconComp size={16} className="text-[#A67C52]" />}
-                <span>2026 品類選購總覽</span>
+                <span>2026 年怎麼選，先看重點</span>
               </p>
               <h1 className="mt-2 font-serif text-[32px] font-bold leading-[1.3] text-[#111111] sm:text-[40px]">
-                {category.name}選購、規格與施工注意事項手帳
+                {category.name}怎麼選：先看規格，再看注意事項
               </h1>
             </div>
           </div>
@@ -102,7 +102,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
             {category.hubIntro}
           </p>
 
-          <p className="mt-5 border-t border-black/[0.06] pt-4 font-mono text-xs leading-relaxed text-[#555555]">
+          <p className="mt-5 border-t border-black/[0.06] pt-4 text-sm leading-relaxed text-[#555555]">
             {category.highlights.join(" · ")}
           </p>
         </div>
@@ -115,15 +115,15 @@ export default async function TopicPage({ params }: TopicPageProps) {
           <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-6">
             <div>
               <p className="font-mono text-xs font-semibold tracking-wider text-[#A67C52]">
-                互動試算工具
+                先算一算
               </p>
               <h2 className="mt-1 font-serif text-[26px] font-bold text-[#111111]">
-                {category.slug === "air-conditioner" && "冷氣坪數與噸數試算"}
-                {category.slug === "refrigerator" && "冰箱容量與公升數試算"}
-                {category.slug === "washing-machine" && "洗衣機公斤數與洗脫烘決策"}
-                {category.slug === "tv" && "電視觀賞距離與黃金吋數試算"}
-                {category.slug === "dehumidifier" && "除濕機坪數與公升數試算"}
-                {category.slug === "air-purifier" && "空氣清淨機坪數與 CADR 試算"}
+                {category.slug === "air-conditioner" && "你家幾坪，冷氣要買多大"}
+                {category.slug === "refrigerator" && "幾個人住，冰箱要買幾公升"}
+                {category.slug === "washing-machine" && "洗衣機要買幾公斤，要不要烘乾"}
+                {category.slug === "tv" && "沙發離電視多遠，要買幾吋"}
+                {category.slug === "dehumidifier" && "房間幾坪，除濕機要買每天幾公升"}
+                {category.slug === "air-purifier" && "房間幾坪，清淨機要多強（CADR 是每小時能處理多少空氣）"}
               </h2>
             </div>
           </div>
@@ -142,13 +142,13 @@ export default async function TopicPage({ params }: TopicPageProps) {
           <section className="border-t border-black/[0.08] pt-12">
             <div className="mb-6">
               <p className="font-mono text-xs font-semibold tracking-wider text-[#71717A]">
-                2026 品牌規格對照
+                2026 年品牌怎麼比
               </p>
               <h2 className="mt-1 font-serif text-[26px] font-bold text-[#111111]">
-                台灣 10 大冷氣品牌最新規格庫（分離式 vs 窗型）
+                台灣 10 個冷氣品牌一次比（分離式和窗型）
               </h2>
-              <p className="mt-1 text-base text-[#555555]">
-                大金、國際、日立、富士通、LG、禾聯、東元、聲寶、三菱重工、奇美
+              <p className="mt-1 text-base leading-[1.8] text-[#555555]">
+                大金、國際、日立、富士通、LG、禾聯、東元、聲寶、三菱重工、奇美。分離式是室內機加室外機兩台，窗型是一台裝在窗邊。
               </p>
             </div>
 
@@ -161,10 +161,10 @@ export default async function TopicPage({ params }: TopicPageProps) {
           <div className="flex items-baseline justify-between mb-6">
             <div>
               <p className="font-mono text-xs font-semibold tracking-wider text-[#71717A]">
-                專屬工具庫
+                還能算什麼
               </p>
               <h2 className="mt-1 font-serif text-[26px] font-bold text-[#111111]">
-                {category.name}專屬工具庫
+                {category.name}相關試算
               </h2>
             </div>
           </div>
@@ -189,7 +189,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
                   </p>
                 </div>
                 <span className="mt-1 shrink-0 text-base font-bold text-[#8C6438] transition-colors group-hover:text-[#A67C52]">
-                  開啟試算 →
+                  打開來算 →
                 </span>
               </Link>
             ))}
@@ -200,10 +200,10 @@ export default async function TopicPage({ params }: TopicPageProps) {
         <section className="border-t border-black/[0.08] pt-12">
           <div className="mb-6">
             <p className="font-mono text-xs font-semibold tracking-wider text-[#71717A]">
-              深度專欄
+              文章慢慢看
             </p>
             <h2 className="mt-1 font-serif text-[26px] font-bold text-[#111111]">
-              {category.name}深度專欄與注意事項指南
+              {category.name}文章：買之前先看
             </h2>
           </div>
 
@@ -214,7 +214,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
               ))}
             </div>
           ) : (
-            <p className="py-8 text-base text-[#777777]">專題文章持續整理中。</p>
+            <p className="py-8 text-base text-[#777777]">這個品類的文章還在整理中。</p>
           )}
         </section>
       </div>

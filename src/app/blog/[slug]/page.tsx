@@ -1,7 +1,12 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
-import { BrandCompareChart } from "@/components/PlainCharts";
+import {
+  BrandCompareChart,
+  DehumidifierSizeChart,
+  InstallQuoteChart,
+  InverterFixedChart,
+} from "@/components/PlainCharts";
 import { ProductRecommendations } from "@/components/ProductRecommendations";
 import {
   AcIcon,
@@ -245,6 +250,18 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
               {article.slug === "daikin-hitachi-panasonic-36kw-compare" && idx === 0 && (
                 <BrandCompareChart />
+              )}
+
+              {article.slug === "ac-quote-redline-breakdown" && idx === 0 && (
+                <InstallQuoteChart />
+              )}
+
+              {article.slug === "inverter-vs-fixed-ac" && idx === 0 && (
+                <InverterFixedChart />
+              )}
+
+              {article.slug === "dehumidifier-buying-guide-2026" && idx === 0 && (
+                <DehumidifierSizeChart />
               )}
 
               {/* Callout rendering — color block, full-bleed on mobile */}
