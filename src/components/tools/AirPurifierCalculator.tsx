@@ -5,7 +5,7 @@ import { AirPurifierRecommendations } from "@/components/models/CategoryRecommen
 
 type Scenario = "normal" | "allergy" | "pet";
 
-// 目標換氣次數 ACH：一般 4.8 為 AHAM 建議房間大小基準（AHAM 引述美國 EPA 建議）；
+// 目標換氣次數 ACH：一般 4.8 為 AHAM 建議房間大小基準（美國 EPA 引述採用）；
 // 過敏／寵物無官方 ACH 原文，為本站加嚴假設，頁面明示。
 const SCENARIO_OPTIONS: { id: Scenario; label: string; desc: string; achLow: number; achHigh: number }[] = [
   { id: "normal", label: "一般日常", desc: "日常灰塵和 PM2.5（空氣裡很細的髒東西），門窗多半關著用", achLow: 4.0, achHigh: 4.8 },
@@ -130,7 +130,7 @@ export function AirPurifierCalculator() {
               })}
             </div>
             <p className="mt-3 text-sm leading-relaxed text-[#666666]">
-              一般情況每小時換氣 4.8 次這個上限，是美國 AHAM 算適用房間大小用的基準（AHAM 引用美國 EPA 的建議）；過敏和養寵物沒有官方規定要換幾次，5–7 次是本站建議拉高一點，不是官方數字。換氣次數就是一小時把房間空氣處理幾遍。
+              一般情況每小時換氣 4.8 次這個上限，是美國 AHAM 算適用房間大小用的基準（美國 EPA 也引用這個基準）；過敏和養寵物沒有官方規定要換幾次，5–7 次是本站建議拉高一點，不是官方數字。換氣次數就是一小時把房間空氣處理幾遍。
             </p>
           </div>
 
@@ -143,7 +143,7 @@ export function AirPurifierCalculator() {
               這個數字怎麼算出來的
             </h2>
             <p className="mt-2 text-base leading-relaxed text-[#555555]">
-              建議的 CADR（每小時能處理多少乾淨空氣，單位 m³/h，數字越大越強）＝坪數 × 3.3058（1 坪等於幾平方公尺）× 樓高 {CEILING_M} 公尺（本站先這樣估，挑高的房子要再放大）× 每小時換氣次數。台灣標章用的是 CASR（跟 CADR 是同一件事，只是單位不同，用 cmm）：CNS 16098 規定「適用面積（平方公尺）＝ CASR × 5.19」，換算下來每坪大約需要 38 m³/h，跟美國 AHAM 的算法（每坪約 40 m³/h）很接近。
+              建議的 CADR（每小時能處理多少乾淨空氣，單位 m³/h，數字越大越強）＝坪數 × 3.3058（1 坪等於幾平方公尺）× 樓高 {CEILING_M} 公尺（本站先這樣估，挑高的房子要再放大）× 每小時換氣次數。台灣標章用的是 CASR（跟 CADR 是同一件事，只是單位不同，用 cmm）：CNS 16098 規定「適用面積（平方公尺）＝ CASR × 5.19」，換算下來每坪大約需要 38 m³/h，跟美國 AHAM 的算法（每坪約 40 m³/h）很接近。AHAM 原算式用天花板約 2.44 公尺（8 呎）估算，這頁用台灣常見樓高 2.7 公尺，所以同樣換氣次數算出來會略高一點。
             </p>
             <div className="mt-4 divide-y divide-black/[0.08] border-t border-black/[0.08]">
               <div className="flex min-h-[48px] items-baseline justify-between gap-4 py-3">
@@ -223,7 +223,7 @@ export function AirPurifierCalculator() {
       <AirPurifierRecommendations cadrLow={cadrLow} cadrHigh={cadrHigh} />
 
       {/* Mobile Sticky Result Bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#A67C52]/40 bg-[#111111]/95 px-4 py-3 text-white backdrop-blur-md md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#A67C52]/40 bg-[#111111]/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-white backdrop-blur-md md:hidden">
         <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="font-mono text-xs text-stone-400">即時試算結果</p>

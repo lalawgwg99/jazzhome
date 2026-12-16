@@ -115,13 +115,25 @@ export function RepairOrReplace() {
     const lifeMid = (appliance.lifeMin + appliance.lifeMax) / 2;
     const ageRatio = years / lifeMid;
     const repairRatio = newPrice > 0 ? repairCost / newPrice : 0;
-    // 加權分數：年齡占比一半、維修費占比一半（維修費達新機價 50% 時該項為 1）
-    const score = 0.5 * ageRatio + 0.5 * (repairRatio / 0.5);
+    // 加權分數：年齡占比一半、維修費占比一半（維修費達新機價 50% 時該項為 1）；
+    // 年齡項封頂 0.65，避免超齡小修被機齡強制判換新（2026-12-16 Gemini 審查核實修正）
+    const score = Math.min(0.5 * ageRatio, 0.65) + 0.5 * (repairRatio / 0.5);
     const verdict =
-      score < 0.45 ? "偏向先修，比較划算" : score <= 0.75 ? "修或換都可以，看你狀況" : "偏向換新機";
+      newPrice <= 0
+        ? "先填新機價格，再算給你看"
+        : repairCost <= 0
+          ? "偏向先修，比較划算"
+          : repairRatio >= 0.7
+            ? "偏向換新機"
+            : score < 0.45
+              ? "偏向先修，比較划算"
+              : score <= 0.75
+                ? "修或換都可以，看你狀況"
+                : "偏向換新機";
     const remainMin = Math.max(appliance.lifeMin - years, 0);
     const remainMax = Math.max(appliance.lifeMax - years, 0);
-    const extendYears = Math.max(lifeMid - years, 1);
+    // 修好後再用年數：剩餘壽命估計，下限 2 年，避免老機整筆維修費全攤在 1 年內高估年成本
+    const extendYears = Math.max(lifeMid - years, 2);
     const costPerExtendYear = repairCost / extendYears;
     const newCostPerYear = newPrice > 0 ? newPrice / lifeMid : 0;
     return {
@@ -209,7 +221,7 @@ export function RepairOrReplace() {
         <p className="mt-4 text-sm leading-relaxed text-[#666666]">
           怎麼算的：把「用了幾年」和「修理費占新機價多少」各占一半，合成一個分數（公式：0.5×（已用年數÷一般壽命的中間值）＋0.5×（修理費÷新機價÷50%））。
           分數低於 0.45 偏向修、0.45–0.75 修或換都可以、高於 0.75
-          偏向換新。這只是參考，壞的是哪個零件、有沒有安全問題、新機省多少電，也要一起想。
+          偏向換新；修理費達到新機價 7 成以上直接偏向換新，免費或保固內維修偏向先修。年成本比較只算購機與這次維修，未計新舊機電費差。這只是參考，壞的是哪個零件、有沒有安全問題、新機省多少電，也要一起想。
         </p>
       </div>
 

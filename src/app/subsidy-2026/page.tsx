@@ -72,7 +72,7 @@ export default function Subsidy2026Page() {
             <CountdownDays />
           </div>
           <p className="mt-4 max-w-[760px] text-sm leading-[1.9] text-[#777777]">
-            截至 2026-12-15 查證，補助還在受理、沒看到經費用完的公告。額度還夠，但不保證一定領得到，實際以能源署公告為準。年底安裝和回收都排得滿，想換就早點訂。
+            截至 2026-12-15 查證，補助網站仍在受理、沒看到經費用完的公告；但官方明定經費用完就提前截止，不保證一定領得到，實際以能源署公告為準。年底安裝和回收都排得滿，想換就早點訂。
           </p>
           <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
             <Link

@@ -460,7 +460,7 @@ save3000.moeaea.gov.tw
 </div>
 
 {/* Mobile Sticky Result Bar */}
-<div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#A67C52]/40 bg-[#111111]/95 px-4 py-3 text-white backdrop-blur-md md:hidden">
+<div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#A67C52]/40 bg-[#111111]/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-white backdrop-blur-md md:hidden">
 <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
 <div className="min-w-0">
 <p className="font-mono text-xs text-stone-400">即時試算結果</p>

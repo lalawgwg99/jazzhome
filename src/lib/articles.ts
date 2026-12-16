@@ -3042,7 +3042,7 @@ export const articles: Article[] = [
         heading: "先算 CADR：10 坪約要 360–430",
         body: [
           "空氣清淨機的淨化能力看 CADR（潔淨空氣輸出率，單位 m³/h）：數字越大，每小時能處理的空氣越多。台灣的法定指標叫 CASR（潔淨空氣提供率，單位 cmm，即每分鐘立方公尺），CNS 16098 第 6.8 節的適用面積公式是「適用面積（m²）＝ CASR × 5.19」。把公式反推回坪數，每坪約需要 38 m³/h 的 CADR；美國 AHAM 的 2/3 法則（菸霧 CADR 至少為房間平方英尺數的 2/3）換算成台灣單位，每坪約 40 m³/h。兩套基準接近，可以互相對照。",
-          "站上的空氣清淨機坪數計算器用的是換氣次數算法：建議 CADR＝坪數 × 3.3058（m²/坪）× 樓高 2.7m（本站假設）× 目標換氣次數。一般情境用每小時 4.0–4.8 次，上限 4.8 次來自 AHAM 建議房間大小的計算基準（AHAM 引述美國 EPA 建議）；10 坪算出來約 360–430 m³/h。過敏與養寵物情境沒有官方換氣次數規定，計算器用 5–7 次/小時是本站的加嚴假設，頁面上有明示，不是官方數字。坪數指室內實際使用面積，不是權狀坪數；開放式客餐廳、打通的空間要合併計算，挑高空間依實際樓高放大。",
+          "站上的空氣清淨機坪數計算器用的是換氣次數算法：建議 CADR＝坪數 × 3.3058（m²/坪）× 樓高 2.7m（本站假設）× 目標換氣次數。一般情境用每小時 4.0–4.8 次，上限 4.8 次來自 AHAM 建議房間大小的計算基準（美國 EPA 引述採用）；10 坪算出來約 360–430 m³/h。過敏與養寵物情境沒有官方換氣次數規定，計算器用 5–7 次/小時是本站的加嚴假設，頁面上有明示，不是官方數字。坪數指室內實際使用面積，不是權狀坪數；開放式客餐廳、打通的空間要合併計算，挑高空間依實際樓高放大。",
         ],
       },
       {
@@ -3320,7 +3320,7 @@ export const articles: Article[] = [
         heading: `補助退稅：兩種都能領，記得 ${SCRAP_SUBSIDY.purchaseDeadline} 期限`,
         body: [
           `形式不影響補助資格，看的是能源效率級數：買 1 級冷氣、舊機回收並拿到廢四機回收聯單第三聯，汰舊換新補助 ${formatTwd(SCRAP_SUBSIDY.amount)} 元；貨物稅退稅另外算，未滿 ${TAX_REFUND.ac.thresholdKw}kW 退 ${formatTwd(TAX_REFUND.ac.lowAmount)} 元、${TAX_REFUND.ac.thresholdKw}kW 以上退 ${formatTwd(TAX_REFUND.ac.highAmount)} 元，不用舊機也能領。窗型小台多半落在未滿 ${TAX_REFUND.ac.thresholdKw}kW 這一級，兩筆合計最高 ${formatTwd(SCRAP_SUBSIDY.amount + TAX_REFUND.ac.lowAmount)} 元。`,
-          `時間要注意：補助的購買與舊機回收要在 ${SCRAP_SUBSIDY.purchaseDeadline} 前完成，申請到 ${SCRAP_SUBSIDY.applyDeadline}，經費用完可能提前截止，額度還夠但不保證一定領得到。申請步驟和文件清單，站上有「補助怎麼領、剩幾天」專頁（/subsidy-2026）整理好了，買之前先看一遍，發票和聯單留對，錢才領得回來。`,
+          `時間要注意：補助的購買與舊機回收要在 ${SCRAP_SUBSIDY.purchaseDeadline} 前完成，申請到 ${SCRAP_SUBSIDY.applyDeadline}，經費用完可能提前截止，不保證一定領得到。申請步驟和文件清單，站上有「補助怎麼領、剩幾天」專頁（/subsidy-2026）整理好了，買之前先看一遍，發票和聯單留對，錢才領得回來。`,
         ],
       },
     ],
