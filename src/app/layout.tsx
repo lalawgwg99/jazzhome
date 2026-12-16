@@ -31,6 +31,7 @@ export default function RootLayout({
         />
       </head>
       <body className="flex min-h-full flex-col overflow-x-clip bg-[#FAF9F8] text-[#111111] antialiased selection:bg-[#A67C52]/20 selection:text-[#A67C52]">
+        {/* Cloudflare Web Analytics：2026-12-16 於 Pages 專案後台啟用自動注入（beacon 由邊緣注入，code 內不需手動埋 snippet）；與 GA 並行，CF 看真人量、GA 看行為 */}
         <GoogleAnalytics />
         <Header />
         <main className="flex-1">{children}</main>
