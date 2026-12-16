@@ -70,15 +70,18 @@ function BarGroup({
   unit,
   values,
   format,
+  best = "min",
 }: {
   title: string;
   hint: string;
   unit: string;
   values: { label: string; value: number }[];
   format: (v: number) => string;
+  best?: "min" | "max";
 }) {
   const max = Math.max(...values.map((v) => v.value));
   const min = Math.min(...values.map((v) => v.value));
+  const bestValue = best === "max" ? max : min;
   return (
     <div>
       <p className="text-base font-bold text-[#111111]">
@@ -91,7 +94,7 @@ function BarGroup({
             <span className="text-sm font-semibold text-[#333333]">{v.label}</span>
             <span className="block h-7 bg-[#F3EFE9]">
               <span
-                className={`block h-full ${v.value === min ? "bg-[#A67C52]" : "bg-[#D8C7AC]"}`}
+                className={`block h-full ${v.value === bestValue ? "bg-[#A67C52]" : "bg-[#D8C7AC]"}`}
                 style={{ width: `${Math.max(8, (v.value / max) * 100)}%` }}
               />
             </span>
@@ -439,6 +442,49 @@ export function WasherDryerCapacityChart() {
       </div>
       <figcaption className="mt-5 text-sm leading-[1.8] text-[#555555]">
         烘乾上限約是洗衣上限的 50%～73%，毛毯、大件行程還會再降。買之前先看烘乾公斤數夠不夠你家用。
+      </figcaption>
+    </figure>
+  );
+}
+
+/* ---------- 分離式 vs 窗型對照圖（數字為能源署登錄與通路規格例） ---------- */
+
+export function SplitVsWindowChart() {
+  return (
+    <figure className="my-6 border-y border-black/[0.08] py-6">
+      <p className="font-serif text-xl font-bold text-[#111111]">
+        一眼看懂：同品牌，窗型和分離式差多少
+      </p>
+      <p className="mt-1.5 text-sm leading-[1.8] text-[#777777]">
+        以國際牌兩台 1 級變頻為例：窗型 CW-R22HA2（2.2kW，約 3 坪）與分離式
+        CS-K28FA2（2.8kW，約 4 坪）。CSPF 是省電分數，數字越大越省電；窗型數字為經濟部能源署登錄值，分離式為通路規格標示。兩台大小不同，年耗電只能粗看方向。
+      </p>
+      <div className="mt-6 grid gap-8 lg:grid-cols-2">
+        <BarGroup
+          title="CSPF 省電分數"
+          hint="越長越省電"
+          unit=""
+          best="max"
+          values={[
+            { label: "窗型 2.2kW", value: 4.68 },
+            { label: "分離式 2.8kW", value: 6.26 },
+          ]}
+          format={(v) => v.toFixed(2)}
+        />
+        <BarGroup
+          title="一年用多少電"
+          hint="越短越省電"
+          unit="度/年"
+          values={[
+            { label: "窗型 2.2kW", value: 559 },
+            { label: "分離式 2.8kW", value: 532 },
+          ]}
+          format={(v) => formatTwd(v)}
+        />
+      </div>
+      <figcaption className="mt-5 text-sm leading-[1.8] text-[#555555]">
+        分離式大一級（2.8kW 對 2.2kW），一年用電還少 27 度，約每月電費少 10
+        元上下。差距不大，真正拉開的是入手價和安裝方式，不是電費。
       </figcaption>
     </figure>
   );

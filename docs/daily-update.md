@@ -46,7 +46,7 @@
 - [x] 冷氣室外機冬天保養：3 個自己就能做的檢查（2026-12-09 已發，slug: ac-outdoor-unit-winter-maintenance-checks）
 - [ ] 2027 冷氣新規一次看：補助、能效、退稅有什麼變（官方公告後才發，未公告自動跳過）
 - [x] 冷氣噸數買大還是買剛好？3 個真實案例算給你看（2026-12-14 已發，slug: ac-oversize-vs-right-size-guide；無實測數據，依實測禁令改寫為 3 個情境試算）
-- [ ] 分離式 vs 窗型冷氣：2026 年還有人該買窗型嗎
+- [x] 分離式 vs 窗型冷氣：2026 年還有人該買窗型嗎（2026-12-16 榮德點題提前發，slug: split-vs-window-ac-guide）
 
 ### 電冰箱
 - [x] 冰箱冬天耗電反而高？變頻壓縮機的 3 個誤解（2026-11-30 已發，slug: refrigerator-winter-power-myths）

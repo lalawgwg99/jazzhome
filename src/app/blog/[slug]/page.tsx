@@ -9,6 +9,7 @@ import {
   HeatingCostChart,
   FridgeInverterChart,
   WasherDryerCapacityChart,
+  SplitVsWindowChart,
 } from "@/components/PlainCharts";
 import { ProductRecommendations } from "@/components/ProductRecommendations";
 import {
@@ -277,6 +278,10 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
               {article.slug === "washer-dryer-not-drying-troubleshooting" && idx === 0 && (
                 <WasherDryerCapacityChart />
+              )}
+
+              {article.slug === "split-vs-window-ac-guide" && idx === 1 && (
+                <SplitVsWindowChart />
               )}
 
               {/* Callout rendering — color block, full-bleed on mobile */}
