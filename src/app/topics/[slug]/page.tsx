@@ -9,6 +9,7 @@ import { WashingMachineCalculator } from "@/components/tools/WashingMachineCalcu
 import { TvDistanceCalculator } from "@/components/tools/TvDistanceCalculator";
 import { DehumidifierCalculator } from "@/components/tools/DehumidifierCalculator";
 import { AirPurifierCalculator } from "@/components/tools/AirPurifierCalculator";
+import { HeaterCalculator } from "@/components/tools/HeaterCalculator";
 import {
   AcIcon,
   RefrigeratorIcon,
@@ -89,7 +90,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
             />
             <div>
               <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
-                {category.slug !== "cleaning" && category.slug !== "dehumidifier" && category.slug !== "air-purifier" && <CategoryIconComp size={16} className="text-[#A67C52]" />}
+                {category.slug !== "cleaning" && category.slug !== "dehumidifier" && category.slug !== "air-purifier" && category.slug !== "heater" && <CategoryIconComp size={16} className="text-[#A67C52]" />}
                 <span>2026 年怎麼選，先看重點</span>
               </p>
               <h1 className="mt-2 font-serif text-[32px] font-bold leading-[1.3] text-[#111111] sm:text-[40px]">
@@ -124,6 +125,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
                 {category.slug === "tv" && "沙發離電視多遠，要買幾吋"}
                 {category.slug === "dehumidifier" && "房間幾坪，除濕機要買每天幾公升"}
                 {category.slug === "air-purifier" && "房間幾坪，清淨機要多強（CADR 是每小時能處理多少空氣）"}
+                {category.slug === "heater" && "房間幾坪，電暖器要買幾瓦"}
               </h2>
             </div>
           </div>
@@ -134,6 +136,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
           {category.slug === "tv" && <TvDistanceCalculator />}
           {category.slug === "dehumidifier" && <DehumidifierCalculator />}
           {category.slug === "air-purifier" && <AirPurifierCalculator />}
+          {category.slug === "heater" && <HeaterCalculator />}
         </section>
         )}
 

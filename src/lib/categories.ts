@@ -1,6 +1,6 @@
 import { COMBINED_SUBSIDY_MAX, formatTwd } from "./site-data";
 
-export type CategorySlug = "air-conditioner" | "refrigerator" | "washing-machine" | "tv" | "cleaning" | "dehumidifier" | "air-purifier";
+export type CategorySlug = "air-conditioner" | "refrigerator" | "washing-machine" | "tv" | "cleaning" | "dehumidifier" | "air-purifier" | "heater";
 
 export interface CategoryTheme {
   primary: string;
@@ -149,6 +149,25 @@ export const categories: Category[] = [
     hubIntro:
       "空氣清淨機先算房間幾坪、需要多強（CADR 是每小時能處理多少空氣，數字越大越強），再看濾網幾年換一次、換一次多少錢。售價只是入手價，濾網才是每年固定支出。清淨機沒有補助也沒有退稅，預算不要把補助算進去。",
     highlights: ["坪數換算需要的強度（CADR）", "濾網每年花多少先算", "無補助無退稅，5 年總花費先看"],
+    theme: {
+      primary: "#A67C52",
+      bgLight: "bg-[#FAF9F8]",
+      borderLight: "border-[#A67C52]/30",
+      badgeText: "text-[#8C6438]",
+      hoverGlow: "shadow-2xs",
+    },
+  },
+  {
+    slug: "heater",
+    iconImage: "/images/categories/heater.webp",
+    name: "電暖器",
+    shortName: "電暖器",
+    description: "幾坪要幾瓦、陶瓷葉片碳素差在哪、一晚電費多少",
+    icon: "🔥",
+    keywords: ["電暖器推薦", "電暖器坪數", "電暖器瓦數", "葉片式電暖器", "陶瓷電暖器", "浴室電暖器", "電暖器電費"],
+    hubIntro:
+      "電暖器先分清楚你要暖整間房、還是暖人就好：暖整間看葉片式和對流式，瓦數抓坪數 × 100–150W（本站假設，台灣沒有官方公式）；暖人就好，陶瓷和碳素靠近照就夠。電暖器沒有補助也沒有退稅，預算不要把補助算進去。",
+    highlights: ["幾坪要幾瓦（本站假設 100–150W/坪）", "暖整間與暖人，類型先分清楚", "無補助無退稅，一晚電費先算"],
     theme: {
       primary: "#A67C52",
       bgLight: "bg-[#FAF9F8]",

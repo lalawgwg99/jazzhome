@@ -38,6 +38,7 @@ const CATEGORY_SHORT: Record<string, string> = {
   tv: "電視",
   dehumidifier: "除濕機",
   "air-purifier": "清淨機",
+  heater: "電暖器",
   cleaning: "智慧清潔",
 };
 
@@ -167,7 +168,7 @@ export default function HomePage() {
       {/* 品類入口：圖標＋名稱，連到各品類手帳 */}
       <section className="border-b border-black/[0.08] bg-[#FAF9F8]">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-          <div className="grid grid-cols-3 gap-x-2 gap-y-6 sm:grid-cols-6 sm:gap-6">
+          <div className="grid grid-cols-4 gap-x-2 gap-y-6 sm:grid-cols-7 sm:gap-6">
             {categories
               .filter((c) => c.slug !== "cleaning")
               .map((c, i) => (

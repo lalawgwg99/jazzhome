@@ -3,10 +3,13 @@ import {
   AC_MODELS,
   AIR_PURIFIER_MODELS,
   DEHUMIDIFIER_MODELS,
+  HEATER_MODELS,
   FRIDGE_MODELS,
   WASHER_MODELS,
   computeTco,
   computeAirPurifierTco,
+  computeHeaterTco,
+  HEATER_TYPE_LABEL,
   computeDehumidifierTco,
   computeFridgeTco,
   computeWasherTco,
@@ -18,11 +21,11 @@ import { buildMetadata } from "@/lib/seo";
 import { AffiliateDisclosure } from "@/components/AffiliateDisclosure";
 
 export const metadata = buildMetadata({
-  title: "型號庫：70 台家電價格與往後幾年總花費",
+  title: "型號庫：78 台家電價格與往後幾年總花費",
   description:
-    "冷氣 30 台、冰箱 12 台、洗衣機 12 台、除濕機 8 台、空氣清淨機 8 台，每台售價逐台查、補助退稅扣掉後實際付多少、往後幾年電費多少，攤開來比。",
+    "冷氣 30 台、冰箱 12 台、洗衣機 12 台、除濕機 8 台、空氣清淨機 8 台、電暖器 8 台，每台售價逐台查、補助退稅扣掉後實際付多少、往後幾年電費多少，攤開來比。",
   path: "/models",
-  keywords: ["冷氣型號", "冰箱型號", "洗衣機型號", "除濕機型號", "空氣清淨機型號", "家電補助", "總持有成本"],
+  keywords: ["冷氣型號", "冰箱型號", "洗衣機型號", "除濕機型號", "空氣清淨機型號", "電暖器型號", "家電補助", "總持有成本"],
 });
 
 const TIER_ORDER: ModelTier[] = ["entry", "main", "flagship"];
@@ -81,6 +84,7 @@ export default function ModelsIndexPage() {
   const washerBrands = groupByBrand(WASHER_MODELS);
   const dehumidifierBrands = groupByBrand(DEHUMIDIFIER_MODELS);
   const airPurifierBrands = groupByBrand(AIR_PURIFIER_MODELS);
+  const heaterBrands = groupByBrand(HEATER_MODELS);
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
@@ -88,10 +92,10 @@ export default function ModelsIndexPage() {
         規格對官方登錄 · 售價逐台查
       </p>
       <h1 className="mt-2 font-serif text-[32px] font-bold leading-tight text-[#111111] sm:text-[40px]">
-        型號庫：70 台攤開來比
+        型號庫：78 台攤開來比
       </h1>
       <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#444444]">
-        冷氣 30 台、冰箱 12 台、洗衣機 12 台、除濕機 8 台、空氣清淨機 8 台。右邊的金額是扣掉補助退稅後、你實際要付的錢（洗衣機和清淨機沒有補助退稅；除濕機只有退稅、沒有汰舊換新補助）。還不知道該買多大的，先用
+        冷氣 30 台、冰箱 12 台、洗衣機 12 台、除濕機 8 台、空氣清淨機 8 台、電暖器 8 台。右邊的金額是扣掉補助退稅後、你實際要付的錢（洗衣機、清淨機和電暖器沒有補助退稅；除濕機只有退稅、沒有汰舊換新補助）。還不知道該買多大的，先用
         <Link href="/tools" className="font-semibold text-[#8C6438] underline">
           計算器
         </Link>
@@ -206,6 +210,30 @@ export default function ModelsIndexPage() {
                 />
               );
             })}
+          </div>
+        </section>
+      ))}
+
+
+      <h2 className="mt-16 text-[28px] font-bold text-[#111111]">電暖器 · 8 台</h2>
+      <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#666666]">
+        電暖器不在住宅家電汰舊換新補助與貨物稅退稅範圍，價格為 5 年總持有成本（售價＋冬季電費，最高瓦數開滿、每日 8 小時、冬季 90 天估算，恆溫降載實際較低）。台灣沒有官方每坪瓦數公式，本站假設 100–150W/坪；陶瓷、碳素、鹵素是暖人不是暖整間。
+      </p>
+      {heaterBrands.map((g) => (
+        <section key={g.name} className="mt-8 border-t border-black/[0.08] pt-6">
+          <h3 className="text-[22px] font-bold text-[#111111]">{g.name}</h3>
+          <div className="mt-1 divide-y divide-black/[0.08]">
+            {g.models.map((m) => (
+              <ModelRow
+                key={m.slug}
+                slug={m.slug}
+                tier={m.tier}
+                title={`${m.series} ${m.model}`}
+                sub={`${HEATER_TYPE_LABEL[m.heaterType]} · 最高 ${m.wattsMax}W${m.ipRating ? ` · ${m.ipRating}` : ""} · ${m.channel.name}`}
+                netPrice={computeHeaterTco(m).fiveYearCost}
+                netLabel="5 年總持有成本"
+              />
+            ))}
           </div>
         </section>
       ))}

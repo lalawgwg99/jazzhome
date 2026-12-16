@@ -99,8 +99,17 @@ export const tools: Tool[] = [
     description: "房間幾坪、家裡有沒有人過敏或養寵物，算出清淨機要多強（CADR 是每小時能處理多少空氣，數字越大越強），再算濾網每年要花多少。清淨機沒有補助也沒有退稅。",
     category: "air-purifier",
     icon: "🌬️",
-    badge: "新上線",
     summary: "坪數換算強度＋濾網花費",
+  },
+  {
+    slug: "heater-calculator",
+    name: "電暖器坪數與瓦數試算器",
+    shortName: "電暖器瓦數",
+    description: "房間幾坪、要暖整間還是暖人就好，算出電暖器要買幾瓦、一晚電費多少。電暖器沒有補助也沒有退稅。",
+    category: "heater",
+    icon: "🔥",
+    badge: "新上線",
+    summary: "坪數換算瓦數＋一晚電費",
   },
   {
     slug: "repair-or-replace",

@@ -37,7 +37,7 @@ const CALC_LINKS = [
   },
   {
     href: "/models",
-    name: "型號庫：70 台價格攤開比",
+    name: "型號庫：78 台價格攤開比",
     hint: "每台扣掉補助退稅後，實際付多少",
   },
   {

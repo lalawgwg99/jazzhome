@@ -1,5 +1,9 @@
 import {
   computeAirPurifierTco,
+  computeHeaterTco,
+  HEATER_HOURS_PER_DAY,
+  HEATER_WINTER_DAYS,
+  type HeaterModel,
   computeDehumidifierTco,
   computeFridgeTco,
   computeWasherTco,
@@ -257,6 +261,33 @@ export function AirPurifierTcoBlock({ model }: { model: AirPurifierModel }) {
       {tco.filterAnnualCost != null ? (
         <PurifierProportionBar price={tco.price} filterAnnualCost={tco.filterAnnualCost} annualElecCost={tco.annualElecCost} />
       ) : null}
+    </Shell>
+  );
+}
+
+export function HeaterTcoBlock({ model }: { model: HeaterModel }) {
+  const tco = computeHeaterTco(model);
+  const perHour = ((model.wattsMax / 1000) * 4.5).toFixed(1);
+  const perNight = Math.round((model.wattsMax / 1000) * HEATER_HOURS_PER_DAY * 4.5);
+  return (
+    <Shell
+      intro="電暖器沒有補助也沒有退稅。售價之外，冬天每晚開的電費才是大頭：瓦數越大、開越久，電費越高，跟種類沒有直接關係。"
+      footnote={`電暖器不在住宅家電汰舊換新補助與貨物稅退稅範圍（補助只涵蓋 1 級冷氣與冰箱，退稅只涵蓋冰箱、冷暖氣機與除濕機，貨物稅條例第 11-1 條）；冬季電費以最高瓦數 ${model.wattsMax}W 開滿 × 每日 ${HEATER_HOURS_PER_DAY} 小時 × 冬季 ${HEATER_WINTER_DAYS} 天 × 4.5 元/度估算（本站假設），恆溫降載或開低段實際較低。售價為 ${model.priceCheckedAt} 查價，實際以通路頁面為準。`}
+    >
+      <Row label="通路售價" sub="機器價，無安裝費" value={`NT$ ${formatTwd(tco.price)}`} />
+      <Row label="政府補助／退稅" sub="電暖器不適用" value="—" />
+      <Row
+        label="開滿 1 小時電費"
+        sub={`最高 ${model.wattsMax}W，一晚 ${HEATER_HOURS_PER_DAY} 小時約 NT$ ${formatTwd(perNight)}（開滿上限）`}
+        value={`約 NT$ ${perHour} / 小時`}
+      />
+      <Row
+        label="預估冬季電費"
+        sub={`每天 ${HEATER_HOURS_PER_DAY} 小時、冬季 ${HEATER_WINTER_DAYS} 天，一年約用 ${formatTwd(tco.annualKwh)} 度電`}
+        value={`NT$ ${formatTwd(tco.annualElecCost)} / 年`}
+      />
+      <Row label="5 年總共花多少" sub="售價＋5 年冬季電費（開滿估算）" value={`NT$ ${formatTwd(tco.fiveYearCost)}`} strong countValue={tco.fiveYearCost} />
+      <TcoProportionBar netPrice={tco.price} annualCost={tco.annualElecCost} years={5} netLabel="售價" />
     </Shell>
   );
 }

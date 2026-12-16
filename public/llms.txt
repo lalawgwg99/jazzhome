@@ -1,6 +1,6 @@
 # Home365 家電研究室
 
-> 買家電，先算清楚。台灣家電選購試算站：冷氣坪數噸數、安裝加價估算、冰箱容量、洗衣機公斤數、電視觀看距離、除濕機公升數、空氣清淨機 CADR、修還是換決策，加上 70 台型號庫（售價、能源效率、補助與貨物稅退稅後淨價、往後幾年總花費）與選購專欄。數字以能源署登錄與通路查價為準，價格含查價日、實際以通路為準。
+> 買家電，先算清楚。台灣家電選購試算站：冷氣坪數噸數、安裝加價估算、冰箱容量、洗衣機公斤數、電視觀看距離、除濕機公升數、空氣清淨機 CADR、電暖器瓦數、修還是換決策，加上 78 台型號庫（售價、能源效率、補助與貨物稅退稅後淨價、往後幾年總花費）與選購專欄。數字以能源署登錄與通路查價為準，價格含查價日、實際以通路為準。
 
 ## 主要工具
 - [冷氣坪數與噸數計算器](https://jazzhome.pages.dev/tools/ac-calculator)：坪數換算 kW 與噸數，含西曬、頂樓等熱源加成
@@ -10,9 +10,10 @@
 - [電視尺寸與觀看距離](https://jazzhome.pages.dev/tools/tv-distance)
 - [除濕機公升數計算器](https://jazzhome.pages.dev/tools/dehumidifier-calculator)：坪數 × 3.3 × 0.24
 - [空氣清淨機 CADR 計算器](https://jazzhome.pages.dev/tools/air-purifier-calculator)
+- [電暖器坪數與瓦數試算器](https://jazzhome.pages.dev/tools/heater-calculator)：坪數 × 100–150W（本站假設），暖整間與暖人分流
 - [修還是換決策器](https://jazzhome.pages.dev/tools/repair-or-replace)
 
 ## 資料與專欄
-- [型號庫：70 台家電價格與總花費](https://jazzhome.pages.dev/models)
+- [型號庫：78 台家電價格與總花費](https://jazzhome.pages.dev/models)
 - [2026 冷氣冰箱汰舊換新補助與退稅](https://jazzhome.pages.dev/subsidy-2026)：補助 3,000 元至 2026-12-31，貨物稅退稅至 2029-12-31
 - [全部計算器](https://jazzhome.pages.dev/tools)

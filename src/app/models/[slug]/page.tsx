@@ -5,14 +5,18 @@ import {
   AIR_PURIFIER_MODELS,
   DEHUMIDIFIER_MODELS,
   FRIDGE_MODELS,
+  HEATER_MODELS,
   WASHER_MODELS,
   computeTco,
   computeAirPurifierTco,
+  computeHeaterTco,
+  HEATER_TYPE_LABEL,
   computeDehumidifierTco,
   computeFridgeTco,
   computeWasherTco,
   getModelBySlug,
   getAirPurifierBySlug,
+  getHeaterBySlug,
   getDehumidifierBySlug,
   getFridgeBySlug,
   getWasherBySlug,
@@ -20,6 +24,7 @@ import {
   MODEL_TIER_LABEL,
   type AcModel,
   type AirPurifierModel,
+  type HeaterModel,
   type DehumidifierModel,
   type FridgeModel,
   type WasherModel,
@@ -30,13 +35,13 @@ import { formatTwd } from "@/lib/site-data";
 import { buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 import { TcoBlock } from "@/components/models/TcoBlock";
-import { AirPurifierTcoBlock, DehumidifierTcoBlock, FridgeTcoBlock, WasherTcoBlock } from "@/components/models/CategoryTcoBlocks";
+import { AirPurifierTcoBlock, DehumidifierTcoBlock, FridgeTcoBlock, HeaterTcoBlock, WasherTcoBlock } from "@/components/models/CategoryTcoBlocks";
 import { BuyButton } from "@/components/models/BuyButton";
 import { PriceHistory } from "@/components/models/PriceHistory";
 import { AffiliateDisclosure } from "@/components/AffiliateDisclosure";
 
 export function generateStaticParams() {
-  return [...AC_MODELS, ...FRIDGE_MODELS, ...WASHER_MODELS, ...DEHUMIDIFIER_MODELS, ...AIR_PURIFIER_MODELS].map((m) => ({ slug: m.slug }));
+  return [...AC_MODELS, ...FRIDGE_MODELS, ...WASHER_MODELS, ...DEHUMIDIFIER_MODELS, ...AIR_PURIFIER_MODELS, ...HEATER_MODELS].map((m) => ({ slug: m.slug }));
 }
 
 export async function generateMetadata({
@@ -94,6 +99,16 @@ export async function generateMetadata({
       description: `${m.brandName}${m.series} ${m.model}：${m.cadr != null ? `CADR ${m.cadr} m³/h` : "官方未標示 CADR"}${m.casr != null ? `、CASR ${m.casr} cmm` : ""}、適用 ${m.applicablePing}。通路售價 NT$ ${formatTwd(m.price)}${tco.fiveYearCost != null ? `，5 年總持有成本 NT$ ${formatTwd(tco.fiveYearCost)}` : ""}；空氣清淨機不在補助與退稅範圍。`,
       path: `/models/${m.slug}`,
       keywords: [`${m.model} 價格`, `${m.brandName}${m.series} 評價`, `${m.model} 濾網`, "空氣清淨機推薦"],
+    });
+  }
+  if (category === "heater") {
+    const m = getHeaterBySlug(slug)!;
+    const tco = computeHeaterTco(m);
+    return buildMetadata({
+      title: `${m.brandName} ${m.model} 價格、瓦數與總持有成本`,
+      description: `${m.brandName}${m.series} ${m.model}：${HEATER_TYPE_LABEL[m.heaterType]}、最高 ${m.wattsMax}W、適用 ${m.applicablePing}。通路售價 NT$ ${formatTwd(m.price)}，5 年總持有成本約 NT$ ${formatTwd(tco.fiveYearCost)}（含冬季電費開滿估算）；電暖器不在補助與退稅範圍。`,
+      path: `/models/${m.slug}`,
+      keywords: [`${m.model} 價格`, `${m.brandName}${m.series} 評價`, "電暖器推薦", "電暖器瓦數"],
     });
   }
   return {};
@@ -168,7 +183,7 @@ function BuySection({
   );
 }
 
-function ToolLink({ category }: { category: "ac" | "fridge" | "washer" | "dehumidifier" | "air-purifier" }) {
+function ToolLink({ category }: { category: "ac" | "fridge" | "washer" | "dehumidifier" | "air-purifier" | "heater" }) {
   if (category === "ac") {
     return (
       <div className="mt-10 border-t border-black/[0.08] pt-6">
@@ -225,6 +240,20 @@ function ToolLink({ category }: { category: "ac" | "fridge" | "washer" | "dehumi
             空氣清淨機坪數計算器
           </Link>
           依房間坪數與需求情境算出建議 CADR 區間，規格不足的機種不列入推薦；買前先算濾網年成本，售價只是入手價。
+        </p>
+      </div>
+    );
+  }
+  if (category === "heater") {
+    return (
+      <div className="mt-10 border-t border-black/[0.08] pt-6">
+        <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">還沒算瓦數？</p>
+        <p className="mt-2 text-base leading-relaxed text-[#444444]">
+          先用
+          <Link href="/tools/heater-calculator" className="font-semibold text-[#8C6438] underline">
+            電暖器坪數計算器
+          </Link>
+          依房間坪數與情境算出建議瓦數（本站假設 100–150W/坪，台灣沒有官方公式）；暖整間看葉片和對流，暖人看陶瓷和碳素，類型先分清楚。
         </p>
       </div>
     );
@@ -659,6 +688,80 @@ function AirPurifierPage({ m }: { m: AirPurifierModel }) {
   );
 }
 
+
+function HeaterPage({ m }: { m: HeaterModel }) {
+  const tco = computeHeaterTco(m);
+  const siblings = HEATER_MODELS.filter((x) => x.brandName === m.brandName && x.slug !== m.slug).map((s) => ({
+    slug: s.slug,
+    label: `${MODEL_TIER_LABEL[s.tier]} · ${s.series} ${s.model}`,
+    netPrice: computeHeaterTco(s).price,
+  }));
+  const jsonLd = productJsonLd(
+    `${m.brandName} ${m.series} ${m.model} 電暖器`,
+    `${HEATER_TYPE_LABEL[m.heaterType]}、最高 ${m.wattsMax}W、適用 ${m.applicablePing}`,
+    m.brandName,
+    m.price,
+    m.slug,
+  );
+  return (
+    <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+        型號庫 · 電暖器 · {m.brandName} · {MODEL_TIER_LABEL[m.tier]}帶
+      </p>
+      <h1 className="mt-2 font-serif text-[32px] font-bold leading-tight text-[#111111] sm:text-[40px]">
+        {m.brandName} {m.series} {m.model}
+      </h1>
+      <p className="mt-2 font-mono text-sm text-[#666666]">
+        {HEATER_TYPE_LABEL[m.heaterType]} · 最高 {m.wattsMax}W · 適用 {m.applicablePing}
+      </p>
+      <div className="mt-8 grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-12">
+        <div>
+          <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.14em] text-[#8C6438]">5 年總持有成本</p>
+              <p className="font-mono text-[44px] font-bold leading-none text-[#111111]">
+                NT$ {formatTwd(tco.fiveYearCost)}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs font-semibold tracking-[0.14em] text-[#8C6438]">最高瓦數</p>
+              <p className="font-mono text-[28px] font-bold leading-none text-[#111111]">{m.wattsMax}W</p>
+            </div>
+            <div>
+              <p className="text-xs font-semibold tracking-[0.14em] text-[#8C6438]">通路售價</p>
+              <p className="font-mono text-[28px] font-bold leading-none text-[#111111]">NT$ {formatTwd(m.price)}</p>
+            </div>
+          </div>
+          <div className="mt-8">
+            <SpecRow label="類型" value={HEATER_TYPE_LABEL[m.heaterType]} />
+            <SpecRow label="瓦數（檔位）" value={m.wattsNote} />
+            <SpecRow label="適用坪數" value={m.applicablePing} />
+            <SpecRow label="安全功能（商品頁標示）" value={m.safetyFeatures} />
+            <SpecRow label="定時" value={m.timerNote} />
+            <SpecRow label="防水等級" value={m.ipRating ?? "未標示（不要放浴室）"} />
+            <SpecRow label="商品檢驗標識" value={m.bsmi} />
+            <SpecRow label="保固" value={m.warranty} />
+            <SpecRow label="查價通路" value={`${m.channel.name} · ${m.priceCheckedAt} 查價`} />
+          </div>
+          {m.priceNote ? <p className="mt-3 text-sm leading-relaxed text-[#666666]">價格備註：{m.priceNote}</p> : null}
+          <ProsCons pros={m.pros} cons={m.cons} bestFor={m.bestFor} />
+        </div>
+        <div>
+          <HeaterTcoBlock model={m} />
+          <BuySection slug={m.slug} name={`${m.brandName} ${m.model}`} platform={m.channel.platform} channelName={m.channel.name} url={m.channel.url} affiliateUrl={m.channel.affiliateUrl} price={m.price} />
+          <ToolLink category="heater" />
+          <Siblings items={siblings} />
+        </div>
+      </div>
+      <PriceHistory slug={m.slug} currentPrice={m.price} />
+      <p className="mt-12 border-t border-black/[0.08] pt-4 text-xs leading-relaxed text-[#8E8E93]">
+        來源：{m.sources}。規格以原廠型錄與商品頁標示為準，售價為查價日通路價，實際以通路頁面與商品保證書為準。電暖器沒有補助也沒有退稅；運轉時與可燃物保持 1 公尺以上、不用延長線。
+      </p>
+    </main>
+  );
+}
+
 export default async function ModelPage({
   params,
 }: {
@@ -671,5 +774,6 @@ export default async function ModelPage({
   if (category === "washer") return <WasherPage m={getWasherBySlug(slug)!} />;
   if (category === "dehumidifier") return <DehumidifierPage m={getDehumidifierBySlug(slug)!} />;
   if (category === "air-purifier") return <AirPurifierPage m={getAirPurifierBySlug(slug)!} />;
+  if (category === "heater") return <HeaterPage m={getHeaterBySlug(slug)!} />;
   notFound();
 }

@@ -1612,7 +1612,7 @@ export function recommendWasherModels(targetKg: number): { tier: ModelTier; mode
   return picks;
 }
 
-export type ModelCategory = "ac" | "fridge" | "washer" | "dehumidifier" | "air-purifier";
+export type ModelCategory = "ac" | "fridge" | "washer" | "dehumidifier" | "air-purifier" | "heater";
 
 export function getModelCategory(slug: string): ModelCategory | null {
   if (AC_MODELS.some((m) => m.slug === slug)) return "ac";
@@ -1620,6 +1620,7 @@ export function getModelCategory(slug: string): ModelCategory | null {
   if (WASHER_MODELS.some((m) => m.slug === slug)) return "washer";
   if (DEHUMIDIFIER_MODELS.some((m) => m.slug === slug)) return "dehumidifier";
   if (AIR_PURIFIER_MODELS.some((m) => m.slug === slug)) return "air-purifier";
+  if (HEATER_MODELS.some((m) => m.slug === slug)) return "heater";
   return null;
 }
 
@@ -2217,4 +2218,305 @@ export function recommendAirPurifierModels(cadrLow: number): AirPurifierModel[] 
 
 export function getAirPurifierBySlug(slug: string): AirPurifierModel | undefined {
   return AIR_PURIFIER_MODELS.find((m) => m.slug === slug);
+}
+
+// ---------------------------------------------------------------------------
+// 電暖器型號庫（2026-12-16 查價，~/workspace/jazzhome-models/heater-20261216-brief.md）
+// 台灣官方沒有「電暖器每坪幾瓦」的標準公式。計算器用本站假設：
+// 建議瓦數＝坪數 × 100–150W（民間常見抓法＋品牌標示坪數反推約 115–167W/坪），
+// 頁面明示非官方標準；原廠標示坪數上限是最大值、不是舒適值。
+// 陶瓷／碳素／鹵素是暖人不是暖整間，坪數公式主要適用葉片式與對流式。
+// 電暖器不在住宅家電汰舊換新補助（只涵蓋 1 級冷氣與冰箱）與貨物稅退稅
+// （貨物稅條例第 11-1 條只列冰箱、冷暖氣機、除濕機）範圍：TCO 不扣補助退稅，
+// 計售價＋冬季電費，5 年總持有。
+// 電費假設：最高瓦數開滿 × 每日 8 小時 × 冬季 90 天 × 4.5 元/度（本站假設，
+// 恆溫降載後實際通常較低，頁面明示為開滿上限）。
+// ---------------------------------------------------------------------------
+
+export const HEATER_HOURS_PER_DAY = 8;
+export const HEATER_WINTER_DAYS = 90;
+
+export type HeaterType = "ceramic" | "convection" | "oil" | "halogen" | "carbon" | "fan";
+
+export const HEATER_TYPE_LABEL: Record<HeaterType, string> = {
+  ceramic: "陶瓷式（PTC）",
+  convection: "對流式",
+  oil: "葉片式（油汀）",
+  halogen: "鹵素式",
+  carbon: "碳素式",
+  fan: "涼暖風扇",
+};
+
+export interface HeaterModel {
+  slug: string;
+  brandName: string;
+  series: string;
+  tier: ModelTier;
+  model: string;
+  heaterType: HeaterType;
+  wattsMax: number; // 最高瓦數（暖風模式）
+  wattsNote: string; // 檔位瓦數標示
+  applicablePing: string; // 廠商標示；未標示明寫
+  safetyFeatures: string; // 傾倒斷電／過熱保護等（商品頁標示）
+  timerNote: string;
+  ipRating: string | null; // 防水等級標示；null＝未標示（不要放浴室）
+  price: number;
+  priceNote: string;
+  channel: { platform: AffiliatePlatform; name: string; url: string; affiliateUrl?: string };
+  priceCheckedAt: string;
+  warranty: string;
+  bsmi: string; // 商品檢驗標識字號（商品頁標示）
+  pros: string[];
+  cons: string[];
+  bestFor: string;
+  sources: string;
+}
+
+export const HEATER_MODELS: HeaterModel[] = [
+  {
+    slug: "sampo-hx-fr12p",
+    brandName: "聲寶",
+    series: "PTC 陶瓷定時",
+    tier: "entry",
+    model: "HX-FR12P",
+    heaterType: "ceramic",
+    wattsMax: 1200,
+    wattsNote: "600W／1200W 二段",
+    applicablePing: "廠商未標示適用坪數（陶瓷式是暖人不是暖整間，靠近才有感）",
+    safetyFeatures: "傾倒斷電、過熱停止、超溫斷電、電流保護、阻燃材質",
+    timerNote: "連續＋3 小時定時",
+    ipRating: null,
+    price: 1475,
+    priceNote: "蝦皮直營券後價 $1,475（2026-12-16 查；低消 $2,000 享 9.8 折，實際結帳金額依優惠券條件）；各通路報價不同，實際以通路為準",
+    channel: { platform: "shopee", name: "蝦皮直營", url: "https://shopee.tw/product/116309859/51771185204", affiliateUrl: "https://shopee.tw/product/116309859/51771185204" },
+    priceCheckedAt: "2026-12-16",
+    warranty: "1 年（商品頁標示）",
+    bsmi: "R63830",
+    pros: ["安全功能標示齊全：傾倒、過熱、超溫、電流保護都有", "600W 低段開一晚 8 小時電費約 $22（開滿估算，4.5 元/度）"],
+    cons: ["陶瓷式出風口小、要靠近才有感，不適合暖整間房", "售價為券後價，結帳金額受優惠券門檻影響"],
+    bestFor: "書桌下、床邊暖腳邊，小空間短時間用的人",
+    sources: "蝦皮直營商品頁 2026-12-16 查價與規格標示",
+  },
+  {
+    slug: "chimei-ht-crz188",
+    brandName: "奇美",
+    series: "冷暖兩用 PTC 擺頭陶瓷",
+    tier: "entry",
+    model: "HT-CRZ188",
+    heaterType: "ceramic",
+    wattsMax: 1300,
+    wattsNote: "850W／1300W，涼冷溫熱 4 段（未逐段標瓦數）",
+    applicablePing: "廠商未標示適用坪數（陶瓷式是暖人不是暖整間，靠近才有感）",
+    safetyFeatures: "傾倒斷電、超溫斷電、防火材質",
+    timerNote: "定時 2／4／8 小時",
+    ipRating: null,
+    price: 1473,
+    priceNote: "蝦皮直營券後價 $1,473（2026-12-16 查；低消 $1,500 享 9.4 折，實際結帳金額依優惠券條件）；各通路報價不同，實際以通路為準",
+    channel: { platform: "shopee", name: "蝦皮直營", url: "https://shopee.tw/product/116309859/27772116341", affiliateUrl: "https://shopee.tw/product/116309859/27772116341" },
+    priceCheckedAt: "2026-12-16",
+    warranty: "1 年（商品頁標示）",
+    bsmi: "R63298",
+    pros: ["冷暖兩用，夏天可當涼風扇用，不用收起來", "定時最長 8 小時，睡前開著不用起來關"],
+    cons: ["陶瓷式暖的是人不是整間房，大坪數效果有限", "售價為券後價，結帳金額受優惠券門檻影響"],
+    bestFor: "想要一台冬夏都能用、放床邊或書桌旁的人",
+    sources: "蝦皮直營商品頁 2026-12-16 查價與規格標示",
+  },
+  {
+    slug: "heran-hch-10ah011",
+    brandName: "禾聯",
+    series: "鏡面對流式（浴室／臥室兩用）",
+    tier: "main",
+    model: "HCH-10AH011",
+    heaterType: "convection",
+    wattsMax: 1000,
+    wattsNote: "1000W，3 模式（未標各模式瓦數）",
+    applicablePing: "廠商未標示適用坪數；依本站假設 100–150W/坪，1000W 約對應 7–10 坪（本站估算，非廠商標示）",
+    safetyFeatures: "過熱斷電、傾倒斷電",
+    timerNote: "24 小時定時",
+    ipRating: "IP24",
+    price: 2490,
+    priceNote: "蝦皮官方直營券後價 $2,490（2026-12-16 查；PChome 同型號 $2,690 交叉核對）；各通路報價不同，實際以通路為準",
+    channel: { platform: "shopee", name: "蝦皮官方直營", url: "https://shopee.tw/product/50662979/49417875900", affiliateUrl: "https://shopee.tw/product/50662979/49417875900" },
+    priceCheckedAt: "2026-12-16",
+    warranty: "1 年公司貨（商品頁標示）",
+    bsmi: "R41208",
+    pros: ["IP24 防潑水，8 台中唯一標示可進浴室的機種（浴室使用須壁掛 1.8 公尺以上）", "對流式無風扇，靠空氣自然循環暖整間、安靜"],
+    cons: ["1000W 上限，超過約 10 坪單台暖不滿整間", "售價為券後價，實際結帳金額依優惠券條件"],
+    bestFor: "洗澡前想先暖浴室、或臥室整晚安靜暖房的人",
+    sources: "蝦皮官方直營商品頁 2026-12-16 查價；PChome 同型號規格交叉核對",
+  },
+  {
+    slug: "northern-cf1-11",
+    brandName: "北方",
+    series: "11 葉片恆溫",
+    tier: "main",
+    model: "CF1-11",
+    heaterType: "oil",
+    wattsMax: 1500,
+    wattsNote: "1500W，3 段（各段瓦數未標示）",
+    applicablePing: "約 3–11 坪（廠商標示；上限是最大值、不是舒適值）",
+    safetyFeatures: "傾倒斷電、異常高溫斷電",
+    timerNote: "恆溫裝置（定時功能未標示）",
+    ipRating: null,
+    price: 4280,
+    priceNote: "蝦皮商城「北方電器-官方旗艦店」原廠直營 $4,280（2026-12-16 查）；各通路報價不同，實際以通路為準",
+    channel: { platform: "shopee", name: "蝦皮商城（北方電器-官方旗艦店）", url: "https://shopee.tw/product/537910548/12430691968", affiliateUrl: "https://shopee.tw/product/537910548/12430691968" },
+    priceCheckedAt: "2026-12-16",
+    warranty: "1 年，官網登錄再延長半年（商品頁標示）",
+    bsmi: "R33246",
+    pros: ["葉片式安靜均溫、不吹風，適合整晚開", "附烘衣架（使用時與可燃物保持 1 公尺以上，不可烘衣物棉被——消防署提醒，烘衣架用法請依說明書）"],
+    cons: ["升溫慢，約 10–20 分鐘才感覺暖；機身重", "1500W 開滿一晚 8 小時電費約 $54（開滿上限，恆溫降載後較低）"],
+    bestFor: "臥室整晚暖房、怕吵怕吹風的人",
+    sources: "蝦皮商城北方電器-官方旗艦店商品頁 2026-12-16 查價與規格標示",
+  },
+  {
+    slug: "heran-hoh-15crb6y",
+    brandName: "禾聯",
+    series: "11 片智能恆溫葉片（附速暖送風機）",
+    tier: "main",
+    model: "HOH-15CRB6Y",
+    heaterType: "oil",
+    wattsMax: 1500,
+    wattsNote: "1500W（檔位瓦數未標示）",
+    applicablePing: "約 3–11 坪（廠商標示；上限是最大值、不是舒適值）",
+    safetyFeatures: "傾倒斷電、限溫器過熱保護、UL94V0 阻燃",
+    timerNote: "定時功能未標示",
+    ipRating: null,
+    price: 3990,
+    priceNote: "momo 促銷價 $3,990（市售價 $4,990，2026-12-16 查）；各通路報價不同，實際以通路為準",
+    channel: { platform: "momo", name: "momo 購物網", url: "https://www.momoshop.com.tw/product/14944879" },
+    priceCheckedAt: "2026-12-16",
+    warranty: "1 年（商品頁標示）",
+    bsmi: "R41208",
+    pros: ["附速暖送風機，葉片升溫慢的等待時間有熱風先頂著", "同為 11 片 1500W，查價日售價低於北方 CF1-11"],
+    cons: ["升溫慢、機身重，房門沒關效果打折", "1500W 開滿一晚 8 小時電費約 $54（開滿上限，恆溫降載後較低）"],
+    bestFor: "想要葉片整晚均溫、又不想等它慢慢熱的人",
+    sources: "momo 商品頁 2026-12-16 查價與規格標示",
+  },
+  {
+    slug: "teco-xyfyn1405",
+    brandName: "東元",
+    series: "14 吋鹵素（遠紅外線鹵素燈管）",
+    tier: "entry",
+    model: "XYFYN1405",
+    heaterType: "halogen",
+    wattsMax: 800,
+    wattsNote: "450W／800W 二段",
+    applicablePing: "廠商未標示適用坪數（鹵素式是照人取暖，半局部範圍）",
+    safetyFeatures: "過熱停止、超溫斷電、傾倒斷電、防燃、植絨前網",
+    timerNote: "定時最長 3 小時",
+    ipRating: null,
+    price: 2050,
+    priceNote: "蝦皮商城「東元家電館」$2,050（2026-12-16 查）；各通路報價不同，實際以通路為準",
+    channel: { platform: "shopee", name: "蝦皮商城（東元家電館）", url: "https://shopee.tw/product/98281446/41727569409", affiliateUrl: "https://shopee.tw/product/98281446/41727569409" },
+    priceCheckedAt: "2026-12-16",
+    warranty: "12 個月（商品頁標示）",
+    bsmi: "R63830",
+    pros: ["開機馬上照到熱，不用等升溫", "450W 低段開一晚 8 小時電費約 $16（開滿估算，4.5 元/度）"],
+    cons: ["鹵素燈管會發亮，睡覺開著可能影響睡眠；不能近距離照射", "暖的是照到的範圍，不是整間房"],
+    bestFor: "客廳看電視、書房久坐，短時間照人取暖的人",
+    sources: "蝦皮商城東元家電館商品頁 2026-12-16 查價與規格標示",
+  },
+  {
+    slug: "sampo-hx-fh14c",
+    brandName: "聲寶",
+    series: "14 吋負離子遠紅外線碳素",
+    tier: "main",
+    model: "HX-FH14C",
+    heaterType: "carbon",
+    wattsMax: 800,
+    wattsNote: "弱 350W／強 800W",
+    applicablePing: "廠商未標示適用坪數（碳素式是照人取暖，半局部範圍）",
+    safetyFeatures: "傾倒斷電、過熱停止、超溫斷電、電流保護、植絨防燙、阻燃",
+    timerNote: "連續＋3 小時定時",
+    ipRating: null,
+    price: 2488,
+    priceNote: "momo 促銷價 $2,488（市售價 $2,990，2026-12-16 查；12/11–12/16 限時 88 折 $2,189 已到期不採）；各通路報價不同，實際以通路為準",
+    channel: { platform: "momo", name: "momo 購物網", url: "https://www.momoshop.com.tw/product/10610630" },
+    priceCheckedAt: "2026-12-16",
+    warranty: "1 年（商品頁標示）",
+    bsmi: "R63830",
+    pros: ["弱段 350W，開一晚 8 小時電費約 $13（開滿估算，4.5 元/度）", "安全功能標示齊全，植絨前網防燙"],
+    cons: ["暖的是照到的範圍，不是整間房；不能近距離照射", "定時最長 3 小時，整晚開要手動重設"],
+    bestFor: "久坐書桌、沙發旁低瓦數長時間照人取暖的人",
+    sources: "momo 商品頁 2026-12-16 查價與規格標示",
+  },
+  {
+    slug: "dyson-hf1-am15",
+    brandName: "Dyson",
+    series: "Hot+Cool 無葉涼暖風扇",
+    tier: "flagship",
+    model: "HF1 AM15",
+    heaterType: "fan",
+    wattsMax: 1200,
+    wattsNote: "暖風 1200W／涼風 <30W，風速 10 段",
+    applicablePing: "廠商未標示適用坪數（官方僅提 35m³ 房間暖房測試）",
+    safetyFeatures: "翻倒自動關機、兒童安全鎖、無外露加熱元件",
+    timerNote: "定時關機",
+    ipRating: null,
+    price: 15900,
+    priceNote: "蝦皮「dyson戴森｜恆隆行官方旗艦館」$15,900（原價 $19,900，2026-12-16 查；Dyson 台灣官方商城同價交叉確認）；各通路報價不同，實際以通路為準",
+    channel: { platform: "shopee", name: "蝦皮商城（dyson 恆隆行官方旗艦館）", url: "https://shopee.tw/product/31171487/51750836529", affiliateUrl: "https://shopee.tw/product/31171487/51750836529" },
+    priceCheckedAt: "2026-12-16",
+    warranty: "2 年（商品頁標示）",
+    bsmi: "R31692",
+    pros: ["無外露加熱元件，家裡有小孩相對安心；涼暖兩用全年可用", "保固 2 年，為 8 台最長"],
+    cons: ["售價為 8 台最高，暖房瓦數 1200W 並不比葉片式大", "廠商未標示適用坪數，暖整間效果請依本站瓦數假設對照"],
+    bestFor: "預算充足、重視安全設計與涼暖兩用的人",
+    sources: "蝦皮 dyson 恆隆行官方旗艦館與 Dyson 台灣官方商城 2026-12-16 查價",
+  },
+];
+
+export interface HeaterTco {
+  price: number;
+  annualKwh: number;
+  annualElecCost: number;
+  fiveYearCost: number;
+}
+
+/** 冬季電費估算：最高瓦數開滿 × 每日 8 小時 × 冬季 90 天（本站假設，開滿上限）。 */
+export function computeHeaterTco(m: HeaterModel): HeaterTco {
+  const annualKwh = Math.round((m.wattsMax / 1000) * HEATER_HOURS_PER_DAY * HEATER_WINTER_DAYS);
+  const annualElecCost = Math.round(annualKwh * ELECTRICITY_RATE);
+  return {
+    price: m.price,
+    annualKwh,
+    annualElecCost,
+    fiveYearCost: m.price + annualElecCost * 5,
+  };
+}
+
+export type HeaterScenario = "room" | "person" | "bathroom";
+
+/**
+ * 依情境推薦：暖整間優先葉片／對流（瓦數達建議下限、5 年總花費低者優先）；
+ * 暖人就好挑陶瓷／鹵素／碳素／涼暖風扇；浴室用只挑有防水等級標示的。
+ * 最多 3 台。
+ */
+export function recommendHeaterModels(wattsLow: number, scenario: HeaterScenario): HeaterModel[] {
+  const rank = (list: HeaterModel[]) =>
+    [...list].sort((a, b) => computeHeaterTco(a).fiveYearCost - computeHeaterTco(b).fiveYearCost);
+  if (scenario === "bathroom") {
+    return rank(HEATER_MODELS.filter((m) => m.ipRating != null)).slice(0, 3);
+  }
+  if (scenario === "person") {
+    return rank(
+      HEATER_MODELS.filter((m) =>
+        ["ceramic", "halogen", "carbon", "fan"].includes(m.heaterType),
+      ),
+    ).slice(0, 3);
+  }
+  const roomTypes: HeaterType[] = ["oil", "convection"];
+  const pool = HEATER_MODELS.filter(
+    (m) => roomTypes.includes(m.heaterType) && m.wattsMax >= wattsLow,
+  );
+  if (pool.length > 0) return rank(pool).slice(0, 3);
+  const fallback = HEATER_MODELS.filter(
+    (m) => roomTypes.includes(m.heaterType) && m.wattsMax >= wattsLow * 0.75,
+  );
+  return rank(fallback).slice(0, 3);
+}
+
+export function getHeaterBySlug(slug: string): HeaterModel | undefined {
+  return HEATER_MODELS.find((m) => m.slug === slug);
 }

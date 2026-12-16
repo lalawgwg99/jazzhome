@@ -1,6 +1,10 @@
 import Link from "next/link";
 import {
   recommendAirPurifierModels,
+  recommendHeaterModels,
+  computeHeaterTco,
+  HEATER_TYPE_LABEL,
+  type HeaterScenario,
   recommendDehumidifierModels,
   recommendFridgeModels,
   recommendWasherModels,
@@ -355,6 +359,100 @@ export function AirPurifierRecommendations({ cadrLow, cadrHigh }: { cadrLow: num
       <AffiliateDisclosure className="mt-2" />
       <p className="mt-1 text-xs leading-relaxed text-[#8E8E93]">
         怎麼挑的：強度（CADR）不夠的先排除；同樣大小裡，用 5 年總花費低的排前面（濾網成本查不到的排後面）。空氣清淨機沒有補助也沒有退稅，售價是查價那天的價格，各通路不同，實際以購買通路報價為準。
+      </p>
+    </section>
+  );
+}
+
+export function HeaterRecommendations({
+  wattsLow,
+  wattsHigh,
+  scenario,
+}: {
+  wattsLow: number;
+  wattsHigh: number;
+  scenario: HeaterScenario;
+}) {
+  const picks = recommendHeaterModels(wattsLow, scenario);
+  const scenarioLabel =
+    scenario === "room" ? "暖整間" : scenario === "person" ? "暖人就好" : "浴室用";
+  return (
+    <section className="border-t border-black/[0.08] pt-8">
+      <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+        算完下一步 · 符合規格的型號
+      </p>
+      <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
+        {picks.length === 0
+          ? `${scenarioLabel}、${wattsLow}W 以上：型號庫覆蓋說明`
+          : `${scenarioLabel}，符合的有 ${picks.length} 台（先過類型與瓦數，再看 5 年總成本）`}
+      </h2>
+      <Link href="/models" className="mt-1 inline-block text-sm font-semibold text-[#8C6438] underline">
+        看全部型號庫 →
+      </Link>
+
+      {picks.length === 0 ? (
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#444444]">
+          你算出的建議瓦數 {wattsLow}–{wattsHigh}W 超出目前型號庫的覆蓋範圍（110V 市售電暖器最高多為 1500W）。超過約 10–11 坪單台暖不滿整間，可考慮兩台分區、220V 機種，或冷暖空調。
+        </p>
+      ) : (
+        <div className="mt-2 divide-y divide-black/[0.08]">
+          {picks.map((m) => {
+            const tco = computeHeaterTco(m);
+            return (
+              <div key={m.slug} className="py-6">
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="font-mono text-xs font-semibold tracking-[0.14em] text-[#8C6438]">
+                    {MODEL_TIER_LABEL[m.tier]}帶
+                  </span>
+                  <h3 className="text-xl font-bold text-[#111111]">
+                    {m.brandName} {m.series} {m.model}
+                  </h3>
+                  <span className="font-mono text-sm text-[#666666]">
+                    {HEATER_TYPE_LABEL[m.heaterType]} · 最高 {m.wattsMax}W
+                    {m.ipRating ? ` · ${m.ipRating}` : ""}
+                  </span>
+                </div>
+                <p className="mt-2 text-base leading-relaxed text-[#333333]">
+                  <strong className="text-[#111111]">適合誰：</strong>
+                  {m.bestFor}
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-[#7C2D12]">
+                  老實說缺點：{m.cons[0]}
+                </p>
+                <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="font-mono text-[32px] font-bold leading-none text-[#111111]">
+                    NT$ {formatTwd(tco.fiveYearCost)}
+                  </span>
+                  <span className="text-sm text-[#666666]">
+                    5 年總持有成本（售價 {formatTwd(tco.price)} ＋ 冬季電費每年約 {formatTwd(tco.annualElecCost)}，開滿估算）
+                  </span>
+                </div>
+                <div className="mt-4 flex flex-wrap items-center gap-4">
+                  <BuyButton
+                    modelSlug={m.slug}
+                    modelName={`${m.brandName} ${m.model}`}
+                    platform={m.channel.platform}
+                    channelName={m.channel.name}
+                    rawUrl={m.channel.url}
+                    affiliateUrl={m.channel.affiliateUrl}
+                    price={m.price}
+                    source="heater-calculator"
+                  />
+                  <Link
+                    href={`/models/${m.slug}`}
+                    className="inline-flex min-h-[44px] items-center text-base font-semibold text-[#8C6438] underline"
+                  >
+                    總持有成本試算 →
+                  </Link>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+      <AffiliateDisclosure className="mt-2" />
+      <p className="mt-1 text-xs leading-relaxed text-[#8E8E93]">
+        怎麼挑的：先依情境過類型（暖整間優先葉片／對流、暖人挑陶瓷／鹵素／碳素、浴室只挑有防水等級標示的），瓦數不夠的排除，再用 5 年總花費低的排前面。電暖器沒有補助也沒有退稅，售價是查價那天的價格，各通路不同，實際以購買通路報價為準。
       </p>
     </section>
   );
