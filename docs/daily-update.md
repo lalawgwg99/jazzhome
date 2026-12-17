@@ -47,6 +47,9 @@
 - [ ] 2027 冷氣新規一次看：補助、能效、退稅有什麼變（官方公告後才發，未公告自動跳過）
 - [x] 冷氣噸數買大還是買剛好？3 個真實案例算給你看（2026-12-14 已發，slug: ac-oversize-vs-right-size-guide；無實測數據，依實測禁令改寫為 3 個情境試算）
 - [x] 分離式 vs 窗型冷氣：2026 年還有人該買窗型嗎（2026-12-16 榮德點題提前發，slug: split-vs-window-ac-guide）
+- [ ] 補助最後兩週：買機、安裝、舊機回收怎麼排才趕得上 12/31（2026-12-17 榮德核准新隊列；標題不寫死天數，內文倒數以發文日為準）
+- [ ] 冷氣團來之前：電暖器安全檢查 5 件事（2026-12-17 核准；品類歸冷氣空調，導電暖器計算器）
+- [ ] 除濕機冬天除濕量為什麼變少：低溫效能與擺放（2026-12-17 核准；與既有除濕選購文分工，本文只談冬天效能）
 
 ### 電冰箱
 - [x] 冰箱冬天耗電反而高？變頻壓縮機的 3 個誤解（2026-11-30 已發，slug: refrigerator-winter-power-myths）
@@ -54,12 +57,14 @@
 - [x] 冰箱散熱留多少？左右後方預留尺寸與耗電關係（2026-12-06 已發，slug: refrigerator-ventilation-clearance-power-guide）
 - [x] 冰箱壓縮機變頻 vs 定頻：電費差多少、怎麼看標示（2026-12-10 已發，slug: refrigerator-inverter-vs-fixed-frequency-power-guide）
 - [x] 冰箱異味 4 大來源與除臭拆解（2026-12-11 已發，slug: refrigerator-odor-sources-deodorizing-guide）
+- [ ] 年終清倉冰箱怎麼看：製造年份、展示機與庫存機分辨（2026-12-17 核准；不編折扣，講查證方法）
 
 ### 洗衣機
 - [x] 冬天厚被子洗不動？洗衣機公斤數挑錯的 3 個徵兆（2026-12-01 已發，slug: washing-machine-winter-blanket-capacity-signs）
 - [x] 洗脫烘烘不乾的 5 個原因：從裝機位置查起（2026-12-07 已發，slug: washer-dryer-not-drying-troubleshooting）
 - [x] 洗衣機脫水震動大？陽台地面與水平調整 3 招（2026-12-12 已發，slug: washing-machine-spin-vibration-leveling-guide）
 - [x] 洗衣機陽台水電檢查：買之前先量這 4 個尺寸（2026-12-15 已發，slug: washing-machine-balcony-measure-before-buying-guide；與既有陽台水電安裝指南分工，本文只談買前量測）
+- [ ] 滾筒洗衣機冬天門圈發霉：洗完這 3 個動作差很多（2026-12-17 核准）
 
 ### 智慧電視
 - [x] 冬天客廳換電視：尺寸與距離的 3 個速算（2026-12-02 已發，slug: tv-winter-living-room-size-quick-calc）
