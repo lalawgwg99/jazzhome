@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
+import { HeroVideo } from "@/components/HeroVideo";
 import { HeroCalcStrip } from "@/components/tools/HeroCalcStrip";
 import { SubsidyCountdown } from "@/components/tools/SubsidyCountdown";
 import { getLatestArticles } from "@/lib/articles";
@@ -151,14 +152,7 @@ export default function HomePage() {
           </div>
 
           <div className="anim-fade-up relative lg:col-span-6 lg:min-h-[640px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/hero-living-room.webp"
-              alt="客廳裡的冷氣、電視與冰箱，窗邊午後光線"
-              width={1600}
-              height={900}
-              className="anim-hero-drift aspect-[16/9] w-full object-cover lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
-            />
+            <HeroVideo />
           </div>
         </div>
 
