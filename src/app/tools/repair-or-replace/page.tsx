@@ -40,7 +40,15 @@ export default function RepairOrReplacePage() {
             家電修還是換決策器
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
-            家電壞了先別急著換新的。把用了幾年、修理要多少錢、新機多少錢填進去，看這次修理划不划算。
+            家電壞了先別急著換新的。把用了幾年、修理要多少錢、新機多少錢填進去，看這次修理划不划算。決定換新之後，新機價格可以到
+            <Link href="/models" className="font-semibold text-[#8C6438] underline">
+              型號庫
+            </Link>
+            逐台比；冷氣和冰箱換 1 級新機還有
+            <Link href="/subsidy-2026" className="font-semibold text-[#8C6438] underline">
+              汰舊換新補助與退稅
+            </Link>
+            可以扣。
           </p>
         </div>
 

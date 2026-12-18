@@ -25,7 +25,7 @@ export function buildMetadata({
   const url = `${siteConfig.url}${path}`;
   const fullTitle =
     title === siteConfig.name ? title : `${title} | ${siteConfig.name}`;
-  const imageUrl = `${siteConfig.url}${image ?? "/images/og-home365.png"}`;
+  const imageUrl = `${siteConfig.url}${image ?? "/images/og-home365.jpg"}`;
 
   return {
     title: fullTitle,

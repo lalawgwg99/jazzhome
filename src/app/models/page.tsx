@@ -61,17 +61,17 @@ function ModelRow({
   return (
     <Link
       href={`/models/${slug}`}
-      className="group flex min-h-[56px] flex-wrap items-center gap-x-4 gap-y-1 py-4"
+      className="group flex min-h-[56px] items-start gap-x-3 gap-y-1 py-4 sm:gap-x-4"
     >
-      <span className="w-14 shrink-0 font-mono text-xs font-semibold tracking-[0.14em] text-[#8C6438]">
+      <span className="w-10 shrink-0 pt-1 font-mono text-xs font-semibold tracking-[0.14em] text-[#8C6438] sm:w-14">
         {MODEL_TIER_LABEL[tier]}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-base font-bold text-[#111111] group-hover:underline">{title}</span>
-        <span className="block text-sm text-[#666666]">{sub}</span>
+        <span className="block text-base font-bold leading-snug text-[#111111] [overflow-wrap:anywhere] group-hover:underline">{title}</span>
+        <span className="mt-0.5 block text-sm leading-relaxed text-[#666666]">{sub}</span>
       </span>
-      <span className="text-right">
-        <span className="block font-mono text-lg font-bold text-[#111111]">NT$ {formatTwd(netPrice)}</span>
+      <span className="shrink-0 text-right">
+        <span className="block whitespace-nowrap font-mono text-lg font-bold text-[#111111] sm:text-xl">NT$ {formatTwd(netPrice)}</span>
         <span className="block text-xs text-[#666666]">{netLabel}</span>
       </span>
     </Link>
