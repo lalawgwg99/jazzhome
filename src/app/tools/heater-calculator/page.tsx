@@ -2,12 +2,13 @@ import Link from "next/link";
 import { HeaterCalculator } from "@/components/tools/HeaterCalculator";
 import { JsonLd } from "@/components/JsonLd";
 import { ToolFooterNav } from "@/components/ToolFooterNav";
-import { buildMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { buildMetadata, buildBreadcrumbJsonLd, buildWebApplicationJsonLd } from "@/lib/seo";
+import { getToolBySlug } from "@/lib/tools";
 
 export const metadata = buildMetadata({
   title: "電暖器坪數與瓦數試算器",
   description:
-    "房間幾坪、要暖整間還是暖人就好，算出電暖器要買幾瓦、一晚電費多少。台灣沒有官方每坪瓦數公式，本站假設 100–150W/坪並明示依據；電暖器無補助、無退稅。",
+    "房間幾坪、要暖整間還是暖人就好，算出電暖器要買幾瓦、一晚電費多少。暖整間約每坪 100–150W（本站假設），1500W 開滿一晚 8 小時電費約 54 元。台灣沒有官方每坪瓦數公式，本站假設 100–150W/坪並明示依據；電暖器無補助、無退稅。",
   path: "/tools/heater-calculator",
   keywords: ["電暖器坪數", "電暖器瓦數", "電暖器推薦", "葉片式電暖器", "陶瓷電暖器", "浴室電暖器", "電暖器電費"],
 });
@@ -21,7 +22,16 @@ export default function HeaterCalculatorPage() {
 
   return (
     <>
-      <JsonLd data={breadcrumb} />
+      <JsonLd
+        data={[
+          breadcrumb,
+          buildWebApplicationJsonLd({
+            name: getToolBySlug("heater-calculator")!.name,
+            description: getToolBySlug("heater-calculator")!.description,
+            path: "/tools/heater-calculator",
+          }),
+        ]}
+      />
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
         <nav className="flex items-center gap-1.5 text-sm text-[#777777]">
           <Link href="/" className="hover:text-[#A67C52] transition-colors">

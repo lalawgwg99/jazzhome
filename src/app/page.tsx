@@ -8,7 +8,7 @@ import { getLatestArticles } from "@/lib/articles";
 import { categories } from "@/lib/categories";
 import { faqs } from "@/lib/faq";
 import { monetization } from "@/lib/monetization";
-import { buildFaqJsonLd, buildMetadata } from "@/lib/seo";
+import { buildFaqJsonLd, buildMetadata, buildWebSiteJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 import { tools } from "@/lib/tools";
 import {
@@ -104,7 +104,7 @@ export default function HomePage() {
 
   return (
     <>
-      <JsonLd data={buildFaqJsonLd(faqs)} />
+      <JsonLd data={[buildWebSiteJsonLd(), buildFaqJsonLd(faqs)]} />
 
       {/* Hero A 版「大標主角・編輯書頁」（2026-12-14 定版）：左文右圖，試算收成底部入口列 */}
       <section className="bg-[#FDFCF9]">

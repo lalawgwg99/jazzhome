@@ -2,7 +2,8 @@ import Link from "next/link";
 import { AcInstallChecklist } from "@/components/tools/AcInstallChecklist";
 import { JsonLd } from "@/components/JsonLd";
 import { ToolFooterNav } from "@/components/ToolFooterNav";
-import { buildMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { buildMetadata, buildBreadcrumbJsonLd, buildWebApplicationJsonLd } from "@/lib/seo";
+import { getToolBySlug } from "@/lib/tools";
 
 export const metadata = buildMetadata({
   title: "冷氣安裝施工檢核表",
@@ -21,7 +22,16 @@ export default function AcInstallChecklistPage() {
 
   return (
     <>
-      <JsonLd data={breadcrumb} />
+      <JsonLd
+        data={[
+          breadcrumb,
+          buildWebApplicationJsonLd({
+            name: getToolBySlug("ac-install-checklist")!.name,
+            description: getToolBySlug("ac-install-checklist")!.description,
+            path: "/tools/ac-install-checklist",
+          }),
+        ]}
+      />
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
         <nav className="flex items-center gap-1.5 text-sm text-[#777777]">
           <Link href="/" className="hover:text-[#A67C52] transition-colors">
@@ -41,7 +51,7 @@ export default function AcInstallChecklistPage() {
             冷氣安裝施工與加價檢核表
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
-            裝冷氣常被另外收錢的項目都在這裡：銅管太長、洗洞、鐵架，行情大概多少先看，施工當天逐項對。各通路報價不同，實際以現場報價為準。
+            裝冷氣常被另外收錢的項目都在這裡：銅管太長、洗洞、鐵架，行情大概多少先看，施工當天逐項對。標準安裝通常含銅管 5 米，超長每米約 $300–$600，是最常另外收錢的一項。各通路報價不同，實際以現場報價為準。
           </p>
         </div>
 

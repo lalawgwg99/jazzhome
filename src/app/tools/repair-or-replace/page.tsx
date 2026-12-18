@@ -2,7 +2,8 @@ import Link from "next/link";
 import { RepairOrReplace } from "@/components/tools/RepairOrReplace";
 import { JsonLd } from "@/components/JsonLd";
 import { ToolFooterNav } from "@/components/ToolFooterNav";
-import { buildMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { buildMetadata, buildBreadcrumbJsonLd, buildWebApplicationJsonLd } from "@/lib/seo";
+import { getToolBySlug } from "@/lib/tools";
 
 export const metadata = buildMetadata({
   title: "家電修還是換決策器：維修費與使用年限一起算",
@@ -21,7 +22,16 @@ export default function RepairOrReplacePage() {
 
   return (
     <>
-      <JsonLd data={breadcrumb} />
+      <JsonLd
+        data={[
+          breadcrumb,
+          buildWebApplicationJsonLd({
+            name: getToolBySlug("repair-or-replace")!.name,
+            description: getToolBySlug("repair-or-replace")!.description,
+            path: "/tools/repair-or-replace",
+          }),
+        ]}
+      />
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
         <nav className="flex items-center gap-1.5 text-sm text-[#777777]">
           <Link href="/" className="hover:text-[#A67C52] transition-colors">
@@ -40,7 +50,7 @@ export default function RepairOrReplacePage() {
             家電修還是換決策器
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
-            家電壞了先別急著換新的。把用了幾年、修理要多少錢、新機多少錢填進去，看這次修理划不划算。決定換新之後，新機價格可以到
+            家電壞了先別急著換新的。把用了幾年、修理要多少錢、新機多少錢填進去，看這次修理划不划算。經驗抓法：維修費接近新機價 7 成，通常傾向換新；還在保固內先修。決定換新之後，新機價格可以到
             <Link href="/models" className="font-semibold text-[#8C6438] underline">
               型號庫
             </Link>

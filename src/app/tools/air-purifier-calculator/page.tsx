@@ -2,7 +2,8 @@ import Link from "next/link";
 import { AirPurifierCalculator } from "@/components/tools/AirPurifierCalculator";
 import { JsonLd } from "@/components/JsonLd";
 import { ToolFooterNav } from "@/components/ToolFooterNav";
-import { buildMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { buildMetadata, buildBreadcrumbJsonLd, buildWebApplicationJsonLd } from "@/lib/seo";
+import { getToolBySlug } from "@/lib/tools";
 
 export const metadata = buildMetadata({
   title: "空氣清淨機坪數與 CADR 試算器",
@@ -21,7 +22,16 @@ export default function AirPurifierCalculatorPage() {
 
   return (
     <>
-      <JsonLd data={breadcrumb} />
+      <JsonLd
+        data={[
+          breadcrumb,
+          buildWebApplicationJsonLd({
+            name: getToolBySlug("air-purifier-calculator")!.name,
+            description: getToolBySlug("air-purifier-calculator")!.description,
+            path: "/tools/air-purifier-calculator",
+          }),
+        ]}
+      />
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
         <nav className="flex items-center gap-1.5 text-sm text-[#777777]">
           <Link href="/" className="hover:text-[#A67C52] transition-colors">
@@ -41,7 +51,7 @@ export default function AirPurifierCalculatorPage() {
             空氣清淨機坪數與 CADR 試算器
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
-            房間幾坪、家裡有沒有人過敏或養寵物，算出清淨機要多強（CADR 是每小時能處理多少空氣，數字越大越強），再算濾網每年花多少。清淨機沒有補助也沒有退稅。
+            房間幾坪、家裡有沒有人過敏或養寵物，算出清淨機要多強（CADR 是每小時能處理多少空氣，數字越大越強），再算濾網每年花多少。10 坪一般使用，CADR 約 360–430 m³/h 就夠。清淨機沒有補助也沒有退稅。
           </p>
         </div>
 

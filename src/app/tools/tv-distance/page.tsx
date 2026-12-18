@@ -2,7 +2,8 @@ import Link from "next/link";
 import { TvDistanceCalculator } from "@/components/tools/TvDistanceCalculator";
 import { JsonLd } from "@/components/JsonLd";
 import { ToolFooterNav } from "@/components/ToolFooterNav";
-import { buildMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { buildMetadata, buildBreadcrumbJsonLd, buildWebApplicationJsonLd } from "@/lib/seo";
+import { getToolBySlug } from "@/lib/tools";
 
 export const metadata = buildMetadata({
   title: "電視觀看距離與 4K 最佳吋數計算器",
@@ -21,7 +22,16 @@ export default function TvDistancePage() {
 
   return (
     <>
-      <JsonLd data={breadcrumb} />
+      <JsonLd
+        data={[
+          breadcrumb,
+          buildWebApplicationJsonLd({
+            name: getToolBySlug("tv-distance")!.name,
+            description: getToolBySlug("tv-distance")!.description,
+            path: "/tools/tv-distance",
+          }),
+        ]}
+      />
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
         <nav className="flex items-center gap-1.5 text-sm text-[#777777]">
           <Link href="/" className="hover:text-[#A67C52] transition-colors">
@@ -41,7 +51,7 @@ export default function TvDistancePage() {
             電視觀看距離與尺寸計算器
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
-            量一下沙發到電視牆幾公尺，算出買幾吋剛好。想看電影有包圍感可以買大一點，日常看新聞買剛好就好。
+            量一下沙發到電視牆幾公尺，算出買幾吋剛好。距離 2.5–3 公尺，65–75 吋都在合理範圍。想看電影有包圍感可以買大一點，日常看新聞買剛好就好。
           </p>
         </div>
 

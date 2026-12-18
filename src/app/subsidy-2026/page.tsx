@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildMetadata } from "@/lib/seo";
 import {
   COMBINED_SUBSIDY_MAX,
   SCRAP_SUBSIDY,
@@ -53,8 +54,33 @@ const CALC_LINKS = [
 ];
 
 export default function Subsidy2026Page() {
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "首頁", path: "/" },
+    { name: "2026 汰舊換新補助與貨物稅退稅", path: "/subsidy-2026" },
+  ]);
+  const faq = buildFaqJsonLd([
+    {
+      question: "2026 年換 1 級冷氣、冰箱，最多能領回多少？",
+      answer: `最多 NT$ ${formatTwd(COMBINED_SUBSIDY_MAX)} 元：汰舊換新補助 $${formatTwd(SCRAP_SUBSIDY.amount)}（買 1 級新機、舊機要回收）＋貨物稅退稅最高 $${formatTwd(TAX_REFUND.maxAmount)}。退稅看大小：冷氣 ${TAX_REFUND.ac.thresholdKw}kW 以上退 $${formatTwd(TAX_REFUND.ac.highAmount)}、未滿退 $${formatTwd(TAX_REFUND.ac.lowAmount)}；冰箱 ${TAX_REFUND.fridge.largeMinLiters} 公升以上退 $${formatTwd(TAX_REFUND.fridge.largeAmount)}、${TAX_REFUND.fridge.smallMaxLiters}–${TAX_REFUND.fridge.largeMinLiters - 1} 公升退 $${formatTwd(TAX_REFUND.fridge.midAmount)}、未滿 ${TAX_REFUND.fridge.smallMaxLiters} 公升退 $${formatTwd(TAX_REFUND.fridge.smallAmount)}。`,
+    },
+    {
+      question: "補助和退稅的期限到什麼時候？",
+      answer: `補助的發票日期和舊機回收日期都要在 ${SCRAP_SUBSIDY.purchaseDeadline} 前，申請最晚 ${SCRAP_SUBSIDY.applyDeadline} 送出，${SCRAP_SUBSIDY.quotaNote}。貨物稅退稅買後 ${TAX_REFUND.applyWindowMonths} 個月內申請，政策到 ${TAX_REFUND.policyDeadline}。`,
+    },
+    {
+      question: "申請補助要準備哪些文件？",
+      answer:
+        "發票（品名或備註寫完整品牌和型號，冷氣含室內外機型號）、回收聯單第三聯、保證書或保固卡（蓋經銷商或安裝店章）、機身序號標籤照片、申請人身分證、存摺封面、最近一期電費單。",
+    },
+    {
+      question: "買 2 級冷氣或冰箱可以領補助嗎？",
+      answer: `補助只給能源效率 1 級的冷氣和冰箱；買 2 級只能申請貨物稅退稅。兩筆可以同時申請，但要分開送：補助向能源署專站，退稅向財政部稅務入口網。`,
+    },
+  ]);
+
   return (
     <>
+      <JsonLd data={[breadcrumb, faq]} />
       {/* 首屏：期限與金額主訊息，剩餘天數即時計算 */}
       <section className="bg-[#FDFCF9]">
         <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:py-16">

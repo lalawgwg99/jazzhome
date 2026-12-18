@@ -2,7 +2,8 @@ import Link from "next/link";
 import { AcInstallCostEstimator } from "@/components/tools/AcInstallCostEstimator";
 import { JsonLd } from "@/components/JsonLd";
 import { ToolFooterNav } from "@/components/ToolFooterNav";
-import { buildMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { buildMetadata, buildBreadcrumbJsonLd, buildWebApplicationJsonLd } from "@/lib/seo";
+import { getToolBySlug } from "@/lib/tools";
 
 export const metadata = buildMetadata({
   title: "冷氣安裝加價預判器：安裝費用先估算",
@@ -21,7 +22,16 @@ export default function AcInstallCostEstimatorPage() {
 
   return (
     <>
-      <JsonLd data={breadcrumb} />
+      <JsonLd
+        data={[
+          breadcrumb,
+          buildWebApplicationJsonLd({
+            name: getToolBySlug("ac-install-cost-estimator")!.name,
+            description: getToolBySlug("ac-install-cost-estimator")!.description,
+            path: "/tools/ac-install-cost-estimator",
+          }),
+        ]}
+      />
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
         <nav className="flex items-center gap-1.5 text-sm text-[#777777]">
           <Link href="/" className="hover:text-[#A67C52] transition-colors">
@@ -41,7 +51,7 @@ export default function AcInstallCostEstimatorPage() {
             冷氣安裝加價預判器
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
-            把你家現場條件填進去，先估裝機那天大概會被多收多少。行情僅供參考，各通路報價不同，實際以現場報價為準。
+            把你家現場條件填進去，先估裝機那天大概會被多收多少。銅管只算超過標準 5 米的部分，逐項加總成一個區間。行情僅供參考，各通路報價不同，實際以現場報價為準。
           </p>
         </div>
 

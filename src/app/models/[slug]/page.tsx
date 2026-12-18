@@ -297,20 +297,33 @@ function Siblings({
   );
 }
 
-function productJsonLd(name: string, description: string, brandName: string, price: number, slug: string) {
+function productJsonLd(
+  name: string,
+  description: string,
+  brandName: string,
+  price: number,
+  slug: string,
+  category: string,
+  modelNo: string,
+  priceCheckedAt: string,
+) {
   return {
     "@context": "https://schema.org",
     "@type": "Product",
     name,
-    description,
+    description: `${description}。售價為 ${priceCheckedAt} 通路查價，實際以購買通路為準。`,
+    category,
+    mpn: modelNo,
     brand: { "@type": "Brand", name: brandName },
     offers: {
       "@type": "Offer",
       priceCurrency: "TWD",
       price,
-      availability: "https://schema.org/InStock",
       url: `${siteConfig.url}/models/${slug}`,
     },
+    additionalProperty: [
+      { "@type": "PropertyValue", name: "查價日", value: priceCheckedAt },
+    ],
   };
 }
 
@@ -328,6 +341,9 @@ function AcPage({ m }: { m: AcModel }) {
     m.brandName,
     m.price,
     m.slug,
+    "冷氣",
+    m.indoorModel,
+    m.priceCheckedAt,
   );
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
@@ -402,6 +418,9 @@ function FridgePage({ m }: { m: FridgeModel }) {
     m.brandName,
     m.price,
     m.slug,
+    "冰箱",
+    m.model,
+    m.priceCheckedAt,
   );
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
@@ -474,6 +493,9 @@ function WasherPage({ m }: { m: WasherModel }) {
     m.brandName,
     m.price,
     m.slug,
+    "洗衣機",
+    m.model,
+    m.priceCheckedAt,
   );
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
@@ -549,6 +571,9 @@ function DehumidifierPage({ m }: { m: DehumidifierModel }) {
     m.brandName,
     m.price,
     m.slug,
+    "除濕機",
+    m.model,
+    m.priceCheckedAt,
   );
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
@@ -620,6 +645,9 @@ function AirPurifierPage({ m }: { m: AirPurifierModel }) {
     m.brandName,
     m.price,
     m.slug,
+    "空氣清淨機",
+    m.model,
+    m.priceCheckedAt,
   );
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
@@ -702,6 +730,9 @@ function HeaterPage({ m }: { m: HeaterModel }) {
     m.brandName,
     m.price,
     m.slug,
+    "電暖器",
+    m.model,
+    m.priceCheckedAt,
   );
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">

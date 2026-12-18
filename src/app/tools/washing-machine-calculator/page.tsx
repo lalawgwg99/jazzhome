@@ -2,7 +2,8 @@ import Link from "next/link";
 import { WashingMachineCalculator } from "@/components/tools/WashingMachineCalculator";
 import { JsonLd } from "@/components/JsonLd";
 import { ToolFooterNav } from "@/components/ToolFooterNav";
-import { buildMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { buildMetadata, buildBreadcrumbJsonLd, buildWebApplicationJsonLd } from "@/lib/seo";
+import { getToolBySlug } from "@/lib/tools";
 
 export const metadata = buildMetadata({
   title: "洗衣機容量與選型決策器",
@@ -21,7 +22,16 @@ export default function WashingMachineCalculatorPage() {
 
   return (
     <>
-      <JsonLd data={breadcrumb} />
+      <JsonLd
+        data={[
+          breadcrumb,
+          buildWebApplicationJsonLd({
+            name: getToolBySlug("washing-machine-calculator")!.name,
+            description: getToolBySlug("washing-machine-calculator")!.description,
+            path: "/tools/washing-machine-calculator",
+          }),
+        ]}
+      />
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
         <nav className="flex items-center gap-1.5 text-sm text-[#777777]">
           <Link href="/" className="hover:text-[#A67C52] transition-colors">
@@ -41,7 +51,7 @@ export default function WashingMachineCalculatorPage() {
             洗衣機容量與選型決策器
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
-            幾個人洗、常不常洗被單、陽台通不通風，算出要買幾公斤，再看直立式和洗脫烘哪種適合你家。
+            幾個人洗、常不常洗被單、陽台通不通風，算出要買幾公斤，再看直立式和洗脫烘哪種適合你家。3–4 人約 11 公斤起，常洗雙人床包至少 12 公斤。
           </p>
         </div>
 

@@ -2,7 +2,8 @@ import Link from "next/link";
 import { AcCalculator } from "@/components/tools/AcCalculator";
 import { JsonLd } from "@/components/JsonLd";
 import { ToolFooterNav } from "@/components/ToolFooterNav";
-import { buildMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { buildMetadata, buildBreadcrumbJsonLd, buildWebApplicationJsonLd } from "@/lib/seo";
+import { getToolBySlug } from "@/lib/tools";
 import { AC_FORMULA } from "@/lib/site-data";
 
 export const metadata = buildMetadata({
@@ -22,7 +23,16 @@ export default function AcCalculatorPage() {
 
   return (
     <>
-      <JsonLd data={breadcrumb} />
+      <JsonLd
+        data={[
+          breadcrumb,
+          buildWebApplicationJsonLd({
+            name: getToolBySlug("ac-calculator")!.name,
+            description: getToolBySlug("ac-calculator")!.description,
+            path: "/tools/ac-calculator",
+          }),
+        ]}
+      />
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
         <nav className="flex items-center gap-1.5 text-sm text-[#777777]">
           <Link href="/" className="hover:text-[#A67C52] transition-colors">
@@ -42,7 +52,7 @@ export default function AcCalculatorPage() {
             冷氣坪數與噸數計算器
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
-            輸入房間幾坪、會不會西曬或頂樓，算出該買多大的冷氣。一般房間每坪約需要 {AC_FORMULA.baseKwPerPing} kW，熱源越多要買越大。
+            輸入房間幾坪、會不會西曬或頂樓，算出該買多大的冷氣。一般房間每坪約需要 {AC_FORMULA.baseKwPerPing} kW，熱源越多要買越大。舉例：5 坪西曬房約需 3.5 kW；買 1 級再加補助與退稅，最高領回 NT$ 5,000。
           </p>
         </div>
 

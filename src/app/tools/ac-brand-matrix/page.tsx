@@ -2,7 +2,8 @@ import Link from "next/link";
 import { AcBrandSelector } from "@/components/tools/AcBrandSelector";
 import { JsonLd } from "@/components/JsonLd";
 import { ToolFooterNav } from "@/components/ToolFooterNav";
-import { buildMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { buildMetadata, buildBreadcrumbJsonLd, buildWebApplicationJsonLd } from "@/lib/seo";
+import { getToolBySlug } from "@/lib/tools";
 
 export const metadata = buildMetadata({
   title: "台灣 10 個冷氣品牌怎麼比（分離式和窗型）",
@@ -35,7 +36,16 @@ export default function AcBrandMatrixPage() {
 
   return (
     <>
-      <JsonLd data={breadcrumb} />
+      <JsonLd
+        data={[
+          breadcrumb,
+          buildWebApplicationJsonLd({
+            name: getToolBySlug("ac-brand-matrix")!.name,
+            description: getToolBySlug("ac-brand-matrix")!.description,
+            path: "/tools/ac-brand-matrix",
+          }),
+        ]}
+      />
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
         <nav className="flex items-center gap-1.5 text-sm text-[#777777]">
           <Link href="/" className="inline-flex min-h-[44px] items-center hover:text-[#A67C52] transition-colors">
@@ -55,7 +65,7 @@ export default function AcBrandMatrixPage() {
             台灣 10 個冷氣品牌，攤開來比
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
-            先看你要分離式（室內機加室外機兩台）還是窗型（一台裝在窗邊），再比保固幾年、省不省電（CSPF 是省電程度，數字越高越省電）。價格是不含安裝的常見區間，僅供參考，實際以購買通路報價為準。
+            先看你要分離式（室內機加室外機兩台）還是窗型（一台裝在窗邊），再比保固幾年、省不省電（CSPF 是省電程度，數字越高越省電）。台灣 10 個冷氣品牌一次攤開，其中 6 家有窗型系列。價格是不含安裝的常見區間，僅供參考，實際以購買通路報價為準。
           </p>
           <p className="mt-2 text-sm leading-relaxed text-[#777777]">
             注意：三菱重工和三菱電機是兩家不同的公司，這裡收的是三菱重工。買的時候看型號和保固卡上的品牌全名，別買錯。

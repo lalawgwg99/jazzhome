@@ -2,7 +2,8 @@ import Link from "next/link";
 import { DehumidifierCalculator } from "@/components/tools/DehumidifierCalculator";
 import { JsonLd } from "@/components/JsonLd";
 import { ToolFooterNav } from "@/components/ToolFooterNav";
-import { buildMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { buildMetadata, buildBreadcrumbJsonLd, buildWebApplicationJsonLd } from "@/lib/seo";
+import { getToolBySlug } from "@/lib/tools";
 
 export const metadata = buildMetadata({
   title: "除濕機坪數與公升數試算器",
@@ -21,7 +22,16 @@ export default function DehumidifierCalculatorPage() {
 
   return (
     <>
-      <JsonLd data={breadcrumb} />
+      <JsonLd
+        data={[
+          breadcrumb,
+          buildWebApplicationJsonLd({
+            name: getToolBySlug("dehumidifier-calculator")!.name,
+            description: getToolBySlug("dehumidifier-calculator")!.description,
+            path: "/tools/dehumidifier-calculator",
+          }),
+        ]}
+      />
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
         <nav className="flex items-center gap-1.5 text-sm text-[#777777]">
           <Link href="/" className="hover:text-[#A67C52] transition-colors">
@@ -41,7 +51,7 @@ export default function DehumidifierCalculatorPage() {
             除濕機坪數與公升數試算器
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
-            房間幾坪、潮不潮濕，算出除濕機要買每天幾公升的。2026 年能效分級換新制，等級看新制，退稅才不會算錯。
+            房間幾坪、潮不潮濕，算出除濕機要買每天幾公升的。抓法是坪數 × 3.3 × 0.24，10 坪約需每天 8 公升。2026 年能效分級換新制，等級看新制，退稅才不會算錯。
           </p>
         </div>
 

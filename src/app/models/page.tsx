@@ -17,7 +17,8 @@ import {
   type ModelTier,
 } from "@/lib/models";
 import { formatTwd } from "@/lib/site-data";
-import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { buildBreadcrumbJsonLd, buildItemListJsonLd, buildMetadata } from "@/lib/seo";
 import { AffiliateDisclosure } from "@/components/AffiliateDisclosure";
 
 export const metadata = buildMetadata({
@@ -86,8 +87,22 @@ export default function ModelsIndexPage() {
   const airPurifierBrands = groupByBrand(AIR_PURIFIER_MODELS);
   const heaterBrands = groupByBrand(HEATER_MODELS);
 
+  const itemList = buildItemListJsonLd("Home365 型號庫：78 台家電", [
+    ...AC_MODELS.map((m) => ({ name: `${m.brandName} ${m.series} ${m.indoorModel} 冷氣`, path: `/models/${m.slug}` })),
+    ...FRIDGE_MODELS.map((m) => ({ name: `${m.brandName} ${m.series} ${m.model} 冰箱`, path: `/models/${m.slug}` })),
+    ...WASHER_MODELS.map((m) => ({ name: `${m.brandName} ${m.series} ${m.model} 洗衣機`, path: `/models/${m.slug}` })),
+    ...DEHUMIDIFIER_MODELS.map((m) => ({ name: `${m.brandName} ${m.series} ${m.model} 除濕機`, path: `/models/${m.slug}` })),
+    ...AIR_PURIFIER_MODELS.map((m) => ({ name: `${m.brandName} ${m.series} ${m.model} 空氣清淨機`, path: `/models/${m.slug}` })),
+    ...HEATER_MODELS.map((m) => ({ name: `${m.brandName} ${m.series} ${m.model} 電暖器`, path: `/models/${m.slug}` })),
+  ]);
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "首頁", path: "/" },
+    { name: "型號庫", path: "/models" },
+  ]);
+
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
+      <JsonLd data={[breadcrumb, itemList]} />
       <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
         規格對官方登錄 · 售價逐台查
       </p>

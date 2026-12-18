@@ -2,7 +2,8 @@ import Link from "next/link";
 import { RefrigeratorCalculator } from "@/components/tools/RefrigeratorCalculator";
 import { JsonLd } from "@/components/JsonLd";
 import { ToolFooterNav } from "@/components/ToolFooterNav";
-import { buildMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { buildMetadata, buildBreadcrumbJsonLd, buildWebApplicationJsonLd } from "@/lib/seo";
+import { getToolBySlug } from "@/lib/tools";
 
 export const metadata = buildMetadata({
   title: "冰箱容量與格局試算器",
@@ -21,7 +22,16 @@ export default function RefrigeratorCalculatorPage() {
 
   return (
     <>
-      <JsonLd data={breadcrumb} />
+      <JsonLd
+        data={[
+          breadcrumb,
+          buildWebApplicationJsonLd({
+            name: getToolBySlug("refrigerator-calculator")!.name,
+            description: getToolBySlug("refrigerator-calculator")!.description,
+            path: "/tools/refrigerator-calculator",
+          }),
+        ]}
+      />
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
         <nav className="flex items-center gap-1.5 text-sm text-[#777777]">
           <Link href="/" className="hover:text-[#A67C52] transition-colors">
@@ -41,7 +51,7 @@ export default function RefrigeratorCalculatorPage() {
             冰箱容量與格局試算器
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
-            幾個人住、常不常囤貨、廚房留了多寬，算出冰箱要買幾公升，也提醒你搬進門要注意什麼。
+            幾個人住、常不常囤貨、廚房留了多寬，算出冰箱要買幾公升，也提醒你搬進門要注意什麼。抓法約每人 70 公升再加 100 公升備用，4 人家庭約 380 公升起。
           </p>
         </div>
 
