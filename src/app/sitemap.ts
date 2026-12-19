@@ -38,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const modelPages = [
-    { url: `${base}/models`, lastModified: new Date("2026-12-19"), changeFrequency: "weekly" as const, priority: 0.9 },
+    { url: `${base}/models`, lastModified: new Date("2026-12-20"), changeFrequency: "weekly" as const, priority: 0.9 },
     ...[...AC_MODELS, ...FRIDGE_MODELS, ...WASHER_MODELS, ...DEHUMIDIFIER_MODELS, ...AIR_PURIFIER_MODELS, ...HEATER_MODELS].map((m) => ({
       url: `${base}/models/${m.slug}`,
       lastModified: new Date(m.priceCheckedAt),
