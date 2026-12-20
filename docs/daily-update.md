@@ -72,7 +72,7 @@
 - [x] 冬天客廳換電視：尺寸與距離的 3 個速算（2026-12-02 已發，slug: tv-winter-living-room-size-quick-calc）
 - [x] 電視尺寸升級：從 55 吋換 75 吋，客廳要先量哪 3 處（2026-12-08 已發，slug: tv-upgrade-55-to-75-measurements）
 - [ ] OLED vs QLED 2026 選購決策：客廳光線是關鍵（與既有專欄 tv-oled-vs-qled 角度高度重複，2026-12-13 依撞題檢查跳過，待改角度再發）
-- [ ] 尾牙抽中家電怎麼辦：保固起算、發票名義與轉賣注意（2026-12-17 核准尾牙三題；退稅申請資格先查官方再寫）
+- [x] 尾牙抽中家電怎麼辦：保固起算、發票名義與轉賣注意（2026-12-20 已發，slug: year-end-party-prize-appliance-warranty-invoice-guide；退稅與補助資格已查財政部稅務入口網、能源署作業要點、消保法第 25 條）
 - [x] 電視壁掛 vs 電視櫃：安裝費用與安全檢查（2026-12-13 已發，slug: tv-wall-mount-vs-tv-stand-cabinet-guide）
 - [x] 75 吋電視搬運實戰：電梯、樓梯、門寬 3 關（2026-12-16 已發，slug: tv-75-inch-delivery-elevator-stairs-door-guide；冰箱與洗衣隊列已全數發完，依輪流順序跳至電視取本題）
 
