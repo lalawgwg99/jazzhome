@@ -151,6 +151,12 @@ export function Footer() {
           <Link href="/topics/tv" className="hover:text-[#111111] transition-colors">
             電視
           </Link>
+          <a
+            href="https://slowfolio.app?utm_source=home365&utm_medium=referral"
+            className="hover:text-[#111111] transition-colors"
+          >
+            SlowFolio
+          </a>
         </div>
       </div>
     </footer>
