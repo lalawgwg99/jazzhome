@@ -793,6 +793,155 @@ function HeaterPage({ m }: { m: HeaterModel }) {
   );
 }
 
+
+// 型號長尾 FAQ（2026-12-20）：問答全讀 models.ts 既有欄位與 TCO 計算，不編造；
+// 無補助品類明寫無。FAQ 結構化資料與可見內容一致，不加假 Review。
+interface ModelFaq { q: string; a: string }
+interface SimilarItem { slug: string; label: string; price: number }
+
+function buildModelFaq(slug: string): { faqs: ModelFaq[]; similar: SimilarItem[] } | null {
+  const category = getModelCategory(slug);
+  if (category === "ac") {
+    const m = getModelBySlug(slug)!;
+    const tco = computeTco(m);
+    const pingHigh = (m.kw / 0.58).toFixed(1);
+    const pingLow = (m.kw / (0.58 * 1.4)).toFixed(1);
+    const name = `${m.brandName} ${m.indoorModel}`;
+    return {
+      faqs: [
+        { q: `${name} 適合幾坪？`, a: `這台額定冷房能力 ${m.kw} kW。依本站計算器基準每坪約 0.58 kW、熱源加成上限 40% 換算，一般房間約 ${pingHigh} 坪、頂樓西曬等熱源多的房間約 ${pingLow} 坪。實際需求先用冷氣坪數計算器算，kW 不足不要硬上。` },
+        { q: `${name} 一年電費多少？`, a: tco.annualCost != null ? `年耗電量約 ${formatTwd(m.annualKwh!)} 度${m.annualKwhSource === "estimate" ? "（估算）" : "（登錄值）"}，以每度 4.5 元估算，一年電費約 NT$ ${formatTwd(tco.annualCost)}。實際電費看使用時數與電價級距。` : "年耗電量待核實，本站不估算這台的年電費；CSPF 越高越省電，可先看規格表數字比較。" },
+        { q: `${name} 有補助和退稅嗎？`, a: tco.subsidy > 0 ? `這台是 1 級能效，汰舊換新補助 NT$ ${formatTwd(tco.subsidy)}（購買與舊機回收須在 2026/12/31 前完成、申請至 2027/01/31，經費用罄可能提前結束），貨物稅退稅 NT$ ${formatTwd(tco.taxRefund)}。通路售價 NT$ ${formatTwd(m.price)}（${m.priceCheckedAt} 查價），補助退稅後淨價約 NT$ ${formatTwd(tco.netPrice)}（含安裝估價口徑見上方總持有成本）。` : `這台能效級數${m.energyGrade ? `第 ${m.energyGrade} 級` : "待核實"}，汰舊換新補助只給 1 級，這台領不到補助；貨物稅退稅${tco.taxRefund > 0 ? `可退 NT$ ${formatTwd(tco.taxRefund)}` : "依級數判定，級數待核實前不宣稱"}。通路售價 NT$ ${formatTwd(m.price)}（${m.priceCheckedAt} 查價）。` },
+      ],
+      similar: AC_MODELS.filter((x) => x.slug !== slug)
+        .sort((a, b) => Math.abs(a.kw - m.kw) - Math.abs(b.kw - m.kw) || computeTco(a).netPrice - computeTco(b).netPrice)
+        .slice(0, 3)
+        .map((s) => ({ slug: s.slug, label: `${s.brandName} ${s.indoorModel} · ${s.kw} kW`, price: computeTco(s).netPrice })),
+    };
+  }
+  if (category === "fridge") {
+    const m = getFridgeBySlug(slug)!;
+    const tco = computeFridgeTco(m);
+    const persons = Math.max(1, Math.round((m.liters - 100) / 70));
+    const name = `${m.brandName} ${m.model}`;
+    return {
+      faqs: [
+        { q: `${name} 適合幾個人用？`, a: `這台容量 ${m.liters} 公升。依本站冰箱計算器公式（每人約 70 公升＋預留 100 公升）反推，約適合 ${persons} 人左右的家庭，囤貨多再往上抓一級。下單前量門寬與散熱距離。` },
+        { q: `${name} 一年電費多少？`, a: tco.yearlyPowerCost != null ? `年耗電量約 ${formatTwd(m.annualKwh!)} 度，以每度 4.5 元估算，一年電費約 NT$ ${formatTwd(tco.yearlyPowerCost)}。冰箱 24 小時運轉，開門次數與環境溫度會影響實際數字。` : "年耗電量待核實，本站不估算這台的年電費。" },
+        { q: `${name} 有補助和退稅嗎？`, a: tco.subsidy > 0 ? `這台是 1 級能效，汰舊換新補助 NT$ ${formatTwd(tco.subsidy)}（購買與舊機回收須在 2026/12/31 前完成、申請至 2027/01/31，經費用罄可能提前結束），貨物稅退稅 NT$ ${formatTwd(tco.taxRefund)}。通路售價 NT$ ${formatTwd(m.price)}（${m.priceCheckedAt} 查價），補助退稅後淨價約 NT$ ${formatTwd(tco.netPrice)}。` : `這台能效級數${m.energyGrade ? `第 ${m.energyGrade} 級` : "待核實"}，汰舊換新補助只給 1 級，這台領不到補助；貨物稅退稅${tco.taxRefund > 0 ? `可退 NT$ ${formatTwd(tco.taxRefund)}` : "這台不在退稅級數內"}。通路售價 NT$ ${formatTwd(m.price)}（${m.priceCheckedAt} 查價）。` },
+      ],
+      similar: FRIDGE_MODELS.filter((x) => x.slug !== slug)
+        .sort((a, b) => Math.abs(a.liters - m.liters) - Math.abs(b.liters - m.liters) || computeFridgeTco(a).netPrice - computeFridgeTco(b).netPrice)
+        .slice(0, 3)
+        .map((s) => ({ slug: s.slug, label: `${s.brandName} ${s.model} · ${s.liters}L`, price: computeFridgeTco(s).netPrice })),
+    };
+  }
+  if (category === "washer") {
+    const m = getWasherBySlug(slug)!;
+    const tco = computeWasherTco(m);
+    const name = `${m.brandName} ${m.model}`;
+    return {
+      faqs: [
+        { q: `${name} 適合幾個人用？`, a: `這台洗衣容量 ${m.kg} 公斤${m.dryKg ? `、烘衣 ${m.dryKg} 公斤` : ""}，${m.formFactor}。公斤數先對家庭人數與被單量，用洗衣機公斤計算器算需求，容量不足不要硬塞，洗淨與脫水都會打折。` },
+        { q: `${name} 一年電費多少？`, a: tco.yearlyPowerCost != null ? `年耗電量約 ${formatTwd(m.annualKwh!)} 度，以每度 4.5 元估算，一年電費約 NT$ ${formatTwd(tco.yearlyPowerCost)}；水費與洗劑另計，實際看洗衣頻率。` : "年耗電量查不到登錄值，本站不估算這台的年電費；洗衣機電費通常不是總花費的大頭，水量與烘衣方式影響更大。" },
+        { q: `${name} 有補助和退稅嗎？`, a: `沒有。洗衣機不在住宅家電汰舊換新補助與貨物稅退稅範圍，通路售價 NT$ ${formatTwd(m.price)}（${m.priceCheckedAt} 查價）就是入手基準，安裝條件以通路說明為準。` },
+      ],
+      similar: WASHER_MODELS.filter((x) => x.slug !== slug)
+        .sort((a, b) => Math.abs(a.kg - m.kg) - Math.abs(b.kg - m.kg) || computeWasherTco(a).netPrice - computeWasherTco(b).netPrice)
+        .slice(0, 3)
+        .map((s) => ({ slug: s.slug, label: `${s.brandName} ${s.model} · ${s.kg}kg`, price: computeWasherTco(s).netPrice })),
+    };
+  }
+  if (category === "dehumidifier") {
+    const m = getDehumidifierBySlug(slug)!;
+    const tco = computeDehumidifierTco(m);
+    const name = `${m.brandName} ${m.model}`;
+    return {
+      faqs: [
+        { q: `${name} 適合幾坪？`, a: `這台除濕量 ${m.litersPerDay} 公升/日，適用坪數 ${m.applicablePing}。坪數公式先用除濕機計算器算（坪數×3.3×0.24），潮濕環境取上限，容量不足除濕效果會打折。` },
+        { q: `${name} 一年電費多少？`, a: `年耗電量約 ${formatTwd(m.annualKwh)} 度（登錄值），以每度 4.5 元估算，一年電費約 NT$ ${formatTwd(tco.annualCost)}。實際看運轉時數與濕度設定。` },
+        { q: `${name} 有補助和退稅嗎？`, a: tco.taxRefund > 0 ? `除濕機沒有汰舊換新 $3,000 補助（只給 1 級冷氣與冰箱），這台新制第 ${m.energyGrade} 級，貨物稅退稅可退 NT$ ${formatTwd(tco.taxRefund)}，購買次日起 6 個月內申請。通路售價 NT$ ${formatTwd(m.price)}（${m.priceCheckedAt} 查價），退稅後淨價約 NT$ ${formatTwd(tco.netPrice)}。` : `除濕機沒有汰舊換新 $3,000 補助；這台新制第 ${m.energyGrade} 級，不在貨物稅退稅級數內，退稅也領不到。通路售價 NT$ ${formatTwd(m.price)}（${m.priceCheckedAt} 查價）。` },
+      ],
+      similar: DEHUMIDIFIER_MODELS.filter((x) => x.slug !== slug)
+        .sort((a, b) => Math.abs(a.litersPerDay - m.litersPerDay) - Math.abs(b.litersPerDay - m.litersPerDay) || computeDehumidifierTco(a).netPrice - computeDehumidifierTco(b).netPrice)
+        .slice(0, 3)
+        .map((s) => ({ slug: s.slug, label: `${s.brandName} ${s.model} · ${s.litersPerDay}L/日`, price: computeDehumidifierTco(s).netPrice })),
+    };
+  }
+  if (category === "air-purifier") {
+    const m = getAirPurifierBySlug(slug)!;
+    const tco = computeAirPurifierTco(m);
+    const name = `${m.brandName} ${m.model}`;
+    return {
+      faqs: [
+        { q: `${name} 適合幾坪？`, a: `適用坪數 ${m.applicablePing}${m.cadr != null ? `，CADR ${m.cadr} m³/h` : "，官方未標示 CADR"}。先用空氣清淨機計算器依坪數與需求情境算建議 CADR 區間，規格不足的機種不列入推薦。` },
+        { q: `${name} 一年電費和濾網多少？`, a: `以每日 12 小時假設估算，年耗電約 ${formatTwd(tco.annualKwh)} 度、電費約 NT$ ${formatTwd(tco.annualElecCost)}；濾網年成本${m.filterAnnualCost != null ? `約 NT$ ${formatTwd(m.filterAnnualCost)}` : "查不到售價或週期，本站不估算"}。售價只是入手價，濾網才是長期花費。` },
+        { q: `${name} 有補助和退稅嗎？`, a: `沒有。空氣清淨機不在住宅家電汰舊換新補助與貨物稅退稅範圍，通路售價 NT$ ${formatTwd(m.price)}（${m.priceCheckedAt} 查價）。` },
+      ],
+      similar: AIR_PURIFIER_MODELS.filter((x) => x.slug !== slug)
+        .sort((a, b) => Math.abs((a.cadr ?? 0) - (m.cadr ?? 0)) - Math.abs((b.cadr ?? 0) - (m.cadr ?? 0)) || a.price - b.price)
+        .slice(0, 3)
+        .map((s) => ({ slug: s.slug, label: `${s.brandName} ${s.model}${s.cadr != null ? ` · CADR ${s.cadr}` : ""}`, price: s.price })),
+    };
+  }
+  if (category === "heater") {
+    const m = getHeaterBySlug(slug)!;
+    const tco = computeHeaterTco(m);
+    const name = `${m.brandName} ${m.model}`;
+    return {
+      faqs: [
+        { q: `${name} 適合幾坪？`, a: `最高 ${m.wattsMax}W，適用坪數 ${m.applicablePing}。本站假設建議瓦數＝坪數×100–150W（台灣沒有官方公式）；陶瓷、碳素是暖人不是暖整間，暖整間看葉片與對流。先用電暖器計算器算。` },
+        { q: `${name} 一晚電費多少？`, a: `最高瓦數開滿 1 小時約 ${(m.wattsMax / 1000).toFixed(1)} 度、約 NT$ ${Math.round((m.wattsMax / 1000) * 4.5)} 元；以每日 8 小時、冬季 90 天開滿估算，一季電費約 NT$ ${formatTwd(tco.annualElecCost)}，恆溫降載後實際通常較低。` },
+        { q: `${name} 有補助和退稅嗎？`, a: `沒有。電暖器不在住宅家電汰舊換新補助與貨物稅退稅範圍（冷暖空調有、電暖器沒有），通路售價 NT$ ${formatTwd(m.price)}（${m.priceCheckedAt} 查價）。` },
+      ],
+      similar: HEATER_MODELS.filter((x) => x.slug !== slug)
+        .sort((a, b) => Math.abs(a.wattsMax - m.wattsMax) - Math.abs(b.wattsMax - m.wattsMax) || a.price - b.price)
+        .slice(0, 3)
+        .map((s) => ({ slug: s.slug, label: `${s.brandName} ${s.model} · ${s.wattsMax}W`, price: s.price })),
+    };
+  }
+  return null;
+}
+
+function ModelFaqSection({ slug }: { slug: string }) {
+  const data = buildModelFaq(slug);
+  if (!data) return null;
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: data.faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+  return (
+    <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <div className="border-t border-black/[0.08] pt-8">
+        <h2 className="text-[26px] font-bold text-[#111111]">買這台前常問的 3 件事</h2>
+        <div className="mt-4 space-y-5">
+          {data.faqs.map((f) => (
+            <div key={f.q}>
+              <h3 className="text-base font-bold text-[#111111]">{f.q}</h3>
+              <p className="mt-1 max-w-[760px] text-base leading-relaxed text-[#444444]">{f.a}</p>
+            </div>
+          ))}
+        </div>
+        <h3 className="mt-10 text-lg font-bold text-[#111111]">同級規格相近的也看看</h3>
+        <div className="mt-2 divide-y divide-black/[0.08]">
+          {data.similar.map((s) => (
+            <Link key={s.slug} href={`/models/${s.slug}`} className="flex min-h-[48px] items-center justify-between gap-3 py-3 hover:underline">
+              <span className="text-base font-semibold text-[#111111]">{s.label}</span>
+              <span className="shrink-0 font-mono text-sm text-[#666666]">NT$ {formatTwd(s.price)}</span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default async function ModelPage({
   params,
 }: {
@@ -800,11 +949,13 @@ export default async function ModelPage({
 }) {
   const { slug } = await params;
   const category = getModelCategory(slug);
-  if (category === "ac") return <AcPage m={getModelBySlug(slug)!} />;
-  if (category === "fridge") return <FridgePage m={getFridgeBySlug(slug)!} />;
-  if (category === "washer") return <WasherPage m={getWasherBySlug(slug)!} />;
-  if (category === "dehumidifier") return <DehumidifierPage m={getDehumidifierBySlug(slug)!} />;
-  if (category === "air-purifier") return <AirPurifierPage m={getAirPurifierBySlug(slug)!} />;
-  if (category === "heater") return <HeaterPage m={getHeaterBySlug(slug)!} />;
+  const page =
+    category === "ac" ? <AcPage m={getModelBySlug(slug)!} /> :
+    category === "fridge" ? <FridgePage m={getFridgeBySlug(slug)!} /> :
+    category === "washer" ? <WasherPage m={getWasherBySlug(slug)!} /> :
+    category === "dehumidifier" ? <DehumidifierPage m={getDehumidifierBySlug(slug)!} /> :
+    category === "air-purifier" ? <AirPurifierPage m={getAirPurifierBySlug(slug)!} /> :
+    category === "heater" ? <HeaterPage m={getHeaterBySlug(slug)!} /> : null;
+  if (page) return (<>{page}<ModelFaqSection slug={slug} /></>);
   notFound();
 }

@@ -119,18 +119,31 @@ export default function HomePage() {
             <div className="mt-8 h-[2px] w-16 bg-[#A67C52]" />
 
             <p className="mt-6 max-w-[520px] text-base leading-[1.9] text-[#555555]">
-              買冷氣怕買錯大小、裝機被多收錢？先在這裡算一遍。換 1 級冷氣或冰箱，補助加退稅最高領回
-              NT$ {formatTwd(COMBINED_SUBSIDY_MAX)}，期限到 12/31。
+              買冷氣怕買錯大小、裝機被多收錢？先在這裡算一遍。
             </p>
 
-            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-base">
-              <SubsidyCountdown />
-              <Link
-                href="/subsidy-2026"
-                className="inline-flex min-h-[44px] items-center font-semibold text-[#8C6438] underline decoration-[#A67C52]/50 underline-offset-4 hover:text-[#A67C52]"
-              >
-                補助怎麼領、剩幾天 →
-              </Link>
+            <div className="mt-6 border-t border-black/[0.08] pt-5">
+              <p className="text-lg font-bold leading-relaxed text-[#111111]">
+                換 1 級冷氣或冰箱，補助加退稅最高領回 NT$ {formatTwd(COMBINED_SUBSIDY_MAX)}。
+              </p>
+              <p className="mt-1 text-base leading-relaxed text-[#555555]">
+                購買和舊機回收都要在 12/31 前完成，安裝排不進去就領不到補助，先排安裝再下單。
+              </p>
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-base">
+                <SubsidyCountdown />
+                <Link
+                  href="/subsidy-2026"
+                  className="inline-flex min-h-[44px] items-center font-semibold text-[#8C6438] underline decoration-[#A67C52]/50 underline-offset-4 hover:text-[#A67C52]"
+                >
+                  補助怎麼領、剩幾天 →
+                </Link>
+                <Link
+                  href="/blog/subsidy-last-two-weeks-schedule-guide"
+                  className="inline-flex min-h-[44px] items-center font-semibold text-[#8C6438] underline decoration-[#A67C52]/50 underline-offset-4 hover:text-[#A67C52]"
+                >
+                  最後兩週怎麼排 →
+                </Link>
+              </div>
             </div>
 
             <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
