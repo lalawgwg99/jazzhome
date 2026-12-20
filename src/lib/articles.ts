@@ -3707,7 +3707,87 @@ export const articles: Article[] = [
           "補助是加分，不是選機的理由——規格選對，比趕上期限重要。",
         ],
       },
-    ],  },
+    ],
+  },
+  {
+    slug: "year-end-bonus-appliance-subsidy-vs-clearance-guide",
+    image: "/images/articles/year-end-bonus-appliance-subsidy-vs-clearance-guide.webp",
+    imageAlt: "廚房裡新冰箱已定位、舊冰箱正被推車搬出，餐桌上放著紅包袋與空白月曆的插畫",
+    title: "尾牙獎金買家電：趕補助倒數，還是等過年後清倉？",
+    description: `尾牙獎金想換冰箱，先分清楚兩筆錢：汰舊換新補助 ${formatTwd(SCRAP_SUBSIDY.amount)} 元的發票與舊機回收要在 ${SCRAP_SUBSIDY.purchaseDeadline} 前完成，貨物稅退稅則到 ${TAX_REFUND.policyDeadline} 都還有。等清倉要便宜超過 ${formatTwd(SCRAP_SUBSIDY.amount)} 元，才補得回放掉的補助。`,
+    category: "refrigerator",
+    keywords: ["尾牙獎金買家電", "冰箱補助倒數", "過年後清倉冰箱", "汰舊換新補助期限", "冰箱貨物稅退稅", "年終換冰箱"],
+    publishedAt: "2026-12-21",
+    readingMinutes: 5,
+    relatedToolSlug: "refrigerator-calculator",
+    takeaways: [
+      `以發文日 2026-12-21 算，補助只剩 10 天：買 1 級冰箱、舊機回收，發票日期與回收都要在 ${SCRAP_SUBSIDY.purchaseDeadline} 前，申請到 ${SCRAP_SUBSIDY.applyDeadline}，經費用罄可能提前結束。`,
+      `等過年後清倉，放掉的只有補助 ${formatTwd(SCRAP_SUBSIDY.amount)} 元；貨物稅退稅到 ${TAX_REFUND.policyDeadline} 都還有，1、2 級冰箱依容量退 ${formatTwd(TAX_REFUND.fridge.smallAmount)}、${formatTwd(TAX_REFUND.fridge.midAmount)} 或 ${formatTwd(TAX_REFUND.fridge.largeAmount)} 元。`,
+      `所以清倉價要比現在同規格便宜超過 ${formatTwd(SCRAP_SUBSIDY.amount)} 元，等待才划算；沒有舊機可回收的人本來就領不到補助，不用趕。`,
+      "獎金還沒入帳就不要為了補助先刷卡硬撐，舊機還能正常用、尺寸還沒量好，等清倉慢慢挑反而穩。",
+    ],
+    verification: {
+      levels: ["spec-verified"],
+      specSource:
+        "經濟部能源署住宅家電汰舊換新節能補助官方網站（save3000.moeaea.gov.tw：發票日期 112/01/01 至 115/12/31、申請期間至 116/01/31、經費用罄提前結束，1 級冷氣或冰箱每台補助 3,000 元）；財政部稅務入口網購買節能電器退還減徵貨物稅專區（貨物稅條例第 11 條之 1：1、2 級新電冰箱依有效內容積未滿 200 公升退 500 元、200 至未滿 400 公升退 1,200 元、400 公升以上退 2,000 元，購買期間至 2029/12/31，發票次日起 6 個月內申請）",
+      lastVerified: "2026-12-21",
+      note: "清倉折扣幅度因通路與型號而異，本文不編造折扣數字，只給「便宜要超過補助金額」的比價門檻；尾牙獎金入帳時間各公司不同，文中關於現金流的提醒為本站推論。",
+    },
+    sections: [
+      {
+        heading: "先分清楚：等過年後，放掉的只有一筆錢",
+        body: [
+          `尾牙獎金想換冰箱，先講結論：家裡有舊冰箱要回收、又已經看好 1 級機型的人，趕在 ${SCRAP_SUBSIDY.purchaseDeadline} 前買，${formatTwd(SCRAP_SUBSIDY.amount)} 元補助值得拿；舊機還好好的、尺寸還沒量的人，等清倉不吃虧，因為退稅那筆不會跟著消失。`,
+          `兩筆錢的期限差很多。經濟部汰舊換新補助每台 ${formatTwd(SCRAP_SUBSIDY.amount)} 元，只給 1 級冷氣和 1 級冰箱，條件是買新機、回收舊機拿到廢四機回收聯單第三聯（舊機回收時開的證明，申請補助要附），發票日期與舊機回收都要在 ${SCRAP_SUBSIDY.purchaseDeadline} 前完成，申請送件到 ${SCRAP_SUBSIDY.applyDeadline}，經費用罄會提前結束，不保證領得到。財政部貨物稅退稅不一樣：1、2 級新冰箱依容量退 ${formatTwd(TAX_REFUND.fridge.smallAmount)} 至 ${formatTwd(TAX_REFUND.fridge.largeAmount)} 元，不用回收舊機，購買期間到 ${TAX_REFUND.policyDeadline}，發票次日起 ${TAX_REFUND.applyWindowMonths} 個月內申請就好。`,
+          "換句話說，過年後才買，少的是補助那 3,000 元，退稅照領。把這件事想清楚，就不會被「補助倒數」四個字推著亂買。",
+        ],
+        table: {
+          headers: ["", "年底前買（趕補助）", "過年後買（等清倉）"],
+          rows: [
+            [
+              `汰舊換新補助 ${formatTwd(SCRAP_SUBSIDY.amount)} 元`,
+              `1 級冰箱＋舊機回收，發票與回收在 ${SCRAP_SUBSIDY.purchaseDeadline} 前`,
+              "領不到，這筆結束了",
+            ],
+            [
+              `貨物稅退稅 ${formatTwd(TAX_REFUND.fridge.smallAmount)}–${formatTwd(TAX_REFUND.fridge.largeAmount)} 元`,
+              "1、2 級冰箱依容量級距，發票次日起 6 個月內申請",
+              `一樣領得到，購買期間到 ${TAX_REFUND.policyDeadline}`,
+            ],
+            ["機型選擇", "以現在有貨、排得進配送回收的為準", "慢慢挑，清倉機逐台查製造年份與狀態"],
+          ],
+        },
+      },
+      {
+        heading: "什麼情況值得趕：舊機本來就要換了",
+        body: [
+          "值得趕的是這種人：舊冰箱已經有明顯毛病，或本來就計畫這幾個月換掉，容量和擺放位置也量好了。補助是順手拿的加分，機器本來就要買，3,000 元不拿白不拿。",
+          `趕之前先確認三件事，缺一就不要硬趕。第一，配送和舊機回收排不排得進 ${SCRAP_SUBSIDY.purchaseDeadline} 前：年底配送檔期緊，發票開了、舊機卻拖到 1 月才收走，補助一樣領不到，下單前先問通路最早哪天送、回收是不是同日、聯單由誰開。第二，發票開個人名義、不要公司統編，品名要寫完整型號，補助申請人才符合規定。第三，看好的是 1 級能效，2 級只有退稅、沒有補助，標示貼紙看清楚再付錢。`,
+          "還有現金流這一關，屬於本站推論：尾牙獎金入帳時間各公司不同，如果獎金要過年後才進戶頭，為了 3,000 元補助先刷卡分期，利息和壓力可能把補助吃掉大半。錢還沒到手、舊機還能用，就不要為了倒數先買。",
+        ],
+        callout: {
+          type: "warning",
+          title: "額度不保證，先送件先贏",
+          text: "補助經費用罄會提前結束，本站無法保證申請一定領得到。買好、回收完就盡快線上送件，不要拖到 1 月底才申請；文件齊全、日期壓在期限內，是自己能控制的部分。",
+        },
+      },
+      {
+        heading: "什麼情況等清倉：先算門檻，不要憑感覺",
+        body: [
+          `等清倉的人，先記一個門檻：清倉價要比現在同規格機型便宜超過 ${formatTwd(SCRAP_SUBSIDY.amount)} 元，等待才真的划算。道理很簡單，退稅兩邊都領得到，差別只有補助那一筆；清倉只便宜一兩千，帳算下來反而是年底買比較省。這是本站用補助金額反推的比價門檻，實際清倉折扣因通路和型號而異，本文不編造折扣數字，看到價格自己套這個門檻算。`,
+          "有兩種人等清倉完全不吃虧。一是家裡沒有舊機可回收的人：補助本來就領不到，倒數跟你無關，慢慢挑就好。二是尺寸還沒量、容量還沒想清楚的人：冰箱買錯容量要用很多年，為了 3,000 元買錯，之後每天開門都在後悔。",
+          "等清倉也要會看：清倉機先查製造年份、是展示機還是庫存機、保固從哪天起算，這些在本站年終清倉冰箱那篇有逐項清單。還有能效級數，清倉機如果是 2 級，退稅依容量照領，但跟 1 級機比，年耗電量差多少要看標示上的數字再決定，不要只看售價。",
+        ],
+      },
+      {
+        heading: "決定之前，先量好再算總價",
+        body: [
+          "不管趕補助還是等清倉，順序都一樣：先用冰箱容量計算器依人口和採買習慣定容量，再量擺放位置的寬、深、高和門能不能全開，最後才比價格。總價也要算完整：售價減補助、減退稅，再加上可能的搬運或回收相關費用，各通路包含項目不同，市場常見區間僅供參考，實際以購買通路報價為準，購買前先確認包含項目與計算方式。",
+          "一句話收尾：舊機要換、機型看好、配送排得進去，就趕補助；其他情況，等清倉把門檻算清楚再買。獎金是辛苦一年換來的，花得明白比花得快重要。",
+        ],
+      },
+    ],
+  },
 ];
 
 

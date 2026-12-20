@@ -59,7 +59,7 @@
 - [x] 冰箱壓縮機變頻 vs 定頻：電費差多少、怎麼看標示（2026-12-10 已發，slug: refrigerator-inverter-vs-fixed-frequency-power-guide）
 - [x] 冰箱異味 4 大來源與除臭拆解（2026-12-11 已發，slug: refrigerator-odor-sources-deodorizing-guide）
 - [x] 年終清倉冰箱怎麼看：製造年份、展示機與庫存機分辨（2026-12-18 已發，slug: refrigerator-year-end-clearance-display-stock-guide；不編折扣，講查證方法）
-- [ ] 尾牙獎金買家電：趕補助倒數還是等過年後清倉（2026-12-17 核准尾牙三題；數字以發文日補助狀態為準）
+- [x] 尾牙獎金買家電：趕補助倒數還是等過年後清倉（2026-12-21 已發，slug: year-end-bonus-appliance-subsidy-vs-clearance-guide；補助與退稅期限已查能源署官網、財政部稅務入口網）
 
 ### 洗衣機
 - [x] 冬天厚被子洗不動？洗衣機公斤數挑錯的 3 個徵兆（2026-12-01 已發，slug: washing-machine-winter-blanket-capacity-signs）
