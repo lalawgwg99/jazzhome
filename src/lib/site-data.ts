@@ -5,7 +5,7 @@
  */
 
 export const SITE_VERIFICATION = {
-  lastVerifiedDate: "2026-12-17",
+  lastVerifiedDate: "2026-12-22",
   sourcesSummary: "經濟部能源署、財政部、各品牌官方保固頁",
 } as const;
 
@@ -20,7 +20,7 @@ export const SCRAP_SUBSIDY = {
   applyDeadline: "2027/01/31",
   officialUrl: "https://save3000.moeaea.gov.tw",
   officialName: "經濟部能源署",
-  conditionShort: "需回收舊機並取得廢四機聯單第三聯",
+  conditionShort: "需回收舊機並取得廢四機聯單第三聯，發票與回收聯單日期皆須在 2026/12/31 前",
   quotaNote: "經費用罄可能提前截止",
   cnaNote: "中央社 2026-10-10 報導額度剩不到 2 成",
 } as const;
