@@ -208,6 +208,13 @@ export function HeaterCalculator() {
             <span className="font-sans text-base font-normal text-stone-300">W</span>
           </p>
 
+          <p className="mt-3 text-sm leading-relaxed text-stone-200">
+            {scenario === "person"
+              ? `暖人買 ${wattsLow.toLocaleString()}–${wattsHigh.toLocaleString()}W 就有感，開滿一晚約 ${costPerNightHigh} 元。`
+              : `${ping} 坪買 ${wattsLow.toLocaleString()}–${wattsHigh.toLocaleString()}W 暖得起來，開滿一晚約 ${costPerNightHigh} 元，恆溫後實際更低。`}
+            <span className="text-stone-400">假設：每坪 100–150W（本站假設）、一晚 8 小時、電費每度 4.5 元。</span>
+          </p>
+
           <div className="mt-4 space-y-2 font-mono text-sm">
             <div className="flex items-baseline justify-between gap-2">
               <span className="text-stone-300">開滿 1 小時電費</span>
@@ -268,7 +275,7 @@ export function HeaterCalculator() {
           <div className="min-w-0">
             <p className="font-mono text-xs text-stone-400">即時試算結果</p>
             <p className="truncate font-mono text-base font-bold text-white">
-              建議 <span className="text-[#D4AF37]">{wattsLow.toLocaleString()}–{wattsHigh.toLocaleString()}W</span>
+              {opt.label}建議 <span className="text-[#D4AF37]">{wattsLow.toLocaleString()}–{wattsHigh.toLocaleString()}W</span><span className="mx-1.5 text-stone-500">·</span><span className="font-sans text-sm text-stone-200">一晚約 {costPerNightHigh} 元</span>
             </p>
           </div>
           <a

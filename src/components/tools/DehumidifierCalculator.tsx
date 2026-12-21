@@ -174,6 +174,11 @@ export function DehumidifierCalculator() {
             <span className="font-sans text-base font-normal text-stone-300">L/日</span>
           </p>
 
+          <p className="mt-3 text-sm leading-relaxed text-stone-200">
+            {ping} 坪、{moistureOption.label}，買 {suggestedLiters} L/日剛好；買小一級梅雨季會除不完、整天開反而耗電。
+            <span className="text-stone-400">假設：能源署公式坪數 × 3.3 × 0.24，潮濕再加 {moistureOption.extraLiters}L。</span>
+          </p>
+
           <div className="mt-4 space-y-2 font-mono text-sm">
             <div className="flex items-baseline justify-between gap-2">
               <span className="text-stone-300">怎麼算的（能源署公式）</span>
@@ -232,7 +237,7 @@ export function DehumidifierCalculator() {
           <div className="min-w-0">
             <p className="font-mono text-xs text-stone-400">即時試算結果</p>
             <p className="truncate font-mono text-base font-bold text-white">
-              建議 <span className="text-[#D4AF37]">{suggestedLiters} L/日</span>
+              {ping} 坪建議 <span className="text-[#D4AF37]">{suggestedLiters} L/日</span>
               <span className="mx-1.5 text-stone-500">·</span>
               退稅 <span className="text-[#D4AF37]">${taxRefund.toLocaleString()}</span>
             </p>

@@ -254,6 +254,12 @@ export function RepairOrReplace() {
               ；換新機的話，把價格攤到一般壽命裡，平均一年約 NT$ {formatTwd(Math.round(result.newCostPerYear))}。攤到每個月，修好繼續用大約 NT$ {formatTwd(Math.round(result.costPerExtendYear / 12))}，換新大約 NT$ {formatTwd(Math.round(result.newCostPerYear / 12))}。
             </p>
           </div>
+          <p className="mt-4 text-sm leading-relaxed text-[#E8E2D8]">
+            攤到每個月，{result.costPerExtendYear <= result.newCostPerYear
+              ? `修好繼續用比換新每月省約 NT$ ${formatTwd(Math.round((result.newCostPerYear - result.costPerExtendYear) / 12))}`
+              : `換新比修好繼續用每月省約 NT$ ${formatTwd(Math.round((result.costPerExtendYear - result.newCostPerYear) / 12))}`}。
+            <span className="text-white/50">假設：一般壽命 {appliance.lifeMin}–{appliance.lifeMax} 年、只算購機與這次維修，未計電費差。</span>
+          </p>
           {appliance.subsidyNote && (
             <p className="mt-6 border-t border-white/15 pt-4 text-sm leading-relaxed text-[#E8E2D8]">
               {appliance.subsidyNote}{" "}

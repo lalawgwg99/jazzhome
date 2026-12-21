@@ -49,13 +49,14 @@ function Row({
   );
 }
 
-function Shell({ children, footnote, intro }: { children: React.ReactNode; footnote: string; intro: string }) {
+function Shell({ children, footnote, intro, verdict }: { children: React.ReactNode; footnote: string; intro: string; verdict?: React.ReactNode }) {
   return (
     <div className="-mx-4 bg-[#111111] px-4 py-6 text-white sm:-mx-6 sm:px-6 lg:mx-0 lg:px-8">
       <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#D4AF37]">
         買下去之後，總共要花多少
       </p>
       <p className="mt-2 text-sm leading-relaxed text-white/60">{intro}</p>
+      {verdict ? <p className="mt-3 text-sm leading-relaxed text-white/85">{verdict}</p> : null}
       <div className="mt-2">{children}</div>
       <p className="mt-4 text-xs leading-relaxed text-white/50">{footnote}</p>
     </div>
@@ -113,6 +114,11 @@ export function FridgeTcoBlock({ model }: { model: FridgeModel }) {
     model.liters < 200 ? "未滿 200L 級距" : model.liters < 400 ? "200–399L 級距" : "400L 以上級距";
   return (
     <Shell
+      verdict={<>
+        補助退稅已扣{tco.subsidy + tco.taxRefund > 0 ? ` NT$ ${formatTwd(tco.subsidy + tco.taxRefund)}` : "（這台不適用）"}
+        {tco.yearlyPowerCost != null && tco.tenYearTotal != null ? `；10 年電費約佔總花費 ${Math.round(((tco.yearlyPowerCost * 10) / tco.tenYearTotal) * 100)}%，挑省電的差在這裡。` : "。"}
+        <span className="text-white/50">假設：電費每度 4.5 元、整天插電，實際看開門次數與環境。</span>
+      </>}
       intro="「總持有成本」就是：扣掉補助退稅後實際付的錢，加上往後 10 年的電費。冰箱整天插著電，耗電多少，10 年下來差很多。"
       footnote={`補助與退稅須符合當期辦法（汰舊換新購買與舊機回收至 2026/12/31，經費用罄可能提前截止，不保證領得到）；年電費為估算，實際依使用環境與電價級距而異。售價為 ${model.priceCheckedAt} 查價，實際以通路頁面為準。`}
     >
@@ -161,6 +167,10 @@ export function WasherTcoBlock({ model }: { model: WasherModel }) {
   const tco = computeWasherTco(model);
   return (
     <Shell
+      verdict={<>
+        沒有補助，入手總價就是售價{tco.installEstimate > 0 ? "加安裝估價" : ""}；{model.kg} 公斤適合約 {Math.max(1, Math.round(model.kg / 2.5))}–{Math.round(model.kg / 2)} 人家 2～3 天洗一次。
+        <span className="text-white/50">假設：電費每度 4.5 元、年電費只計洗程，不含烘乾與水費。</span>
+      </>}
       intro="洗衣機沒有政府補助，入手總價就是售價加上安裝。往後 10 年的電費只算洗衣服的，烘乾和水費不算在內。"
       footnote={`洗衣機不在住宅家電汰舊換新補助與貨物稅退稅範圍內（通路「原廠登錄送」為原廠活動，非政府補助）；年電費僅計洗程、不含烘乾，為估算。售價為 ${model.priceCheckedAt} 查價，實際以通路頁面為準。`}
     >
@@ -208,6 +218,10 @@ export function DehumidifierTcoBlock({ model }: { model: DehumidifierModel }) {
     model.litersPerDay < 9 ? "未滿 9L 級距" : model.litersPerDay < 12 ? "9–12L 級距" : "12L 以上級距";
   return (
     <Shell
+      verdict={<>
+        適合約 {(model.litersPerDay / (3.3 * 0.24)).toFixed(0)} 坪；退稅已扣{tco.taxRefund > 0 ? ` NT$ ${formatTwd(tco.taxRefund)}` : "（這台不適用）"}、沒有 3,000 補助，每月電費約 NT$ {formatTwd(Math.round(tco.annualCost / 12))}。
+        <span className="text-white/50">假設：能源署公式坪數 × 3.3 × 0.24、電費每度 4.5 元。</span>
+      </>}
       intro="除濕機沒有 3,000 元補助，只有退稅。退稅後實際付的錢，加上往後 10 年的電費，就是總共要花的錢。"
       footnote={`除濕機沒有住宅家電汰舊換新 $3,000 補助（該補助只涵蓋 1 級冷氣與冰箱）；貨物稅退稅限能源效率 1–2 級（新制）新機，須於發票次日起 6 個月內申請，政策至 2029/12/31。年電費為標示年耗電估算，實際依使用環境與電價級距而異。售價為 ${model.priceCheckedAt} 查價，實際以通路頁面為準。`}
     >
@@ -234,6 +248,10 @@ export function AirPurifierTcoBlock({ model }: { model: AirPurifierModel }) {
   const tco = computeAirPurifierTco(model);
   return (
     <Shell
+      verdict={<>
+        適用坪數廠商標示 {model.applicablePing}；沒有補助退稅，{tco.filterAnnualCost != null ? `濾網加電費每月約 NT$ ${formatTwd(Math.round((tco.filterAnnualCost + tco.annualElecCost) / 12))}，買之前先算這筆。` : "濾網成本待核實，買之前先問清楚。"}
+        <span className="text-white/50">假設：每天開 {PURIFIER_HOURS_PER_DAY} 小時、電費每度 4.5 元。</span>
+      </>}
       intro="清淨機沒有補助也沒有退稅。售價只是第一筆，濾網要定期換、電費每個月付，5 年加起來才是總共要花的錢。"
       footnote={`空氣清淨機不在住宅家電汰舊換新補助與貨物稅退稅範圍（補助只涵蓋 1 級冷氣與冰箱，退稅只涵蓋冰箱、冷暖氣機與除濕機）；年電費以標示耗電 ${model.watts}W（多為最高風速）× 每日 ${PURIFIER_HOURS_PER_DAY} 小時估算，實際自動／低速運轉通常較低。售價為 ${model.priceCheckedAt} 查價，實際以通路頁面為準。`}
     >
@@ -271,6 +289,10 @@ export function HeaterTcoBlock({ model }: { model: HeaterModel }) {
   const perNight = Math.round((model.wattsMax / 1000) * HEATER_HOURS_PER_DAY * 4.5);
   return (
     <Shell
+      verdict={<>
+        適用坪數廠商標示 {model.applicablePing}；沒有補助退稅，開滿一晚約 NT$ {formatTwd(perNight)}，冬天電費才是大頭。
+        <span className="text-white/50">假設：最高瓦數開滿、每天 {HEATER_HOURS_PER_DAY} 小時、冬季 {HEATER_WINTER_DAYS} 天、電費每度 4.5 元。</span>
+      </>}
       intro="電暖器沒有補助也沒有退稅。售價之外，冬天每晚開的電費才是大頭：瓦數越大、開越久，電費越高，跟種類沒有直接關係。"
       footnote={`電暖器不在住宅家電汰舊換新補助與貨物稅退稅範圍（補助只涵蓋 1 級冷氣與冰箱，退稅只涵蓋冰箱、冷暖氣機與除濕機，貨物稅條例第 11-1 條）；冬季電費以最高瓦數 ${model.wattsMax}W 開滿 × 每日 ${HEATER_HOURS_PER_DAY} 小時 × 冬季 ${HEATER_WINTER_DAYS} 天 × 4.5 元/度估算（本站假設），恆溫降載或開低段實際較低。售價為 ${model.priceCheckedAt} 查價，實際以通路頁面為準。`}
     >

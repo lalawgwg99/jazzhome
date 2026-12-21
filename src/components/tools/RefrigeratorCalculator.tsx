@@ -301,6 +301,11 @@ L（公升）
 </span>
 </p>
 
+<p className="mt-3 text-sm leading-relaxed text-stone-200">
+{persons} 個人買約 {recommendedLiters} 公升剛好，年節囤貨也不用另外塞小冰箱。
+<span className="text-stone-400">假設：平均一人約 {Math.round(recommendedLiters / persons)} 公升、冷凍占 {Math.round(freezerRatio * 100)}%。</span>
+</p>
+
 <div className="mt-4 space-y-2 font-mono text-sm">
 <div className="flex items-baseline justify-between gap-2">
 <span className="text-stone-300">冷藏（放青菜、飲料那層）</span>
@@ -382,7 +387,7 @@ className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 
 <div className="min-w-0">
 <p className="font-mono text-xs text-stone-400">即時試算結果</p>
 <p className="truncate font-mono text-base font-bold text-white">
-建議 <span className="text-[#D4AF37]">{recommendedLiters} L</span>
+{persons} 人建議 <span className="text-[#D4AF37]">{recommendedLiters} L</span>
 <span className="mx-1.5 text-stone-500">·</span>
 退稅{" "}
 <span className="text-[#D4AF37]">${taxRefund.toLocaleString()}</span>

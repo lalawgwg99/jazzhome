@@ -373,6 +373,9 @@ className="scroll-mt-20 -mx-4 bg-[#111111] px-4 py-7 text-white sm:-mx-6 sm:px-6
 <p className="mt-1 font-mono text-4xl font-extrabold tracking-tight text-[#D4AF37] sm:text-5xl">
 {rangeText}
 </p>
+<p className="mt-2 text-xs leading-relaxed text-stone-400">
+假設：標準安裝含銅管 {AC_INSTALL_FEES.standardCopperPipeMeters} 米，超出和加項才另外算；行情為市場常見區間，實際以購買通路報價為準。
+</p>
 {items.length > 0 && (
 <p className="mt-3 text-sm leading-relaxed text-stone-300">
 區間的上限比下限多 NT$ {formatTwd(totalMax - totalMin)}，實際落在哪一端，看現場情況和各通路報價。這筆是裝機當天一次性的費用，不是每個月收。
@@ -427,8 +430,8 @@ className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 
 <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#A67C52]/40 bg-[#111111]/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-white backdrop-blur-md md:hidden">
 <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
 <div className="min-w-0">
-<p className="font-mono text-xs text-stone-400">裝機大概多收多少</p>
-<p className="truncate font-mono text-base font-bold text-[#D4AF37]">{rangeText}</p>
+<p className="font-mono text-xs text-stone-400">裝機大概多收多少（一次性）</p>
+<p className="truncate font-mono text-base font-bold text-[#D4AF37]">{rangeText}<span className="ml-1.5 font-sans text-sm font-normal text-stone-200">{items.length === 0 ? "標準安裝內" : `${items.length} 個加項`}</span></p>
 </div>
 <a
 href="#install-cost-result"

@@ -242,6 +242,12 @@ className="scroll-mt-20 -mx-4 bg-[#111111] px-4 py-7 text-white sm:-mx-6 sm:px-6
 </>
 )}
 
+<p className="mt-3 text-sm leading-relaxed text-stone-200">
+{mode === "size"
+? `${tvSize} 吋坐 ${distResult.cinema}～${distResult.everyday} 公尺都舒服，沙發不用為了電視搬家。`
+: `沙發離牆 ${distance} 公尺，買 ${sizeResult.recommendedSize} 吋剛好，不會小到看不清字幕、也不會大到要轉頭。`}
+<span className="text-stone-400">假設：4K 畫質、看電影視野 40°、日常 30°。</span>
+</p>
 <p className="mt-4 text-sm leading-relaxed text-stone-300">
 {mode === "size"
 ? `兩個距離差 ${(distResult.everyday - distResult.cinema).toFixed(1)} 公尺，沙發坐在這段範圍裡都可以，看電影坐近一點、看新聞坐遠一點。`
@@ -272,14 +278,14 @@ className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 
 <p className="truncate font-mono text-base font-bold text-white">
 {mode === "size"? (
 <>
-建議距離{" "}
+{tvSize} 吋建議距離{" "}
 <span className="text-[#D4AF37]">
 {distResult.cinema}～{distResult.everyday} m
 </span>
 </>
 ): (
 <>
-推薦{" "}
+{distance} 公尺推薦{" "}
 <span className="text-[#D4AF37]">
 {sizeResult.recommendedSize} 吋
 </span>

@@ -180,6 +180,11 @@ export function AirPurifierCalculator() {
             <span className="font-sans text-base font-normal text-stone-300">m³/h</span>
           </p>
 
+          <p className="mt-3 text-sm leading-relaxed text-stone-200">
+            {ping} 坪、{opt.label}，買 CADR {cadrLow}–{cadrHigh} 就夠，日常開中低速也處理得完，不用買到再大一級。
+            <span className="text-stone-400">假設：樓高 {CEILING_M} 公尺、每小時換氣 {opt.achLow}–{opt.achHigh} 次。</span>
+          </p>
+
           <div className="mt-4 space-y-2 font-mono text-sm">
             <div className="flex items-baseline justify-between gap-2">
               <span className="text-stone-300">換成台灣標章的單位（CASR）</span>
@@ -228,7 +233,7 @@ export function AirPurifierCalculator() {
           <div className="min-w-0">
             <p className="font-mono text-xs text-stone-400">即時試算結果</p>
             <p className="truncate font-mono text-base font-bold text-white">
-              建議 CADR <span className="text-[#D4AF37]">{cadrLow}–{cadrHigh} m³/h</span>
+              {ping} 坪建議 CADR <span className="text-[#D4AF37]">{cadrLow}–{cadrHigh}</span>
             </p>
           </div>
           <a

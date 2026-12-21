@@ -118,6 +118,9 @@ export function AcBrandSelector() {
           </p>
           <span className="text-sm text-[#777777]">點品牌那一列，看系列和優缺點</span>
         </div>
+        <p className="mt-1 text-sm text-[#777777]">
+          參考價是各品牌常見機種的市場區間，不是單一型號報價；實際售價與安裝自費各通路不同，購買前先確認標準安裝包含項目。
+        </p>
 
         {filteredBrands.length === 0 ? (
           <p className="mt-8 text-base text-[#555555]">

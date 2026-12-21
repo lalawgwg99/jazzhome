@@ -46,6 +46,12 @@ export function TcoBlock({ model }: { model: AcModel }) {
       <p className="mt-2 text-sm leading-relaxed text-white/60">
         「總持有成本」就是：扣掉補助退稅後實際付的錢，加上往後 10 年的電費。買價便宜但耗電的機器，幾年下來不一定划算。
       </p>
+      <p className="mt-3 text-sm leading-relaxed text-white/85">
+        適合約 {(model.kw / 0.58 / 1.4).toFixed(1)}–{(model.kw / 0.58).toFixed(1)} 坪（一般房間到頂樓西曬）；補助退稅已扣
+        {tco.subsidy + tco.taxRefund > 0 ? ` NT$ ${formatTwd(tco.subsidy + tco.taxRefund)}` : "（這台不適用）"}，
+        {tco.annualCost != null ? `每月電費約 NT$ ${formatTwd(Math.round(tco.annualCost / 12))}。` : "年電費待核實。"}
+        <span className="text-white/50">假設：每坪約 0.58 kW、{tco.installEstimate > 0 ? "標準安裝含銅管 5 米、安裝另計估價" : "售價含基本安裝"}、電費每度 {ELECTRICITY_RATE} 元。</span>
+      </p>
       <div className="mt-2">
         <Row
           label="通路售價"

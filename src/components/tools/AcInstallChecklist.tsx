@@ -626,6 +626,9 @@ className="scroll-mt-20 -mx-4 bg-[#111111] px-4 py-7 text-white sm:-mx-6 sm:px-6
 : `NT$ ${formatTwd(totalMin)} ～ ${formatTwd(totalMax)}`}
 </p>
 
+<p className="mt-2 text-xs leading-relaxed text-stone-400">
+假設：標準安裝含銅管 {AC_INSTALL_FEES.standardCopperPipeMeters} 米，勾的加項才另外算；行情為市場常見區間，實際以購買通路報價為準。
+</p>
 <p className="mt-3 text-sm font-medium text-emerald-300">
 ✓{" "}
 {totalMax === 0
@@ -914,7 +917,7 @@ isChecked
 <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#A67C52]/40 bg-[#111111]/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-white backdrop-blur-md md:hidden">
 <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
 <div className="min-w-0">
-<p className="font-mono text-xs text-stone-400">裝機大概多收多少</p>
+<p className="font-mono text-xs text-stone-400">裝機大概多收多少（一次性{quoteLines.length > 0 ? `・${quoteLines.length} 個加項` : ""}）</p>
 <p className="truncate font-mono text-base font-bold text-[#D4AF37]">
 {totalMax === 0
 ? "NT$ 0（標準安裝）"

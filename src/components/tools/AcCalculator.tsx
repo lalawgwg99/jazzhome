@@ -361,6 +361,10 @@ kW
 <p className="mt-3 text-sm font-medium text-emerald-300">
 ✓ 選 1 級能效的變頻機種比較省電（CSPF 是省電成績，數字越高越省電）
 </p>
+<p className="mt-2 text-sm leading-relaxed text-stone-200">
+{currentPing} 坪{heatPercent > 0 ? `、熱源多加 ${heatPercent}%` : ""}，買 {suggestedKw} kW 剛好，再小一級夏天會一直全速跑、電費反而高。
+<span className="text-stone-400">假設：每坪約 {AC_FORMULA.baseKwPerPing} kW、標準安裝含銅管 {AC_INSTALL_FEES.standardCopperPipeMeters} 米。</span>
+</p>
 
 {/* Key Financial & Pipe Spec Breakdown */}
 <div className="mt-6 space-y-3 border-t border-white/10 pt-4 text-sm">
@@ -465,7 +469,7 @@ save3000.moeaea.gov.tw
 <div className="min-w-0">
 <p className="font-mono text-xs text-stone-400">即時試算結果</p>
 <p className="truncate font-mono text-base font-bold text-white">
-建議 <span className="text-[#D4AF37]">{suggestedKw} kW</span>
+{currentPing} 坪建議 <span className="text-[#D4AF37]">{suggestedKw} kW</span>
 <span className="mx-1.5 text-stone-500">·</span>
 補助{" "}
 <span className="text-[#D4AF37]">

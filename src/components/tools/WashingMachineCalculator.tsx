@@ -256,6 +256,7 @@ kg 以上
 </p>
 <p className="mt-2 text-sm text-stone-300">
 {familyMembers} 個人家，累積 2～3 天的衣服加床包，一次洗得完，還留一點餘裕。平均一個人約 {(recommendedKg / familyMembers).toFixed(1)} 公斤。
+<span className="text-stone-400">假設：2～3 天洗一次；天天洗可以小一級，厚被常洗要大一級。</span>
 </p>
 
 <div className="mt-6 border-t border-white/10 pt-4">
