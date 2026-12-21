@@ -70,7 +70,7 @@
 - [x] 洗衣機脫水震動大？陽台地面與水平調整 3 招（2026-12-12 已發，slug: washing-machine-spin-vibration-leveling-guide）
 - [x] 洗衣機陽台水電檢查：買之前先量這 4 個尺寸（2026-12-15 已發，slug: washing-machine-balcony-measure-before-buying-guide；與既有陽台水電安裝指南分工，本文只談買前量測）
 - [x] 滾筒洗衣機冬天門圈發霉：洗完這 3 個動作差很多（2026-12-19 已發，slug: front-load-washer-door-gasket-mold-winter-guide）
-- [ ] 洗衣機洗羽絨衣：水溫、洗劑與烘乾蓬鬆的順序（2026-12-21 核准補題；先對衣物標示與各品牌手冊，不寫通用保證）
+- [x] 洗衣機洗羽絨衣：水溫、洗劑與烘乾蓬鬆的順序（2026-12-22 已發，slug: washing-machine-down-jacket-washing-guide；先對衣物洗標與洗衣機手冊，不寫通用保證）
 
 ### 智慧電視
 - [x] 冬天客廳換電視：尺寸與距離的 3 個速算（2026-12-02 已發，slug: tv-winter-living-room-size-quick-calc）
