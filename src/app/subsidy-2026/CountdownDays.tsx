@@ -63,7 +63,7 @@ export function CountdownDays() {
       <span className="text-[56px] font-extrabold leading-none text-[#111111] lg:text-[72px]">
         {daysLeft}
       </span>
-      天
+      天（不含今天）
     </p>
   );
 }

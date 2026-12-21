@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { faqs } from "@/lib/faq";
+import { tools } from "@/lib/tools";
 
 export function FaqSection() {
   return (
@@ -49,7 +50,7 @@ export function FaqSection() {
             href="/tools"
             className="inline-flex min-h-[44px] items-center font-semibold text-[#111111] hover:text-[#A67C52] hover:underline"
           >
-            全部 6 支計算器 →
+            全部 {tools.length} 支計算器 →
           </Link>
         </div>
       </div>
