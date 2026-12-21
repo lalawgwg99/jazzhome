@@ -51,6 +51,8 @@
 - [ ] 冷氣團來之前：電暖器安全檢查 5 件事（2026-12-17 核准；品類歸冷氣空調，導電暖器計算器）
 - [ ] 除濕機冬天除濕量為什麼變少：低溫效能與擺放（2026-12-17 核准；與既有除濕選購文分工，本文只談冬天效能）
 - [ ] 公司尾牙獎品採購怎麼挑：預算分級與免安裝首選（2026-12-17 榮德核准尾牙三題；給福委與老闆，避開抽中還要貼安裝費的獎品）
+- [ ] 過年前大掃除家電檢查：冷氣濾網、冰箱門封條、洗衣機槽一次查完（2026-12-21 核准補題；綜合題品類歸冷氣空調，逐項自己能做的檢查與該找師傅的界線）
+- [ ] 冷氣冬天開暖氣電費：寒流夜整晚開 vs 定時，帳單差多少（2026-12-21 核准補題；與 2026-12-03 已發 ac-winter-heating-cost-calculation 分工，本文只談整晚開的時段策略與級距跳升，不重寫 COP 公式）
 
 ### 電冰箱
 - [x] 冰箱冬天耗電反而高？變頻壓縮機的 3 個誤解（2026-11-30 已發，slug: refrigerator-winter-power-myths）
@@ -60,6 +62,7 @@
 - [x] 冰箱異味 4 大來源與除臭拆解（2026-12-11 已發，slug: refrigerator-odor-sources-deodorizing-guide）
 - [x] 年終清倉冰箱怎麼看：製造年份、展示機與庫存機分辨（2026-12-18 已發，slug: refrigerator-year-end-clearance-display-stock-guide；不編折扣，講查證方法）
 - [x] 尾牙獎金買家電：趕補助倒數還是等過年後清倉（2026-12-21 已發，slug: year-end-bonus-appliance-subsidy-vs-clearance-guide；補助與退稅期限已查能源署官網、財政部稅務入口網）
+- [ ] 冰箱年菜塞爆耗電：塞到幾成才傷、熱食進冰箱怎麼放（2026-12-21 核准補題；與冰箱冬天耗電文分工，本文只談年菜塞滿與冷流循環）
 
 ### 洗衣機
 - [x] 冬天厚被子洗不動？洗衣機公斤數挑錯的 3 個徵兆（2026-12-01 已發，slug: washing-machine-winter-blanket-capacity-signs）
@@ -67,6 +70,7 @@
 - [x] 洗衣機脫水震動大？陽台地面與水平調整 3 招（2026-12-12 已發，slug: washing-machine-spin-vibration-leveling-guide）
 - [x] 洗衣機陽台水電檢查：買之前先量這 4 個尺寸（2026-12-15 已發，slug: washing-machine-balcony-measure-before-buying-guide；與既有陽台水電安裝指南分工，本文只談買前量測）
 - [x] 滾筒洗衣機冬天門圈發霉：洗完這 3 個動作差很多（2026-12-19 已發，slug: front-load-washer-door-gasket-mold-winter-guide）
+- [ ] 洗衣機洗羽絨衣：水溫、洗劑與烘乾蓬鬆的順序（2026-12-21 核准補題；先對衣物標示與各品牌手冊，不寫通用保證）
 
 ### 智慧電視
 - [x] 冬天客廳換電視：尺寸與距離的 3 個速算（2026-12-02 已發，slug: tv-winter-living-room-size-quick-calc）
@@ -75,6 +79,7 @@
 - [x] 尾牙抽中家電怎麼辦：保固起算、發票名義與轉賣注意（2026-12-20 已發，slug: year-end-party-prize-appliance-warranty-invoice-guide；退稅與補助資格已查財政部稅務入口網、能源署作業要點、消保法第 25 條）
 - [x] 電視壁掛 vs 電視櫃：安裝費用與安全檢查（2026-12-13 已發，slug: tv-wall-mount-vs-tv-stand-cabinet-guide）
 - [x] 75 吋電視搬運實戰：電梯、樓梯、門寬 3 關（2026-12-16 已發，slug: tv-75-inch-delivery-elevator-stairs-door-guide；冰箱與洗衣隊列已全數發完，依輪流順序跳至電視取本題）
+- [ ] 電視看春節節目：全家一起看的距離與畫質設定（2026-12-21 核准補題；多人側邊座位視角＋節目畫質設定，與尺寸速算文分工）
 
 ## 配圖規範（2026-12-04 榮德拍板全站推廣）
 
