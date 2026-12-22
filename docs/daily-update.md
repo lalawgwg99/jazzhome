@@ -79,7 +79,7 @@
 - [x] 尾牙抽中家電怎麼辦：保固起算、發票名義與轉賣注意（2026-12-20 已發，slug: year-end-party-prize-appliance-warranty-invoice-guide；退稅與補助資格已查財政部稅務入口網、能源署作業要點、消保法第 25 條）
 - [x] 電視壁掛 vs 電視櫃：安裝費用與安全檢查（2026-12-13 已發，slug: tv-wall-mount-vs-tv-stand-cabinet-guide）
 - [x] 75 吋電視搬運實戰：電梯、樓梯、門寬 3 關（2026-12-16 已發，slug: tv-75-inch-delivery-elevator-stairs-door-guide；冰箱與洗衣隊列已全數發完，依輪流順序跳至電視取本題）
-- [ ] 電視看春節節目：全家一起看的距離與畫質設定（2026-12-21 核准補題；多人側邊座位視角＋節目畫質設定，與尺寸速算文分工）
+- [x] 電視看春節節目：全家一起看的距離與畫質設定（2026-12-23 已發，slug: tv-spring-festival-family-viewing-guide；多人側邊座位視角＋節目畫質設定，與尺寸速算文分工）
 
 ## 配圖規範（2026-12-04 榮德拍板全站推廣）
 
