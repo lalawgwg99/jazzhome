@@ -157,6 +157,12 @@ export function Footer() {
           >
             SlowFolio
           </a>
+          <a
+            href="https://arcana.yiwen64.com/?utm_source=home365&utm_medium=referral&utm_campaign=sister"
+            className="hover:text-[#111111] transition-colors"
+          >
+            免費塔羅占卜｜Arcana 秘錄
+          </a>
         </div>
       </div>
     </footer>
