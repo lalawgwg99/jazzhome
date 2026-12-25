@@ -5,7 +5,7 @@
  */
 
 export const SITE_VERIFICATION = {
-  lastVerifiedDate: "2026-12-25",
+  lastVerifiedDate: "2026-12-26",
   sourcesSummary: "經濟部能源署、財政部、各品牌官方保固頁",
 } as const;
 
