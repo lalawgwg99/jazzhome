@@ -4300,7 +4300,7 @@ export const articles: Article[] = [
     slug: "ac-install-dangerous-work-notification-2027",
     image: "/images/articles/ac-install-dangerous-work-notification-2027.webp",
     imageAlt: "安裝師傅穿安全帶在陽台檢查冷氣室外機，屋主在門邊指著上方鐵皮屋簷討論安裝位置的插畫",
-    title: "2027 年裝冷氣為什麼要多等幾天？上鐵皮屋頂、坐吊籠的案子要先通報",
+    title: "2027 年裝冷氣新規上路！3 種高風險施工須事前通報，並非所有安裝都受影響",
     description:
       "2027 年 1 月 1 日起，冷氣安裝只要碰到三種施工方式——上鐵皮、石綿、瓦這類一踩可能破的屋頂，坐吊籠在外牆裝室外機，或是沒地方站、用繩索垂降施工——業者開工前要先做風險評估、做好防護，再向勞動檢查機構通報。不是不能裝，是排程要多留幾天。陽台站著裝、站梯子、水泥屋頂這些常見案子不在通報清單裡，照常施工。買冷氣前先確認室外機放哪裡，就能判斷自己要不要等。",
     category: "air-conditioner",
