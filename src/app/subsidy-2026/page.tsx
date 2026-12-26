@@ -83,6 +83,10 @@ export default function Subsidy2026Page() {
       answer: `關鍵不在安裝日，在發票日期和舊機回收日期：兩者都要在 ${SCRAP_SUBSIDY.purchaseDeadline} 前。實務上舊機回收多半跟新機安裝同一天進行，安裝排不進年底、舊機就回收不了，補助那 $${formatTwd(SCRAP_SUBSIDY.amount)} 就領不到；貨物稅退稅不受影響，買後 ${TAX_REFUND.applyWindowMonths} 個月內申請即可。下單前先跟通路確認安裝與回收能不能排進 ${SCRAP_SUBSIDY.purchaseDeadline} 前，再決定要不要買。`,
     },
     {
+      question: "發票開公司統編，可以申請補助嗎？",
+      answer: `不行。補助對象是自然人、新機要安裝在表燈非營業用的住宅，作業要點明定發票上應無買受人營利事業統一編號，載有統編的發票不予補助。要報帳還是要領這 $${formatTwd(SCRAP_SUBSIDY.amount)}，下單前先決定、跟通路講好開票名義；貨物稅退稅規則不同，申請人與發票買受人一致即可。`,
+    },
+    {
       question: "買 2 級冷氣或冰箱可以領補助嗎？",
       answer: `補助只給能源效率 1 級的冷氣和冰箱；買 2 級只能申請貨物稅退稅。兩筆可以同時申請，但要分開送：補助向能源署專站，退稅向財政部稅務入口網。`,
     },
@@ -140,7 +144,7 @@ export default function Subsidy2026Page() {
             <div>
               <h3 className="text-lg font-bold text-[#111111]">一、發票日期要在 {SCRAP_SUBSIDY.purchaseDeadline} 前</h3>
               <p className="mt-2 text-base leading-[1.9] text-[#555555]">
-                認的是發票日期，不是下單日。年底預購、缺貨調貨的機種，出貨和開票常常拖過年底，下單前先問清楚發票能不能在 {SCRAP_SUBSIDY.purchaseDeadline} 前開出來；發票品名或備註要寫完整品牌和型號，冷氣含室內外機型號。
+                認的是發票日期，不是下單日。年底預購、缺貨調貨的機種，出貨和開票常常拖過年底，下單前先問清楚發票能不能在 {SCRAP_SUBSIDY.purchaseDeadline} 前開出來；發票品名或備註要寫完整品牌和型號，冷氣含室內外機型號。還有一個常被漏掉的：發票上不能有買受人營利事業統一編號，也就是不能開公司統編——補助對象是自然人、新機要裝在自家住宅，發票開了統編，這筆補助就申請不了。要報帳還是要領補助，下單前先想清楚、跟通路講好開票名義。
               </p>
             </div>
             <div>
@@ -191,7 +195,7 @@ export default function Subsidy2026Page() {
             <h2 className="font-serif text-[26px] text-[#111111]">要準備哪些文件</h2>
             <ul className="mt-5 space-y-3 text-base leading-[1.9] text-[#555555]">
               <li>
-                發票：品名或備註要寫完整品牌和型號（冷氣含室內外機型號），只寫「家電一批」會被退件。
+                發票：品名或備註要寫完整品牌和型號（冷氣含室內外機型號），只寫「家電一批」會被退件；發票上不能有買受人營利事業統一編號（不能開公司統編）。
               </li>
               <li>
                 回收聯單第三聯：舊機回收當場跟回收人員拿，自己留好。回收地址和日期要跟新機安裝一致。
