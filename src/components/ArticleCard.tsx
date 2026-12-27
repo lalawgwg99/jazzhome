@@ -20,7 +20,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
             width={1280}
             height={720}
             loading="lazy"
-            className="mb-4 aspect-[16/9] w-full object-cover"
+            className={`mb-4 aspect-[16/9] w-full ${article.imagePortrait ? "bg-[#FAF6EE] object-contain" : "object-cover"}`}
           />
         )}
         <p className="flex items-baseline gap-2.5 font-mono text-xs text-[#777777]">

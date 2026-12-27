@@ -235,7 +235,7 @@ export default function HomePage() {
                       alt={featured.imageAlt ?? featured.title}
                       width={1280}
                       height={720}
-                      className="mb-5 aspect-[16/9] w-full object-cover"
+                      className={`mb-5 aspect-[16/9] w-full ${featured.imagePortrait ? "bg-[#FAF6EE] object-contain" : "object-cover"}`}
                     />
                   )}
                   <p className="text-xs font-semibold tracking-[0.12em] text-[#8C6438]">
@@ -272,7 +272,7 @@ export default function HomePage() {
                           width={1280}
                           height={720}
                           loading="lazy"
-                          className="mb-3 aspect-[16/9] w-full object-cover"
+                          className={`mb-3 aspect-[16/9] w-full ${art.imagePortrait ? "bg-[#FAF6EE] object-contain" : "object-cover"}`}
                         />
                       )}
                       <span className="font-mono text-xs font-semibold text-[#8C6438]">

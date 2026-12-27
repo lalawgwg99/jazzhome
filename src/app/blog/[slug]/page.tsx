@@ -157,9 +157,13 @@ export default async function BlogPage({ params }: BlogPageProps) {
             <img
               src={article.image}
               alt={article.imageAlt ?? article.title}
-              width={1280}
-              height={720}
-              className="aspect-[16/9] w-full object-cover"
+              width={article.imagePortrait ? 1152 : 1280}
+              height={article.imagePortrait ? 1728 : 720}
+              className={
+                article.imagePortrait
+                  ? "mx-auto h-auto w-full max-w-[480px]"
+                  : "aspect-[16/9] w-full object-cover"
+              }
             />
           </figure>
         )}
