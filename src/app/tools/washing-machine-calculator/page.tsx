@@ -68,10 +68,10 @@ export default function WashingMachineCalculatorPage() {
             滾筒洗衣機 vs 直立洗衣機：優缺點完整比較 →
           </Link>
           <Link
-            href="/blog/washing-machine-capacity-guide"
+            href="/blog/washing-machine-winter-blanket-capacity-signs"
             className="text-[#8C6438] font-semibold hover:text-[#A67C52] hover:underline"
           >
-            洗衣機要買幾公斤？被單床包清洗容量對照表 →
+            厚被子洗不動？公斤數與行程容量對照 →
           </Link>
         </div>
         <ToolFooterNav currentSlug="washing-machine-calculator" />

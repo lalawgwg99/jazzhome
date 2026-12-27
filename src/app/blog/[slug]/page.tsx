@@ -25,6 +25,7 @@ import {
   getArticleBySlug,
 } from "@/lib/articles";
 import { getCategoryBySlug } from "@/lib/categories";
+import { parseInlineLinks } from "@/lib/inline-links";
 import { getToolBySlug } from "@/lib/tools";
 import {
   buildMetadata,
@@ -223,7 +224,19 @@ export default async function BlogPage({ params }: BlogPageProps) {
                     key={pIdx}
                     className="text-base leading-[1.85] text-[#333333]"
                   >
-                    {p}
+                    {parseInlineLinks(p).map((seg, segIdx) =>
+                      seg.type === "link" ? (
+                        <Link
+                          key={segIdx}
+                          href={seg.href}
+                          className="font-semibold text-[#8C6438] underline decoration-[#A67C52]/50 underline-offset-4 transition-colors hover:text-[#A67C52]"
+                        >
+                          {seg.text}
+                        </Link>
+                      ) : (
+                        <span key={segIdx}>{seg.text}</span>
+                      )
+                    )}
                   </p>
                 ))}
               </div>

@@ -68,7 +68,7 @@ export default function RefrigeratorCalculatorPage() {
             冰箱容量怎麼選？依家庭人數與生活習慣對照表 →
           </Link>
           <Link
-            href="/blog/refrigerator-door-types"
+            href="/blog/refrigerator-japanese-vs-french-door"
             className="text-[#8C6438] font-semibold hover:text-[#A67C52] hover:underline"
           >
             對開、多門、雙門優缺點全解析 →
