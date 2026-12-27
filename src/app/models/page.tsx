@@ -20,6 +20,7 @@ import { formatTwd } from "@/lib/site-data";
 import { JsonLd } from "@/components/JsonLd";
 import { buildBreadcrumbJsonLd, buildItemListJsonLd, buildMetadata } from "@/lib/seo";
 import { AffiliateDisclosure } from "@/components/AffiliateDisclosure";
+import { ModelsCategoryNav } from "@/components/models/ModelsCategoryNav";
 
 export const metadata = buildMetadata({
   title: "型號庫：78 台家電價格與往後幾年總花費",
@@ -95,6 +96,14 @@ export default function ModelsIndexPage() {
     ...AIR_PURIFIER_MODELS.map((m) => ({ name: `${m.brandName} ${m.series} ${m.model} 空氣清淨機`, path: `/models/${m.slug}` })),
     ...HEATER_MODELS.map((m) => ({ name: `${m.brandName} ${m.series} ${m.model} 電暖器`, path: `/models/${m.slug}` })),
   ]);
+  const categories = [
+    { id: "ac", label: "冷氣", count: AC_MODELS.length },
+    { id: "fridge", label: "冰箱", count: FRIDGE_MODELS.length },
+    { id: "washer", label: "洗衣機", count: WASHER_MODELS.length },
+    { id: "dehumidifier", label: "除濕機", count: DEHUMIDIFIER_MODELS.length },
+    { id: "air-purifier", label: "空氣清淨機", count: AIR_PURIFIER_MODELS.length },
+    { id: "heater", label: "電暖器", count: HEATER_MODELS.length },
+  ];
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: "首頁", path: "/" },
     { name: "型號庫", path: "/models" },
@@ -117,7 +126,9 @@ export default function ModelsIndexPage() {
         算出大小再回來挑。
       </p>
 
-      <h2 className="mt-14 text-[28px] font-bold text-[#111111]">冷氣 · 30 台</h2>
+      <ModelsCategoryNav categories={categories} />
+
+      <h2 id="ac" className="mt-14 scroll-mt-32 text-[28px] font-bold text-[#111111]">冷氣 · 30 台</h2>
       {acBrands.map((g) => (
         <section key={g.name} className="mt-8 border-t border-black/[0.08] pt-6">
           <h3 className="text-[22px] font-bold text-[#111111]">{g.name}</h3>
@@ -137,7 +148,7 @@ export default function ModelsIndexPage() {
         </section>
       ))}
 
-      <h2 className="mt-16 text-[28px] font-bold text-[#111111]">冰箱 · 12 台</h2>
+      <h2 id="fridge" className="mt-16 scroll-mt-32 text-[28px] font-bold text-[#111111]">冰箱 · 12 台</h2>
       {fridgeBrands.map((g) => (
         <section key={g.name} className="mt-8 border-t border-black/[0.08] pt-6">
           <h3 className="text-[22px] font-bold text-[#111111]">{g.name}</h3>
@@ -157,7 +168,7 @@ export default function ModelsIndexPage() {
         </section>
       ))}
 
-      <h2 className="mt-16 text-[28px] font-bold text-[#111111]">洗衣機 · 12 台</h2>
+      <h2 id="washer" className="mt-16 scroll-mt-32 text-[28px] font-bold text-[#111111]">洗衣機 · 12 台</h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#666666]">
         台灣洗衣機沒有 1–5 級能源分級，以省水標章與節能標章呈現；洗衣機不在政府補助與退稅範圍，價格為入手總價。
       </p>
@@ -180,7 +191,7 @@ export default function ModelsIndexPage() {
         </section>
       ))}
 
-      <h2 className="mt-16 text-[28px] font-bold text-[#111111]">除濕機 · 8 台</h2>
+      <h2 id="dehumidifier" className="mt-16 scroll-mt-32 text-[28px] font-bold text-[#111111]">除濕機 · 8 台</h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#666666]">
         除濕機沒有住宅家電汰舊換新 $3,000 補助（該補助只涵蓋 1 級冷氣與冰箱），只有 1–2 級新機可申請貨物稅退稅 $500–$1,200；2026 新制分級下，舊制 1 級可能只剩 3 級、退稅歸零，買前先看等級是新制還是舊制。
       </p>
@@ -203,7 +214,7 @@ export default function ModelsIndexPage() {
         </section>
       ))}
 
-      <h2 className="mt-16 text-[28px] font-bold text-[#111111]">空氣清淨機 · 8 台</h2>
+      <h2 id="air-purifier" className="mt-16 scroll-mt-32 text-[28px] font-bold text-[#111111]">空氣清淨機 · 8 台</h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#666666]">
         空氣清淨機不在住宅家電汰舊換新補助與貨物稅退稅範圍，價格為 5 年總持有成本（售價＋濾網年成本＋年電費）；濾網年成本查不到的機種只列售價並註明。台灣法定指標為 CASR（CNS 16098），CADR 為品牌標示值，兩者測試方法不同。
       </p>
@@ -230,7 +241,7 @@ export default function ModelsIndexPage() {
       ))}
 
 
-      <h2 className="mt-16 text-[28px] font-bold text-[#111111]">電暖器 · 8 台</h2>
+      <h2 id="heater" className="mt-16 scroll-mt-32 text-[28px] font-bold text-[#111111]">電暖器 · 8 台</h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#666666]">
         電暖器不在住宅家電汰舊換新補助與貨物稅退稅範圍，價格為 5 年總持有成本（售價＋冬季電費，最高瓦數開滿、每日 8 小時、冬季 90 天估算，恆溫降載實際較低）。台灣沒有官方每坪瓦數公式，本站假設 100–150W/坪；陶瓷、碳素、鹵素是暖人不是暖整間。
       </p>
