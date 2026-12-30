@@ -96,7 +96,7 @@ export function Footer() {
             </p>
           </div>
           <p className="mt-1 text-base text-[#555555]">
-            站上的算式、省電分數（CSPF，數字越高越省電）和補助金額，都是對照政府公告與官方規定寫的：
+            算式、省電分數（CSPF，數字越高越省電）和補助金額的出處：
           </p>
 
           <div className="mt-6 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -129,7 +129,7 @@ export function Footer() {
               HOME365 買家電，先算清楚
             </p>
             <p className="mt-0.5 text-xs text-[#666666]">
-              © {new Date().getFullYear()} Home365. 買家電之前，先把大小、電費和補助算清楚。
+              © {new Date().getFullYear()} Home365
             </p>
           </div>
         </div>

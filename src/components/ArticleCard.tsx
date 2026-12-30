@@ -23,8 +23,8 @@ export function ArticleCard({ article }: ArticleCardProps) {
             className={`mb-4 aspect-[16/9] w-full ${article.imagePortrait ? "bg-[#FAF6EE] object-contain" : "object-cover"}`}
           />
         )}
-        <p className="flex items-baseline gap-2.5 font-mono text-xs text-[#777777]">
-          <span className="font-semibold tracking-[0.12em] text-[#8C6438]">
+        <p className="flex items-baseline gap-2.5 font-mono text-xs text-[#666666]">
+          <span className="font-semibold text-[#8C6438]">
             {category?.name}
           </span>
           <span>·</span>
@@ -33,7 +33,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
           <span>{article.readingMinutes} 分鐘</span>
         </p>
 
-        <h3 className="mt-2 font-serif text-xl font-bold leading-snug text-[#111111] transition-colors group-hover:text-[#A67C52]">
+        <h3 className="mt-2 font-serif text-xl font-bold leading-snug text-[#111111] transition-colors group-hover:text-[#8C6438]">
           {article.title}
         </h3>
 
@@ -41,8 +41,8 @@ export function ArticleCard({ article }: ArticleCardProps) {
           {article.description}
         </p>
 
-        <p className="mt-2.5 text-base font-bold text-[#8C6438] transition-colors group-hover:text-[#A67C52]">
-          閱讀全文 ↗
+        <p className="mt-2.5 text-base font-bold text-[#8C6438] transition-colors group-hover:text-[#8C6438]">
+          閱讀全文
         </p>
       </Link>
     </article>

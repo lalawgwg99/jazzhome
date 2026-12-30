@@ -50,7 +50,7 @@ export function AcBrandSelector() {
     <div className="space-y-14">
       {/* Type decision + filters — open layout */}
       <div>
-        <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+        <span className="font-mono text-xs font-semibold text-[#8C6438]">
           先選型態
         </span>
         <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
@@ -83,7 +83,7 @@ export function AcBrandSelector() {
 
         {/* Tier Filter */}
         <div className="mt-6 border-t border-black/[0.08] pt-5">
-          <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+          <p className="font-mono text-xs font-semibold text-[#8C6438]">
             品牌分組（級距就是依價格和定位分的那幾組）
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -113,12 +113,12 @@ export function AcBrandSelector() {
       {/* Brands — rows, click to expand */}
       <div>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#777777]">
+          <p className="font-mono text-xs font-semibold text-[#666666]">
             符合條件的有 {filteredBrands.length} 個品牌
           </p>
-          <span className="text-sm text-[#777777]">點品牌那一列，看系列和優缺點</span>
+          <span className="text-sm text-[#666666]">點品牌那一列，看系列和優缺點</span>
         </div>
-        <p className="mt-1 text-sm text-[#777777]">
+        <p className="mt-1 text-sm text-[#666666]">
           參考價是各品牌常見機種的市場區間，不是單一型號報價；實際售價與安裝自費各通路不同，購買前先確認標準安裝包含項目。
         </p>
 
@@ -140,15 +140,15 @@ export function AcBrandSelector() {
                     className="flex min-h-[56px] w-full items-start justify-between gap-4 py-5 text-left transition-colors hover:bg-[#F3EFE9]/60"
                   >
                     <div className="min-w-0">
-                      <p className="font-mono text-xs font-semibold tracking-[0.14em] text-[#8C6438]">
+                      <p className="font-mono text-xs font-semibold text-[#8C6438]">
                         {brand.tierLabel}
-                        <span className="ml-3 font-sans font-medium tracking-normal text-[#777777]">
+                        <span className="ml-3 font-sans font-medium tracking-normal text-[#666666]">
                           {brand.currentGenTag} · {brand.origin}
                         </span>
                       </p>
                       <h3 className="mt-1 text-xl font-bold text-[#111111]">
                         {brand.chineseName}{" "}
-                        <span className="text-sm font-normal text-[#777777]">
+                        <span className="text-sm font-normal text-[#666666]">
                           ({brand.name})
                         </span>
                       </h3>
@@ -158,10 +158,10 @@ export function AcBrandSelector() {
                     </div>
 
                     <div className="shrink-0 text-right">
-                      <span className="block font-mono text-sm font-bold text-[#A67C52]">
+                      <span className="block font-mono text-sm font-bold text-[#8C6438]">
                         參考價 {brand.marketPriceRange}
                       </span>
-                      <span className="mt-0.5 block text-xs text-[#777777]">
+                      <span className="mt-0.5 block text-xs text-[#666666]">
                         全機 {brand.warranty.allParts}・壓縮機 {brand.warranty.compressor}
                       </span>
                       <span className="mt-1 block text-sm font-bold text-[#8C6438]">
@@ -185,7 +185,7 @@ export function AcBrandSelector() {
                               : "只有窗型"}
                           </span>
                         </p>
-                        <span className="font-mono text-sm text-[#777777]">
+                        <span className="font-mono text-sm text-[#666666]">
                           {brand.cspfRating}
                         </span>
                       </div>
@@ -202,7 +202,7 @@ export function AcBrandSelector() {
 
                       {/* Split series — rows */}
                       <div>
-                        <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+                        <p className="font-mono text-xs font-semibold text-[#8C6438]">
                           分離式主要系列
                         </p>
                         <div className="mt-2 divide-y divide-black/[0.08]">
@@ -226,7 +226,7 @@ export function AcBrandSelector() {
                       {/* Window series — rows */}
                       {brand.windowSeries && (
                         <div>
-                          <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+                          <p className="font-mono text-xs font-semibold text-[#8C6438]">
                             窗型主要系列
                           </p>
                           <div className="mt-2 divide-y divide-black/[0.08]">
@@ -273,9 +273,9 @@ export function AcBrandSelector() {
                       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.08] pt-5">
                         <Link
                           href="/tools/ac-calculator"
-                          className="inline-flex min-h-[44px] items-center font-bold text-[#111111] transition-colors hover:text-[#A67C52]"
+                          className="inline-flex min-h-[44px] items-center font-bold text-[#111111] transition-colors hover:text-[#8C6438]"
                         >
-                          算我家要買多大台、能領多少補助 →
+                          算我家要買多大台、能領多少補助
                         </Link>
                       </div>
                     </div>
@@ -289,7 +289,7 @@ export function AcBrandSelector() {
 
       {/* Split vs Window comparison */}
       <div className="border-t border-black/[0.08] pt-10">
-        <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+        <span className="font-mono text-xs font-semibold text-[#8C6438]">
           慢慢看這裡
         </span>
         <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
@@ -304,7 +304,7 @@ export function AcBrandSelector() {
           <thead>
             <tr className="border-b border-black/[0.12] font-bold text-[#111111]">
               <th className="py-3 pr-4 whitespace-nowrap">比較項目</th>
-              <th className="py-3 pr-4 text-[#A67C52]">分離式（一台室外機配一台或多台室內機）</th>
+              <th className="py-3 pr-4 text-[#8C6438]">分離式（一台室外機配一台或多台室內機）</th>
               <th className="py-3 text-[#111111]">窗型（變頻會自己調強弱、比較省電；定頻是開開停停）</th>
             </tr>
           </thead>
@@ -327,7 +327,7 @@ export function AcBrandSelector() {
             <div key={row.item} className="py-4">
               <p className="text-base font-bold text-[#111111]">{row.item}</p>
               <p className="mt-2 text-sm leading-relaxed text-[#444444]">
-                <span className="font-bold text-[#A67C52]">分離式：</span>
+                <span className="font-bold text-[#8C6438]">分離式：</span>
                 {row.split}
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-[#444444]">

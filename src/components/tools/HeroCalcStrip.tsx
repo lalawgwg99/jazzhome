@@ -17,9 +17,6 @@ export function HeroCalcStrip() {
   return (
     <div className="order-2 border-t border-black/[0.08] bg-[#FDFCF9] lg:order-none">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-3 px-4 py-4 sm:gap-x-6 sm:py-5 sm:px-6">
-        <p className="text-xs font-semibold text-[#666666]">
-          即時試算
-        </p>
         <p className="text-base font-bold text-[#111111]">你的房間幾坪？</p>
 
         <div className="flex flex-wrap gap-1.5 sm:gap-2">

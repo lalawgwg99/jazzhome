@@ -73,7 +73,7 @@ export function HeaterCalculator() {
           <div>
             <div className="flex items-end justify-between gap-2">
               <div>
-                <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+                <span className="font-mono text-xs font-semibold text-[#8C6438]">
                   步驟 01
                 </span>
                 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
@@ -118,7 +118,7 @@ export function HeaterCalculator() {
 
           {/* Step 02: 情境 */}
           <div className="mt-10 border-t border-black/[0.08] pt-8">
-            <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+            <span className="font-mono text-xs font-semibold text-[#8C6438]">
               步驟 02
             </span>
             <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
@@ -153,7 +153,7 @@ export function HeaterCalculator() {
 
           {/* 算式與安全 */}
           <div className="mt-10 border-t border-black/[0.08] pt-8">
-            <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+            <span className="font-mono text-xs font-semibold text-[#8C6438]">
               算式公開
             </span>
             <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">

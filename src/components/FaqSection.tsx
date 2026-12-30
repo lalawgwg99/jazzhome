@@ -6,15 +6,9 @@ export function FaqSection() {
   return (
     <section className="border-b border-black/[0.08] bg-white py-14 sm:py-16" aria-labelledby="faq-heading">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
-        <p className="text-xs font-semibold text-[#666666]">
-          常見問答
-        </p>
-        <h2 id="faq-heading" className="mt-3 font-serif text-[26px] font-bold text-[#111111] sm:text-[32px]">
+        <h2 id="faq-heading" className=" font-serif text-[26px] font-bold text-[#111111] sm:text-[32px]">
           買之前最常問的 5 題
         </h2>
-        <p className="mt-2 text-base leading-[1.8] text-[#555555]">
-          精選 5 題最常卡關的規格與施工問題，細節直接進入對應工具頁試算
-        </p>
 
         <div className="mt-8 border-t border-black/[0.08]">
           {faqs.map((item) => (
@@ -39,7 +33,7 @@ export function FaqSection() {
         </div>
 
         <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-base text-[#555555]">
-          <span>想算洗衣機洗脫烘或看更多工具？</span>
+          <span>更多工具：</span>
           <Link
             href="/tools/washing-machine-calculator"
             className="inline-flex min-h-[44px] items-center font-semibold text-[#8C6438] hover:underline"

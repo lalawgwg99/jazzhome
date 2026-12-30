@@ -51,7 +51,7 @@ export function PriceHistory({ slug, currentPrice }: { slug: string; currentPric
 
   return (
     <section className="mt-12 border-t border-black/[0.08] pt-8">
-      <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+      <p className="font-mono text-xs font-semibold text-[#8C6438]">
         價格歷史 · 每日查價累積
       </p>
       <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
@@ -94,7 +94,7 @@ export function PriceHistory({ slug, currentPrice }: { slug: string; currentPric
               />
             ))}
           </svg>
-          <div className="mt-1 flex items-baseline justify-between font-mono text-xs text-[#777777]">
+          <div className="mt-1 flex items-baseline justify-between font-mono text-xs text-[#666666]">
             <span>{first.date} · NT$ {formatTwd(first.price)}</span>
             <span>{last.date} · NT$ {formatTwd(last.price)}</span>
           </div>

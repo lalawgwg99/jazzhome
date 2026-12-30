@@ -65,7 +65,7 @@ export function HomeBrandShowcase() {
                 </span>
               </div>
 
-              <p className="mt-2 font-mono text-sm font-semibold text-[#A67C52]">
+              <p className="mt-2 font-mono text-sm font-semibold text-[#8C6438]">
                 {b.splitSeries[0]?.name || b.currentGenTag}
               </p>
 
@@ -75,7 +75,7 @@ export function HomeBrandShowcase() {
             </div>
 
             <div className="mt-4 border-t border-black/[0.05] pt-3">
-              <p className="text-sm text-[#777777]">
+              <p className="text-sm text-[#666666]">
                 <span className="font-semibold text-[#111111]">推薦場景：</span>
                 {b.bestFor}
               </p>
@@ -87,10 +87,10 @@ export function HomeBrandShowcase() {
       <div className="mt-5 flex justify-end">
         <Link
           href="/tools/ac-brand-matrix"
-          className="skm-btn inline-flex items-center gap-1.5 rounded-md bg-white px-4 py-2.5 text-sm font-bold text-[#111111] border border-black/[0.1] hover:border-[#A67C52]/60 hover:text-[#A67C52]"
+          className="skm-btn inline-flex items-center gap-1.5 rounded-md bg-white px-4 py-2.5 text-sm font-bold text-[#111111] border border-black/[0.1] hover:border-[#A67C52]/60 hover:text-[#8C6438]"
         >
           <span>查看 10 大品牌完整規格、保固與價位對照</span>
-          <span>→</span>
+          
         </Link>
       </div>
     </div>

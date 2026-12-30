@@ -23,7 +23,7 @@ export function FridgeRecommendations({ liters }: { liters: number }) {
   const picks = recommendFridgeModels(liters);
   return (
     <section className="border-t border-black/[0.08] pt-8">
-      <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+      <p className="font-mono text-xs font-semibold text-[#8C6438]">
         算完下一步 · 符合規格的型號
       </p>
       <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
@@ -34,7 +34,7 @@ export function FridgeRecommendations({ liters }: { liters: number }) {
             : `${liters}L 規格，符合的有 ${picks.length} 台（先過規格，再看價格）`}
       </h2>
       <Link href="/models" className="mt-1 inline-block text-sm font-semibold text-[#8C6438] underline">
-        看全部型號庫 →
+        看全部型號庫
       </Link>
 
       {picks.length === 0 ? (
@@ -48,7 +48,7 @@ export function FridgeRecommendations({ liters }: { liters: number }) {
             return (
               <div key={m.slug} className="py-6">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="font-mono text-xs font-semibold tracking-[0.14em] text-[#8C6438]">
+                  <span className="font-mono text-xs font-semibold text-[#8C6438]">
                     {MODEL_TIER_LABEL[tier]}帶
                   </span>
                   <h3 className="text-xl font-bold text-[#111111]">
@@ -91,7 +91,7 @@ export function FridgeRecommendations({ liters }: { liters: number }) {
                     href={`/models/${m.slug}`}
                     className="inline-flex min-h-[44px] items-center text-base font-semibold text-[#8C6438] underline"
                   >
-                    總持有成本試算 →
+                    總持有成本試算
                   </Link>
                 </div>
               </div>
@@ -100,7 +100,7 @@ export function FridgeRecommendations({ liters }: { liters: number }) {
         </div>
       )}
       <AffiliateDisclosure className="mt-2" />
-      <p className="mt-1 text-xs leading-relaxed text-[#8E8E93]">
+      <p className="mt-1 text-xs leading-relaxed text-[#666666]">
         怎麼挑的：容量不夠的先排除；同樣大小裡，扣掉補助退稅後入手最便宜的排前面（1 級優先）。售價是查價那天的價格，各通路不同，實際以購買通路報價為準；補助退稅要符合規定，不保證領得到。
       </p>
     </section>
@@ -111,7 +111,7 @@ export function WasherRecommendations({ kg }: { kg: number }) {
   const picks = recommendWasherModels(kg);
   return (
     <section className="border-t border-black/[0.08] pt-8">
-      <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+      <p className="font-mono text-xs font-semibold text-[#8C6438]">
         算完下一步 · 符合規格的型號
       </p>
       <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
@@ -122,7 +122,7 @@ export function WasherRecommendations({ kg }: { kg: number }) {
             : `${kg}kg 規格，符合的有 ${picks.length} 台（先過規格，再看價格）`}
       </h2>
       <Link href="/models" className="mt-1 inline-block text-sm font-semibold text-[#8C6438] underline">
-        看全部型號庫 →
+        看全部型號庫
       </Link>
 
       {picks.length === 0 ? (
@@ -136,7 +136,7 @@ export function WasherRecommendations({ kg }: { kg: number }) {
             return (
               <div key={m.slug} className="py-6">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="font-mono text-xs font-semibold tracking-[0.14em] text-[#8C6438]">
+                  <span className="font-mono text-xs font-semibold text-[#8C6438]">
                     {MODEL_TIER_LABEL[tier]}帶
                   </span>
                   <h3 className="text-xl font-bold text-[#111111]">
@@ -178,7 +178,7 @@ export function WasherRecommendations({ kg }: { kg: number }) {
                     href={`/models/${m.slug}`}
                     className="inline-flex min-h-[44px] items-center text-base font-semibold text-[#8C6438] underline"
                   >
-                    總持有成本試算 →
+                    總持有成本試算
                   </Link>
                 </div>
               </div>
@@ -187,7 +187,7 @@ export function WasherRecommendations({ kg }: { kg: number }) {
         </div>
       )}
       <AffiliateDisclosure className="mt-2" />
-      <p className="mt-1 text-xs leading-relaxed text-[#8E8E93]">
+      <p className="mt-1 text-xs leading-relaxed text-[#666666]">
         怎麼挑的：公斤數不夠的先排除；同樣大小裡入手總價最低的排前面。洗衣機沒有補助也沒有退稅，售價是查價那天的價格，各通路不同，實際以購買通路報價為準。
       </p>
     </section>
@@ -198,7 +198,7 @@ export function DehumidifierRecommendations({ liters }: { liters: number }) {
   const picks = recommendDehumidifierModels(liters);
   return (
     <section className="border-t border-black/[0.08] pt-8">
-      <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+      <p className="font-mono text-xs font-semibold text-[#8C6438]">
         算完下一步 · 符合規格的型號
       </p>
       <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
@@ -207,7 +207,7 @@ export function DehumidifierRecommendations({ liters }: { liters: number }) {
           : `${liters}L/日 規格，符合的有 ${picks.length} 台（先過規格，再看價格）`}
       </h2>
       <Link href="/models" className="mt-1 inline-block text-sm font-semibold text-[#8C6438] underline">
-        看全部型號庫 →
+        看全部型號庫
       </Link>
 
       {picks.length === 0 ? (
@@ -221,7 +221,7 @@ export function DehumidifierRecommendations({ liters }: { liters: number }) {
             return (
               <div key={m.slug} className="py-6">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="font-mono text-xs font-semibold tracking-[0.14em] text-[#8C6438]">
+                  <span className="font-mono text-xs font-semibold text-[#8C6438]">
                     {MODEL_TIER_LABEL[m.tier]}帶
                   </span>
                   <h3 className="text-xl font-bold text-[#111111]">
@@ -262,7 +262,7 @@ export function DehumidifierRecommendations({ liters }: { liters: number }) {
                     href={`/models/${m.slug}`}
                     className="inline-flex min-h-[44px] items-center text-base font-semibold text-[#8C6438] underline"
                   >
-                    總持有成本試算 →
+                    總持有成本試算
                   </Link>
                 </div>
               </div>
@@ -271,7 +271,7 @@ export function DehumidifierRecommendations({ liters }: { liters: number }) {
         </div>
       )}
       <AffiliateDisclosure className="mt-2" />
-      <p className="mt-1 text-xs leading-relaxed text-[#8E8E93]">
+      <p className="mt-1 text-xs leading-relaxed text-[#666666]">
         怎麼挑的：容量不夠的先排除；同樣大小裡新制 1 級優先，再比扣掉退稅後的入手價。除濕機沒有汰舊換新 $3,000 補助，售價是查價那天的價格，各通路不同，實際以購買通路報價為準；退稅要符合規定，不保證領得到。
       </p>
     </section>
@@ -282,7 +282,7 @@ export function AirPurifierRecommendations({ cadrLow, cadrHigh }: { cadrLow: num
   const picks = recommendAirPurifierModels(cadrLow);
   return (
     <section className="border-t border-black/[0.08] pt-8">
-      <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+      <p className="font-mono text-xs font-semibold text-[#8C6438]">
         算完下一步 · 符合規格的型號
       </p>
       <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
@@ -291,7 +291,7 @@ export function AirPurifierRecommendations({ cadrLow, cadrHigh }: { cadrLow: num
           : `CADR ${cadrLow}–${cadrHigh} m³/h 規格，符合的有 ${picks.length} 台（先過規格，再看 5 年總成本）`}
       </h2>
       <Link href="/models" className="mt-1 inline-block text-sm font-semibold text-[#8C6438] underline">
-        看全部型號庫 →
+        看全部型號庫
       </Link>
 
       {picks.length === 0 ? (
@@ -306,7 +306,7 @@ export function AirPurifierRecommendations({ cadrLow, cadrHigh }: { cadrLow: num
             return (
               <div key={m.slug} className="py-6">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="font-mono text-xs font-semibold tracking-[0.14em] text-[#8C6438]">
+                  <span className="font-mono text-xs font-semibold text-[#8C6438]">
                     {MODEL_TIER_LABEL[m.tier]}帶
                   </span>
                   <h3 className="text-xl font-bold text-[#111111]">
@@ -348,7 +348,7 @@ export function AirPurifierRecommendations({ cadrLow, cadrHigh }: { cadrLow: num
                     href={`/models/${m.slug}`}
                     className="inline-flex min-h-[44px] items-center text-base font-semibold text-[#8C6438] underline"
                   >
-                    總持有成本試算 →
+                    總持有成本試算
                   </Link>
                 </div>
               </div>
@@ -357,7 +357,7 @@ export function AirPurifierRecommendations({ cadrLow, cadrHigh }: { cadrLow: num
         </div>
       )}
       <AffiliateDisclosure className="mt-2" />
-      <p className="mt-1 text-xs leading-relaxed text-[#8E8E93]">
+      <p className="mt-1 text-xs leading-relaxed text-[#666666]">
         怎麼挑的：強度（CADR）不夠的先排除；同樣大小裡，用 5 年總花費低的排前面（濾網成本查不到的排後面）。空氣清淨機沒有補助也沒有退稅，售價是查價那天的價格，各通路不同，實際以購買通路報價為準。
       </p>
     </section>
@@ -378,7 +378,7 @@ export function HeaterRecommendations({
     scenario === "room" ? "暖整間" : scenario === "person" ? "暖人就好" : "浴室用";
   return (
     <section className="border-t border-black/[0.08] pt-8">
-      <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+      <p className="font-mono text-xs font-semibold text-[#8C6438]">
         算完下一步 · 符合規格的型號
       </p>
       <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
@@ -387,7 +387,7 @@ export function HeaterRecommendations({
           : `${scenarioLabel}，符合的有 ${picks.length} 台（先過類型與瓦數，再看 5 年總成本）`}
       </h2>
       <Link href="/models" className="mt-1 inline-block text-sm font-semibold text-[#8C6438] underline">
-        看全部型號庫 →
+        看全部型號庫
       </Link>
 
       {picks.length === 0 ? (
@@ -401,7 +401,7 @@ export function HeaterRecommendations({
             return (
               <div key={m.slug} className="py-6">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="font-mono text-xs font-semibold tracking-[0.14em] text-[#8C6438]">
+                  <span className="font-mono text-xs font-semibold text-[#8C6438]">
                     {MODEL_TIER_LABEL[m.tier]}帶
                   </span>
                   <h3 className="text-xl font-bold text-[#111111]">
@@ -442,7 +442,7 @@ export function HeaterRecommendations({
                     href={`/models/${m.slug}`}
                     className="inline-flex min-h-[44px] items-center text-base font-semibold text-[#8C6438] underline"
                   >
-                    總持有成本試算 →
+                    總持有成本試算
                   </Link>
                 </div>
               </div>
@@ -451,7 +451,7 @@ export function HeaterRecommendations({
         </div>
       )}
       <AffiliateDisclosure className="mt-2" />
-      <p className="mt-1 text-xs leading-relaxed text-[#8E8E93]">
+      <p className="mt-1 text-xs leading-relaxed text-[#666666]">
         怎麼挑的：先依情境過類型（暖整間優先葉片／對流、暖人挑陶瓷／鹵素／碳素、浴室只挑有防水等級標示的），瓦數不夠的排除，再用 5 年總花費低的排前面。電暖器沒有補助也沒有退稅，售價是查價那天的價格，各通路不同，實際以購買通路報價為準。
       </p>
     </section>

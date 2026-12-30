@@ -58,7 +58,7 @@ export function TvDistanceDiagram() {
           沙發
         </text>
       </svg>
-      <figcaption className="mt-2 text-sm leading-[1.7] text-[#777777]">
+      <figcaption className="mt-2 text-sm leading-[1.7] text-[#666666]">
         距離量的是眼睛到電視螢幕的直線距離；視角 30° 是日常舒適、40° 是沉浸感上限。
       </figcaption>
     </figure>
@@ -134,7 +134,7 @@ export function AcInstallDiagram() {
           鐵架（鍍鋅／不鏽鋼）
         </text>
       </svg>
-      <figcaption className="mt-2 text-sm leading-[1.7] text-[#777777]">
+      <figcaption className="mt-2 text-sm leading-[1.7] text-[#666666]">
         標準安裝示意：銅管含 5 米、排水管要保持斜度自然排水；超出標準的長度、架子與洗洞才另外計價。
       </figcaption>
     </figure>
@@ -195,7 +195,7 @@ export function AcHeatDiagram() {
           熱源越多，要買的噸數越大（加成上限 +40%）
         </text>
       </svg>
-      <figcaption className="mt-2 text-sm leading-[1.7] text-[#777777]">
+      <figcaption className="mt-2 text-sm leading-[1.7] text-[#666666]">
         頂樓與西曬各 +20%、挑高與開放連通各 +15%，多項同時成立時加成合計上限 +40%。
       </figcaption>
     </figure>
@@ -253,7 +253,7 @@ export function FridgeDoorDiagram() {
           客廳／玄關
         </text>
       </svg>
-      <figcaption className="mt-2 text-sm leading-[1.7] text-[#777777]">
+      <figcaption className="mt-2 text-sm leading-[1.7] text-[#666666]">
         量寬度時把門洞、電梯與走道轉彎一起量；冰箱寬度加上兩側各 1–2 公分散熱間隙，才是真正需要的空間。
       </figcaption>
     </figure>
@@ -292,7 +292,7 @@ export function WasherCapacityDiagram() {
           );
         })}
       </svg>
-      <figcaption className="mt-2 text-sm leading-[1.7] text-[#777777]">
+      <figcaption className="mt-2 text-sm leading-[1.7] text-[#666666]">
         公斤數看的是最重的那一洗：冬天厚被塞不進去，日常衣服再少也沒用；烘乾量約只有洗衣量的 6 成。
       </figcaption>
     </figure>

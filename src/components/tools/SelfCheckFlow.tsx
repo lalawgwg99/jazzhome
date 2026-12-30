@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { CheckIcon, SelfCheck } from "@/lib/self-checks";
 
 // 家電故障自我檢測共用流程引擎（2026-12-30 由冷氣樣品重構）
-// 安全先問 → 基本資料 → 自己能查步驟 → 綠黃紅 → 一頁摘要 → 修還是換
+// 安全先問 基本資料 自己能查步驟 綠黃紅 一頁摘要 修還是換
 // 不登入、不存伺服器，摘要在本機產生。
 
 type Stage = "safety" | "basic" | "steps" | "result";
@@ -27,7 +27,7 @@ function StepIcon({ kind }: { kind: CheckIcon }) {
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
     viewBox: "0 0 64 64",
-    className: "h-16 w-16 shrink-0 text-[#A67C52]",
+    className: "h-16 w-16 shrink-0 text-[#8C6438]",
     "aria-hidden": true,
   };
   switch (kind) {
@@ -256,7 +256,7 @@ export function SelfCheckFlow({ check }: { check: SelfCheck }) {
     <div ref={topRef} className="scroll-mt-24">
       {stage === "safety" && (
         <section aria-label="安全先問">
-          <p className="text-sm font-bold tracking-wide text-[#A67C52]">第 1 步，先確認安全</p>
+          <p className="text-sm font-bold tracking-wide text-[#8C6438]">第 1 步，先確認安全</p>
           <h2 className="mt-1 font-serif text-[26px] font-bold leading-tight text-[#111111]">
             有沒有這些狀況？
           </h2>
@@ -287,7 +287,7 @@ export function SelfCheckFlow({ check }: { check: SelfCheck }) {
               <BigButton dark onClick={() => setStage("basic")}>都沒有，繼續檢測</BigButton>
             )}
           </div>
-          <p className="mt-3 text-sm text-[#777777]">
+          <p className="mt-3 text-sm text-[#666666]">
             依據：品牌官方使用說明書的異常處置（停機斷電、聯絡服務站）。
           </p>
         </section>
@@ -295,7 +295,7 @@ export function SelfCheckFlow({ check }: { check: SelfCheck }) {
 
       {stage === "basic" && (
         <section aria-label="基本資料">
-          <p className="text-sm font-bold tracking-wide text-[#A67C52]">第 2 步，你的{check.applianceLabel}</p>
+          <p className="text-sm font-bold tracking-wide text-[#8C6438]">第 2 步，你的{check.applianceLabel}</p>
           <h2 className="mt-1 font-serif text-[26px] font-bold leading-tight text-[#111111]">
             品牌、用了幾年、還在保固嗎？
           </h2>
@@ -374,7 +374,7 @@ export function SelfCheckFlow({ check }: { check: SelfCheck }) {
 
       {stage === "steps" && (
         <section aria-label="自己能查的步驟">
-          <p className="text-sm font-bold tracking-wide text-[#A67C52]">
+          <p className="text-sm font-bold tracking-wide text-[#8C6438]">
             第 3 步，自己能查的（{stepIndex + 1}／{steps.length}）
           </p>
           <div className="mt-3 flex items-start gap-4">
@@ -391,7 +391,7 @@ export function SelfCheckFlow({ check }: { check: SelfCheck }) {
             {step.badLabel && <BigButton onClick={() => answerStep("bad")}>{step.badLabel}</BigButton>}
             <BigButton onClick={() => answerStep("unknown")}>{step.unknownLabel}</BigButton>
           </div>
-          <p className="mt-3 text-sm text-[#777777]">
+          <p className="mt-3 text-sm text-[#666666]">
             來源：
             <a href={step.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#8C6438] underline">
               {step.sourceLabel}
@@ -449,7 +449,7 @@ export function SelfCheckFlow({ check }: { check: SelfCheck }) {
 
           {summaryBlock}
           {repairLink}
-          <p className="mt-4 text-sm leading-relaxed text-[#777777]">
+          <p className="mt-4 text-sm leading-relaxed text-[#666666]">
             這是「叫師傅之前先自己查」的分流工具，不能遠端確診壞哪個零件；
             步驟依據品牌官方說明書與 FAQ（2026-12-30 查證），你的機型以隨附說明書為準。
           </p>

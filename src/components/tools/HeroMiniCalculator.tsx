@@ -54,8 +54,8 @@ export function HeroMiniCalculator() {
 
   return (
     <div>
-      <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
-        ✦ 即時試算
+      <p className="font-mono text-xs font-semibold text-[#8C6438]">
+        即時試算
       </p>
 
       {/* Tabs */}
@@ -73,7 +73,7 @@ export function HeroMiniCalculator() {
           {/* Ping selection */}
           <div className="flex items-baseline justify-between">
             <span className="text-base font-semibold text-[#111111]">空間實坪數</span>
-            <span className="font-mono text-base font-bold text-[#A67C52]">{pings} 坪</span>
+            <span className="font-mono text-base font-bold text-[#8C6438]">{pings} 坪</span>
           </div>
           <div className="mt-2.5 flex gap-2">
             {[3.5, 5, 7, 10, 14].map((p) => (
@@ -98,7 +98,7 @@ export function HeroMiniCalculator() {
                 className="h-5 w-5 shrink-0 accent-[#A67C52]"
               />
               <span>西曬 / 落地窗</span>
-              <span className="ml-auto font-mono text-sm text-[#A67C52]">+20%</span>
+              <span className="ml-auto font-mono text-sm text-[#8C6438]">+20%</span>
             </label>
             <label className="flex min-h-[52px] cursor-pointer items-center gap-3 border-b border-black/[0.06] text-base text-[#333333]">
               <input
@@ -108,7 +108,7 @@ export function HeroMiniCalculator() {
                 className="h-5 w-5 shrink-0 accent-[#A67C52]"
               />
               <span>頂樓 / 挑高</span>
-              <span className="ml-auto font-mono text-sm text-[#A67C52]">+20%</span>
+              <span className="ml-auto font-mono text-sm text-[#8C6438]">+20%</span>
             </label>
           </div>
 
@@ -116,7 +116,7 @@ export function HeroMiniCalculator() {
           <div className="-mx-4 mt-6 bg-[#111111] px-4 py-6 text-white sm:-mx-6 sm:px-6 lg:mx-0 lg:px-6">
             <div className="flex items-end justify-between gap-4">
               <div>
-                <p className="font-mono text-xs tracking-[0.18em] text-[#A67C52]">建議冷房能力</p>
+                <p className="font-mono text-xs text-[#8C6438]">建議冷房能力</p>
                 <p className="mt-1 font-mono text-[40px] font-bold leading-none tracking-tight">
                   {acKw} <span className="text-base font-normal text-stone-300">kW</span>
                 </p>
@@ -129,7 +129,7 @@ export function HeroMiniCalculator() {
               </div>
             </div>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-1 border-t border-white/10 pt-3 text-base">
-              <span className="text-[#D4AF37]">✦ 2026 節能補助</span>
+              <span className="text-[#D4AF37]">2026 節能補助</span>
               <span className="font-mono font-bold text-[#D4AF37]">
                 最高可申請 NT$ {acSubsidy.toLocaleString()}（須舊機回收）
               </span>
@@ -138,10 +138,10 @@ export function HeroMiniCalculator() {
 
           <Link
             href="/tools/ac-calculator"
-            className="skm-btn mt-4 flex min-h-[48px] w-full items-center justify-center gap-1.5 bg-[#F3EFE9] text-base font-semibold text-[#111111] hover:text-[#A67C52]"
+            className="skm-btn mt-4 flex min-h-[48px] w-full items-center justify-center gap-1.5 bg-[#F3EFE9] text-base font-semibold text-[#111111] hover:text-[#8C6438]"
           >
             <span>展開長寬精準換算與電費分析</span>
-            <span className="font-mono">→</span>
+            
           </Link>
         </div>
       ) : (
@@ -149,7 +149,7 @@ export function HeroMiniCalculator() {
           {/* Fridge people selection */}
           <div className="flex items-baseline justify-between">
             <span className="text-base font-semibold text-[#111111]">家庭同住人數</span>
-            <span className="font-mono text-base font-bold text-[#A67C52]">{persons} 人</span>
+            <span className="font-mono text-base font-bold text-[#8C6438]">{persons} 人</span>
           </div>
           <div className="mt-2.5 flex gap-2">
             {[1, 2, 3, 4, 5].map((p) => (
@@ -174,7 +174,7 @@ export function HeroMiniCalculator() {
                 className="h-5 w-5 shrink-0 accent-[#A67C52]"
               />
               <span>好市多 Costco 採購習慣（大冷凍室）</span>
-              <span className="ml-auto font-mono text-sm text-[#A67C52]">+140L</span>
+              <span className="ml-auto font-mono text-sm text-[#8C6438]">+140L</span>
             </label>
           </div>
 
@@ -182,7 +182,7 @@ export function HeroMiniCalculator() {
           <div className="-mx-4 mt-6 bg-[#111111] px-4 py-6 text-white sm:-mx-6 sm:px-6 lg:mx-0 lg:px-6">
             <div className="flex items-end justify-between gap-4">
               <div>
-                <p className="font-mono text-xs tracking-[0.18em] text-[#A67C52]">建議冰箱容量</p>
+                <p className="font-mono text-xs text-[#8C6438]">建議冰箱容量</p>
                 <p className="mt-1 font-mono text-[40px] font-bold leading-none tracking-tight">
                   {fridgeLiters} <span className="text-base font-normal text-stone-300">L（公升）</span>
                 </p>
@@ -195,7 +195,7 @@ export function HeroMiniCalculator() {
               </div>
             </div>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-1 border-t border-white/10 pt-3 text-base">
-              <span className="text-[#D4AF37]">✦ 2026 貨物稅減徵退稅</span>
+              <span className="text-[#D4AF37]">2026 貨物稅減徵退稅</span>
               <span className="font-mono font-bold text-[#D4AF37]">
                 可退 NT$ {fridgeTaxRefund.toLocaleString()}
               </span>
@@ -204,10 +204,10 @@ export function HeroMiniCalculator() {
 
           <Link
             href="/tools/refrigerator-calculator"
-            className="skm-btn mt-4 flex min-h-[48px] w-full items-center justify-center gap-1.5 bg-[#F3EFE9] text-base font-semibold text-[#111111] hover:text-[#A67C52]"
+            className="skm-btn mt-4 flex min-h-[48px] w-full items-center justify-center gap-1.5 bg-[#F3EFE9] text-base font-semibold text-[#111111] hover:text-[#8C6438]"
           >
             <span>展開廚房門寬與搬運動線注意事項報告</span>
-            <span className="font-mono">→</span>
+            
           </Link>
         </div>
       )}

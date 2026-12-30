@@ -25,7 +25,7 @@ const APPLIANCES: Appliance[] = [
     lifeMax: 12,
     subsidyNote: "買 1 級能效的新機，可能有汰舊換新補助和退稅可以領。先扣掉再比，比較接近你真的要花的錢。",
     subsidyHref: "/tools/ac-calculator",
-    subsidyLabel: "算冷氣補助能領多少 →",
+    subsidyLabel: "算冷氣補助能領多少",
   },
   {
     id: "fridge",
@@ -34,7 +34,7 @@ const APPLIANCES: Appliance[] = [
     lifeMax: 15,
     subsidyNote: "買 1 級能效的新機，可能有汰舊換新補助和退稅可以領。先扣掉再比，比較接近你真的要花的錢。",
     subsidyHref: "/tools/refrigerator-calculator",
-    subsidyLabel: "算冰箱要買多大、能領多少 →",
+    subsidyLabel: "算冰箱要買多大、能領多少",
   },
   { id: "washer", name: "洗衣機", lifeMin: 8, lifeMax: 10 },
   { id: "tv", name: "電視", lifeMin: 7, lifeMax: 10 },
@@ -45,7 +45,7 @@ const APPLIANCES: Appliance[] = [
     lifeMax: 8,
     subsidyNote: "買 1–2 級能效的新機，可能有退稅可以領（除濕機沒有汰舊換新補助）。先扣掉再比，比較接近你真的要花的錢。",
     subsidyHref: "/tools/dehumidifier-calculator",
-    subsidyLabel: "算除濕機退稅能領多少 →",
+    subsidyLabel: "算除濕機退稅能領多少",
   },
 ];
 
@@ -88,7 +88,7 @@ function MoneyInput({
       <label className="text-base font-bold text-[#111111]">{label}</label>
       <p className="mt-0.5 text-sm leading-snug text-[#666666]">{desc}</p>
       <div className="mt-2 flex items-center gap-2">
-        <span className="text-sm text-[#777777]">NT$</span>
+        <span className="text-sm text-[#666666]">NT$</span>
         <input
           type="number"
           inputMode="numeric"

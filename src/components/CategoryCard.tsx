@@ -24,14 +24,14 @@ export function CategoryCard({ category }: CategoryCardProps) {
       <div>
         <div className="flex items-center justify-between">
           <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FAF9F8] border border-black/[0.06] shadow-2xs group-hover:border-[#A67C52]/40 transition-colors">
-            <IconComp size={26} className="text-[#A67C52]" />
+            <IconComp size={26} className="text-[#8C6438]" />
           </div>
-          <span className="text-xs font-mono text-[#777777] group-hover:text-[#111111] transition-colors">
-            專題 ↗
+          <span className="text-xs font-mono text-[#666666] group-hover:text-[#111111] transition-colors">
+            專題
           </span>
         </div>
 
-        <h3 className="mt-4 text-lg font-bold tracking-wide text-[#111111] transition-colors group-hover:text-[#A67C52]">
+        <h3 className="mt-4 text-lg font-bold tracking-wide text-[#111111] transition-colors group-hover:text-[#8C6438]">
           {category.name}選購指南
         </h3>
         <p className="mt-2 text-xs leading-relaxed text-[#555555]">

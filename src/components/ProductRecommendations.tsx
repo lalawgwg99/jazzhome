@@ -66,7 +66,7 @@ function AffiliateButton({
 }) {
   if (!href) {
     return (
-      <span className="font-mono text-xs text-[#777777]">通路連結整理中</span>
+      <span className="font-mono text-xs text-[#666666]">通路連結整理中</span>
     );
   }
 
@@ -78,7 +78,7 @@ function AffiliateButton({
       data-affiliate={platform}
       className="skm-btn inline-flex min-h-[48px] shrink-0 items-center justify-center gap-1.5 bg-[#111111] px-5 text-base font-semibold text-[#D4AF37] hover:bg-black"
     >
-      <span>前往 {label} 查看 ↗</span>
+      <span>前往 {label} 查看</span>
     </a>
   );
 }

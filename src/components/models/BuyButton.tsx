@@ -52,7 +52,7 @@ export function BuyButton({
       }`}
     >
       到{channelName}看價格
-      <span aria-hidden>→</span>
+      
     </a>
   );
 }

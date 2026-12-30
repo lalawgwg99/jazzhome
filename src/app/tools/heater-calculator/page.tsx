@@ -33,12 +33,12 @@ export default function HeaterCalculatorPage() {
         ]}
       />
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
-        <nav className="flex items-center gap-1.5 text-sm text-[#777777]">
-          <Link href="/" className="hover:text-[#A67C52] transition-colors">
+        <nav className="flex items-center gap-1.5 text-sm text-[#666666]">
+          <Link href="/" className="hover:text-[#8C6438] transition-colors">
             首頁
           </Link>
           <span>/</span>
-          <Link href="/tools" className="hover:text-[#A67C52] transition-colors">
+          <Link href="/tools" className="hover:text-[#8C6438] transition-colors">
             計算器
           </Link>
           <span>/</span>
@@ -59,18 +59,18 @@ export default function HeaterCalculatorPage() {
         </div>
 
         <div className="mt-10 border-t border-black/[0.06] pt-6 flex flex-wrap gap-4 text-sm text-[#636366]">
-          <span>延伸閱讀指南：</span>
+          <span>延伸閱讀</span>
           <Link
             href="/blog/heater-buying-guide"
-            className="text-[#8C6438] font-semibold hover:text-[#A67C52] hover:underline"
+            className="text-[#8C6438] font-semibold hover:text-[#8C6438] hover:underline"
           >
-            電暖器怎麼選：幾坪要幾瓦、陶瓷葉片碳素差在哪、一晚電費多少 →
+            電暖器怎麼選：幾坪要幾瓦、陶瓷葉片碳素差在哪、一晚電費多少
           </Link>
           <Link
             href="/models"
-            className="text-[#8C6438] font-semibold hover:text-[#A67C52] hover:underline"
+            className="text-[#8C6438] font-semibold hover:text-[#8C6438] hover:underline"
           >
-            電暖器型號庫：8 台對照與總持有成本 →
+            電暖器型號庫：8 台對照與總持有成本
           </Link>
         </div>
         <ToolFooterNav currentSlug="heater-calculator" />

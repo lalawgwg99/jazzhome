@@ -45,10 +45,10 @@ export default function ApplianceCheckPage() {
         ]}
       />
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
-        <nav className="flex items-center gap-1.5 text-sm text-[#777777]">
-          <Link href="/" className="hover:text-[#A67C52] transition-colors">首頁</Link>
+        <nav className="flex items-center gap-1.5 text-sm text-[#666666]">
+          <Link href="/" className="hover:text-[#8C6438] transition-colors">首頁</Link>
           <span>/</span>
-          <Link href="/tools" className="hover:text-[#A67C52] transition-colors">計算器</Link>
+          <Link href="/tools" className="hover:text-[#8C6438] transition-colors">計算器</Link>
           <span>/</span>
           <span className="text-[#111111] font-semibold">家電故障自我檢測</span>
         </nav>
@@ -58,9 +58,7 @@ export default function ApplianceCheckPage() {
             家電壞了，叫師傅之前先自己查
           </h1>
           <p className="mt-3 text-base leading-relaxed text-[#555555]">
-            挑你家的症狀，3 分鐘查完自己能查的：先確認安全，再一步步查設定、濾網、管線和線材，
-            最後分出自己處理、先觀察、停手叫師傅，並給一頁摘要，複製就能傳給師傅。
-            不登入、不存資料，只教說明書允許使用者操作的事。
+            挑症狀，查完分出自己處理、先觀察、停手叫師傅，給一頁摘要複製傳師傅。不登入、不存資料。
           </p>
           <p className="mt-3 bg-[#F7F3EE] p-4 text-base leading-relaxed text-[#111111]">
             安全先講：有焦味、冒煙、跳電、漏電感、大量漏水或瓦斯味，先停手不要再開機，
@@ -81,13 +79,12 @@ export default function ApplianceCheckPage() {
                     className="group flex min-h-[44px] items-start gap-4 border-b border-black/[0.06] py-5"
                   >
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-lg font-bold text-[#111111] transition-colors group-hover:text-[#A67C52]">
+                      <h3 className="text-lg font-bold text-[#111111] transition-colors group-hover:text-[#8C6438]">
                         {check.title}
                       </h3>
                       <p className="mt-1 text-base leading-[1.7] text-[#555555]">
-                        {check.steps.length} 步自己查，綠黃紅分級＋摘要傳師傅
+                        {check.steps.length} 步
                       </p>
-                      <p className="mt-1.5 text-base font-bold text-[#8C6438]">開始檢測 →</p>
                     </div>
                   </Link>
                 );
@@ -101,8 +98,7 @@ export default function ApplianceCheckPage() {
           <Link href="/tools/repair-or-replace" className="font-semibold text-[#8C6438] underline">
             修還是換決策器
           </Link>
-          算划不划算；要換新機，型號庫 78 台有售價和補助後淨價。
-          這是分流工具，不能遠端確診壞哪個零件，步驟依據品牌官方說明書與 FAQ。
+          算划不划算。這是分流工具，不能確診壞哪個零件。
         </p>
 
         <ToolFooterNav currentSlug="appliance-check" />

@@ -59,7 +59,7 @@ return (
 <div>
 <div className="flex items-end justify-between gap-2">
 <div>
-<span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+<span className="font-mono text-xs font-semibold text-[#8C6438]">
 步驟 01
 </span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
@@ -91,7 +91,7 @@ familyMembers === num
 
 {/* Step 02: Bedding */}
 <div className="mt-10 border-t border-black/[0.08] pt-8">
-<span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+<span className="font-mono text-xs font-semibold text-[#8C6438]">
 步驟 02
 </span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
@@ -145,7 +145,7 @@ selected? "text-stone-300": "text-[#666666]"
 
 {/* Step 03: Balcony */}
 <div className="mt-10 border-t border-black/[0.08] pt-8">
-<span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+<span className="font-mono text-xs font-semibold text-[#8C6438]">
 步驟 03
 </span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
@@ -192,7 +192,7 @@ selected? "text-stone-300": "text-[#666666]"
 
 {/* Step 04: Fabric Care */}
 <div className="mt-10 border-t border-black/[0.08] pt-8">
-<span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+<span className="font-mono text-xs font-semibold text-[#8C6438]">
 步驟 04
 </span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
@@ -286,7 +286,7 @@ className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 
 {/* Reference tips — open text */}
 <div className="grid gap-10 sm:grid-cols-2 sm:gap-12">
 <div className="border-t border-black/[0.08] pt-6">
-<p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+<p className="font-mono text-xs font-semibold text-[#8C6438]">
 洗脫烘能烘多少，先知道
 </p>
 <p className="mt-2 text-base leading-relaxed text-[#444444]">
@@ -294,7 +294,7 @@ className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 
 </p>
 </div>
 <div className="border-t border-black/[0.08] pt-6">
-<p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+<p className="font-mono text-xs font-semibold text-[#8C6438]">
 陽台水電先確認
 </p>
 <p className="mt-2 text-base leading-relaxed text-[#444444]">

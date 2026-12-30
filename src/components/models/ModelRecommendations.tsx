@@ -12,7 +12,7 @@ export function ModelRecommendations({ suggestedKw }: { suggestedKw: number }) {
     <div className="border-t border-black/[0.08] pt-10">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+          <span className="font-mono text-xs font-semibold text-[#8C6438]">
             算完下一步 · 符合規格的型號
           </span>
           <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
@@ -25,9 +25,9 @@ export function ModelRecommendations({ suggestedKw }: { suggestedKw: number }) {
         </div>
         <Link
           href="/models"
-          className="shrink-0 text-sm font-semibold text-[#8C6438] hover:text-[#A67C52] hover:underline"
+          className="shrink-0 text-sm font-semibold text-[#8C6438] hover:text-[#8C6438] hover:underline"
         >
-          看全部 30 台型號庫 ↗
+          看全部 30 台型號庫
         </Link>
       </div>
 
@@ -46,7 +46,7 @@ export function ModelRecommendations({ suggestedKw }: { suggestedKw: number }) {
             return (
               <div key={m.slug} className="py-6">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+                  <span className="font-mono text-xs font-semibold text-[#8C6438]">
                     {MODEL_TIER_LABEL[m.tier]}帶
                   </span>
                   <Link
@@ -92,7 +92,7 @@ export function ModelRecommendations({ suggestedKw }: { suggestedKw: number }) {
                     href={`/models/${m.slug}`}
                     className="text-sm font-semibold text-[#8C6438] hover:underline"
                   >
-                    總持有成本試算 →
+                    總持有成本試算
                   </Link>
                 </div>
               </div>
@@ -101,7 +101,7 @@ export function ModelRecommendations({ suggestedKw }: { suggestedKw: number }) {
         </div>
       )}
       <AffiliateDisclosure className="mt-4" />
-      <p className="mt-1 text-xs leading-relaxed text-[#8E8E93]">
+      <p className="mt-1 text-xs leading-relaxed text-[#666666]">
         怎麼挑的：大小（kW）不夠的先排除；同樣大小裡，扣掉補助退稅後入手最便宜的排前面。售價是查價那天的價格，各通路不同，實際以購買通路報價為準。
       </p>
     </div>

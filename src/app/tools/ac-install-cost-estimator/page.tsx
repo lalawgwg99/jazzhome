@@ -33,12 +33,12 @@ export default function AcInstallCostEstimatorPage() {
         ]}
       />
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
-        <nav className="flex items-center gap-1.5 text-sm text-[#777777]">
-          <Link href="/" className="hover:text-[#A67C52] transition-colors">
+        <nav className="flex items-center gap-1.5 text-sm text-[#666666]">
+          <Link href="/" className="hover:text-[#8C6438] transition-colors">
             首頁
           </Link>
           <span>/</span>
-          <Link href="/tools" className="hover:text-[#A67C52] transition-colors">
+          <Link href="/tools" className="hover:text-[#8C6438] transition-colors">
             計算器
           </Link>
           <span>/</span>
@@ -46,8 +46,7 @@ export default function AcInstallCostEstimatorPage() {
         </nav>
 
         <div className="mt-4 max-w-2xl">
-          <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">✦ 冷氣安裝加價預判</p>
-          <h1 className="mt-3 font-serif text-[32px] font-bold leading-tight text-[#111111] sm:text-[40px]">
+          <h1 className="font-serif text-[32px] font-bold leading-tight text-[#111111] sm:text-[40px]">
             冷氣安裝加價預判器
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
@@ -63,15 +62,15 @@ export default function AcInstallCostEstimatorPage() {
           <span>延伸閱讀：</span>
           <Link
             href="/blog/ac-install-pitfalls"
-            className="text-[#8C6438] font-semibold hover:text-[#A67C52] hover:underline"
+            className="text-[#8C6438] font-semibold hover:text-[#8C6438] hover:underline"
           >
-            冷氣安裝 10 大注意事項指南 →
+            冷氣安裝 10 大注意事項指南
           </Link>
           <Link
             href="/tools/ac-install-checklist"
-            className="text-[#8C6438] font-semibold hover:text-[#A67C52] hover:underline"
+            className="text-[#8C6438] font-semibold hover:text-[#8C6438] hover:underline"
           >
-            安裝施工檢核表 →
+            安裝施工檢核表
           </Link>
         </div>
         <ToolFooterNav currentSlug="ac-install-cost-estimator" />

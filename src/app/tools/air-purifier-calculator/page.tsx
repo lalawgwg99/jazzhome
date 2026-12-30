@@ -33,12 +33,12 @@ export default function AirPurifierCalculatorPage() {
         ]}
       />
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
-        <nav className="flex items-center gap-1.5 text-sm text-[#777777]">
-          <Link href="/" className="hover:text-[#A67C52] transition-colors">
+        <nav className="flex items-center gap-1.5 text-sm text-[#666666]">
+          <Link href="/" className="hover:text-[#8C6438] transition-colors">
             首頁
           </Link>
           <span>/</span>
-          <Link href="/tools" className="hover:text-[#A67C52] transition-colors">
+          <Link href="/tools" className="hover:text-[#8C6438] transition-colors">
             計算器
           </Link>
           <span>/</span>
@@ -46,8 +46,7 @@ export default function AirPurifierCalculatorPage() {
         </nav>
 
         <div className="mt-4 max-w-2xl">
-          <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">CNS 16098 適用面積公式 · AHAM 換氣基準 · 濾網成本試算</p>
-          <h1 className="mt-3 font-serif text-[32px] font-bold leading-tight text-[#111111] sm:text-[40px]">
+          <h1 className="font-serif text-[32px] font-bold leading-tight text-[#111111] sm:text-[40px]">
             空氣清淨機坪數與 CADR 試算器
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
@@ -60,18 +59,18 @@ export default function AirPurifierCalculatorPage() {
         </div>
 
         <div className="mt-10 border-t border-black/[0.06] pt-6 flex flex-wrap gap-4 text-sm text-[#636366]">
-          <span>延伸閱讀指南：</span>
+          <span>延伸閱讀</span>
           <Link
             href="/blog/air-purifier-buying-guide"
-            className="text-[#8C6438] font-semibold hover:text-[#A67C52] hover:underline"
+            className="text-[#8C6438] font-semibold hover:text-[#8C6438] hover:underline"
           >
-            空氣清淨機怎麼選：CADR 怎麼看、濾網成本、噪音與擺放 →
+            空氣清淨機怎麼選：CADR 怎麼看、濾網成本、噪音與擺放
           </Link>
           <Link
             href="/models"
-            className="text-[#8C6438] font-semibold hover:text-[#A67C52] hover:underline"
+            className="text-[#8C6438] font-semibold hover:text-[#8C6438] hover:underline"
           >
-            空氣清淨機型號庫：8 台對照與總持有成本 →
+            空氣清淨機型號庫：8 台對照與總持有成本
           </Link>
         </div>
         <ToolFooterNav currentSlug="air-purifier-calculator" />

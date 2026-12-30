@@ -262,7 +262,7 @@ return (
 <div className="lg:col-span-7">
 {/* 步驟 01 冷氣大小 */}
 <div>
-<span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">步驟 01</span>
+<span className="font-mono text-xs font-semibold text-[#8C6438]">步驟 01</span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">你的冷氣多大台</h2>
 <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
 {[
@@ -289,7 +289,7 @@ selected? "bg-[#111111] text-white": "bg-[#F3EFE9] text-[#111111] hover:bg-[#EDE
 
 {/* 步驟 02 現場條件 */}
 <div className="mt-10 border-t border-black/[0.08] pt-8">
-<span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">步驟 02</span>
+<span className="font-mono text-xs font-semibold text-[#8C6438]">步驟 02</span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">你家現場條件</h2>
 <p className="mt-2 text-base leading-relaxed text-[#555555]">
 一般標準安裝含銅管 {AC_INSTALL_FEES.standardCopperPipeMeters} 米與基本施工。下面只勾標準以外會加錢的項目，沒有的就留 0 或「不用」。
@@ -341,7 +341,7 @@ selected? "bg-[#111111] text-[#D4AF37]": "bg-[#F3EFE9] text-[#111111] hover:bg-[
 
 {/* 注意事項 */}
 <div className="mt-10 border-t border-black/[0.08] pt-8">
-<span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">事先確認三件事</span>
+<span className="font-mono text-xs font-semibold text-[#8C6438]">事先確認三件事</span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">安裝前先確認</h2>
 <div className="mt-4 space-y-4">
 <p className="text-base leading-relaxed text-[#333333]">

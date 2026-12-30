@@ -63,7 +63,7 @@ return (
 <div className="lg:col-span-7">
 {/* Step 01: Mode Switch */}
 <div>
-<span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+<span className="font-mono text-xs font-semibold text-[#8C6438]">
 步驟 01
 </span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
@@ -99,7 +99,7 @@ mode === "distance"
 
 {/* Step 02: Value Selection */}
 <div className="mt-10 border-t border-black/[0.08] pt-8">
-<span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+<span className="font-mono text-xs font-semibold text-[#8C6438]">
 步驟 02
 </span>
 {mode === "size"? (
@@ -145,7 +145,7 @@ className="text-[26px] font-bold leading-snug text-[#111111]"
 >
 沙發到電視牆有多遠
 </label>
-<span className="shrink-0 font-mono text-[28px] font-extrabold leading-none text-[#A67C52]">
+<span className="shrink-0 font-mono text-[28px] font-extrabold leading-none text-[#8C6438]">
 {distance}{" "}
 <span className="font-sans text-sm font-semibold text-[#111111]">
 公尺
@@ -164,7 +164,7 @@ value={distance}
 onChange={(e) => setDistance(Number(e.target.value))}
 className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-[#EAE1DB] accent-[#A67C52]"
 />
-<div className="mt-2 flex justify-between font-mono text-xs text-[#777777]">
+<div className="mt-2 flex justify-between font-mono text-xs text-[#666666]">
 <span>1.2 m (臥室)</span>
 <span>2.5 m (一般客廳)</span>
 <span>5.0 m (大客廳)</span>
@@ -172,7 +172,7 @@ className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-[#EAE1DB] acc
 </div>
 
 <p className="mt-5 border-t border-black/[0.08] pt-3 text-sm leading-relaxed text-[#555555]">
-✦ 量法：客廳總寬扣掉沙發深度（約 80～90 公分）和電視櫃深度（約 40～50 公分），剩下的才是你眼睛到電視的距離。
+量法：客廳總寬扣掉沙發深度（約 80～90 公分）和電視櫃深度（約 40～50 公分），剩下的才是你眼睛到電視的距離。
 </p>
 </div>
 )}

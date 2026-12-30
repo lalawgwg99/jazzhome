@@ -52,7 +52,7 @@ function Row({
 function Shell({ children, footnote, intro, verdict }: { children: React.ReactNode; footnote: string; intro: string; verdict?: React.ReactNode }) {
   return (
     <div className="-mx-4 bg-[#111111] px-4 py-6 text-white sm:-mx-6 sm:px-6 lg:mx-0 lg:px-8">
-      <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#D4AF37]">
+      <p className="font-mono text-xs font-semibold text-[#D4AF37]">
         買下去之後，總共要花多少
       </p>
       <p className="mt-2 text-sm leading-relaxed text-white/60">{intro}</p>

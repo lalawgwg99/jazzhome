@@ -292,14 +292,14 @@ return (
 <div>
 <div className="flex items-end justify-between gap-2">
 <div>
-<span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+<span className="font-mono text-xs font-semibold text-[#8C6438]">
 步驟 01
 </span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
 銅管要多粗
 </h2>
 </div>
-<span className="shrink-0 text-sm text-[#777777]">看冷氣大小選</span>
+<span className="shrink-0 text-sm text-[#666666]">看冷氣大小選</span>
 </div>
 
 <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
@@ -357,14 +357,14 @@ selected? "text-[#D4AF37]": "text-[#8C6438]"
 <div className="mt-10 border-t border-black/[0.08] pt-8">
 <div className="flex items-end justify-between gap-2">
 <div>
-<span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+<span className="font-mono text-xs font-semibold text-[#8C6438]">
 步驟 02
 </span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
 銅管一共要多長
 </h2>
 </div>
-<span className="shrink-0 text-sm text-[#777777]">
+<span className="shrink-0 text-sm text-[#666666]">
 標準安裝通常含 {AC_INSTALL_FEES.standardCopperPipeMeters} 米
 </span>
 </div>
@@ -381,11 +381,11 @@ aria-label="銅管總長度（米）"
 className="h-2 flex-1 cursor-pointer appearance-none rounded-lg bg-[#EAE1DB] accent-[#A67C52]"
 />
 <div className="shrink-0 text-right">
-<span className="font-mono text-[28px] font-extrabold leading-none text-[#A67C52]">
+<span className="font-mono text-[28px] font-extrabold leading-none text-[#8C6438]">
 {totalCopperMeters}
 </span>
 <span className="ml-1 text-sm font-semibold text-[#111111]">米</span>
-<span className="ml-1.5 text-sm text-[#777777]">
+<span className="ml-1.5 text-sm text-[#666666]">
 （超長 {extraCopperMeters} 米）
 </span>
 </div>
@@ -400,14 +400,14 @@ className="h-2 flex-1 cursor-pointer appearance-none rounded-lg bg-[#EAE1DB] acc
 <div className="mt-10 border-t border-black/[0.08] pt-8">
 <div className="flex items-end justify-between gap-2">
 <div>
-<span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+<span className="font-mono text-xs font-semibold text-[#8C6438]">
 步驟 03
 </span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
 室外機要不要裝鐵架
 </h2>
 </div>
-<span className="shrink-0 text-sm text-[#777777]">放地面不用，掛牆上才要</span>
+<span className="shrink-0 text-sm text-[#666666]">放地面不用，掛牆上才要</span>
 </div>
 
 <div className="mt-4 grid gap-2.5 sm:grid-cols-3">
@@ -468,7 +468,7 @@ selected? "text-[#D4AF37]": "text-[#8C6438]"
 {/* Steps 04 & 05: Steppers */}
 <div className="mt-10 grid gap-8 border-t border-black/[0.08] pt-8 sm:grid-cols-2">
 <div>
-<span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+<span className="font-mono text-xs font-semibold text-[#8C6438]">
 步驟 04
 </span>
 <p className="mt-1 text-lg font-bold text-[#111111]">
@@ -504,7 +504,7 @@ aria-label="增加洗洞數"
 </div>
 
 <div>
-<span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+<span className="font-mono text-xs font-semibold text-[#8C6438]">
 步驟 05
 </span>
 <p className="mt-1 text-lg font-bold text-[#111111]">
@@ -546,7 +546,7 @@ aria-label="增加管槽米數"
 <p className="text-[26px] font-bold leading-snug text-[#111111]">
 特殊環境項目
 </p>
-<span className="shrink-0 text-sm text-[#777777]">依現場情況選填</span>
+<span className="shrink-0 text-sm text-[#666666]">依現場情況選填</span>
 </div>
 
 <div className="mt-2 divide-y divide-black/[0.08]">
@@ -602,7 +602,7 @@ className="mt-1 h-5 w-5 shrink-0 rounded accent-[#A67C52]"
 <button
 type="button"
 onClick={handleResetQuote}
-className="min-h-[44px] text-sm font-semibold text-[#777777] underline underline-offset-4 hover:text-[#111111]"
+className="min-h-[44px] text-sm font-semibold text-[#666666] underline underline-offset-4 hover:text-[#111111]"
 >
 重設為標準安裝（$0）
 </button>
@@ -710,11 +710,11 @@ className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 
 <div className="flex items-baseline justify-between gap-2">
 <p className="text-base font-bold text-[#111111]">
 檢查進度
-<span className="ml-2 text-sm font-normal text-[#777777]">
+<span className="ml-2 text-sm font-normal text-[#666666]">
 （已勾 {checkedIds.size} / {CHECKLIST_ITEMS.length} 項）
 </span>
 </p>
-<span className="font-mono text-2xl font-extrabold text-[#A67C52]">
+<span className="font-mono text-2xl font-extrabold text-[#8C6438]">
 {progressPercent}%
 </span>
 </div>
@@ -757,11 +757,11 @@ className="flex min-h-[56px] w-full items-center justify-between gap-3 py-4 text
 <p className="text-base font-bold text-[#111111]">
 常被另外收錢的 11 個項目，行情大概多少
 </p>
-<p className="mt-0.5 text-sm text-[#777777]">
+<p className="mt-0.5 text-sm text-[#666666]">
 電源線延長、排水管延長這些都在裡面（一般標準安裝含銅管 {AC_INSTALL_FEES.standardCopperPipeMeters} 米；{AC_INSTALL_FEES.pendingRetailNote}）
 </p>
 </div>
-<span className="shrink-0 text-sm font-semibold text-[#A67C52]">
+<span className="shrink-0 text-sm font-semibold text-[#8C6438]">
 {showFeeTable? "收起行情 ▲": "展開行情 ▼"}
 </span>
 </button>
@@ -784,7 +784,7 @@ className="flex min-h-[56px] w-full items-center justify-between gap-3 py-4 text
 {fee.item}
 </td>
 <td className="py-3.5 pr-4 text-[#555555]">{fee.spec}</td>
-<td className="py-3.5 font-mono font-bold whitespace-nowrap text-[#A67C52]">
+<td className="py-3.5 font-mono font-bold whitespace-nowrap text-[#8C6438]">
 {fee.price}
 </td>
 </tr>
@@ -798,7 +798,7 @@ className="flex min-h-[56px] w-full items-center justify-between gap-3 py-4 text
 <div key={fee.id} className="py-3.5">
 <div className="flex items-baseline justify-between gap-3">
 <p className="text-base font-bold text-[#111111]">{fee.item}</p>
-<span className="shrink-0 font-mono text-sm font-bold text-[#A67C52]">
+<span className="shrink-0 font-mono text-sm font-bold text-[#8C6438]">
 {fee.price}
 </span>
 </div>
@@ -807,7 +807,7 @@ className="flex min-h-[56px] w-full items-center justify-between gap-3 py-4 text
 ))}
 </div>
 
-<p className="mt-4 text-sm text-[#777777]">
+<p className="mt-4 text-sm text-[#666666]">
 * 行情會看地區、施工難度和樓層有點不同，僅供參考。買之前先請店家寫清楚超出怎麼算（{AC_INSTALL_FEES.pendingRetailNote}）。
 </p>
 </div>
@@ -831,16 +831,16 @@ const stageConfig = STAGE_CONFIG[stage];
 return (
 <div key={stage}>
 <div className="flex items-start gap-4">
-<span className="font-mono text-[26px] font-extrabold leading-none text-[#A67C52]">
+<span className="font-mono text-[26px] font-extrabold leading-none text-[#8C6438]">
 {stageConfig.num}
 </span>
 <div>
 <h3 className="text-[22px] font-bold leading-snug text-[#111111] sm:text-[26px]">
 {stageConfig.name}
 </h3>
-<p className="mt-0.5 text-sm text-[#777777]">
+<p className="mt-0.5 text-sm text-[#666666]">
 {stageConfig.subtitle}
-<span className="ml-2 font-mono text-xs font-semibold tracking-[0.14em] text-[#8C6438]">
+<span className="ml-2 font-mono text-xs font-semibold text-[#8C6438]">
 {stageConfig.badge}
 </span>
 </p>

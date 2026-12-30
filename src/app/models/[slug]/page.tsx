@@ -187,7 +187,7 @@ function ToolLink({ category }: { category: "ac" | "fridge" | "washer" | "dehumi
   if (category === "ac") {
     return (
       <div className="mt-10 border-t border-black/[0.08] pt-6">
-        <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">還沒算坪數？</p>
+        <p className="font-mono text-xs font-semibold text-[#8C6438]">還沒算坪數？</p>
         <p className="mt-2 text-base leading-relaxed text-[#444444]">
           先用
           <Link href="/tools/ac-calculator" className="font-semibold text-[#8C6438] underline">
@@ -205,7 +205,7 @@ function ToolLink({ category }: { category: "ac" | "fridge" | "washer" | "dehumi
   if (category === "fridge") {
     return (
       <div className="mt-10 border-t border-black/[0.08] pt-6">
-        <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">還沒算容量？</p>
+        <p className="font-mono text-xs font-semibold text-[#8C6438]">還沒算容量？</p>
         <p className="mt-2 text-base leading-relaxed text-[#444444]">
           先用
           <Link href="/tools/refrigerator-calculator" className="font-semibold text-[#8C6438] underline">
@@ -219,7 +219,7 @@ function ToolLink({ category }: { category: "ac" | "fridge" | "washer" | "dehumi
   if (category === "dehumidifier") {
     return (
       <div className="mt-10 border-t border-black/[0.08] pt-6">
-        <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">還沒算公升數？</p>
+        <p className="font-mono text-xs font-semibold text-[#8C6438]">還沒算公升數？</p>
         <p className="mt-2 text-base leading-relaxed text-[#444444]">
           先用
           <Link href="/tools/dehumidifier-calculator" className="font-semibold text-[#8C6438] underline">
@@ -233,7 +233,7 @@ function ToolLink({ category }: { category: "ac" | "fridge" | "washer" | "dehumi
   if (category === "air-purifier") {
     return (
       <div className="mt-10 border-t border-black/[0.08] pt-6">
-        <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">還沒算 CADR？</p>
+        <p className="font-mono text-xs font-semibold text-[#8C6438]">還沒算 CADR？</p>
         <p className="mt-2 text-base leading-relaxed text-[#444444]">
           先用
           <Link href="/tools/air-purifier-calculator" className="font-semibold text-[#8C6438] underline">
@@ -247,7 +247,7 @@ function ToolLink({ category }: { category: "ac" | "fridge" | "washer" | "dehumi
   if (category === "heater") {
     return (
       <div className="mt-10 border-t border-black/[0.08] pt-6">
-        <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">還沒算瓦數？</p>
+        <p className="font-mono text-xs font-semibold text-[#8C6438]">還沒算瓦數？</p>
         <p className="mt-2 text-base leading-relaxed text-[#444444]">
           先用
           <Link href="/tools/heater-calculator" className="font-semibold text-[#8C6438] underline">
@@ -260,7 +260,7 @@ function ToolLink({ category }: { category: "ac" | "fridge" | "washer" | "dehumi
   }
   return (
     <div className="mt-10 border-t border-black/[0.08] pt-6">
-      <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">還沒算公斤數？</p>
+      <p className="font-mono text-xs font-semibold text-[#8C6438]">還沒算公斤數？</p>
       <p className="mt-2 text-base leading-relaxed text-[#444444]">
         先用
         <Link href="/tools/washing-machine-calculator" className="font-semibold text-[#8C6438] underline">
@@ -280,7 +280,7 @@ function Siblings({
   if (items.length === 0) return null;
   return (
     <div className="mt-10 border-t border-black/[0.08] pt-6">
-      <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">同品牌其他價位帶</p>
+      <p className="font-mono text-xs font-semibold text-[#8C6438]">同品牌其他價位帶</p>
       <div className="mt-2 divide-y divide-black/[0.08]">
         {items.map((s) => (
           <Link
@@ -348,7 +348,7 @@ function AcPage({ m }: { m: AcModel }) {
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+      <p className="font-mono text-xs font-semibold text-[#8C6438]">
         型號庫 · 冷氣 · {m.brandName} · {MODEL_TIER_LABEL[m.tier]}帶
       </p>
       <h1 className="mt-2 font-serif text-[32px] font-bold leading-tight text-[#111111] sm:text-[40px]">
@@ -361,15 +361,15 @@ function AcPage({ m }: { m: AcModel }) {
         <div>
           <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
             <div>
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#8C6438]">補助後淨價</p>
+              <p className="text-xs font-semibold text-[#8C6438]">補助後淨價</p>
               <p className="font-mono text-[44px] font-bold leading-none text-[#111111]">NT$ {formatTwd(tco.netPrice)}</p>
             </div>
             <div>
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#8C6438]">CSPF</p>
+              <p className="text-xs font-semibold text-[#8C6438]">CSPF</p>
               <p className="font-mono text-[28px] font-bold leading-none text-[#111111]">{m.cspf ?? "待核實"}</p>
             </div>
             <div>
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#8C6438]">冷房能力</p>
+              <p className="text-xs font-semibold text-[#8C6438]">冷房能力</p>
               <p className="font-mono text-[28px] font-bold leading-none text-[#111111]">{m.kw} kW</p>
             </div>
           </div>
@@ -398,7 +398,7 @@ function AcPage({ m }: { m: AcModel }) {
         </div>
       </div>
       <PriceHistory slug={m.slug} currentPrice={m.price} />
-      <p className="mt-12 border-t border-black/[0.08] pt-4 text-xs leading-relaxed text-[#8E8E93]">
+      <p className="mt-12 border-t border-black/[0.08] pt-4 text-xs leading-relaxed text-[#666666]">
         來源：{m.sources}。規格以能源署登錄與原廠型錄為準，售價為查價日通路價，實際以通路頁面與商品保證書為準。
       </p>
     </main>
@@ -425,7 +425,7 @@ function FridgePage({ m }: { m: FridgeModel }) {
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+      <p className="font-mono text-xs font-semibold text-[#8C6438]">
         型號庫 · 冰箱 · {m.brandName} · {MODEL_TIER_LABEL[m.tier]}帶
       </p>
       <h1 className="mt-2 font-serif text-[32px] font-bold leading-tight text-[#111111] sm:text-[40px]">
@@ -436,15 +436,15 @@ function FridgePage({ m }: { m: FridgeModel }) {
         <div>
           <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
             <div>
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#8C6438]">補助後淨價</p>
+              <p className="text-xs font-semibold text-[#8C6438]">補助後淨價</p>
               <p className="font-mono text-[44px] font-bold leading-none text-[#111111]">NT$ {formatTwd(tco.netPrice)}</p>
             </div>
             <div>
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#8C6438]">容量</p>
+              <p className="text-xs font-semibold text-[#8C6438]">容量</p>
               <p className="font-mono text-[28px] font-bold leading-none text-[#111111]">{m.liters} L</p>
             </div>
             <div>
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#8C6438]">年耗電</p>
+              <p className="text-xs font-semibold text-[#8C6438]">年耗電</p>
               <p className="font-mono text-[28px] font-bold leading-none text-[#111111]">
                 {m.annualKwh != null ? `${formatTwd(m.annualKwh)} 度` : "待核實"}
               </p>
@@ -473,7 +473,7 @@ function FridgePage({ m }: { m: FridgeModel }) {
         </div>
       </div>
       <PriceHistory slug={m.slug} currentPrice={m.price} />
-      <p className="mt-12 border-t border-black/[0.08] pt-4 text-xs leading-relaxed text-[#8E8E93]">
+      <p className="mt-12 border-t border-black/[0.08] pt-4 text-xs leading-relaxed text-[#666666]">
         來源：{m.sources}。規格以能源署登錄與原廠型錄為準，售價為查價日通路價，實際以通路頁面與商品保證書為準。
       </p>
     </main>
@@ -500,7 +500,7 @@ function WasherPage({ m }: { m: WasherModel }) {
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+      <p className="font-mono text-xs font-semibold text-[#8C6438]">
         型號庫 · 洗衣機 · {m.brandName} · {MODEL_TIER_LABEL[m.tier]}帶
       </p>
       <h1 className="mt-2 font-serif text-[32px] font-bold leading-tight text-[#111111] sm:text-[40px]">
@@ -514,15 +514,15 @@ function WasherPage({ m }: { m: WasherModel }) {
         <div>
           <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
             <div>
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#8C6438]">入手總價</p>
+              <p className="text-xs font-semibold text-[#8C6438]">入手總價</p>
               <p className="font-mono text-[44px] font-bold leading-none text-[#111111]">NT$ {formatTwd(tco.netPrice)}</p>
             </div>
             <div>
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#8C6438]">洗衣容量</p>
+              <p className="text-xs font-semibold text-[#8C6438]">洗衣容量</p>
               <p className="font-mono text-[28px] font-bold leading-none text-[#111111]">{m.kg} kg</p>
             </div>
             <div>
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#8C6438]">省水標章</p>
+              <p className="text-xs font-semibold text-[#8C6438]">省水標章</p>
               <p className="font-mono text-[28px] font-bold leading-none text-[#111111]">{m.waterLabel.replace("省水標章", "")}</p>
             </div>
           </div>
@@ -551,7 +551,7 @@ function WasherPage({ m }: { m: WasherModel }) {
         </div>
       </div>
       <PriceHistory slug={m.slug} currentPrice={m.price} />
-      <p className="mt-12 border-t border-black/[0.08] pt-4 text-xs leading-relaxed text-[#8E8E93]">
+      <p className="mt-12 border-t border-black/[0.08] pt-4 text-xs leading-relaxed text-[#666666]">
         來源：{m.sources}。規格以原廠型錄與能源署節能標章登錄為準，售價為查價日通路價，實際以通路頁面與商品保證書為準。
       </p>
     </main>
@@ -578,7 +578,7 @@ function DehumidifierPage({ m }: { m: DehumidifierModel }) {
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+      <p className="font-mono text-xs font-semibold text-[#8C6438]">
         型號庫 · 除濕機 · {m.brandName} · {MODEL_TIER_LABEL[m.tier]}帶
       </p>
       <h1 className="mt-2 font-serif text-[32px] font-bold leading-tight text-[#111111] sm:text-[40px]">
@@ -591,15 +591,15 @@ function DehumidifierPage({ m }: { m: DehumidifierModel }) {
         <div>
           <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
             <div>
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#8C6438]">退稅後淨價</p>
+              <p className="text-xs font-semibold text-[#8C6438]">退稅後淨價</p>
               <p className="font-mono text-[44px] font-bold leading-none text-[#111111]">NT$ {formatTwd(tco.netPrice)}</p>
             </div>
             <div>
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#8C6438]">EF 值</p>
+              <p className="text-xs font-semibold text-[#8C6438]">EF 值</p>
               <p className="font-mono text-[28px] font-bold leading-none text-[#111111]">{m.ef}</p>
             </div>
             <div>
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#8C6438]">除濕能力</p>
+              <p className="text-xs font-semibold text-[#8C6438]">除濕能力</p>
               <p className="font-mono text-[28px] font-bold leading-none text-[#111111]">{m.litersPerDay} L/日</p>
             </div>
           </div>
@@ -625,7 +625,7 @@ function DehumidifierPage({ m }: { m: DehumidifierModel }) {
         </div>
       </div>
       <PriceHistory slug={m.slug} currentPrice={m.price} />
-      <p className="mt-12 border-t border-black/[0.08] pt-4 text-xs leading-relaxed text-[#8E8E93]">
+      <p className="mt-12 border-t border-black/[0.08] pt-4 text-xs leading-relaxed text-[#666666]">
         來源：{m.sources}。規格以能源署 ea03 登錄與原廠型錄為準，售價為查價日通路價，實際以通路頁面與商品保證書為準。
       </p>
     </main>
@@ -652,7 +652,7 @@ function AirPurifierPage({ m }: { m: AirPurifierModel }) {
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+      <p className="font-mono text-xs font-semibold text-[#8C6438]">
         型號庫 · 空氣清淨機 · {m.brandName} · {MODEL_TIER_LABEL[m.tier]}帶
       </p>
       <h1 className="mt-2 font-serif text-[32px] font-bold leading-tight text-[#111111] sm:text-[40px]">
@@ -666,7 +666,7 @@ function AirPurifierPage({ m }: { m: AirPurifierModel }) {
         <div>
           <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
             <div>
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#8C6438]">
+              <p className="text-xs font-semibold text-[#8C6438]">
                 {tco.fiveYearCost != null ? "5 年總持有成本" : "通路售價"}
               </p>
               <p className="font-mono text-[44px] font-bold leading-none text-[#111111]">
@@ -674,13 +674,13 @@ function AirPurifierPage({ m }: { m: AirPurifierModel }) {
               </p>
             </div>
             <div>
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#8C6438]">CADR</p>
+              <p className="text-xs font-semibold text-[#8C6438]">CADR</p>
               <p className="font-mono text-[28px] font-bold leading-none text-[#111111]">
                 {m.cadr != null ? `${m.cadr} m³/h` : "未標示"}
               </p>
             </div>
             <div>
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#8C6438]">濾網年成本</p>
+              <p className="text-xs font-semibold text-[#8C6438]">濾網年成本</p>
               <p className="font-mono text-[28px] font-bold leading-none text-[#111111]">
                 {tco.filterAnnualCost != null ? `NT$ ${formatTwd(tco.filterAnnualCost)}` : "待核實"}
               </p>
@@ -709,7 +709,7 @@ function AirPurifierPage({ m }: { m: AirPurifierModel }) {
         </div>
       </div>
       <PriceHistory slug={m.slug} currentPrice={m.price} />
-      <p className="mt-12 border-t border-black/[0.08] pt-4 text-xs leading-relaxed text-[#8E8E93]">
+      <p className="mt-12 border-t border-black/[0.08] pt-4 text-xs leading-relaxed text-[#666666]">
         來源：{m.sources}。規格以原廠型錄與官方標示為準，售價為查價日通路價，實際以通路頁面與商品保證書為準。
       </p>
     </main>
@@ -737,7 +737,7 @@ function HeaterPage({ m }: { m: HeaterModel }) {
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+      <p className="font-mono text-xs font-semibold text-[#8C6438]">
         型號庫 · 電暖器 · {m.brandName} · {MODEL_TIER_LABEL[m.tier]}帶
       </p>
       <h1 className="mt-2 font-serif text-[32px] font-bold leading-tight text-[#111111] sm:text-[40px]">
@@ -750,17 +750,17 @@ function HeaterPage({ m }: { m: HeaterModel }) {
         <div>
           <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
             <div>
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#8C6438]">5 年總持有成本</p>
+              <p className="text-xs font-semibold text-[#8C6438]">5 年總持有成本</p>
               <p className="font-mono text-[44px] font-bold leading-none text-[#111111]">
                 NT$ {formatTwd(tco.fiveYearCost)}
               </p>
             </div>
             <div>
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#8C6438]">最高瓦數</p>
+              <p className="text-xs font-semibold text-[#8C6438]">最高瓦數</p>
               <p className="font-mono text-[28px] font-bold leading-none text-[#111111]">{m.wattsMax}W</p>
             </div>
             <div>
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#8C6438]">通路售價</p>
+              <p className="text-xs font-semibold text-[#8C6438]">通路售價</p>
               <p className="font-mono text-[28px] font-bold leading-none text-[#111111]">NT$ {formatTwd(m.price)}</p>
             </div>
           </div>
@@ -786,7 +786,7 @@ function HeaterPage({ m }: { m: HeaterModel }) {
         </div>
       </div>
       <PriceHistory slug={m.slug} currentPrice={m.price} />
-      <p className="mt-12 border-t border-black/[0.08] pt-4 text-xs leading-relaxed text-[#8E8E93]">
+      <p className="mt-12 border-t border-black/[0.08] pt-4 text-xs leading-relaxed text-[#666666]">
         來源：{m.sources}。規格以原廠型錄與商品頁標示為準，售價為查價日通路價，實際以通路頁面與商品保證書為準。電暖器沒有補助也沒有退稅；運轉時與可燃物保持 1 公尺以上、不用延長線。
       </p>
     </main>

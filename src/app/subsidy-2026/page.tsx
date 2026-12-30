@@ -111,8 +111,8 @@ export default function Subsidy2026Page() {
           <div className="mt-8">
             <CountdownDays />
           </div>
-          <p className="mt-4 max-w-[760px] text-sm leading-[1.9] text-[#777777]">
-            截至 2026-12-23 查證，補助網站仍在受理、沒看到經費用完的公告；但官方明定經費用完就提前截止，不保證一定領得到，實際以能源署公告為準。年底安裝和回收都排得滿，想換就早點訂。
+          <p className="mt-4 max-w-[760px] text-sm leading-[1.9] text-[#666666]">
+            經費用完就提前截止，不保證一定領得到，實際以能源署公告為準。
           </p>
           <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
             <Link
@@ -120,11 +120,11 @@ export default function Subsidy2026Page() {
               className="skm-btn inline-flex min-h-[48px] items-center gap-2 bg-[#111111] px-5 text-base font-semibold text-[#D4AF37] hover:bg-black"
             >
               <span>先算我家要買多大</span>
-              <span>→</span>
+              
             </Link>
             <Link
               href="/blog/ac-2026-subsidies-and-tax-refund"
-              className="skm-btn inline-flex min-h-[48px] items-center gap-1.5 bg-[#F3EFE9] px-5 text-base font-semibold text-[#111111] hover:text-[#A67C52]"
+              className="skm-btn inline-flex min-h-[48px] items-center gap-1.5 bg-[#F3EFE9] px-5 text-base font-semibold text-[#111111] hover:text-[#8C6438]"
             >
               <span>申請步驟看全文</span>
               <span>↗</span>
@@ -138,7 +138,7 @@ export default function Subsidy2026Page() {
         <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:py-16">
           <h2 className="font-serif text-[26px] text-[#111111]">最後幾天還來得及嗎？先看這兩個日期</h2>
           <p className="mt-4 max-w-[760px] text-base leading-[1.9] text-[#555555]">
-            來不來得及，不看你哪天決定買，看兩個日期有沒有都壓在 {SCRAP_SUBSIDY.purchaseDeadline} 前。兩個都趕得上、買的是 1 級冷氣或冰箱，就還來得及；少一個，補助那 NT$ {formatTwd(SCRAP_SUBSIDY.amount)} 就領不到。
+            看兩個日期有沒有都壓在 {SCRAP_SUBSIDY.purchaseDeadline} 前。兩個都趕得上、買的是 1 級冷氣或冰箱，就還來得及；少一個，補助那 NT$ {formatTwd(SCRAP_SUBSIDY.amount)} 就領不到。
           </p>
           <div className="mt-8 grid gap-8 lg:grid-cols-2">
             <div>
@@ -164,9 +164,6 @@ export default function Subsidy2026Page() {
       <section className="border-t border-black/[0.08] bg-white">
         <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:py-16">
           <h2 className="font-serif text-[26px] text-[#111111]">怎麼領：四步就好</h2>
-          <p className="mt-3 max-w-[760px] text-base leading-[1.9] text-[#555555]">
-            最容易漏掉的是第二步的回收聯單——舊機被載走之後才想起來，就補不回來了。
-          </p>
           <div className="mt-8">
             <SubsidyFlow />
           </div>
@@ -205,9 +202,9 @@ export default function Subsidy2026Page() {
             </ul>
             <Link
               href="/blog/ac-2026-subsidies-and-tax-refund"
-              className="mt-5 inline-flex min-h-[44px] items-center text-base font-semibold text-[#8C6438] hover:text-[#A67C52]"
+              className="mt-5 inline-flex min-h-[44px] items-center text-base font-semibold text-[#8C6438] hover:text-[#8C6438]"
             >
-              文件清單和申請步驟看全文 →
+              文件清單和申請步驟看全文
             </Link>
           </div>
         </div>
@@ -218,7 +215,7 @@ export default function Subsidy2026Page() {
         <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:py-16">
           <h2 className="font-serif text-[26px] text-[#111111]">能領多少：對照表</h2>
           <p className="mt-4 max-w-[760px] text-base leading-[1.9] text-[#555555]">
-            退稅金額看機器大小。買 1 級再加補助 NT$ {formatTwd(SCRAP_SUBSIDY.amount)}，就是你能領回的總數。
+            買 1 級再加補助 NT$ {formatTwd(SCRAP_SUBSIDY.amount)}，就是總數。
           </p>
           <div className="mt-6 overflow-x-auto">
             <table className="w-full min-w-[560px] border-collapse text-left text-base text-[#333333]">
@@ -260,7 +257,7 @@ export default function Subsidy2026Page() {
               </tbody>
             </table>
           </div>
-          <p className="mt-4 text-sm leading-[1.9] text-[#777777]">
+          <p className="mt-4 text-sm leading-[1.9] text-[#666666]">
             表格裡的總數以買 1 級、舊機有回收為前提；買 2 級只能申請退稅。規定以
             {SCRAP_SUBSIDY.officialName}、{TAX_REFUND.officialName}公告為準。
           </p>
@@ -279,34 +276,34 @@ export default function Subsidy2026Page() {
                 className="group flex min-h-[44px] items-baseline justify-between gap-4 border-b border-black/[0.08] py-4"
               >
                 <span>
-                  <span className="block text-base font-semibold text-[#111111] group-hover:text-[#A67C52]">
+                  <span className="block text-base font-semibold text-[#111111] group-hover:text-[#8C6438]">
                     {item.name}
                   </span>
-                  <span className="mt-1 block text-sm text-[#777777]">{item.hint}</span>
+                  <span className="mt-1 block text-sm text-[#666666]">{item.hint}</span>
                 </span>
-                <span className="text-[#A67C52]">→</span>
+                
               </Link>
             ))}
           </div>
           <p className="mt-8 max-w-[760px] text-base leading-[1.9] text-[#555555]">
-            換新機之後每月電費差多少，可以用{" "}
+            每月電費差多少，用{" "}
             <a
               href="https://taicalc.com/tools/electricity-calculator?utm_source=home365&utm_medium=referral&utm_campaign=subsidy2026"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#8C6438] underline decoration-[#A67C52]/50 underline-offset-4 hover:text-[#A67C52]"
+              className="font-semibold text-[#8C6438] underline decoration-[#8C6438]/50 underline-offset-4 hover:text-[#8C6438]"
             >
               TaiCalc 電費試算
             </a>{" "}
-            算你家電費級距下的實際金額，再對照型號庫的年耗電量。
+            算。
           </p>
-          <p className="mt-6 text-sm leading-[1.9] text-[#777777]">
+          <p className="mt-6 text-sm leading-[1.9] text-[#666666]">
             官方申請入口：
             <a
               href={SCRAP_SUBSIDY.officialUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#8C6438] underline decoration-[#A67C52]/50 underline-offset-4 hover:text-[#A67C52]"
+              className="font-semibold text-[#8C6438] underline decoration-[#8C6438]/50 underline-offset-4 hover:text-[#8C6438]"
             >
               {SCRAP_SUBSIDY.officialName}住宅家電汰舊換新節能補助專站
             </a>

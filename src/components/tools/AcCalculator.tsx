@@ -110,7 +110,7 @@ return (
 <div>
 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
 <div>
-<span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+<span className="font-mono text-xs font-semibold text-[#8C6438]">
 步驟 01
 </span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
@@ -158,7 +158,7 @@ aria-label="房間坪數"
 className="h-2 flex-1 cursor-pointer appearance-none rounded-lg bg-[#EAE1DB] accent-[#A67C52]"
 />
 <div className="shrink-0 text-right">
-<span className="font-mono text-[28px] font-extrabold leading-none text-[#A67C52]">
+<span className="font-mono text-[28px] font-extrabold leading-none text-[#8C6438]">
 {ping}
 </span>
 <span className="ml-1 text-sm font-semibold text-[#111111]">
@@ -244,7 +244,7 @@ className="mt-1.5 min-h-[48px] w-full rounded-md border border-black/[0.15] bg-w
 <div className="mt-10 border-t border-black/[0.08] pt-8">
 <div className="flex items-baseline justify-between gap-2">
 <div>
-<span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+<span className="font-mono text-xs font-semibold text-[#8C6438]">
 步驟 02
 </span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
@@ -294,7 +294,7 @@ onChange={setHasHeavyHeat}
 
 {/* Step 03: Old AC Scrap Toggle */}
 <div className="mt-10 border-t border-black/[0.08] pt-8">
-<span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+<span className="font-mono text-xs font-semibold text-[#8C6438]">
 步驟 03
 </span>
 <h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
@@ -405,7 +405,7 @@ href="/tools/ac-install-checklist"
 className="skm-btn flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-md bg-white/10 px-4 py-3 text-sm font-semibold text-white hover:bg-white/15"
 >
 <span>下一步：算裝這台大概會多收多少</span>
-<span>→</span>
+
 </Link>
 
 <button
@@ -431,7 +431,7 @@ className="skm-btn flex min-h-[44px] w-full items-center justify-center gap-1.5 
 {/* Reference notes — open text, hairline separated */}
 <div className="grid gap-10 sm:grid-cols-2 sm:gap-12">
 <div className="border-t border-black/[0.08] pt-6">
-<p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#B45309]">
+<p className="font-mono text-xs font-semibold text-[#B45309]">
 補助什麼時候截止
 </p>
 <p className="mt-2 text-base leading-relaxed text-[#444444]">
@@ -452,7 +452,7 @@ save3000.moeaea.gov.tw
 </div>
 
 <div className="border-t border-black/[0.08] pt-6">
-<p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+<p className="font-mono text-xs font-semibold text-[#8C6438]">
 常見冷氣大小對照（級距就是賣場賣的那幾種固定大小）
 </p>
 <p className="mt-2 text-base leading-relaxed text-[#444444]">

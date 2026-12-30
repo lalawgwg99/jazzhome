@@ -6,7 +6,7 @@ interface AffiliateDisclosureProps {
 
 export function AffiliateDisclosure({ className = "" }: AffiliateDisclosureProps) {
   return (
-    <p className={`text-xs leading-relaxed text-[#8E8E93] ${className}`}>
+    <p className={`text-xs leading-relaxed text-[#666666] ${className}`}>
       <span>ℹ️ </span>
       {monetization.affiliateDisclosure}
     </p>

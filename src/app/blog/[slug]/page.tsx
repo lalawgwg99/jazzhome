@@ -80,12 +80,12 @@ export default async function BlogPage({ params }: BlogPageProps) {
       : TvIcon;
 
   const toolIcons: Record<string, React.ReactNode> = {
-    "ac-calculator": <AcIcon size={22} className="text-[#A67C52]" />,
-    "ac-install-checklist": <ChecklistIcon size={22} className="text-[#A67C52]" />,
-    "ac-brand-matrix": <BoutiqueIcon size={22} className="text-[#A67C52]" />,
-    "refrigerator-calculator": <RefrigeratorIcon size={22} className="text-[#A67C52]" />,
-    "washing-machine-calculator": <WasherIcon size={22} className="text-[#A67C52]" />,
-    "tv-distance": <TvIcon size={22} className="text-[#A67C52]" />,
+    "ac-calculator": <AcIcon size={22} className="text-[#8C6438]" />,
+    "ac-install-checklist": <ChecklistIcon size={22} className="text-[#8C6438]" />,
+    "ac-brand-matrix": <BoutiqueIcon size={22} className="text-[#8C6438]" />,
+    "refrigerator-calculator": <RefrigeratorIcon size={22} className="text-[#8C6438]" />,
+    "washing-machine-calculator": <WasherIcon size={22} className="text-[#8C6438]" />,
+    "tv-distance": <TvIcon size={22} className="text-[#8C6438]" />,
   };
 
   const articleJsonLd = buildArticleJsonLd({
@@ -108,7 +108,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
       <article className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
         {/* Luxury Breadcrumb */}
-        <nav className="flex items-center gap-1.5 font-mono text-xs text-[#777777]">
+        <nav className="flex items-center gap-1.5 font-mono text-xs text-[#666666]">
           <Link href="/" className="hover:text-[#111111] transition-colors">
             首頁
           </Link>
@@ -127,9 +127,9 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
         {/* Article Header */}
         <header className="mt-6 border-b border-black/[0.08] pb-8">
-          <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#777777]">
-            <span className="flex items-center gap-1.5 font-semibold tracking-[0.12em] text-[#8C6438]">
-              <CategoryIconComp size={14} className="text-[#A67C52]" />
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#666666]">
+            <span className="flex items-center gap-1.5 font-semibold text-[#8C6438]">
+              <CategoryIconComp size={14} className="text-[#8C6438]" />
               <span>{category.shortName}</span>
             </span>
             <span>·</span>
@@ -172,8 +172,8 @@ export default async function BlogPage({ params }: BlogPageProps) {
         {/* 30-Second Key Takeaways */}
         {article.takeaways && article.takeaways.length > 0 && (
           <div className="my-10 border-t-2 border-[#A67C52] pt-5">
-            <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
-              ✦ 30 秒重點結論速讀
+            <p className="font-mono text-xs font-semibold text-[#8C6438]">
+              重點結論
             </p>
             <ul className="mt-3">
               {article.takeaways.map((item, idx) => (
@@ -181,7 +181,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
                   key={idx}
                   className="flex items-start gap-2.5 border-b border-black/[0.05] py-2.5 text-base text-[#333333] last:border-b-0"
                 >
-                  <span className="font-bold text-[#A67C52]">✓</span>
+                  <span className="font-bold text-[#8C6438]">✓</span>
                   <span className="leading-[1.7]">{item}</span>
                 </li>
               ))}
@@ -191,17 +191,14 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
         {/* Table of Contents Quick Nav */}
         <div className="my-8">
-          <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#777777]">
-            這篇講什麼
-          </p>
           <div className="mt-2 border-t border-black/[0.08]">
             {article.sections.map((section, idx) => (
               <a
                 key={idx}
                 href={`#section-${idx}`}
-                className="flex min-h-[44px] items-center gap-3 border-b border-black/[0.05] text-base font-medium text-[#111111] transition-colors hover:text-[#A67C52]"
+                className="flex min-h-[44px] items-center gap-3 border-b border-black/[0.05] text-base font-medium text-[#111111] transition-colors hover:text-[#8C6438]"
               >
-                <span className="font-mono text-xs font-bold text-[#A67C52]">
+                <span className="font-mono text-xs font-bold text-[#8C6438]">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
                 <span>{section.heading.split("、")[1] || section.heading}</span>
@@ -229,7 +226,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
                         <Link
                           key={segIdx}
                           href={seg.href}
-                          className="font-semibold text-[#8C6438] underline decoration-[#A67C52]/50 underline-offset-4 transition-colors hover:text-[#A67C52]"
+                          className="font-semibold text-[#8C6438] underline decoration-[#8C6438]/50 underline-offset-4 transition-colors hover:text-[#8C6438]"
                         >
                           {seg.text}
                         </Link>
@@ -317,7 +314,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
                       {section.callout.type === "warning"
                         ? "⚠️"
                         : section.callout.type === "tip"
-                        ? "✦"
+                        ? "•"
                         : "ℹ️"}
                     </span>
                     <span>{section.callout.title}</span>
@@ -335,9 +332,9 @@ export default async function BlogPage({ params }: BlogPageProps) {
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <div className="flex items-center gap-2.5">
-                  {toolIcons[relatedTool.slug] || <AcIcon size={22} className="text-[#A67C52]" />}
+                  {toolIcons[relatedTool.slug] || <AcIcon size={22} className="text-[#8C6438]" />}
                   <p className="text-lg font-bold text-[#111111]">
-                    搭配使用：{relatedTool.name}
+                    {relatedTool.name}
                   </p>
                 </div>
                 <p className="mt-1.5 text-sm leading-[1.7] text-[#555555]">
@@ -348,8 +345,8 @@ export default async function BlogPage({ params }: BlogPageProps) {
                 href={`/tools/${relatedTool.slug}`}
                 className="skm-btn inline-flex min-h-[48px] shrink-0 items-center justify-center gap-1.5 bg-[#111111] px-5 text-base font-semibold text-[#D4AF37] hover:bg-black"
               >
-                <span>立即開啟試算</span>
-                <span>→</span>
+                <span>開啟試算</span>
+                
               </Link>
             </div>
           </div>

@@ -40,10 +40,10 @@ export function SubsidyFlow() {
       {SUBSIDY_STEPS.map((s, i) => (
         <li key={s.n} className="border-t-2 border-[#111111] pt-4">
           <p className="flex items-baseline justify-between">
-            <span className="font-mono text-3xl font-bold text-[#A67C52]">{s.n}</span>
+            <span className="font-mono text-3xl font-bold text-[#8C6438]">{s.n}</span>
             {i < SUBSIDY_STEPS.length - 1 ? (
               <span aria-hidden className="hidden text-xl text-[#C9BBA6] lg:block">
-                →
+               
               </span>
             ) : null}
           </p>
@@ -86,7 +86,7 @@ function BarGroup({
     <div>
       <p className="text-base font-bold text-[#111111]">
         {title}
-        <span className="ml-2 text-sm font-normal text-[#777777]">{hint}</span>
+        <span className="ml-2 text-sm font-normal text-[#666666]">{hint}</span>
       </p>
       <div className="mt-3 space-y-2.5">
         {values.map((v) => (
@@ -100,7 +100,7 @@ function BarGroup({
             </span>
             <span className="font-mono text-sm font-bold text-[#111111]">
               {format(v.value)}
-              <span className="ml-0.5 text-xs font-normal text-[#777777]">{unit}</span>
+              <span className="ml-0.5 text-xs font-normal text-[#666666]">{unit}</span>
             </span>
           </div>
         ))}
@@ -115,7 +115,7 @@ export function BrandCompareChart() {
       <p className="font-serif text-xl font-bold text-[#111111]">
         一眼看懂：誰最省電、誰入手最便宜
       </p>
-      <p className="mt-1.5 text-sm leading-[1.8] text-[#777777]">
+      <p className="mt-1.5 text-sm leading-[1.8] text-[#666666]">
         三台都是 3.5–3.6kW、能源效率 1 級。深色那條是該項最低。年耗電為能源署登錄值；淨價為售價扣補助 3,000 元與退稅後，售價是 2026-12-14 查價（含標準安裝），各通路報價不同，實際以購買通路報價為準。
       </p>
       <div className="mt-6 grid gap-8 lg:grid-cols-2">
@@ -201,7 +201,7 @@ export function InstallQuoteChart() {
       <p className="font-serif text-xl font-bold text-[#111111]">
         一眼看懂：哪些項目另外算錢、大概多少
       </p>
-      <p className="mt-1.5 text-sm leading-[1.8] text-[#777777]">
+      <p className="mt-1.5 text-sm leading-[1.8] text-[#666666]">
         標準安裝通常含 5 米銅管，超過的部分和下面這些項目另外計費。長條是市場常見區間（本站安裝行情，專欄核實日 2026-12-15），僅供參考；各通路報價不同，實際以購買通路報價為準，購買前先確認標準安裝包含項目與自費計算方式。
       </p>
       <div className="mt-6 space-y-3">
@@ -222,7 +222,7 @@ export function InstallQuoteChart() {
             </span>
             <span className="font-mono text-sm font-bold text-[#111111]">
               {formatTwd(r.min)}–{formatTwd(r.max)}
-              <span className="ml-0.5 text-xs font-normal text-[#777777]">元</span>
+              <span className="ml-0.5 text-xs font-normal text-[#666666]">元</span>
             </span>
           </div>
         ))}
@@ -242,7 +242,7 @@ export function InverterFixedChart() {
       <p className="font-serif text-xl font-bold text-[#111111]">
         一眼看懂：每天開 8 小時，電費差多少
       </p>
-      <p className="mt-1.5 text-sm leading-[1.8] text-[#777777]">
+      <p className="mt-1.5 text-sm leading-[1.8] text-[#666666]">
         本篇試算例：5 坪房間、3.6kW 冷氣、每天開 8 小時、每度電 4.5 元。深色那條比較省。實際電費看你家開多久、電價落在哪一級。
       </p>
       <div className="mt-6 grid gap-8 lg:grid-cols-2">
@@ -289,14 +289,14 @@ export function DehumidifierSizeChart() {
       <p className="font-serif text-xl font-bold text-[#111111]">
         一眼看懂：幾坪買幾公升、一年電費多少
       </p>
-      <p className="mt-1.5 text-sm leading-[1.8] text-[#777777]">
+      <p className="mt-1.5 text-sm leading-[1.8] text-[#666666]">
         公升數照能源署公式算（坪數 × 3.3 × 0.24）；住一樓、頂樓或常室內晾衣，再加大 2–4L。年電費是本篇用標示年耗電、每度 4.5 元換算的例子，售價各通路不同，實際以購買通路報價為準。
       </p>
       <div className="mt-6 grid gap-8 lg:grid-cols-2">
         <div>
           <p className="text-base font-bold text-[#111111]">
             房間大小對公升數
-            <span className="ml-2 text-sm font-normal text-[#777777]">先抓這個數字</span>
+            <span className="ml-2 text-sm font-normal text-[#666666]">先抓這個數字</span>
           </p>
           <div className="mt-3 space-y-2.5">
             {sizes.map((s) => (
@@ -313,7 +313,7 @@ export function DehumidifierSizeChart() {
                 </span>
                 <span className="font-mono text-sm font-bold text-[#111111]">
                   約 {s.value}
-                  <span className="ml-0.5 text-xs font-normal text-[#777777]">L/日</span>
+                  <span className="ml-0.5 text-xs font-normal text-[#666666]">L/日</span>
                 </span>
               </div>
             ))}
@@ -347,7 +347,7 @@ export function HeatingCostChart() {
       <p className="font-serif text-xl font-bold text-[#111111]">
         一眼看懂：暖一小時，冷氣和電暖器差多少錢
       </p>
-      <p className="mt-1.5 text-sm leading-[1.8] text-[#777777]">
+      <p className="mt-1.5 text-sm leading-[1.8] text-[#666666]">
         本篇試算例：同樣輸出 3.6kW 熱量，冷氣暖房 COP 4（用 1 度電搬進約 4 度熱量），電價用台電非夏月每度 3.13 元。實際金額看你家電價落在哪一級、天氣多冷。
       </p>
       <div className="mt-6">
@@ -377,7 +377,7 @@ export function FridgeInverterChart() {
       <p className="font-serif text-xl font-bold text-[#111111]">
         一眼看懂：同樣大小冰箱，一年用電差多少
       </p>
-      <p className="mt-1.5 text-sm leading-[1.8] text-[#777777]">
+      <p className="mt-1.5 text-sm leading-[1.8] text-[#666666]">
         本篇標示例：同為約 410 公升，1 級機年耗電 276 度、4 級機 360 度（能源署登錄標示值）。買之前看標示的「年耗電量」，不要只看幾級。
       </p>
       <div className="mt-6">
@@ -413,7 +413,7 @@ export function WasherDryerCapacityChart() {
       <p className="font-serif text-xl font-bold text-[#111111]">
         一眼看懂：能洗幾公斤，不等於能烘幾公斤
       </p>
-      <p className="mt-1.5 text-sm leading-[1.8] text-[#777777]">
+      <p className="mt-1.5 text-sm leading-[1.8] text-[#666666]">
         官方標示例：深色是能烘的公斤數，淺色是能洗的公斤數。照洗衣量塞滿烘，熱風穿不透，就容易烘不乾。
       </p>
       <div className="mt-6 space-y-3">
@@ -435,7 +435,7 @@ export function WasherDryerCapacityChart() {
             </span>
             <span className="font-mono text-sm font-bold text-[#111111]">
               烘 {r.dry}
-              <span className="ml-0.5 text-xs font-normal text-[#777777]">公斤</span>
+              <span className="ml-0.5 text-xs font-normal text-[#666666]">公斤</span>
             </span>
           </div>
         ))}
@@ -455,7 +455,7 @@ export function SplitVsWindowChart() {
       <p className="font-serif text-xl font-bold text-[#111111]">
         一眼看懂：同品牌，窗型和分離式差多少
       </p>
-      <p className="mt-1.5 text-sm leading-[1.8] text-[#777777]">
+      <p className="mt-1.5 text-sm leading-[1.8] text-[#666666]">
         以國際牌兩台 1 級變頻為例：窗型 CW-R22HA2（2.2kW，約 3 坪）與分離式
         CS-K28FA2（2.8kW，約 4 坪）。CSPF 是省電分數，數字越大越省電；窗型數字為經濟部能源署登錄值，分離式為通路規格標示。兩台大小不同，年耗電只能粗看方向。
       </p>

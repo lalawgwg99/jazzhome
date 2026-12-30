@@ -51,7 +51,7 @@ export function LineCta({
       <div className="border-t border-black/[0.08] pt-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+            <p className="flex items-center gap-2 font-mono text-xs font-semibold text-[#8C6438]">
               <LineLogo className="h-3.5 w-3.5 text-[#06C755]" />
               LINE 免費諮詢
             </p>
@@ -68,7 +68,7 @@ export function LineCta({
             className="skm-btn inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-md bg-[#111111] px-6 py-3 text-sm font-semibold text-[#D4AF37] hover:bg-black"
           >
             <LineLogo className="h-4 w-4 text-[#06C755]" />
-            <span>傳照片免費評估 ↗</span>
+            <span>傳照片免費評估</span>
           </a>
         </div>
       </div>
@@ -77,7 +77,7 @@ export function LineCta({
 
   return (
     <div className="border-t border-black/[0.08] pt-8">
-      <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">
+      <p className="flex items-center gap-2 font-mono text-xs font-semibold text-[#8C6438]">
         <LineLogo className="h-3.5 w-3.5 text-[#06C755]" />
         LINE 免費諮詢
       </p>
@@ -94,7 +94,7 @@ export function LineCta({
           className="skm-btn inline-flex min-h-[48px] items-center gap-2 rounded-md bg-[#111111] px-5 py-3 text-sm font-semibold text-[#D4AF37] hover:bg-black"
         >
           <span>加入 LINE 官方帳號諮詢</span>
-          <span>→</span>
+          
         </a>
       </div>
     </div>

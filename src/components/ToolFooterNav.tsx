@@ -31,35 +31,32 @@ export function ToolFooterNav({ currentSlug }: { currentSlug: string }) {
         </h2>
         <Link
           href="/tools"
-          className="shrink-0 text-sm font-semibold text-[#8C6438] hover:text-[#A67C52] hover:underline"
+          className="shrink-0 text-sm font-semibold text-[#8C6438] hover:text-[#8C6438] hover:underline"
         >
-          全部 {tools.length} 支工具 →
+          全部 {tools.length} 支工具
         </Link>
       </div>
       <div className="mt-2 divide-y divide-black/[0.08]">
-        {others.map((t, i) => (
+        {others.map((t) => (
           <Link
             key={t.slug}
             href={`/tools/${t.slug}`}
             className="group flex min-h-[56px] items-center gap-4 py-4"
           >
-            <span className="font-mono text-sm font-semibold text-[#A67C52]">
-              {String(i + 1).padStart(2, "0")}
-            </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-base font-bold text-[#111111] transition-colors group-hover:text-[#A67C52]">
+              <span className="block text-base font-bold text-[#111111] transition-colors group-hover:text-[#8C6438]">
                 {t.icon} {t.name}
               </span>
               <span className="mt-0.5 block text-sm leading-relaxed text-[#666666]">
                 {t.summary}
               </span>
             </span>
-            <span className="shrink-0 font-semibold text-[#A67C52]">→</span>
+            
           </Link>
         ))}
       </div>
       {SOURCES[currentSlug] && (
-        <p className="mt-4 text-sm leading-relaxed text-[#777777]">
+        <p className="mt-4 text-sm leading-relaxed text-[#666666]">
           {SOURCES[currentSlug]}
         </p>
       )}

@@ -33,12 +33,12 @@ export default function DehumidifierCalculatorPage() {
         ]}
       />
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
-        <nav className="flex items-center gap-1.5 text-sm text-[#777777]">
-          <Link href="/" className="hover:text-[#A67C52] transition-colors">
+        <nav className="flex items-center gap-1.5 text-sm text-[#666666]">
+          <Link href="/" className="hover:text-[#8C6438] transition-colors">
             首頁
           </Link>
           <span>/</span>
-          <Link href="/tools" className="hover:text-[#A67C52] transition-colors">
+          <Link href="/tools" className="hover:text-[#8C6438] transition-colors">
             計算器
           </Link>
           <span>/</span>
@@ -46,8 +46,7 @@ export default function DehumidifierCalculatorPage() {
         </nav>
 
         <div className="mt-4 max-w-2xl">
-          <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#8C6438]">✦ 能源署坪數公式 · 2026 新制分級 · 退稅試算</p>
-          <h1 className="mt-3 font-serif text-[32px] font-bold leading-tight text-[#111111] sm:text-[40px]">
+          <h1 className="font-serif text-[32px] font-bold leading-tight text-[#111111] sm:text-[40px]">
             除濕機坪數與公升數試算器
           </h1>
           <p className="mt-2 text-base leading-relaxed text-[#555555]">
@@ -60,18 +59,18 @@ export default function DehumidifierCalculatorPage() {
         </div>
 
         <div className="mt-10 border-t border-black/[0.06] pt-6 flex flex-wrap gap-4 text-sm text-[#636366]">
-          <span>延伸閱讀指南：</span>
+          <span>延伸閱讀</span>
           <Link
             href="/blog/dehumidifier-buying-guide-2026"
-            className="text-[#8C6438] font-semibold hover:text-[#A67C52] hover:underline"
+            className="text-[#8C6438] font-semibold hover:text-[#8C6438] hover:underline"
           >
-            除濕機怎麼選：坪數對公升數、2026 新制分級差異、退稅一次算清 →
+            除濕機怎麼選：坪數對公升數、2026 新制分級差異、退稅一次算清
           </Link>
           <Link
             href="/models"
-            className="text-[#8C6438] font-semibold hover:text-[#A67C52] hover:underline"
+            className="text-[#8C6438] font-semibold hover:text-[#8C6438] hover:underline"
           >
-            除濕機型號庫：8 台對照與總持有成本 →
+            除濕機型號庫：8 台對照與總持有成本
           </Link>
         </div>
         <ToolFooterNav currentSlug="dehumidifier-calculator" />

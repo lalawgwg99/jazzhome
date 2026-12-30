@@ -80,19 +80,6 @@ const TOOL_INDEX = [
   },
 ];
 
-// 品牌索引行（短名，順序與品牌庫一致）
-const BRAND_INDEX = [
-  "大金",
-  "國際牌",
-  "日立",
-  "三菱重工",
-  "富士通",
-  "LG",
-  "禾聯",
-  "東元",
-  "聲寶",
-  "奇美",
-];
 
 export default function HomePage() {
   const latestArticles = getLatestArticles(3);
@@ -115,9 +102,6 @@ export default function HomePage() {
 
             <div className="mt-6 h-[2px] w-16 bg-[#A67C52] lg:mt-8" />
 
-            <p className="mt-5 max-w-[520px] text-base leading-[1.9] text-[#555555]">
-              買冷氣怕買錯大小、裝機被多收錢？先在這裡算一遍。
-            </p>
 
             <div className="mt-5 border-t border-black/[0.08] pt-4">
               <p className="text-lg font-bold leading-relaxed text-[#111111]">
@@ -143,7 +127,7 @@ export default function HomePage() {
                 className="skm-btn inline-flex min-h-[48px] items-center gap-2 bg-[#111111] px-3 text-base sm:px-5 font-semibold text-[#D4AF37] hover:bg-black"
               >
                 <span>看全部 {tools.length} 支計算器</span>
-                <span>→</span>
+                
               </Link>
               <Link
                 href="/tools/ac-install-cost-estimator"
@@ -186,7 +170,6 @@ export default function HomePage() {
                 <span className="text-sm font-bold text-[#111111] transition-colors group-hover:text-[#8C6438] sm:text-base">
                   {c.shortName}
                 </span>
-                <span className="hidden text-xs text-[#666666] sm:block">怎麼挑</span>
               </Link>
             ))}
           </div>
@@ -205,7 +188,6 @@ export default function HomePage() {
             <span className="text-sm font-bold text-[#111111]">
               智慧清潔 · 掃地機器人選購指南
             </span>
-            <span className="text-xs text-[#666666]">吸力、拖地、基座怎麼挑</span>
           </Link>
         </div>
       </section>
@@ -236,12 +218,6 @@ export default function HomePage() {
                   </h2>
                   <p className="mt-3 max-w-[580px] text-base leading-[1.8] text-[#555555]">
                     {featured.description}
-                  </p>
-                  <p className="mt-4 font-mono text-xs text-[#666666]">
-                    閱讀 {featured.readingMinutes} 分鐘
-                  </p>
-                  <p className="mt-4 text-base font-bold text-[#8C6438] group-hover:text-[#8C6438]">
-                    讀這篇
                   </p>
                 </Link>
               )}
@@ -336,41 +312,31 @@ export default function HomePage() {
           <div className="mt-8 grid gap-x-10 md:grid-cols-3">
             {[
               {
-                tag: "報價單確認",
                 title: "「標準安裝」包含哪些項目，先確認",
                 desc: "標準安裝通常只含 5 米銅管。鐵架、拆舊機、回收都是另外算的，各通路內容不同，買之前逐項問清楚。",
                 href: "/blog/ac-quote-redline-breakdown",
-                cta: "看報價單項目說明",
-              },
+                },
               {
-                tag: "冷氣選擇",
                 title: "陽台放得下，就別硬裝「一對多」冷氣",
                 desc: "一台室外機管全屋，夏天一壞全家沒冷氣。拉管太長還會被多收錢，陽台放得下就分開裝。",
                 href: "/blog/why-avoid-multi-split-ac",
-                cta: "看一對一 vs 一對多拆解",
-              },
+                },
               {
-                tag: "洗衣機選擇",
                 title: "這 3 種陽台別買「洗脫烘一體」",
                 desc: "烘乾容量通常只有洗衣量的六成，衣服多就烘不乾。先看人數、陽台和電壓，再決定買不買。",
                 href: "/blog/who-should-not-buy-washer-dryer",
-                cta: "看 3 種情況與替代方案",
-              },
+                },
             ].map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 className="group block border-t border-black/[0.16] py-6"
               >
-                <p className="text-xs font-semibold text-[#666666]">{item.tag}</p>
-                <h3 className="mt-3 font-serif text-xl font-bold leading-snug text-[#111111] group-hover:text-[#8C6438] transition-colors">
+                <h3 className=" font-serif text-xl font-bold leading-snug text-[#111111] group-hover:text-[#8C6438] transition-colors">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-base leading-[1.8] text-[#555555]">
                   {item.desc}
-                </p>
-                <p className="mt-4 text-base font-bold text-[#8C6438] group-hover:text-[#8C6438]">
-                  {item.cta}
                 </p>
               </Link>
             ))}
@@ -382,11 +348,10 @@ export default function HomePage() {
       <section className="border-b border-black/[0.08] bg-[#FAF9F8]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 py-5">
           <p className="text-sm leading-relaxed tracking-[0.02em] text-[#666666]">
-            <span className="font-semibold text-[#111111]">冷氣品牌</span> —{" "}
-            {BRAND_INDEX.join(" · ")}
+            <span className="font-semibold text-[#111111]">冷氣品牌</span>
             <Link
               href="/tools/ac-brand-matrix"
-              className="ml-3 font-semibold text-[#8C6438] hover:text-[#8C6438] hover:underline whitespace-nowrap"
+              className="ml-2 font-semibold text-[#8C6438] hover:text-[#8C6438] hover:underline whitespace-nowrap"
             >
               看 10 個品牌怎麼比
             </Link>

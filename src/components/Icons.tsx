@@ -21,7 +21,7 @@ export function BrandLogo({ size = 28, className = "" }: IconProps) {
 }
 
 // 1F Air Conditioner Vector Icon (Minimal Split Unit & Flow)
-export function AcIcon({ size = 24, className = "text-[#A67C52]" }: IconProps) {
+export function AcIcon({ size = 24, className = "text-[#8C6438]" }: IconProps) {
   return (
     <svg
       width={size}
@@ -44,7 +44,7 @@ export function AcIcon({ size = 24, className = "text-[#A67C52]" }: IconProps) {
 }
 
 // 2F Refrigerator Vector Icon (French / Multi-door Architecture)
-export function RefrigeratorIcon({ size = 24, className = "text-[#A67C52]" }: IconProps) {
+export function RefrigeratorIcon({ size = 24, className = "text-[#8C6438]" }: IconProps) {
   return (
     <svg
       width={size}
@@ -69,7 +69,7 @@ export function RefrigeratorIcon({ size = 24, className = "text-[#A67C52]" }: Ic
 }
 
 // 3F Washing Machine Vector Icon (Front-load Drum)
-export function WasherIcon({ size = 24, className = "text-[#A67C52]" }: IconProps) {
+export function WasherIcon({ size = 24, className = "text-[#8C6438]" }: IconProps) {
   return (
     <svg
       width={size}
@@ -92,7 +92,7 @@ export function WasherIcon({ size = 24, className = "text-[#A67C52]" }: IconProp
 }
 
 // 4F Smart TV Cinema Vector Icon (Ultra-slim 16:9 Screen)
-export function TvIcon({ size = 24, className = "text-[#A67C52]" }: IconProps) {
+export function TvIcon({ size = 24, className = "text-[#8C6438]" }: IconProps) {
   return (
     <svg
       width={size}
@@ -113,7 +113,7 @@ export function TvIcon({ size = 24, className = "text-[#A67C52]" }: IconProps) {
 }
 
 // Precision Calculator Vector Icon
-export function CalculatorIcon({ size = 24, className = "text-[#A67C52]" }: IconProps) {
+export function CalculatorIcon({ size = 24, className = "text-[#8C6438]" }: IconProps) {
   return (
     <svg
       width={size}
@@ -139,7 +139,7 @@ export function CalculatorIcon({ size = 24, className = "text-[#A67C52]" }: Icon
 }
 
 // Checklist / Inspection Vector Icon
-export function ChecklistIcon({ size = 24, className = "text-[#A67C52]" }: IconProps) {
+export function ChecklistIcon({ size = 24, className = "text-[#8C6438]" }: IconProps) {
   return (
     <svg
       width={size}
@@ -160,7 +160,7 @@ export function ChecklistIcon({ size = 24, className = "text-[#A67C52]" }: IconP
 }
 
 // Brand Matrix / Boutique Grid Vector Icon
-export function BoutiqueIcon({ size = 24, className = "text-[#A67C52]" }: IconProps) {
+export function BoutiqueIcon({ size = 24, className = "text-[#8C6438]" }: IconProps) {
   return (
     <svg
       width={size}
