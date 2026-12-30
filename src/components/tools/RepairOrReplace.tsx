@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { formatTwd } from "@/lib/site-data";
 
 type ApplianceId = "ac" | "fridge" | "washer" | "tv" | "dehumidifier";
@@ -108,6 +108,21 @@ export function RepairOrReplace() {
   const [years, setYears] = useState(8);
   const [repairCost, setRepairCost] = useState(6000);
   const [newPrice, setNewPrice] = useState(35000);
+  const [fromCheck, setFromCheck] = useState(false);
+
+  // 從故障自我檢測帶入（?appliance=ac&years=8&from=ac-not-cooling），靜態站本機讀取
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const applianceParam = params.get("appliance");
+    if (applianceParam && APPLIANCES.some((a) => a.id === applianceParam)) {
+      setApplianceId(applianceParam as ApplianceId);
+    }
+    const yearsParam = Number(params.get("years"));
+    if (Number.isFinite(yearsParam) && yearsParam > 0) {
+      setYears(Math.min(20, Math.max(0, Math.round(yearsParam))));
+    }
+    if (params.get("from") === "ac-not-cooling") setFromCheck(true);
+  }, []);
 
   const appliance = APPLIANCES.find((a) => a.id === applianceId)!;
 
@@ -153,6 +168,12 @@ export function RepairOrReplace() {
   return (
     <div className="grid gap-10 lg:grid-cols-12">
       <div className="lg:col-span-7">
+        {fromCheck && (
+          <p className="mb-4 bg-[#F7F3EE] p-4 text-base leading-relaxed text-[#111111]">
+            你是從「冷氣有風不冷檢測」過來的，年數已帶入。把師傅報的修理費填進下面，
+            就能看這次修理划不划算；檢測摘要記得一起傳給師傅。
+          </p>
+        )}
         <div className="py-3">
           <p className="text-base font-bold text-[#111111]">哪一種家電壞了</p>
           <p className="mt-0.5 text-sm leading-snug text-[#666666]">

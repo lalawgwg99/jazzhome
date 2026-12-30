@@ -32,7 +32,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const toolPages = tools.map((t) => ({
     url: `${base}/tools/${t.slug}`,
-    lastModified: new Date(t.slug === "ac-brand-matrix" ? "2026-12-08" : "2026-11-29"),
+    lastModified: new Date(
+        t.slug === "ac-not-cooling-check"
+          ? "2026-12-30"
+          : t.slug === "ac-brand-matrix"
+            ? "2026-12-08"
+            : "2026-11-29",
+      ),
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));

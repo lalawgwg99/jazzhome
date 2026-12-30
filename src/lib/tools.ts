@@ -112,6 +112,16 @@ export const tools: Tool[] = [
     summary: "坪數換算瓦數＋一晚電費",
   },
   {
+    slug: "ac-not-cooling-check",
+    name: "冷氣有風不冷自我檢測",
+    shortName: "冷氣不冷檢測",
+    description: "冷氣有風卻不冷，先別急著叫修。3 分鐘查模式溫度、濾網、室外機遮擋與運轉，分出自己處理、先觀察、停手叫師傅，最後產生一頁摘要傳給師傅。",
+    category: "air-conditioner",
+    icon: "🩺",
+    badge: "壞了先查",
+    summary: "有風不冷先自己查 6 步",
+  },
+  {
     slug: "repair-or-replace",
     name: "家電修還是換決策器",
     shortName: "修還是換",
