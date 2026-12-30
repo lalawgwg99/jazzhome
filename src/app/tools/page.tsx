@@ -75,7 +75,7 @@ export default function ToolsPage() {
       {/* Tools Index — numbered rows */}
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
         <div className="grid gap-x-12 border-t border-black/[0.08] lg:grid-cols-2">
-          {tools.map((tool, idx) => (
+          {tools.filter((tool) => !tool.slug.endsWith("-check")).map((tool, idx) => (
             <Link
               key={tool.slug}
               href={`/tools/${tool.slug}`}
@@ -106,6 +106,36 @@ export default function ToolsPage() {
             </Link>
           ))}
         </div>
+
+        <section className="mt-14" aria-label="家電故障自我檢測">
+          <h2 className="font-serif text-[26px] font-bold text-[#111111]">家電壞了？叫師傅之前先自己查</h2>
+          <p className="mt-2 max-w-3xl text-base leading-relaxed text-[#555555]">
+            冷氣不冷、冰箱不冷、洗衣機不排水、電視黑屏，11 條症狀檢測，安全停手先問，
+            查完給一頁摘要複製傳師傅。
+            <Link href="/tools/appliance-check" className="font-semibold text-[#8C6438] underline">
+              從總入口挑症狀 →
+            </Link>
+          </p>
+          <div className="mt-4 grid gap-x-12 border-t border-black/[0.08] lg:grid-cols-2">
+            {tools
+              .filter((tool) => tool.slug.endsWith("-check") && tool.slug !== "appliance-check")
+              .map((tool) => (
+                <Link
+                  key={tool.slug}
+                  href={`/tools/${tool.slug}`}
+                  className="group flex min-h-[44px] items-center justify-between gap-4 border-b border-black/[0.06] py-4"
+                >
+                  <span className="min-w-0">
+                    <span className="block text-base font-bold text-[#111111] transition-colors group-hover:text-[#A67C52]">
+                      {tool.name}
+                    </span>
+                    <span className="block text-sm text-[#666666]">{tool.summary}</span>
+                  </span>
+                  <span className="shrink-0 text-base font-bold text-[#8C6438]">檢測 →</span>
+                </Link>
+              ))}
+          </div>
+        </section>
       </div>
     </>
   );

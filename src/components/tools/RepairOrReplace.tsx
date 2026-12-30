@@ -121,7 +121,7 @@ export function RepairOrReplace() {
     if (Number.isFinite(yearsParam) && yearsParam > 0) {
       setYears(Math.min(20, Math.max(0, Math.round(yearsParam))));
     }
-    if (params.get("from") === "ac-not-cooling") setFromCheck(true);
+    if (params.get("from")) setFromCheck(true);
   }, []);
 
   const appliance = APPLIANCES.find((a) => a.id === applianceId)!;
