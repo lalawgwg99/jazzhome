@@ -31,14 +31,14 @@ export function SubsidyCountdown() {
   if (daysLeft === null) {
     return (
       <span className="font-semibold text-[#8C6438]">
-        汰舊換新 ${formatTwd(SCRAP_SUBSIDY.amount)} 購買期限至 {SCRAP_SUBSIDY.purchaseDeadline}
+        汰舊換新 NT${formatTwd(SCRAP_SUBSIDY.amount)} 購買期限至 {SCRAP_SUBSIDY.purchaseDeadline}
       </span>
     );
   }
   if (daysLeft === 0) {
     return (
       <span className="font-semibold text-[#8C6438]">
-        今天（{SCRAP_SUBSIDY.purchaseDeadline}）是汰舊換新 ${formatTwd(SCRAP_SUBSIDY.amount)}{" "}
+        今天（{SCRAP_SUBSIDY.purchaseDeadline}）是汰舊換新 NT${formatTwd(SCRAP_SUBSIDY.amount)}{" "}
         最後購買與舊機回收日，申請至 {SCRAP_SUBSIDY.applyDeadline}
       </span>
     );
@@ -52,7 +52,7 @@ export function SubsidyCountdown() {
   }
   return (
     <span className="font-semibold text-[#8C6438]">
-      汰舊換新 ${formatTwd(SCRAP_SUBSIDY.amount)} 購買期限倒數{" "}
+      汰舊換新 NT${formatTwd(SCRAP_SUBSIDY.amount)} 購買期限倒數{" "}
       <span className="text-base font-extrabold text-[#111111]">{daysLeft}</span>{" "}
       天（不含今天，至 {SCRAP_SUBSIDY.purchaseDeadline}）
     </span>

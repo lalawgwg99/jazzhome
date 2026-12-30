@@ -46,19 +46,16 @@ const CATEGORY_SHORT: Record<string, string> = {
 // 決策工具索引（編號清單，點了進工具頁）
 const TOOL_INDEX = [
   {
-    n: "01",
     name: "冷氣坪數與噸數計算器",
     hint: "幾坪該買多大，西曬頂樓怎麼加，補助能領多少",
     slug: "ac-calculator",
   },
   {
-    n: "02",
     name: "冷氣安裝檢核表",
-    hint: "裝機常被多收的項目，行情先看，施工當天逐項對",
+    hint: "裝機常被多收的項目，行情先看再逐項對",
     slug: "ac-install-checklist",
   },
   {
-    n: "03",
     name: "十大冷氣品牌對照",
     hint: "10 個品牌攤開比：型式、保固、省不省電",
     slug: "ac-brand-matrix",
@@ -107,24 +104,24 @@ export default function HomePage() {
       <JsonLd data={[buildWebSiteJsonLd(), buildFaqJsonLd(faqs)]} />
 
       {/* Hero A 版「大標主角・編輯書頁」（2026-12-14 定版）：左文右圖，試算收成底部入口列 */}
-      <section className="bg-[#FDFCF9]">
-        <div className="mx-auto grid max-w-[1600px] lg:grid-cols-12">
-          <div className="px-4 py-12 sm:px-6 lg:col-span-6 lg:self-center lg:py-20 lg:pl-16 lg:pr-10 xl:pl-24">
-            <h1 className="font-serif text-[54px] font-normal leading-[1.12] tracking-[0.01em] text-[#111111] lg:text-[88px]">
+      <section className="flex flex-col bg-[#FDFCF9] lg:block">
+        <div className="contents lg:mx-auto lg:grid lg:max-w-[1600px] lg:grid-cols-12">
+          <div className="order-1 px-4 py-8 sm:px-6 lg:order-none lg:col-span-6 lg:self-center lg:py-20 lg:pl-16 lg:pr-10 xl:pl-24">
+            <h1 className="font-serif text-[46px] font-normal leading-[1.12] tracking-[0.01em] text-[#111111] lg:text-[88px]">
               買家電，
               <br />
-              先算清楚。
+              先算清楚
             </h1>
 
-            <div className="mt-8 h-[2px] w-16 bg-[#A67C52]" />
+            <div className="mt-6 h-[2px] w-16 bg-[#A67C52] lg:mt-8" />
 
-            <p className="mt-6 max-w-[520px] text-base leading-[1.9] text-[#555555]">
+            <p className="mt-5 max-w-[520px] text-base leading-[1.9] text-[#555555]">
               買冷氣怕買錯大小、裝機被多收錢？先在這裡算一遍。
             </p>
 
-            <div className="mt-6 border-t border-black/[0.08] pt-5">
+            <div className="mt-5 border-t border-black/[0.08] pt-4">
               <p className="text-lg font-bold leading-relaxed text-[#111111]">
-                換 1 級冷氣或冰箱，補助加退稅最高領回 NT$ {formatTwd(COMBINED_SUBSIDY_MAX)}。
+                換 1 級冷氣或冰箱，補助加退稅最高領回 NT${formatTwd(COMBINED_SUBSIDY_MAX)}。
               </p>
               <p className="mt-1 text-base leading-relaxed text-[#555555]">
                 現在買還來得及嗎？購買和舊機回收都要在 12/31 前完成，先排安裝再下單。
@@ -133,38 +130,31 @@ export default function HomePage() {
                 <SubsidyCountdown />
                 <Link
                   href="/subsidy-2026"
-                  className="inline-flex min-h-[44px] items-center font-semibold text-[#8C6438] underline decoration-[#A67C52]/50 underline-offset-4 hover:text-[#A67C52]"
+                  className="inline-flex min-h-[44px] items-center font-semibold text-[#8C6438] underline decoration-[#8C6438]/50 underline-offset-4"
                 >
-                  最後幾天還來得及嗎 →
-                </Link>
-                <Link
-                  href="/blog/subsidy-last-two-weeks-schedule-guide"
-                  className="inline-flex min-h-[44px] items-center font-semibold text-[#8C6438] underline decoration-[#A67C52]/50 underline-offset-4 hover:text-[#A67C52]"
-                >
-                  最後兩週怎麼排 →
+                  補助期限與排法一次看
                 </Link>
               </div>
             </div>
 
-            <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
+            <div className="mt-6 flex flex-row flex-wrap items-start gap-3">
               <Link
                 href="/tools"
-                className="skm-btn inline-flex min-h-[48px] items-center gap-2 bg-[#111111] px-5 text-base font-semibold text-[#D4AF37] hover:bg-black"
+                className="skm-btn inline-flex min-h-[48px] items-center gap-2 bg-[#111111] px-3 text-base sm:px-5 font-semibold text-[#D4AF37] hover:bg-black"
               >
                 <span>看全部 {tools.length} 支計算器</span>
                 <span>→</span>
               </Link>
               <Link
                 href="/tools/ac-install-cost-estimator"
-                className="skm-btn inline-flex min-h-[48px] items-center gap-1.5 bg-[#F3EFE9] px-5 text-base font-semibold text-[#111111] hover:text-[#A67C52]"
+                className="skm-btn inline-flex min-h-[48px] items-center gap-1.5 bg-[#F3EFE9] px-3 text-base font-semibold text-[#111111] hover:text-[#8C6438] sm:px-5"
               >
-                <span>先估安裝會多收多少</span>
-                <span>↗</span>
+                <span>先估安裝加價</span>
               </Link>
             </div>
           </div>
 
-          <div className="anim-fade-up relative lg:col-span-6 lg:min-h-[640px]">
+          <div className="anim-fade-up relative order-3 lg:order-none lg:col-span-6 lg:min-h-[640px]">
             <HeroVideo />
           </div>
         </div>
@@ -193,10 +183,10 @@ export default function HomePage() {
                   className="anim-float h-[60px] w-[60px] object-cover sm:h-24 sm:w-24"
                   style={{ animationDelay: `${i * 0.7}s` }}
                 />
-                <span className="text-sm font-bold text-[#111111] transition-colors group-hover:text-[#A67C52] sm:text-base">
+                <span className="text-sm font-bold text-[#111111] transition-colors group-hover:text-[#8C6438] sm:text-base">
                   {c.shortName}
                 </span>
-                <span className="hidden text-xs text-[#777777] sm:block">怎麼挑 →</span>
+                <span className="hidden text-xs text-[#666666] sm:block">怎麼挑</span>
               </Link>
             ))}
           </div>
@@ -215,7 +205,7 @@ export default function HomePage() {
             <span className="text-sm font-bold text-[#111111]">
               智慧清潔 · 掃地機器人選購指南
             </span>
-            <span className="text-xs text-[#777777]">吸力、拖地、基座怎麼挑 →</span>
+            <span className="text-xs text-[#666666]">吸力、拖地、基座怎麼挑</span>
           </Link>
         </div>
       </section>
@@ -238,20 +228,20 @@ export default function HomePage() {
                       className={`mb-5 aspect-[16/9] w-full ${featured.imagePortrait ? "bg-[#FAF6EE] object-contain" : "object-cover"}`}
                     />
                   )}
-                  <p className="text-xs font-semibold tracking-[0.12em] text-[#8C6438]">
+                  <p className="text-xs font-semibold text-[#666666]">
                     最新專欄 · {CATEGORY_SHORT[featured.category] ?? "家電"}
                   </p>
-                  <h2 className="mt-3 font-serif text-[26px] font-bold leading-[1.4] text-[#111111] group-hover:text-[#A67C52] sm:text-[30px] transition-colors">
+                  <h2 className="mt-3 font-serif text-[26px] font-bold leading-[1.4] text-[#111111] group-hover:text-[#8C6438] sm:text-[30px] transition-colors">
                     {featured.title}
                   </h2>
                   <p className="mt-3 max-w-[580px] text-base leading-[1.8] text-[#555555]">
                     {featured.description}
                   </p>
-                  <p className="mt-4 font-mono text-xs text-[#777777]">
+                  <p className="mt-4 font-mono text-xs text-[#666666]">
                     閱讀 {featured.readingMinutes} 分鐘
                   </p>
-                  <p className="mt-4 text-base font-bold text-[#8C6438] group-hover:text-[#A67C52]">
-                    讀這篇 →
+                  <p className="mt-4 text-base font-bold text-[#8C6438] group-hover:text-[#8C6438]">
+                    讀這篇
                   </p>
                 </Link>
               )}
@@ -275,10 +265,10 @@ export default function HomePage() {
                           className={`mb-3 aspect-[16/9] w-full ${art.imagePortrait ? "bg-[#FAF6EE] object-contain" : "object-cover"}`}
                         />
                       )}
-                      <span className="font-mono text-xs font-semibold text-[#8C6438]">
+                      <span className="font-mono text-xs font-semibold text-[#666666]">
                         {CATEGORY_SHORT[art.category] ?? "家電"} · {art.publishedAt}
                       </span>
-                      <h3 className="mt-1.5 font-serif text-lg font-bold leading-snug text-[#111111] group-hover:text-[#A67C52] transition-colors">
+                      <h3 className="mt-1.5 font-serif text-lg font-bold leading-snug text-[#111111] group-hover:text-[#8C6438] transition-colors">
                         {art.title}
                       </h3>
                     </Link>
@@ -290,14 +280,14 @@ export default function HomePage() {
             {/* 決策工具索引 */}
             <div className="border-t border-black/[0.08] py-10 sm:py-12 lg:col-span-5 lg:border-t-0 lg:pl-10">
               <div className="flex items-baseline justify-between">
-                <p className="text-xs font-semibold tracking-[0.12em] text-[#777777]">
+                <p className="text-xs font-semibold text-[#666666]">
                   計算器
                 </p>
                 <Link
                   href="/tools"
                   className="text-xs font-semibold text-[#8C6438] hover:underline"
                 >
-                  全部總覽 →
+                  全部總覽
                 </Link>
               </div>
               <div className="mt-3">
@@ -307,20 +297,17 @@ export default function HomePage() {
                     href={`/tools/${tool.slug}`}
                     className="group flex items-start gap-3 border-b border-black/[0.06] py-3.5 last:border-b-0"
                   >
-                    <span className="mt-0.5 font-mono text-xs font-bold text-[#A67C52]">
+                    <span className="mt-0.5 font-mono text-xs font-bold text-[#666666]">
                       {tool.n}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-base font-bold text-[#111111] group-hover:text-[#A67C52] transition-colors">
+                      <p className="text-base font-bold text-[#111111] group-hover:text-[#8C6438] transition-colors">
                         {tool.name}
                       </p>
                       <p className="mt-0.5 text-sm text-[#666666] leading-snug">
                         {tool.hint}
                       </p>
                     </div>
-                    <span className="mt-0.5 text-base text-[#BBBBBB] transition-transform group-hover:translate-x-0.5 group-hover:text-[#A67C52]">
-                      ↗
-                    </span>
                   </Link>
                 ))}
               </div>
@@ -340,59 +327,49 @@ export default function HomePage() {
             </div>
             <Link
               href="/tools/ac-install-checklist"
-              className="text-sm font-semibold text-[#8C6438] hover:text-[#A67C52] hover:underline"
+              className="text-sm font-semibold text-[#8C6438] hover:text-[#8C6438] hover:underline"
             >
-              安裝加價估算工具 ↗
+              安裝加價估算工具
             </Link>
           </div>
 
           <div className="mt-8 grid gap-x-10 md:grid-cols-3">
             {[
               {
-                n: "01",
                 tag: "報價單確認",
                 title: "「標準安裝」包含哪些項目，先確認",
                 desc: "標準安裝通常只含 5 米銅管。鐵架、拆舊機、回收都是另外算的，各通路內容不同，買之前逐項問清楚。",
                 href: "/blog/ac-quote-redline-breakdown",
-                cta: "看報價單項目說明 →",
+                cta: "看報價單項目說明",
               },
               {
-                n: "02",
                 tag: "冷氣選擇",
                 title: "陽台放得下，就別硬裝「一對多」冷氣",
                 desc: "一台室外機管全屋，夏天一壞全家沒冷氣。拉管太長還會被多收錢，陽台放得下就分開裝。",
                 href: "/blog/why-avoid-multi-split-ac",
-                cta: "看一對一 vs 一對多拆解 →",
+                cta: "看一對一 vs 一對多拆解",
               },
               {
-                n: "03",
                 tag: "洗衣機選擇",
                 title: "這 3 種陽台別買「洗脫烘一體」",
                 desc: "烘乾容量通常只有洗衣量的六成，衣服多就烘不乾。先看人數、陽台和電壓，再決定買不買。",
                 href: "/blog/who-should-not-buy-washer-dryer",
-                cta: "看 3 種情況與替代方案 →",
+                cta: "看 3 種情況與替代方案",
               },
             ].map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="group block border-t-2 border-[#111111] py-6"
+                className="group block border-t border-black/[0.16] py-6"
               >
-                <div className="flex items-baseline justify-between">
-                  <span className="font-mono text-sm font-bold text-[#A67C52]">
-                    {item.n}
-                  </span>
-                  <span className="font-mono text-xs font-semibold tracking-[0.12em] text-[#8C6438]">
-                    {item.tag}
-                  </span>
-                </div>
-                <h3 className="mt-3 font-serif text-xl font-bold leading-snug text-[#111111] group-hover:text-[#A67C52] transition-colors">
+                <p className="text-xs font-semibold text-[#666666]">{item.tag}</p>
+                <h3 className="mt-3 font-serif text-xl font-bold leading-snug text-[#111111] group-hover:text-[#8C6438] transition-colors">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-base leading-[1.8] text-[#555555]">
                   {item.desc}
                 </p>
-                <p className="mt-4 text-base font-bold text-[#8C6438] group-hover:text-[#A67C52]">
+                <p className="mt-4 text-base font-bold text-[#8C6438] group-hover:text-[#8C6438]">
                   {item.cta}
                 </p>
               </Link>
@@ -409,9 +386,9 @@ export default function HomePage() {
             {BRAND_INDEX.join(" · ")}
             <Link
               href="/tools/ac-brand-matrix"
-              className="ml-3 font-semibold text-[#8C6438] hover:text-[#A67C52] hover:underline whitespace-nowrap"
+              className="ml-3 font-semibold text-[#8C6438] hover:text-[#8C6438] hover:underline whitespace-nowrap"
             >
-              看 10 個品牌怎麼比 ↗
+              看 10 個品牌怎麼比
             </Link>
           </p>
         </div>

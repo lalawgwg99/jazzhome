@@ -30,8 +30,8 @@ export function Header() {
             <span className="font-extrabold text-base tracking-[0.14em] text-[#111111] uppercase font-sans leading-none">
               HOME365
             </span>
-            <span className="text-xs font-medium tracking-wider text-[#A67C52] uppercase mt-0.5">
-              買家電，先算清楚
+            <span className="text-xs font-medium text-[#8C6438] mt-0.5">
+              家電研究室
             </span>
           </div>
         </Link>
@@ -74,7 +74,7 @@ export function Header() {
                 className="flex items-center justify-between rounded-lg px-3 py-2 text-[#111111] hover:bg-black/[0.04]"
               >
                 <span>{item.label}</span>
-                <span className="text-xs text-[#A67C52]">›</span>
+                <span className="text-xs text-[#666666]">›</span>
               </Link>
             ))}
           </div>
@@ -91,8 +91,7 @@ export function Footer() {
       <div className="border-b border-black/[0.06] py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex items-center gap-2">
-            <span className="text-[#A67C52] text-sm">✦</span>
-            <p className="font-mono text-xs font-bold text-[#111111] tracking-wider">
+            <p className="text-xs font-bold text-[#111111]">
               數字從哪裡來
             </p>
           </div>
@@ -129,7 +128,7 @@ export function Footer() {
             <p className="font-extrabold text-[#111111] text-base tracking-wider uppercase font-sans">
               HOME365 買家電，先算清楚
             </p>
-            <p className="mt-0.5 text-xs text-[#777777]">
+            <p className="mt-0.5 text-xs text-[#666666]">
               © {new Date().getFullYear()} Home365. 買家電之前，先把大小、電費和補助算清楚。
             </p>
           </div>
