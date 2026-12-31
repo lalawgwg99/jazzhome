@@ -5,7 +5,7 @@ import { HeroVideo } from "@/components/HeroVideo";
 import { HeroCalcStrip } from "@/components/tools/HeroCalcStrip";
 import { SubsidyCountdown } from "@/components/tools/SubsidyCountdown";
 import { getLatestArticles } from "@/lib/articles";
-import { categories } from "@/lib/categories";
+import { categories, getCategoryBySlug } from "@/lib/categories";
 import { faqs } from "@/lib/faq";
 import { monetization } from "@/lib/monetization";
 import { buildFaqJsonLd, buildMetadata, buildWebSiteJsonLd } from "@/lib/seo";
@@ -31,17 +31,10 @@ export const metadata = buildMetadata({
   ],
 });
 
-// 專欄分類短稱（本期專欄眉標用）
-const CATEGORY_SHORT: Record<string, string> = {
-  "air-conditioner": "冷氣",
-  refrigerator: "冰箱",
-  "washing-machine": "洗衣機",
-  tv: "電視",
-  dehumidifier: "除濕機",
-  "air-purifier": "清淨機",
-  heater: "電暖器",
-  cleaning: "智慧清潔",
-};
+// 文章分類標籤短稱，讀 categories 資料
+function categoryShort(slug: string): string {
+  return getCategoryBySlug(slug)?.shortName ?? "家電";
+}
 
 // 決策工具索引（編號清單，點了進工具頁）
 const TOOL_INDEX = [
@@ -82,9 +75,9 @@ const TOOL_INDEX = [
 
 
 export default function HomePage() {
-  const latestArticles = getLatestArticles(3);
+  const latestArticles = getLatestArticles(8);
   const featured = latestArticles[0];
-  const secondaryArticles = latestArticles.slice(1, 3);
+  const listArticles = latestArticles.slice(1);
 
   return (
     <>
@@ -192,14 +185,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 主區：左右不對稱兩欄 — 左最新專欄（1 篇主打 + 2 篇次推），右決策工具編號索引 */}
+      {/* 主區：左右不對稱兩欄 — 左最新文章（主打 1 篇＋列表），右決策工具索引 */}
       <section className="border-b border-black/[0.08] bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid lg:grid-cols-12">
-            {/* 本期專欄 */}
+            {/* 最新文章：主打 1 篇＋列表 7 篇，同一批只出現一次 */}
             <div className="py-10 sm:py-12 lg:col-span-7 lg:border-r lg:border-black/[0.08] lg:pr-10">
+              <p className="text-xs font-semibold text-[#666666]">最新文章</p>
               {featured && (
-                <Link href={`/blog/${featured.slug}`} className="group block">
+                <Link href={`/blog/${featured.slug}`} className="group mt-3 block">
                   {featured.image && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -210,10 +204,14 @@ export default function HomePage() {
                       className={`mb-5 aspect-[16/9] w-full ${featured.imagePortrait ? "bg-[#FAF6EE] object-contain" : "object-cover"}`}
                     />
                   )}
-                  <p className="text-xs font-semibold text-[#666666]">
-                    最新專欄 · {CATEGORY_SHORT[featured.category] ?? "家電"}
+                  <p className="flex items-baseline gap-2.5 font-mono text-xs text-[#666666]">
+                    <span className="font-semibold text-[#8C6438]">
+                      {categoryShort(featured.category)}
+                    </span>
+                    <span>·</span>
+                    <time dateTime={featured.publishedAt}>{featured.publishedAt}</time>
                   </p>
-                  <h2 className="mt-3 font-serif text-[26px] font-bold leading-[1.4] text-[#111111] group-hover:text-[#8C6438] sm:text-[30px] transition-colors">
+                  <h2 className="mt-2 font-serif text-[26px] font-bold leading-[1.4] text-[#111111] group-hover:text-[#8C6438] sm:text-[30px] transition-colors">
                     {featured.title}
                   </h2>
                   <p className="mt-3 max-w-[580px] text-base leading-[1.8] text-[#555555]">
@@ -222,29 +220,22 @@ export default function HomePage() {
                 </Link>
               )}
 
-              {secondaryArticles.length > 0 && (
-                <div className="mt-8 grid gap-x-8 border-t border-black/[0.08] sm:grid-cols-2">
-                  {secondaryArticles.map((art) => (
+              {listArticles.length > 0 && (
+                <div className="mt-6 grid gap-x-8 border-t border-black/[0.08] sm:grid-cols-2">
+                  {listArticles.map((art) => (
                     <Link
                       key={art.slug}
                       href={`/blog/${art.slug}`}
-                      className="group block border-b border-black/[0.06] py-5 sm:border-b-0"
+                      className="group flex min-h-[44px] flex-col justify-center border-b border-black/[0.06] py-3.5"
                     >
-                      {art.image && (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={art.image}
-                          alt={art.imageAlt ?? art.title}
-                          width={1280}
-                          height={720}
-                          loading="lazy"
-                          className={`mb-3 aspect-[16/9] w-full ${art.imagePortrait ? "bg-[#FAF6EE] object-contain" : "object-cover"}`}
-                        />
-                      )}
-                      <span className="font-mono text-xs font-semibold text-[#666666]">
-                        {CATEGORY_SHORT[art.category] ?? "家電"} · {art.publishedAt}
+                      <span className="flex items-baseline gap-2.5 font-mono text-xs text-[#666666]">
+                        <span className="font-semibold text-[#8C6438]">
+                          {categoryShort(art.category)}
+                        </span>
+                        <span>·</span>
+                        <time dateTime={art.publishedAt}>{art.publishedAt}</time>
                       </span>
-                      <h3 className="mt-1.5 font-serif text-lg font-bold leading-snug text-[#111111] group-hover:text-[#8C6438] transition-colors">
+                      <h3 className="mt-1 font-serif text-base font-bold leading-snug text-[#111111] group-hover:text-[#8C6438] transition-colors sm:text-lg">
                         {art.title}
                       </h3>
                     </Link>

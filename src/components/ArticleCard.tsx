@@ -25,7 +25,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
         )}
         <p className="flex items-baseline gap-2.5 font-mono text-xs text-[#666666]">
           <span className="font-semibold text-[#8C6438]">
-            {category?.name}
+            {category?.shortName}
           </span>
           <span>·</span>
           <time dateTime={article.publishedAt}>{article.publishedAt}</time>
@@ -39,10 +39,6 @@ export function ArticleCard({ article }: ArticleCardProps) {
 
         <p className="mt-1.5 line-clamp-2 text-base leading-[1.7] text-[#555555]">
           {article.description}
-        </p>
-
-        <p className="mt-2.5 text-base font-bold text-[#8C6438] transition-colors group-hover:text-[#8C6438]">
-          閱讀全文
         </p>
       </Link>
     </article>
