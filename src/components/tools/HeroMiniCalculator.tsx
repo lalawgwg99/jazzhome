@@ -129,7 +129,7 @@ export function HeroMiniCalculator() {
               </div>
             </div>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-1 border-t border-white/10 pt-3 text-base">
-              <span className="text-[#D4AF37]">2026 節能補助</span>
+              <span className="text-[#D4AF37]">貨物稅退稅</span>
               <span className="font-mono font-bold text-[#D4AF37]">
                 最高可申請 NT$ {acSubsidy.toLocaleString()}（須舊機回收）
               </span>

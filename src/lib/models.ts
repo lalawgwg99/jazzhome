@@ -1,4 +1,4 @@
-import { getAcTaxRefund, getDehumidifierTaxRefund, getFridgeTaxRefund, SCRAP_SUBSIDY } from "@/lib/site-data";
+import { getAcTaxRefund, getDehumidifierTaxRefund, getFridgeTaxRefund } from "@/lib/site-data";
 import type { AffiliatePlatform } from "@/lib/monetization";
 
 /**
@@ -65,7 +65,9 @@ export interface ModelTco {
 
 export function computeTco(m: AcModel): ModelTco {
   const subsidyEligible = m.energyGrade === 1;
-  const subsidy = subsidyEligible ? SCRAP_SUBSIDY.amount : 0;
+  // 申請期口徑（2027-01-01 起）：汰舊換新補助購買與回收期限 2026/12/31 已截止，
+  // 現在新買不扣補助（2026/12/31 前買好並回收者申請至 2027/1/31，見補助頁），只扣貨物稅退稅。
+  const subsidy = 0;
   const taxRefund =
     m.energyGrade === 1 || m.energyGrade === 2 ? getAcTaxRefund(m.kw) : 0;
   const installEstimate = m.priceIncludesInstall === false ? INSTALL_ESTIMATE : 0;
@@ -87,7 +89,7 @@ export function computeTco(m: AcModel): ModelTco {
 
 /**
  * 依建議 kW 挑推薦：先過規格（額定 kW 不低於建議值 0.1 以上不推），
- * 每個價位帶挑 1 台（優先足 kW 者，同級取補助後淨價最低）。
+ * 每個價位帶挑 1 台（優先足 kW 者，同級取退稅後淨價最低）。
  * 建議 kW 超出型號庫覆蓋（>5.0）時回傳空陣列，頁面顯示建置中說明。
  */
 export function recommendModels(suggestedKw: number): AcModel[] {
@@ -994,7 +996,7 @@ export const FRIDGE_MODELS: FridgeModel[] = [
     channel: { platform: "momo", name: "momo 購物網", url: "https://www.momoshop.com.tw/TP/TP0007894/goodsDetail/TP00078940003004" },
     priceCheckedAt: "2026-12-08",
     registrationNo: "RFN1-115-0533",
-    pros: ["650L 日製六門，自動製冰＋微凍結", "116 新基準仍 1 級，跨年補助資格穩"],
+    pros: ["650L 日製六門，自動製冰＋微凍結", "116 新基準仍 1 級"],
     cons: ["機身大，門寬/電梯/散熱都要先量", "價格帶高"],
     bestFor: "大家庭、要日製六門旗艦的人",
     sources: "國際牌官網產品頁；能源署登錄 RFN1-115-0533（116 新基準）；momo 商品頁 2026-12-08 查價",
@@ -1105,7 +1107,7 @@ export const FRIDGE_MODELS: FridgeModel[] = [
     liters: 525,
     doorType: "雙門（上冷凍）",
     energyGrade: 1,
-    gradeNote: "2026 年為 1 級（RFN-112-0135）；116 新基準登錄為 2 級（RFN1-115-0561），2027-01-01 生效後跨年購買補助資格須再確認",
+    gradeNote: "2026 年為 1 級（RFN-112-0135）；116 新基準登錄為 2 級（RFN1-115-0561），2027-01-01 起為 2 級，退稅仍適用（1–2 級）",
     annualKwh: 300,
     annualKwhVerified: true,
     price: 25900,
@@ -1114,9 +1116,9 @@ export const FRIDGE_MODELS: FridgeModel[] = [
     channel: { platform: "momo", name: "myfone 購物", url: "https://www.myfone.com.tw/mbuy/prod/P0000203622929-LG%20%E6%A8%82%E9%87%91" },
     priceCheckedAt: "2026-12-14",
     registrationNo: "RFN-112-0135",
-    pros: ["525L 雙門主力帶最低價", "2026 年內補助＋退稅共 $5,000 成立"],
-    cons: ["2027 新基準降 2 級，跨年買補助資格變", "上冷凍設計"],
-    bestFor: "2026 年內換機、要大容量低價的人",
+    pros: ["525L 雙門主力帶最低價", "退稅 $2,000（400L 以上級距）"],
+    cons: ["2027 新基準降 2 級，退稅仍在 1–2 級範圍", "上冷凍設計"],
+    bestFor: "要大容量低價的人",
     sources: "LG 官網產品頁；能源署登錄 RFN-112-0135＋116 新基準 RFN1-115-0561（2 級）；myfone 商品頁 2026-12-08 查價",
   },
   {
@@ -1129,7 +1131,7 @@ export const FRIDGE_MODELS: FridgeModel[] = [
     liters: 619,
     doorType: "四門（法式對開，鏡面）",
     energyGrade: 1,
-    gradeNote: "2026 年為 1 級（RFN-114-0065）；116 新基準登錄為 2 級（RFN1-115-0476），2027-01-01 生效後跨年購買補助資格須再確認",
+    gradeNote: "2026 年為 1 級（RFN-114-0065）；116 新基準登錄為 2 級（RFN1-115-0476），2027-01-01 起為 2 級，退稅仍適用（1–2 級）",
     annualKwh: 336,
     annualKwhVerified: true,
     price: 49460,
@@ -1211,8 +1213,8 @@ export const FRIDGE_MODELS: FridgeModel[] = [
     priceCheckedAt: "2026-12-13",
     registrationNo: "RFN-114-0172",
     pros: ["AI 食材偵測、自動製冰，功能旗艦"],
-    cons: ["第 3 級：無補助、無退稅，比同價 1 級機多付 $5,000", "年耗電 420 度為旗艦帶最高"],
-    bestFor: "功能優先、不在意補助的人（先看同價 1 級機再決定）",
+    cons: ["第 3 級：無退稅，比同價 1–2 級機少退最高 $2,000", "年耗電 420 度為旗艦帶最高"],
+    bestFor: "功能優先、不在意退稅的人（先看同價 1–2 級機再決定）",
     sources: "三星官網產品頁（第 3 級）；能源署登錄明細 RFN-114-0172（EF 23.50、第 3 級、年耗電 420 度）；蝦皮商品頁 2026-12-08 查價",
   },
 ];
@@ -1227,7 +1229,8 @@ export interface FridgeTco {
 }
 
 export function computeFridgeTco(m: FridgeModel): FridgeTco {
-  const subsidy = m.energyGrade === 1 ? SCRAP_SUBSIDY.amount : 0;
+  // 申請期口徑同冷氣：新買不扣汰舊換新補助，只扣貨物稅退稅。
+  const subsidy = 0;
   const taxRefund =
     m.energyGrade != null && m.energyGrade <= 2 ? getFridgeTaxRefund(m.liters) : 0;
   const netPrice = m.price - subsidy - taxRefund;

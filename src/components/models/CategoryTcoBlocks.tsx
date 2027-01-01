@@ -115,12 +115,12 @@ export function FridgeTcoBlock({ model }: { model: FridgeModel }) {
   return (
     <Shell
       verdict={<>
-        補助退稅已扣{tco.subsidy + tco.taxRefund > 0 ? ` NT$ ${formatTwd(tco.subsidy + tco.taxRefund)}` : "（這台不適用）"}
+        退稅已扣{tco.taxRefund > 0 ? ` NT$ ${formatTwd(tco.taxRefund)}` : "（這台不適用）"}
         {tco.yearlyPowerCost != null && tco.tenYearTotal != null ? `；10 年電費約佔總花費 ${Math.round(((tco.yearlyPowerCost * 10) / tco.tenYearTotal) * 100)}%，挑省電的差在這裡。` : "。"}
         <span className="text-white/50">假設：電費每度 4.5 元、整天插電，實際看開門次數與環境。</span>
       </>}
-      intro="「總持有成本」就是：扣掉補助退稅後實際付的錢，加上往後 10 年的電費。冰箱整天插著電，耗電多少，10 年下來差很多。"
-      footnote={`補助與退稅須符合當期辦法（汰舊換新購買與舊機回收至 2026/12/31，經費用罄可能提前截止，不保證領得到）；年電費為估算，實際依使用環境與電價級距而異。售價為 ${model.priceCheckedAt} 查價，實際以通路頁面為準。`}
+      intro="「總持有成本」就是：扣掉貨物稅退稅後實際付的錢，加上往後 10 年的電費。冰箱整天插著電，耗電多少，10 年下來差很多。"
+      footnote={`汰舊換新補助購買與舊機回收已於 2026/12/31 截止，2026/12/31 前買好並回收的申請至 2027/1/31，申請方式見站內補助頁；現在新買只剩貨物稅退稅（購買後 6 個月內申請、政策至 2029/12/31，不保證領得到）。年電費為估算，實際依使用環境與電價級距而異。售價為 ${model.priceCheckedAt} 查價，實際以通路頁面為準。`}
     >
       <Row
         label="通路售價"
@@ -135,7 +135,7 @@ export function FridgeTcoBlock({ model }: { model: FridgeModel }) {
       />
       <Row
         label="汰舊換新補助"
-        sub={model.energyGrade === 1 ? "1 級適用，須回收舊機" : "非 1 級不適用"}
+        sub={model.energyGrade === 1 ? "購買期限已截止，新買不計入" : "非 1 級不適用"}
         value={tco.subsidy > 0 ? `− NT$ ${formatTwd(tco.subsidy)}` : "—"}
       />
       <Row
@@ -143,7 +143,7 @@ export function FridgeTcoBlock({ model }: { model: FridgeModel }) {
         sub={tco.taxRefund > 0 ? refundTier : "3 級以上不適用"}
         value={tco.taxRefund > 0 ? `− NT$ ${formatTwd(tco.taxRefund)}` : "—"}
       />
-      <Row label="補助後實際付的錢" value={`NT$ ${formatTwd(tco.netPrice)}`} strong countValue={tco.netPrice} />
+      <Row label="退稅後實際付的錢" value={`NT$ ${formatTwd(tco.netPrice)}`} strong countValue={tco.netPrice} />
       <Row
         label="預估年電費"
         sub={

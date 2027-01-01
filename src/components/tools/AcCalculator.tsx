@@ -7,7 +7,6 @@ import Link from "next/link";
 import {
 AC_FORMULA,
 AC_INSTALL_FEES,
-COMBINED_SUBSIDY_MAX,
 SCRAP_SUBSIDY,
 TAX_REFUND,
 calculateAcCooling,
@@ -37,7 +36,6 @@ const [isOpenSpace, setIsOpenSpace] = useState(false);
 const [hasHighCeiling, setHasHighCeiling] = useState(false);
 const [hasHeavyHeat, setHasHeavyHeat] = useState(false);
 
-const [hasOldAcToScrap, setHasOldAcToScrap] = useState(false);
 const [copied, setCopied] = useState(false);
 
 // Effective Ping
@@ -57,10 +55,9 @@ hasHighCeiling,
 hasHeavyHeat,
 });
 
-// 2026 Taiwan Subsidies Calculation
-const scrapSubsidy = hasOldAcToScrap? SCRAP_SUBSIDY.amount: 0;
+// 申請期口徑：汰舊換新補助購買已截止，新買只剩貨物稅退稅
 const taxRefund = getAcTaxRefund(suggestedKw);
-const totalGovSavings = scrapSubsidy + taxRefund;
+const totalGovSavings = taxRefund;
 
 // Yearly Summer Electricity savings estimate (vs old fixed-speed tier 4/5)
 const yearlyPowerSavings =
@@ -87,11 +84,7 @@ hasHeavyHeat &&
 ]
 .filter(Boolean)
 .join("、") || "一般房間，沒有特別熱"
-}\n房間實際需要的大小：${calculatedKw} kW（約 ${calculatedTons} 噸，噸是賣場常用的說法）\n建議買的大小：${suggestedKw} kW 機種\n銅管超出標準長度時怎麼算：${matchedCopperFee.item}（${matchedCopperFee.price}）\n買新機可以領回（補助＋退稅）：NT$ ${totalGovSavings.toLocaleString()} 元（${
-hasOldAcToScrap
-? `汰舊換新補助 $${formatTwd(SCRAP_SUBSIDY.amount)} + `
-: "沒有舊機回收，只有"
-}貨物稅退稅 $${taxRefund}；汰舊補助購買期限至 ${SCRAP_SUBSIDY.purchaseDeadline}）\n跟舊定頻機比，一個夏天大約省電費：約 NT$ ${yearlyPowerSavings.toLocaleString()} 元 / 夏季（用夏天 120 天、每天開 8 小時、電價每度 4.5 元估的）`;
+}\n房間實際需要的大小：${calculatedKw} kW（約 ${calculatedTons} 噸，噸是賣場常用的說法）\n建議買的大小：${suggestedKw} kW 機種\n銅管超出標準長度時怎麼算：${matchedCopperFee.item}（${matchedCopperFee.price}）\n買新機可以領回（貨物稅退稅）：NT$ ${totalGovSavings.toLocaleString()} 元（購買後 6 個月內申請；汰舊換新補助購買已於 ${SCRAP_SUBSIDY.purchaseDeadline} 截止，2026/12/31 前買好並回收的申請至 ${SCRAP_SUBSIDY.applyDeadline}）\n跟舊定頻機比，一個夏天大約省電費：約 NT$ ${yearlyPowerSavings.toLocaleString()} 元 / 夏季（用夏天 120 天、每天開 8 小時、電價每度 4.5 元估的）`;
 
 const handleCopy = () => {
 navigator.clipboard.writeText(buildReportText()).then(() => {
@@ -292,43 +285,6 @@ onChange={setHasHeavyHeat}
 
 <AcHeatDiagram />
 
-{/* Step 03: Old AC Scrap Toggle */}
-<div className="mt-10 border-t border-black/[0.08] pt-8">
-<span className="font-mono text-xs font-semibold text-[#8C6438]">
-步驟 03
-</span>
-<h2 className="mt-1 text-[26px] font-bold leading-snug text-[#111111]">
-有舊冷氣要回收嗎？
-</h2>
-
-<label
-className={`-mx-3 mt-4 flex min-h-[56px] cursor-pointer items-center justify-between gap-3 px-3 py-4 transition-colors ${
-hasOldAcToScrap? "bg-[#F7F3EE]": "hover:bg-[#F3EFE9]"
-}`}
->
-<div className="flex items-start gap-3">
-<input
-id="scrap-check"
-type="checkbox"
-checked={hasOldAcToScrap}
-onChange={(e) => setHasOldAcToScrap(e.target.checked)}
-className="mt-1 h-5 w-5 shrink-0 rounded accent-[#A67C52]"
-/>
-<div>
-<p className="text-base font-bold text-[#111111]">
-我有舊冷氣要回收（記得拿廢四機聯單第三聯，就是申請補助要用的那張紙）
-</p>
-<p className="text-sm text-[#555555]">
-可以多領經濟部汰舊換新補助 ${formatTwd(SCRAP_SUBSIDY.amount)}，合計最高 $
-{formatTwd(COMBINED_SUBSIDY_MAX)}
-</p>
-</div>
-</div>
-<span className="shrink-0 whitespace-nowrap font-mono text-sm font-bold text-[#8C6438]">
-+${formatTwd(SCRAP_SUBSIDY.amount)}
-</span>
-</label>
-</div>
 </div>
 
 {/* Right result — flat dark color block, full-bleed on mobile */}
@@ -369,15 +325,13 @@ kW
 {/* Key Financial & Pipe Spec Breakdown */}
 <div className="mt-6 space-y-3 border-t border-white/10 pt-4 text-sm">
 <div className="flex items-baseline justify-between gap-2">
-<span className="text-stone-300">買新機可以領回多少（補助＋退稅）</span>
+<span className="text-stone-300">買新機可以領回多少（貨物稅退稅）</span>
 <span className="font-mono text-lg font-extrabold text-[#D4AF37]">
 NT$ {totalGovSavings.toLocaleString()}
 </span>
 </div>
 <p className="text-xs text-stone-400">
-{hasOldAcToScrap
-? `汰舊換新補助 $${formatTwd(SCRAP_SUBSIDY.amount)} ＋ 貨物稅退稅 $${formatTwd(taxRefund)}`
-: `僅貨物稅退稅 $${formatTwd(taxRefund)}（勾選舊機回收可多領 $${formatTwd(SCRAP_SUBSIDY.amount)}）`}
+{`貨物稅退稅 $${formatTwd(taxRefund)}（1–2 級新機，購買後 6 個月內申請）`}
 </p>
 
 <div className="flex items-baseline justify-between gap-2 border-t border-white/10 pt-3">
@@ -418,9 +372,8 @@ className="skm-btn flex min-h-[44px] w-full items-center justify-center gap-1.5 
 </div>
 
 <p className="mt-4 border-t border-white/10 pt-3 text-xs leading-relaxed text-stone-400">
-⚠️ 補助要留意時間：汰舊換新補助 ${formatTwd(SCRAP_SUBSIDY.amount)} 買新機和回收舊機都要在{" "}
-<strong className="text-stone-200">{SCRAP_SUBSIDY.purchaseDeadline}</strong>{" "}
-前完成，申請到 {SCRAP_SUBSIDY.applyDeadline}（{SCRAP_SUBSIDY.quotaNote}）；貨物稅退稅到{" "}
+⚠️ 補助購買期限已截止：汰舊換新補助 ${formatTwd(SCRAP_SUBSIDY.amount)} 只適用 {SCRAP_SUBSIDY.purchaseDeadline}{" "}
+前買好並完成舊機回收的人，申請到 {SCRAP_SUBSIDY.applyDeadline}（{SCRAP_SUBSIDY.quotaNote}）；現在新買只剩貨物稅退稅，政策到{" "}
 {TAX_REFUND.policyDeadline}。
 </p>
 </div>
@@ -435,8 +388,8 @@ className="skm-btn flex min-h-[44px] w-full items-center justify-center gap-1.5 
 補助什麼時候截止
 </p>
 <p className="mt-2 text-base leading-relaxed text-[#444444]">
-汰舊換新補助 ${formatTwd(SCRAP_SUBSIDY.amount)} 買新機和回收舊機都要在{" "}
-<strong className="text-[#111111]">{SCRAP_SUBSIDY.purchaseDeadline}</strong> 前完成，申請到{" "}
+汰舊換新補助 ${formatTwd(SCRAP_SUBSIDY.amount)} 購買與舊機回收已於{" "}
+<strong className="text-[#111111]">{SCRAP_SUBSIDY.purchaseDeadline}</strong> 截止；該日前買好並回收的，申請到{" "}
 <strong className="text-[#111111]">{SCRAP_SUBSIDY.applyDeadline}</strong>（{SCRAP_SUBSIDY.cnaNote}）。要申請的話，到
 {SCRAP_SUBSIDY.officialName}官網{" "}
 <a
@@ -471,7 +424,7 @@ save3000.moeaea.gov.tw
 <p className="truncate font-mono text-base font-bold text-white">
 {currentPing} 坪建議 <span className="text-[#D4AF37]">{suggestedKw} kW</span>
 <span className="mx-1.5 text-stone-500">·</span>
-補助{" "}
+退稅{" "}
 <span className="text-[#D4AF37]">
 ${totalGovSavings.toLocaleString()}
 </span>

@@ -343,8 +343,7 @@ NT$ {taxRefund.toLocaleString()}
 : recommendedLiters >= TAX_REFUND.fridge.largeMinLiters
 ? `≥ ${TAX_REFUND.fridge.largeMinLiters}L 退稅 ${formatTwd(TAX_REFUND.fridge.largeAmount)} 元`
 : `${TAX_REFUND.fridge.smallMaxLiters}~${TAX_REFUND.fridge.largeMinLiters - 1}L 退稅 ${formatTwd(TAX_REFUND.fridge.midAmount)} 元`}
-。如果買 1 級能效、舊冰箱有回收，還可以再領汰舊換新補助 ${formatTwd(SCRAP_SUBSIDY.amount)}（買新機和回收舊機要在{" "}
-{SCRAP_SUBSIDY.purchaseDeadline}）。
+。汰舊換新補助購買已於 {SCRAP_SUBSIDY.purchaseDeadline} 截止，現在新買只剩退稅；該日前買好並回收的申請至 {SCRAP_SUBSIDY.applyDeadline}。
 </p>
 </div>
 

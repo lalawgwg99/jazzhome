@@ -55,8 +55,8 @@ export async function generateMetadata({
     const m = getModelBySlug(slug)!;
     const tco = computeTco(m);
     return buildMetadata({
-      title: `${m.brandName} ${m.indoorModel} 價格、補助與總持有成本`,
-      description: `${m.brandName}${m.series} ${m.indoorModel}/${m.outdoorModel}：${m.kw}kW、CSPF ${m.cspf ?? "待核實"}、${m.energyGrade ? `${m.energyGrade} 級能效` : "級數待核實"}。通路售價 NT$ ${formatTwd(m.price)}，補助退稅後淨價 NT$ ${formatTwd(tco.netPrice)}，年電費與 10 年總持有成本一次算清。`,
+      title: `${m.brandName} ${m.indoorModel} 價格、退稅與總持有成本`,
+      description: `${m.brandName}${m.series} ${m.indoorModel}/${m.outdoorModel}：${m.kw}kW、CSPF ${m.cspf ?? "待核實"}、${m.energyGrade ? `${m.energyGrade} 級能效` : "級數待核實"}。通路售價 NT$ ${formatTwd(m.price)}，退稅後淨價 NT$ ${formatTwd(tco.netPrice)}（汰舊換新補助購買已截止、新買不計入），年電費與 10 年總持有成本一次算清。`,
       path: `/models/${m.slug}`,
       keywords: [`${m.indoorModel} 價格`, `${m.brandName}${m.series} 評價`, `${m.indoorModel} 補助`, `${m.kw}kW 冷氣推薦`],
     });
@@ -65,8 +65,8 @@ export async function generateMetadata({
     const m = getFridgeBySlug(slug)!;
     const tco = computeFridgeTco(m);
     return buildMetadata({
-      title: `${m.brandName} ${m.model} 價格、補助與總持有成本`,
-      description: `${m.brandName}${m.series} ${m.model}：${m.liters}L ${m.doorType}、${m.energyGrade ? `${m.energyGrade} 級能效` : "級數待核實"}。通路售價 NT$ ${formatTwd(m.price)}，補助退稅後淨價 NT$ ${formatTwd(tco.netPrice)}，年電費與 10 年總持有成本一次算清。`,
+      title: `${m.brandName} ${m.model} 價格、退稅與總持有成本`,
+      description: `${m.brandName}${m.series} ${m.model}：${m.liters}L ${m.doorType}、${m.energyGrade ? `${m.energyGrade} 級能效` : "級數待核實"}。通路售價 NT$ ${formatTwd(m.price)}，退稅後淨價 NT$ ${formatTwd(tco.netPrice)}（汰舊換新補助購買已截止、新買不計入），年電費與 10 年總持有成本一次算清。`,
       path: `/models/${m.slug}`,
       keywords: [`${m.model} 價格`, `${m.brandName}${m.series} 評價`, `${m.model} 補助`, `${m.liters}L 冰箱推薦`],
     });
@@ -361,7 +361,7 @@ function AcPage({ m }: { m: AcModel }) {
         <div>
           <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
             <div>
-              <p className="text-xs font-semibold text-[#8C6438]">補助後淨價</p>
+              <p className="text-xs font-semibold text-[#8C6438]">退稅後淨價</p>
               <p className="font-mono text-[44px] font-bold leading-none text-[#111111]">NT$ {formatTwd(tco.netPrice)}</p>
             </div>
             <div>
@@ -436,7 +436,7 @@ function FridgePage({ m }: { m: FridgeModel }) {
         <div>
           <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
             <div>
-              <p className="text-xs font-semibold text-[#8C6438]">補助後淨價</p>
+              <p className="text-xs font-semibold text-[#8C6438]">退稅後淨價</p>
               <p className="font-mono text-[44px] font-bold leading-none text-[#111111]">NT$ {formatTwd(tco.netPrice)}</p>
             </div>
             <div>
@@ -811,7 +811,7 @@ function buildModelFaq(slug: string): { faqs: ModelFaq[]; similar: SimilarItem[]
       faqs: [
         { q: `${name} 適合幾坪？`, a: `這台額定冷房能力 ${m.kw} kW。依本站計算器基準每坪約 0.58 kW、熱源加成上限 40% 換算，一般房間約 ${pingHigh} 坪、頂樓西曬等熱源多的房間約 ${pingLow} 坪。實際需求先用冷氣坪數計算器算，kW 不足不要硬上。` },
         { q: `${name} 一年電費多少？`, a: tco.annualCost != null ? `年耗電量約 ${formatTwd(m.annualKwh!)} 度${m.annualKwhSource === "estimate" ? "（估算）" : "（登錄值）"}，以每度 4.5 元估算，一年電費約 NT$ ${formatTwd(tco.annualCost)}。實際電費看使用時數與電價級距。` : "年耗電量待核實，本站不估算這台的年電費；CSPF 越高越省電，可先看規格表數字比較。" },
-        { q: `${name} 有補助和退稅嗎？`, a: tco.subsidy > 0 ? `這台是 1 級能效，汰舊換新補助 NT$ ${formatTwd(tco.subsidy)}（購買與舊機回收須在 2026/12/31 前完成、申請至 2027/01/31，經費用罄可能提前結束），貨物稅退稅 NT$ ${formatTwd(tco.taxRefund)}。通路售價 NT$ ${formatTwd(m.price)}（${m.priceCheckedAt} 查價），補助退稅後淨價約 NT$ ${formatTwd(tco.netPrice)}（含安裝估價口徑見上方總持有成本）。` : `這台能效級數${m.energyGrade ? `第 ${m.energyGrade} 級` : "待核實"}，汰舊換新補助只給 1 級，這台領不到補助；貨物稅退稅${tco.taxRefund > 0 ? `可退 NT$ ${formatTwd(tco.taxRefund)}` : "依級數判定，級數待核實前不宣稱"}。通路售價 NT$ ${formatTwd(m.price)}（${m.priceCheckedAt} 查價）。` },
+        { q: `${name} 有補助和退稅嗎？`, a: `汰舊換新補助購買與舊機回收已於 2026/12/31 截止，現在新買領不到補助（2026/12/31 前買好並回收的申請至 2027/1/31）；貨物稅退稅${tco.taxRefund > 0 ? `可退 NT$ ${formatTwd(tco.taxRefund)}，購買後 6 個月內申請` : "依級數判定，級數待核實前不宣稱"}。通路售價 NT$ ${formatTwd(m.price)}（${m.priceCheckedAt} 查價），退稅後淨價約 NT$ ${formatTwd(tco.netPrice)}（含安裝估價口徑見上方總持有成本）。` },
       ],
       similar: AC_MODELS.filter((x) => x.slug !== slug)
         .sort((a, b) => Math.abs(a.kw - m.kw) - Math.abs(b.kw - m.kw) || computeTco(a).netPrice - computeTco(b).netPrice)
@@ -828,7 +828,7 @@ function buildModelFaq(slug: string): { faqs: ModelFaq[]; similar: SimilarItem[]
       faqs: [
         { q: `${name} 適合幾個人用？`, a: `這台容量 ${m.liters} 公升。依本站冰箱計算器公式（每人約 70 公升＋預留 100 公升）反推，約適合 ${persons} 人左右的家庭，囤貨多再往上抓一級。下單前量門寬與散熱距離。` },
         { q: `${name} 一年電費多少？`, a: tco.yearlyPowerCost != null ? `年耗電量約 ${formatTwd(m.annualKwh!)} 度，以每度 4.5 元估算，一年電費約 NT$ ${formatTwd(tco.yearlyPowerCost)}。冰箱 24 小時運轉，開門次數與環境溫度會影響實際數字。` : "年耗電量待核實，本站不估算這台的年電費。" },
-        { q: `${name} 有補助和退稅嗎？`, a: tco.subsidy > 0 ? `這台是 1 級能效，汰舊換新補助 NT$ ${formatTwd(tco.subsidy)}（購買與舊機回收須在 2026/12/31 前完成、申請至 2027/01/31，經費用罄可能提前結束），貨物稅退稅 NT$ ${formatTwd(tco.taxRefund)}。通路售價 NT$ ${formatTwd(m.price)}（${m.priceCheckedAt} 查價），補助退稅後淨價約 NT$ ${formatTwd(tco.netPrice)}。` : `這台能效級數${m.energyGrade ? `第 ${m.energyGrade} 級` : "待核實"}，汰舊換新補助只給 1 級，這台領不到補助；貨物稅退稅${tco.taxRefund > 0 ? `可退 NT$ ${formatTwd(tco.taxRefund)}` : "這台不在退稅級數內"}。通路售價 NT$ ${formatTwd(m.price)}（${m.priceCheckedAt} 查價）。` },
+        { q: `${name} 有補助和退稅嗎？`, a: `汰舊換新補助購買與舊機回收已於 2026/12/31 截止，現在新買領不到補助（2026/12/31 前買好並回收的申請至 2027/1/31）；貨物稅退稅${tco.taxRefund > 0 ? `可退 NT$ ${formatTwd(tco.taxRefund)}，購買後 6 個月內申請` : "這台不在退稅級數內"}。通路售價 NT$ ${formatTwd(m.price)}（${m.priceCheckedAt} 查價），退稅後淨價約 NT$ ${formatTwd(tco.netPrice)}。` },
       ],
       similar: FRIDGE_MODELS.filter((x) => x.slug !== slug)
         .sort((a, b) => Math.abs(a.liters - m.liters) - Math.abs(b.liters - m.liters) || computeFridgeTco(a).netPrice - computeFridgeTco(b).netPrice)

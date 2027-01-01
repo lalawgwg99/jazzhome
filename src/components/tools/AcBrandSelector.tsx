@@ -275,7 +275,7 @@ export function AcBrandSelector() {
                           href="/tools/ac-calculator"
                           className="inline-flex min-h-[44px] items-center font-bold text-[#111111] transition-colors hover:text-[#8C6438]"
                         >
-                          算我家要買多大台、能領多少補助
+                          算我家要買多大台、能退多少稅
                         </Link>
                       </div>
                     </div>

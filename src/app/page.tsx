@@ -41,7 +41,7 @@ function categoryShort(slug: string): string {
 const TOOL_INDEX = [
   {
     name: "冷氣坪數與噸數計算器",
-    hint: "幾坪該買多大，西曬頂樓怎麼加，補助能領多少",
+    hint: "幾坪該買多大，西曬頂樓怎麼加，退稅能領多少",
     slug: "ac-calculator",
   },
   {

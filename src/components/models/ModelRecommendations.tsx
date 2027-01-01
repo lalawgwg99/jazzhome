@@ -71,7 +71,7 @@ export function ModelRecommendations({ suggestedKw }: { suggestedKw: number }) {
                   <span className="font-mono text-2xl font-bold text-[#111111]">
                     NT$ {formatTwd(tco.netPrice)}
                     <span className="ml-2 align-middle font-sans text-xs font-medium text-[#666666]">
-                      補助後淨價（售價 {formatTwd(tco.price)}
+                      退稅後淨價（售價 {formatTwd(tco.price)}
                       {tco.installEstimate > 0 ? ` ＋ 安裝估價 ${formatTwd(tco.installEstimate)}` : ""}
                       {tco.subsidy > 0 ? ` − 補助 ${formatTwd(tco.subsidy)}` : ""}
                       {tco.taxRefund > 0 ? ` − 退稅 ${formatTwd(tco.taxRefund)}` : ""}）
@@ -102,7 +102,7 @@ export function ModelRecommendations({ suggestedKw }: { suggestedKw: number }) {
       )}
       <AffiliateDisclosure className="mt-4" />
       <p className="mt-1 text-xs leading-relaxed text-[#666666]">
-        怎麼挑的：大小（kW）不夠的先排除；同樣大小裡，扣掉補助退稅後入手最便宜的排前面。售價是查價那天的價格，各通路不同，實際以購買通路報價為準。
+        怎麼挑的：大小（kW）不夠的先排除；同樣大小裡，扣掉退稅後入手最便宜的排前面（汰舊換新補助購買已截止，不再計入）。售價是查價那天的價格，各通路不同，實際以購買通路報價為準。
       </p>
     </div>
   );

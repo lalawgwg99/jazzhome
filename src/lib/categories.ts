@@ -1,4 +1,4 @@
-import { COMBINED_SUBSIDY_MAX, formatTwd } from "./site-data";
+import { TAX_REFUND, formatTwd } from "./site-data";
 
 export type CategorySlug = "air-conditioner" | "refrigerator" | "washing-machine" | "tv" | "cleaning" | "dehumidifier" | "air-purifier" | "heater";
 
@@ -29,12 +29,12 @@ export const categories: Category[] = [
     iconImage: "/images/categories/air-conditioner.webp",
     name: "冷氣空調",
     shortName: "冷氣",
-    description: "幾坪買多大、西曬頂樓要買大一點、安裝可能另外收什麼錢、2026 補助能領多少",
+    description: "幾坪買多大、西曬頂樓要買大一點、安裝可能另外收什麼錢、退稅能領多少",
     icon: "❄️",
     keywords: ["變頻冷氣", "冷氣坪數", "冷氣推薦", "分離式冷氣", "冷氣噸數", "冷氣安裝", "冷氣補助2026"],
     hubIntro:
-      "買冷氣最怕兩件事：買太小吹不涼、裝機那天才發現要另外付一堆錢。這裡先算你家幾坪該買多大，再把安裝可能另外收的項目和補助一次看清楚。",
-    highlights: ["幾坪買多大，西曬、頂樓要買大一點", `2026 補助加退稅最高領回 ${formatTwd(COMBINED_SUBSIDY_MAX)} 元`, "安裝可能另外收的項目，行情僅供參考"],
+      "買冷氣最怕兩件事：買太小吹不涼、裝機那天才發現要另外付一堆錢。這裡先算你家幾坪該買多大，再把安裝可能另外收的項目和退稅一次看清楚。",
+    highlights: ["幾坪買多大，西曬、頂樓要買大一點", `貨物稅退稅最高領回 ${formatTwd(TAX_REFUND.maxAmount)} 元`, "安裝可能另外收的項目，行情僅供參考"],
     theme: {
       primary: "#A67C52",
       bgLight: "bg-[#FAF9F8]",

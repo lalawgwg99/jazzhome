@@ -81,7 +81,7 @@ export default function AcBrandMatrixPage() {
             href="/tools/ac-calculator"
             className="inline-flex min-h-[44px] items-center text-[#8C6438] font-semibold hover:text-[#8C6438] hover:underline"
           >
-            你家幾坪，冷氣要買多大（含 2026 補助試算）
+            你家幾坪，冷氣要買多大（含退稅試算）
           </Link>
           <Link
             href="/tools/ac-install-checklist"

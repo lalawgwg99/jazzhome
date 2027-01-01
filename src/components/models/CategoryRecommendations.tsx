@@ -71,7 +71,7 @@ export function FridgeRecommendations({ liters }: { liters: number }) {
                     NT$ {formatTwd(tco.netPrice)}
                   </span>
                   <span className="text-sm text-[#666666]">
-                    補助後淨價（售價 {formatTwd(tco.price)}
+                    退稅後淨價（售價 {formatTwd(tco.price)}
                     {tco.subsidy > 0 ? ` − 補助 ${formatTwd(tco.subsidy)}` : ""}
                     {tco.taxRefund > 0 ? ` − 退稅 ${formatTwd(tco.taxRefund)}` : ""}）
                   </span>
@@ -101,7 +101,7 @@ export function FridgeRecommendations({ liters }: { liters: number }) {
       )}
       <AffiliateDisclosure className="mt-2" />
       <p className="mt-1 text-xs leading-relaxed text-[#666666]">
-        怎麼挑的：容量不夠的先排除；同樣大小裡，扣掉補助退稅後入手最便宜的排前面（1 級優先）。售價是查價那天的價格，各通路不同，實際以購買通路報價為準；補助退稅要符合規定，不保證領得到。
+        怎麼挑的：容量不夠的先排除；同樣大小裡，扣掉退稅後入手最便宜的排前面（1 級優先）。售價是查價那天的價格，各通路不同，實際以購買通路報價為準；退稅要符合規定，不保證領得到，汰舊換新補助購買已截止、不再計入。
       </p>
     </section>
   );

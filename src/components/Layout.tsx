@@ -96,13 +96,13 @@ export function Footer() {
             </p>
           </div>
           <p className="mt-1 text-base text-[#555555]">
-            算式、省電分數（CSPF，數字越高越省電）和補助金額的出處：
+            算式、省電分數（CSPF，數字越高越省電）和補助退稅金額的出處：
           </p>
 
           <div className="mt-6 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
             <div className="border-t border-black/[0.08] pt-4">
               <p className="font-bold text-[#111111]">{SCRAP_SUBSIDY.officialName}</p>
-              <p className="text-[#555555] mt-1 font-sans">換 1 級冷氣、冰箱，舊機回收，補助 ${formatTwd(SCRAP_SUBSIDY.amount)} 元</p>
+              <p className="text-[#555555] mt-1 font-sans">汰舊換新補助 ${formatTwd(SCRAP_SUBSIDY.amount)} 元購買已截止，申請至 {SCRAP_SUBSIDY.applyDeadline}</p>
             </div>
             <div className="border-t border-black/[0.08] pt-4">
               <p className="font-bold text-[#111111]">{TAX_REFUND.officialName}</p>

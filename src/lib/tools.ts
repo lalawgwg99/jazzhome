@@ -1,5 +1,5 @@
 import type { CategorySlug } from "./categories";
-import { COMBINED_SUBSIDY_MAX, formatTwd } from "./site-data";
+import { TAX_REFUND, formatTwd } from "./site-data";
 
 export interface Tool {
   slug: string;
@@ -17,11 +17,11 @@ export const tools: Tool[] = [
     slug: "ac-calculator",
     name: "冷氣坪數與噸數計算器",
     shortName: "冷氣噸數",
-    description: `輸入房間幾坪、會不會西曬或頂樓，算出該買多大的冷氣（kW 是冷氣大小的單位，數字越大吹的坪數越多），順便算補助加退稅能領回多少，最高 ${formatTwd(COMBINED_SUBSIDY_MAX)} 元。`,
+    description: `輸入房間幾坪、會不會西曬或頂樓，算出該買多大的冷氣（kW 是冷氣大小的單位，數字越大吹的坪數越多），順便算貨物稅退稅能領回多少，最高 ${formatTwd(TAX_REFUND.maxAmount)} 元。`,
     category: "air-conditioner",
     icon: "❄️",
     badge: "熱門工具",
-    summary: "幾坪買多大＋能領多少補助",
+    summary: "幾坪買多大＋能退多少稅",
   },
   {
     slug: "ac-install-checklist",

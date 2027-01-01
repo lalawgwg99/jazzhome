@@ -147,7 +147,7 @@ export function TcoProportionBar({
   netPrice,
   annualCost,
   years,
-  netLabel = "補助後實際付的錢",
+  netLabel = "退稅後實際付的錢",
 }: {
   netPrice: number;
   annualCost: number;

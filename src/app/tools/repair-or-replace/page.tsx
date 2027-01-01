@@ -54,11 +54,11 @@ export default function RepairOrReplacePage() {
             <Link href="/models" className="font-semibold text-[#8C6438] underline">
               型號庫
             </Link>
-            逐台比；冷氣和冰箱換 1 級新機還有
+            逐台比；冷氣和冰箱換 1–2 級新機還有貨物稅退稅可以扣（汰舊換新補助購買已截止，2026/12/31 前買好並回收的
             <Link href="/subsidy-2026" className="font-semibold text-[#8C6438] underline">
-              汰舊換新補助與退稅
+              申請至 2027/1/31
             </Link>
-            可以扣。
+            ）。
           </p>
         </div>
 

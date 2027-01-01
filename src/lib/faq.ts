@@ -17,10 +17,10 @@ export interface FaqItem {
 /** 畫面與 FAQPage JSON-LD 必須使用同一份文字；首頁精簡為 5 題短答，細節導向對應工具頁。 */
 export const faqs: FaqItem[] = [
   {
-    question: "2026 年換節能冷氣、冰箱，最多能領回多少錢？",
-    answer: `最多 NT$ ${formatTwd(COMBINED_SUBSIDY_MAX)} 元，兩筆分開領：汰舊換新補助 $${formatTwd(SCRAP_SUBSIDY.amount)}（買 1 級新機、舊機要回收）＋貨物稅退稅最高 $${formatTwd(TAX_REFUND.maxAmount)}。退稅看大小：冷氣 ${TAX_REFUND.ac.thresholdKw}kW 以上退 $${formatTwd(TAX_REFUND.ac.highAmount)}、未滿退 $${formatTwd(TAX_REFUND.ac.lowAmount)}；冰箱 ${TAX_REFUND.fridge.largeMinLiters} 公升以上退 $${formatTwd(TAX_REFUND.fridge.largeAmount)}、${TAX_REFUND.fridge.smallMaxLiters}–${TAX_REFUND.fridge.largeMinLiters - 1} 公升退 $${formatTwd(TAX_REFUND.fridge.midAmount)}、未滿 ${TAX_REFUND.fridge.smallMaxLiters} 公升退 $${formatTwd(TAX_REFUND.fridge.smallAmount)}。補助要在 ${SCRAP_SUBSIDY.purchaseDeadline} 前買好並完成舊機回收，${SCRAP_SUBSIDY.applyDeadline} 前申請，${SCRAP_SUBSIDY.quotaNote}；退稅買後 ${TAX_REFUND.applyWindowMonths} 個月內申請即可，政策到 ${TAX_REFUND.policyDeadline}。`,
+    question: "現在換節能冷氣、冰箱，最多能領回多少錢？",
+    answer: `現在新買只剩貨物稅退稅，最高 NT$ ${formatTwd(TAX_REFUND.maxAmount)} 元。汰舊換新補助 $${formatTwd(SCRAP_SUBSIDY.amount)} 購買與舊機回收已於 ${SCRAP_SUBSIDY.purchaseDeadline} 截止，該日前買好並回收的申請至 ${SCRAP_SUBSIDY.applyDeadline}，兩筆合計最高 NT$ ${formatTwd(COMBINED_SUBSIDY_MAX)} 元。退稅看大小：冷氣 ${TAX_REFUND.ac.thresholdKw}kW 以上退 $${formatTwd(TAX_REFUND.ac.highAmount)}、未滿退 $${formatTwd(TAX_REFUND.ac.lowAmount)}；冰箱 ${TAX_REFUND.fridge.largeMinLiters} 公升以上退 $${formatTwd(TAX_REFUND.fridge.largeAmount)}、${TAX_REFUND.fridge.smallMaxLiters}–${TAX_REFUND.fridge.largeMinLiters - 1} 公升退 $${formatTwd(TAX_REFUND.fridge.midAmount)}、未滿 ${TAX_REFUND.fridge.smallMaxLiters} 公升退 $${formatTwd(TAX_REFUND.fridge.smallAmount)}。退稅買後 ${TAX_REFUND.applyWindowMonths} 個月內申請即可，政策到 ${TAX_REFUND.policyDeadline}。`,
     toolHref: "/tools/ac-calculator",
-    toolLabel: "算我家能領多少 →",
+    toolLabel: "算我家能退多少稅 →",
   },
   {
     question: "幾坪要買多大的冷氣？西曬、頂樓要買大一點嗎？",

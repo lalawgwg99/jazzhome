@@ -25,7 +25,7 @@ import { ModelsCategoryNav } from "@/components/models/ModelsCategoryNav";
 export const metadata = buildMetadata({
   title: "型號庫：78 台家電價格與往後幾年總花費",
   description:
-    "冷氣 30 台、冰箱 12 台、洗衣機 12 台、除濕機 8 台、空氣清淨機 8 台、電暖器 8 台，每台售價逐台查、補助退稅扣掉後實際付多少、往後幾年電費多少，攤開來比。",
+    "冷氣 30 台、冰箱 12 台、洗衣機 12 台、除濕機 8 台、空氣清淨機 8 台、電暖器 8 台，每台售價逐台查、退稅扣掉後實際付多少、往後幾年電費多少，攤開來比。汰舊換新補助購買已截止，申請至 2027/1/31。",
   path: "/models",
   keywords: ["冷氣型號", "冰箱型號", "洗衣機型號", "除濕機型號", "空氣清淨機型號", "電暖器型號", "家電補助", "總持有成本"],
 });
@@ -116,7 +116,11 @@ export default function ModelsIndexPage() {
         型號庫：78 台攤開來比
       </h1>
       <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#444444]">
-        金額是扣掉補助退稅後實際要付的錢（洗衣機、清淨機、電暖器沒有補助退稅；除濕機只有退稅）。還不知道該買多大的，先用
+        冷氣、冰箱金額是退稅後淨價（通路售價・不含安裝者另加安裝估價，口徑見各型號頁），不再扣汰舊換新補助——補助購買與回收已於 2026/12/31 截止，2026/12/31 前買好並回收的申請至 2027/1/31，申請方式看
+        <Link href="/subsidy-2026" className="font-semibold text-[#8C6438] underline">
+          補助頁
+        </Link>
+        ；現在新買只剩貨物稅退稅（洗衣機、清淨機、電暖器沒有退稅；除濕機只有退稅）。還不知道該買多大的，先用
         <Link href="/tools" className="font-semibold text-[#8C6438] underline">
           計算器
         </Link>
@@ -138,7 +142,7 @@ export default function ModelsIndexPage() {
                 title={`${m.series} ${m.indoorModel}`}
                 sub={`${m.kw} kW · CSPF ${m.cspf ?? "待核實"}${m.energyGrade ? ` · ${m.energyGrade} 級` : " · 級數待核實"} · ${m.channel.name}`}
                 netPrice={computeTco(m).netPrice}
-                netLabel="補助後實際付"
+                netLabel="退稅後淨價"
               />
             ))}
           </div>
@@ -158,7 +162,7 @@ export default function ModelsIndexPage() {
                 title={`${m.series} ${m.model}`}
                 sub={`${m.liters}L · ${m.doorType}${m.energyGrade ? ` · ${m.energyGrade} 級` : " · 級數待核實"} · ${m.channel.name}`}
                 netPrice={computeFridgeTco(m).netPrice}
-                netLabel="補助後實際付"
+                netLabel="退稅後淨價"
               />
             ))}
           </div>
@@ -263,7 +267,7 @@ export default function ModelsIndexPage() {
 
       <AffiliateDisclosure className="mt-12" />
       <p className="mt-1 text-xs leading-relaxed text-[#666666]">
-        售價為各型號頁標示之查價日通路價（含安裝與否逐台標明），實際以通路頁面為準；補助與退稅須符合當期辦法，不保證領得到。
+        售價為各型號頁標示之查價日通路價（含安裝與否逐台標明），實際以通路頁面為準；退稅須符合當期辦法（購買後 6 個月內申請、政策至 2029/12/31），不保證領得到。
       </p>
     </main>
   );

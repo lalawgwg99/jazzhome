@@ -4,7 +4,6 @@ import { useState} from "react";
 import { AcInstallDiagram } from "./diagrams";
 import {
 AC_INSTALL_FEES,
-COMBINED_SUBSIDY_MAX,
 SCRAP_SUBSIDY,
 TAX_REFUND,
 formatTwd,
@@ -80,7 +79,7 @@ stage: "after",
 {
 id: "subsidy_docs",
 label: "10. 發票要寫型號，回收單第三聯要拿到",
-detail: `發票要寫清楚室內機和室外機的型號，申請補助才不會被退件；舊機回收要拿『廢四機聯單第三聯』。符合條件的話，最高可以領回 ${formatTwd(COMBINED_SUBSIDY_MAX)} 元（汰舊換新補助 $${formatTwd(SCRAP_SUBSIDY.amount)}＋退稅 $${formatTwd(TAX_REFUND.maxAmount)}）。`,
+detail: `發票要寫清楚室內機和室外機的型號，申請退稅才不會被退件；舊機回收要拿『廢四機聯單第三聯』。現在新買只剩貨物稅退稅最高 $${formatTwd(TAX_REFUND.maxAmount)}（購買後 6 個月內申請）；汰舊換新補助購買已截止，2026/12/31 前買好並回收的申請至 2027/1/31。`,
 stage: "after",
 },
 ];
@@ -104,9 +103,9 @@ badge: "施工中",
 },
 after: {
 num: "03",
-name: "第三階段：裝完檢查＋補助單據",
-subtitle: `裝完先試排水和冷度，單據收好才能申請補助，最高 $${formatTwd(COMBINED_SUBSIDY_MAX)} 元`,
-badge: "驗收與補助",
+name: "第三階段：裝完檢查＋退稅單據",
+subtitle: `裝完先試排水和冷度，單據收好才能申請退稅，最高 $${formatTwd(TAX_REFUND.maxAmount)} 元`,
+badge: "驗收與退稅",
 },
 };
 
