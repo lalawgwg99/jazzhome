@@ -12,7 +12,8 @@ import { buildFaqJsonLd, buildMetadata, buildWebSiteJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 import { tools } from "@/lib/tools";
 import {
-  COMBINED_SUBSIDY_MAX,
+  SCRAP_SUBSIDY,
+  TAX_REFUND,
   formatTwd,
 } from "@/lib/site-data";
 
@@ -98,10 +99,10 @@ export default function HomePage() {
 
             <div className="mt-5 border-t border-black/[0.08] pt-4">
               <p className="text-lg font-bold leading-relaxed text-[#111111]">
-                換 1 級冷氣或冰箱，補助加退稅最高領回 NT${formatTwd(COMBINED_SUBSIDY_MAX)}。
+                汰舊換新 NT${formatTwd(SCRAP_SUBSIDY.amount)} 購買期限已截止；{SCRAP_SUBSIDY.purchaseDeadline} 前已買好並回收的，申請至 {SCRAP_SUBSIDY.applyDeadline}。
               </p>
               <p className="mt-1 text-base leading-relaxed text-[#555555]">
-                現在買還來得及嗎？購買和舊機回收都要在 12/31 前完成，先排安裝再下單。
+                現在新買 1、2 級冷氣或冰箱，只剩貨物稅退稅最高 NT${formatTwd(TAX_REFUND.maxAmount)}，購買後 {TAX_REFUND.applyWindowMonths} 個月內申請。
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-base">
                 <SubsidyCountdown />
@@ -109,7 +110,7 @@ export default function HomePage() {
                   href="/subsidy-2026"
                   className="inline-flex min-h-[44px] items-center font-semibold text-[#8C6438] underline decoration-[#8C6438]/50 underline-offset-4"
                 >
-                  補助期限與排法一次看
+                  申請期限與退稅一次看
                 </Link>
               </div>
             </div>

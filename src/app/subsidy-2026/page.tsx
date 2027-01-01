@@ -11,7 +11,7 @@ import { CountdownDays } from "./CountdownDays";
 import { SubsidyFlow } from "@/components/PlainCharts";
 
 export const metadata = buildMetadata({
-  title: "2026 冷氣冰箱汰舊換新只到 12/31：3,000 元補助 + 貨物稅退稅怎麼領、剩幾天",
+  title: "2026 冷氣冰箱汰舊換新補助申請至 2027/1/31：3,000 元怎麼領、退稅還剩多少",
   description: `2026 汰舊換新補助：1 級冷氣、冰箱每台補助 ${formatTwd(SCRAP_SUBSIDY.amount)} 元，加貨物稅退稅最高 ${formatTwd(TAX_REFUND.maxAmount)} 元，合計最高 ${formatTwd(COMBINED_SUBSIDY_MAX)} 元。購買與舊機回收須在 ${SCRAP_SUBSIDY.purchaseDeadline} 前完成，申請至 ${SCRAP_SUBSIDY.applyDeadline}。申請條件、文件、廢四機回收聯單與試算入口整理。`,
   path: "/subsidy-2026",
   keywords: [
@@ -22,7 +22,7 @@ export const metadata = buildMetadata({
     "貨物稅退稅 冷氣",
     "廢四機回收聯單",
     "節能家電補助申請",
-    "補助最後幾天還來得及嗎",
+    "汰舊換新補助申請期限",
     "汰舊換新發票日期認定",
   ],
 });
@@ -75,8 +75,8 @@ export default function Subsidy2026Page() {
         "發票（品名或備註寫完整品牌和型號，冷氣含室內外機型號）、回收聯單第三聯、保證書或保固卡（蓋經銷商或安裝店章）、機身序號標籤照片、申請人身分證、存摺封面、最近一期電費單。",
     },
     {
-      question: "補助最後幾天，現在買還來得及嗎？",
-      answer: `來不來得及，看兩個日期有沒有都壓在 ${SCRAP_SUBSIDY.purchaseDeadline} 前：一是發票日期（認發票、不認下單日，預購或缺貨調貨要先問清楚開票時間），二是舊機回收日期（廢四機回收聯單第三聯上的日期）。兩個都趕得上、買的是 1 級冷氣或冰箱，就還來得及；申請最晚 ${SCRAP_SUBSIDY.applyDeadline} 送出，${SCRAP_SUBSIDY.quotaNote}，買好就盡快送件，不要拖到最後一天。`,
+      question: "購買期限已截止，現在買還領得到補助嗎？",
+      answer: `領不到補助了：發票日期和舊機回收日期都必須在 ${SCRAP_SUBSIDY.purchaseDeadline} 前，現在新買不符合。已在期限前買好 1 級冷氣或冰箱並完成回收的，申請最晚 ${SCRAP_SUBSIDY.applyDeadline} 送出，${SCRAP_SUBSIDY.quotaNote}，文件齊了就盡快送，不要拖到最後一天。現在新買只剩貨物稅退稅，買後 ${TAX_REFUND.applyWindowMonths} 個月內申請，政策到 ${TAX_REFUND.policyDeadline}。`,
     },
     {
       question: "安裝排到 1 月，補助還領得到嗎？",
@@ -99,14 +99,14 @@ export default function Subsidy2026Page() {
       <section className="bg-[#FDFCF9]">
         <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:py-16">
           <h1 className="max-w-[900px] font-serif text-[30px] font-normal leading-[1.35] text-[#111111] lg:text-[44px]">
-            2026 汰舊換新補助只到 12/31：能領多少、怎麼領、剩幾天
+            2026 汰舊換新補助購買已截止：申請至 2027/1/31，退稅怎麼領
           </h1>
           <div className="mt-6 h-[2px] w-16 bg-[#A67C52]" />
           <p className="mt-6 max-w-[760px] text-base leading-[1.9] text-[#555555]">
             換 1 級冷氣或冰箱，每台補助 NT$ {formatTwd(SCRAP_SUBSIDY.amount)}，再加貨物稅退稅最高 NT${" "}
             {formatTwd(TAX_REFUND.maxAmount)}，兩筆加起來最高領回 NT${" "}
             {formatTwd(COMBINED_SUBSIDY_MAX)}。記住兩個日子：{SCRAP_SUBSIDY.purchaseDeadline}{" "}
-            前要買好、舊機也要回收完；申請最晚 {SCRAP_SUBSIDY.applyDeadline}，{SCRAP_SUBSIDY.quotaNote}。
+            前已買好、舊機也回收完的才符合；申請最晚 {SCRAP_SUBSIDY.applyDeadline}，{SCRAP_SUBSIDY.quotaNote}。現在新買只剩貨物稅退稅。
           </p>
           <div className="mt-8">
             <CountdownDays />
@@ -133,29 +133,29 @@ export default function Subsidy2026Page() {
         </div>
       </section>
 
-      {/* 最後幾天還來得及嗎：時刻問答 */}
+      {/* 申請資格：兩個日期都要壓在期限前 */}
       <section className="border-t border-black/[0.08] bg-white">
         <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:py-16">
-          <h2 className="font-serif text-[26px] text-[#111111]">最後幾天還來得及嗎？先看這兩個日期</h2>
+          <h2 className="font-serif text-[26px] text-[#111111]">還領得到嗎？先看這兩個日期</h2>
           <p className="mt-4 max-w-[760px] text-base leading-[1.9] text-[#555555]">
-            看兩個日期有沒有都壓在 {SCRAP_SUBSIDY.purchaseDeadline} 前。兩個都趕得上、買的是 1 級冷氣或冰箱，就還來得及；少一個，補助那 NT$ {formatTwd(SCRAP_SUBSIDY.amount)} 就領不到。
+            看兩個日期有沒有都壓在 {SCRAP_SUBSIDY.purchaseDeadline} 前。兩個都符合、買的是 1 級冷氣或冰箱，就能申請；少一個，補助那 NT$ {formatTwd(SCRAP_SUBSIDY.amount)} 就領不到，只剩退稅。
           </p>
           <div className="mt-8 grid gap-8 lg:grid-cols-2">
             <div>
               <h3 className="text-lg font-bold text-[#111111]">一、發票日期要在 {SCRAP_SUBSIDY.purchaseDeadline} 前</h3>
               <p className="mt-2 text-base leading-[1.9] text-[#555555]">
-                認的是發票日期，不是下單日。年底預購、缺貨調貨的機種，出貨和開票常常拖過年底，下單前先問清楚發票能不能在 {SCRAP_SUBSIDY.purchaseDeadline} 前開出來；發票品名或備註要寫完整品牌和型號，冷氣含室內外機型號。還有一個常被漏掉的：發票上不能有買受人營利事業統一編號，也就是不能開公司統編——補助對象是自然人、新機要裝在自家住宅，發票開了統編，這筆補助就申請不了。要報帳還是要領補助，下單前先想清楚、跟通路講好開票名義。
+                認的是發票日期，不是下單日；發票日期晚於期限就不符合。發票品名或備註要寫完整品牌和型號，冷氣含室內外機型號。還有一個常被漏掉的：發票上不能有買受人營利事業統一編號，也就是不能開公司統編——補助對象是自然人、新機要裝在自家住宅，發票開了統編，這筆補助就申請不了。
               </p>
             </div>
             <div>
               <h3 className="text-lg font-bold text-[#111111]">二、舊機回收也要在 {SCRAP_SUBSIDY.purchaseDeadline} 前</h3>
               <p className="mt-2 text-base leading-[1.9] text-[#555555]">
-                廢四機回收聯單第三聯上的回收日期，同樣不能晚於 {SCRAP_SUBSIDY.purchaseDeadline}。舊機回收多半跟新機安裝同一天，安裝排不進年底、舊機就回收不了——所以順序是先確認安裝和回收排得進去，再下單，聯單當場拿好。
+                廢四機回收聯單第三聯上的回收日期，同樣不能晚於 {SCRAP_SUBSIDY.purchaseDeadline}。回收日期晚於期限就不符合；聯單第三聯先找出來核對日期。
               </p>
             </div>
           </div>
           <p className="mt-8 max-w-[760px] text-base leading-[1.9] text-[#555555]">
-            買好之後，補助申請最晚 {SCRAP_SUBSIDY.applyDeadline} 送出，{SCRAP_SUBSIDY.quotaNote}，文件齊了就盡快送，不要拖到最後一天。貨物稅退稅是另一筆：買後 {TAX_REFUND.applyWindowMonths} 個月內向國稅局申請，政策到 {TAX_REFUND.policyDeadline}，就算補助沒趕上，退稅還領得到。補助是加分，不是選機的理由——本來就打算換、又排得進去，才值得趕這一波。
+            符合資格的，補助申請最晚 {SCRAP_SUBSIDY.applyDeadline} 送出，{SCRAP_SUBSIDY.quotaNote}，文件齊了就盡快送，不要拖到最後一天。貨物稅退稅是另一筆：買後 {TAX_REFUND.applyWindowMonths} 個月內向國稅局申請，政策到 {TAX_REFUND.policyDeadline}，就算補助沒趕上，退稅還領得到。
           </p>
         </div>
       </section>
